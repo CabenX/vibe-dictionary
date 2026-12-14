@@ -5,6 +5,7 @@
   "type": "module",
   "engines": { "node": "^22.18.0 || >=24" },
   "scripts": {
+    "predev": "npm run generate:agent-assets",
     "dev": "vite",
     "generate:agent-assets": "node scripts/generate-agent-assets.mjs",
     "prebuild": "npm run generate:agent-assets",

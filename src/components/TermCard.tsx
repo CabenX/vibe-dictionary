@@ -1,21 +1,21 @@
 import { memo } from 'react'
 import type { Strings } from '../i18n'
-import type { DomainMeta, Locale, TermEntry } from '../types/dictionary'
+import type { FlatTermEntry, Locale, LocalizedDomainMeta } from '../types/dictionary'
 import { CopyButton } from './CopyButton'
 import { LazyDemo } from './LazyDemo'
 
 type Props = {
-  term: TermEntry
+  term: FlatTermEntry
   index: number
-  domain: DomainMeta
+  domain: LocalizedDomainMeta
   locale: Locale
   t: Strings
   onSymptom: (symptom: string) => void
 }
 
 export const TermCard = memo(function TermCard({ term, index, domain, locale, t, onSymptom }: Props) {
-  const local = term.localTerm?.[locale]
-  const prompt = term.promptTemplate[locale]
+  const local = term.localTerm
+  const prompt = term.promptTemplate
   const titleId = `term-${term.id}`
 
   return (
@@ -23,27 +23,27 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
       <header className="card-head">
         <p className="card-meta">
           <span className="card-num">{String(index).padStart(2, '0')}</span>
-          <span>{domain.name[locale]}</span>
+          <span>{domain.name}</span>
           <span aria-hidden="true">/</span>
-          <span>{term.subCategory[locale]}</span>
+          <span>{term.subCategory}</span>
         </p>
         <h3 id={titleId} className="card-term" lang="en">
-          {term.term}
+          <bdi>{term.term}</bdi>
           {term.partOfSpeech && <span className="card-pos">{term.partOfSpeech}</span>}
         </h3>
         {local && local !== term.term && <p className="card-local" lang={locale}>{local}</p>}
       </header>
 
-      <p className="card-def">{term.shortDef[locale]}</p>
-      <p className="card-why"><span className="sr-only">{t.why}. </span>{term.whyItMatters[locale]}</p>
+      <p className="card-def"><bdi>{term.shortDef}</bdi></p>
+      <p className="card-why"><span className="sr-only">{t.why}. </span><bdi>{term.whyItMatters}</bdi></p>
 
       <LazyDemo term={term} locale={locale} loadingLabel={t.demoLoading} />
 
-      {term.symptoms[locale].length > 0 && (
+      {term.symptoms.length > 0 && (
         <div className="card-symptoms">
           <p className="card-label">{t.youMightSay}</p>
           <ul>
-            {term.symptoms[locale].map(symptom => (
+            {term.symptoms.map(symptom => (
               <li key={symptom}>
                 <button type="button" className="chip" onClick={() => onSymptom(symptom)}>{symptom}</button>
               </li>
@@ -57,7 +57,7 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
           <p className="card-label">{t.prompt}</p>
           <CopyButton text={prompt} label={t.copy} done={t.copied} className="btn btn-small" />
         </div>
-        <p className="prompt-text">{prompt}</p>
+        <p className="prompt-text" dir="auto">{prompt}</p>
       </div>
 
       {term.references && term.references.length > 0 && (
@@ -65,7 +65,7 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
           <span className="sr-only">{t.sources}. </span>
           {term.references.map(ref => (
             <a key={ref.url} href={ref.url} target="_blank" rel="noopener noreferrer">
-              {ref.source} · {ref.label[locale]}
+              {ref.source} · {ref.label}
             </a>
           ))}
         </footer>

@@ -1,11 +1,15 @@
 import { useEffect, useRef } from 'react'
-import { ALL_TERMS, DOMAINS } from '../data'
 import type { Strings } from '../i18n'
 import { Signature } from './Signature'
 
-type Props = { t: Strings; query: string; onQuery: (query: string) => void }
+type Props = {
+  t: Strings
+  totals?: { terms: number; domains: number }
+  query: string
+  onQuery: (query: string) => void
+}
 
-export function Hero({ t, query, onQuery }: Props) {
+export function Hero({ t, totals, query, onQuery }: Props) {
   const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -26,7 +30,9 @@ export function Hero({ t, query, onQuery }: Props) {
       <h1 id="hero-title" className="hero-title">
         {t.heroTitle.map((line, i) => <span key={i} className={i ? 'hero-accent' : undefined}>{line}</span>)}
       </h1>
-      <p className="hero-lead">{t.heroLead(ALL_TERMS.length, DOMAINS.length)}</p>
+      {totals
+        ? <p className="hero-lead">{t.heroLead(totals.terms, totals.domains)}</p>
+        : <div className="hero-lead hero-lead-loading" aria-hidden="true" />}
       <Signature label={t.madeBy} />
 
       <form className="search" role="search" onSubmit={event => event.preventDefault()}>

@@ -20,14 +20,30 @@ function fieldScore(values, query, tokens) {
   if (fields.includes(query)) return 3
   if (fields.some(value => ` ${value} `.includes(` ${query} `))) return 2
   const words = fields.join(' ').split(' ')
-  return tokens.every(token => words.some(word => word.startsWith(token))) ? 1 : 0
+  return tokens.every(token => words.some(word =>
+    UNSPACED.test(token) ? word.includes(token) : word.startsWith(token))) ? 1 : 0
+}
+
+// Chinese, Japanese and Korean do not separate words with spaces the way the other languages do.
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
+
+/**
+ * Accepts both the multilingual source shape (`{ en, fr }`) and the flat single-language one.
+ * @param {any} value
+ * @param {string} locale
+ */
+function pick(value, locale) {
+  if (value == null || typeof value === 'string' || Array.isArray(value)) return value
+  return value[locale] ?? value.en
 }
 
 /**
- * @param {{ terms: import('../types/dictionary.ts').TermEntry[], domains: import('../types/dictionary.ts').DomainMeta[] }} catalog
+ * @template {import('../types/dictionary.ts').TermEntry | import('../types/dictionary.ts').FlatTermEntry} T
+ * @param {{ terms: T[], domains: (import('../types/dictionary.ts').DomainMeta | import('../types/dictionary.ts').LocalizedDomainMeta)[] }} catalog
  * @param {string} query
  * @param {import('../types/dictionary.ts').Locale} locale
  * @param {import('../types/dictionary.ts').DomainId} [domainFilter]
+ * @returns {T[]}
  */
 export function searchCatalog({ terms, domains }, query, locale, domainFilter) {
   const candidates = domainFilter ? terms.filter(term => term.domain === domainFilter) : terms
@@ -36,15 +52,15 @@ export function searchCatalog({ terms, domains }, query, locale, domainFilter) {
 
   const tokens = normalizedQuery.split(' ')
   const domainAliases = new Map(domains.map(domain => [domain.id, [
-    domain.id, domain.name[locale], ...domain.searchAliases[locale],
+    domain.id, pick(domain.name, locale), ...pick(domain.searchAliases, locale),
   ]]))
 
   return candidates.map(term => {
     const fields = [
-      [term.term, term.id, ...Object.values(term.localTerm ?? {})],
-      [...term.symptoms[locale], term.vaguePrompt?.[locale] ?? ''],
-      [term.subCategory[locale]],
-      [term.shortDef[locale]],
+      [term.term, term.id, ...(typeof term.localTerm === 'string' ? [term.localTerm] : Object.values(term.localTerm ?? {}))],
+      [...pick(term.symptoms, locale), pick(term.vaguePrompt, locale) ?? ''],
+      [pick(term.subCategory, locale)],
+      [pick(term.shortDef, locale)],
       domainAliases.get(term.domain) ?? [],
     ]
     for (const [index, values] of fields.entries()) {

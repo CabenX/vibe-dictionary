@@ -1,21 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import type { Strings } from '../i18n'
+import { LOCALE_NAMES, LOCALES, type Strings } from '../i18n'
 import type { Locale } from '../types/dictionary'
 
 type Props = {
   t: Strings
   locale: Locale
+  available: Locale[]
   onLocale: (locale: Locale) => void
 }
 
-const ACTIVE: { id: Locale; label: string }[] = [
-  { id: 'en', label: 'English' },
-  { id: 'fr', label: 'Français' },
-]
-
-const SOON = ['Español', '中文', '日本語', '한국어', 'Deutsch', 'Português', 'Русский', 'العربية']
-
-export function LangMenu({ t, locale, onLocale }: Props) {
+export function LangMenu({ t, locale, available, onLocale }: Props) {
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -45,6 +39,9 @@ export function LangMenu({ t, locale, onLocale }: Props) {
     triggerRef.current?.focus()
   }
 
+  const active = LOCALES.filter(id => available.includes(id))
+  const soon = LOCALES.filter(id => !available.includes(id))
+
   return (
     <div className="lang-menu" ref={wrapRef}>
       <button ref={triggerRef} type="button" className="lang-trigger"
@@ -63,26 +60,28 @@ export function LangMenu({ t, locale, onLocale }: Props) {
       {open && (
         <div id={panelId} className="lang-panel">
           <ul>
-            {ACTIVE.map(({ id, label }) => (
+            {active.map(id => (
               <li key={id}>
                 <button type="button" aria-current={id === locale ? 'true' : undefined}
                   onClick={() => choose(id)}>
-                  <span>{label}</span>
+                  <span lang={id}>{LOCALE_NAMES[id]}</span>
                   <span className="lang-code">{id.toUpperCase()}</span>
                 </button>
               </li>
             ))}
           </ul>
-          <p className="lang-soon">{t.soon}</p>
-          <ul>
-            {SOON.map(name => (
-              <li key={name}>
-                <button type="button" disabled>
-                  <span>{name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          {soon.length > 0 && <>
+            <p className="lang-soon">{t.soon}</p>
+            <ul>
+              {soon.map(id => (
+                <li key={id}>
+                  <button type="button" disabled>
+                    <span lang={id}>{LOCALE_NAMES[id]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>}
         </div>
       )}
     </div>

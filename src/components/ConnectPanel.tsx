@@ -1,24 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { ALL_TERMS } from '../data'
 import type { Strings } from '../i18n'
-import type { DomainMeta, Locale } from '../types/dictionary'
+import type { LocalizedDomainMeta } from '../types/dictionary'
 import { CopyButton } from './CopyButton'
 
 type Tab = 'mcp' | 'skill' | 'llms'
-type Props = { open: boolean; onClose: () => void; t: Strings; locale: Locale; domains: DomainMeta[] }
+type Props = { open: boolean; onClose: () => void; t: Strings; totalTerms: number; domains: LocalizedDomainMeta[] }
 
 const TOOLS = ['search_vibe_terms', 'get_term_details', 'get_domain_glossary']
 
 function Snippet({ code, t }: { code: string; t: Strings }) {
   return (
     <div className="snippet">
-      <pre><code>{code}</code></pre>
+      <pre dir="ltr"><code>{code}</code></pre>
       <CopyButton text={code} label={t.copyShort} done={t.copied} className="btn btn-small snippet-copy" />
     </div>
   )
 }
 
-export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
+export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const [tab, setTab] = useState<Tab>('mcp')
 
@@ -45,7 +44,7 @@ export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
           <h2 id="connect-title">{t.modalTitle}</h2>
           <button type="button" className="btn btn-ghost" onClick={onClose}>{t.close}</button>
         </header>
-        <p className="connect-lead">{t.modalLead(ALL_TERMS.length)}</p>
+        <p className="connect-lead">{t.modalLead(totalTerms)}</p>
 
         <div className="tabs" role="tablist" aria-label={t.modalTitle}>
           {tabs.map(([id, label]) => (
@@ -94,7 +93,7 @@ export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
               </li>
               {domains.map(domain => (
                 <li key={domain.id}>
-                  <span><strong>{domain.name[locale]}</strong><code>{domain.id}.SKILL.md</code></span>
+                  <span><strong>{domain.name}</strong><code>{domain.id}.SKILL.md</code></span>
                   <a className="btn btn-small" href={`${base}skills/${domain.id}.SKILL.md`} download>{t.downloadSkill}</a>
                 </li>
               ))}

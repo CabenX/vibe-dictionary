@@ -1,6 +1,11 @@
-import type { Locale } from './types/dictionary'
+import type { CoreLocale, Locale } from './types/dictionary'
 
-export const LOCALES: Locale[] = ['en', 'fr']
+export const LOCALES: Locale[] = ['en', 'fr', 'es', 'zh', 'ja', 'ko', 'de', 'pt', 'ru', 'ar']
+
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: 'English', fr: 'Français', es: 'Español', zh: '中文', ja: '日本語',
+  ko: '한국어', de: 'Deutsch', pt: 'Português', ru: 'Русский', ar: 'العربية',
+}
 const LOCALE_KEY = 'vd-locale'
 const THEME_KEY = 'vd-theme'
 
@@ -28,7 +33,16 @@ export function initialTheme(): Theme {
   return stored(THEME_KEY) === 'paper' ? 'paper' : 'night'
 }
 
+/** Picks the plural form the language expects for n. `other` is always the fallback. */
+export function plural(locale: Locale, n: number, forms: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }) {
+  return forms[new Intl.PluralRules(locale).select(n)] ?? forms.other
+}
+
 const en = {
+  dir: 'ltr' as 'ltr' | 'rtl',
+  loading: 'Loading the dictionary',
+  loadError: 'The dictionary could not be loaded.',
+  retry: 'Try again',
   subtitle: 'The Vibecoding Dictionary',
   connect: 'Connect agent',
   heroTitle: ['Better words.', 'Sharper prompts.'],
@@ -84,7 +98,7 @@ const en = {
   jsonDesc: 'Structured catalog, every field',
   open: 'Open',
   footerInspired: 'Inspired by Poteto’s idea that knowing a field’s words lets you describe your vision, and by You Are Probably Not Dumb.',
-  footerLangs: 'English and French today. More languages to come.',
+  footerLangs: (names: string, more: boolean) => `Available in ${names}.${more ? ' More languages to come.' : ''}`,
   madeBy: 'Made by',
   theme: { night: 'Night', paper: 'Paper' },
   themeLabel: 'Theme',
@@ -95,6 +109,10 @@ const en = {
 export type Strings = typeof en
 
 const fr: Strings = {
+  dir: 'ltr',
+  loading: 'Chargement du dictionnaire',
+  loadError: 'Le dictionnaire n’a pas pu être chargé.',
+  retry: 'Réessayer',
   subtitle: 'Le dictionnaire du vibecoding',
   connect: 'Connecter un agent',
   heroTitle: ['Les bons mots', 'pour tes agents.'],
@@ -150,7 +168,7 @@ const fr: Strings = {
   jsonDesc: 'Catalogue structuré, tous les champs',
   open: 'Ouvrir',
   footerInspired: 'Inspiré par l’idée de Poteto (connaître les mots d’un métier permet de décrire sa vision) et par You Are Probably Not Dumb.',
-  footerLangs: 'Anglais et français pour l’instant. D’autres langues arrivent.',
+  footerLangs: (names, more) => `Disponible en : ${names}.${more ? ' D’autres langues arrivent.' : ''}`,
   madeBy: 'Fait par',
   theme: { night: 'Night', paper: 'Paper' },
   themeLabel: 'Thème',
@@ -158,4 +176,9 @@ const fr: Strings = {
   soon: 'Bientôt',
 }
 
-export const STRINGS: Record<Locale, Strings> = { en, fr }
+export const STRINGS: Partial<Record<Locale, Strings>> & Record<CoreLocale, Strings> = { en, fr }
+
+/** Resolves once STRINGS[locale] is filled. */
+export async function loadStrings(locale: Locale) {
+  if (!STRINGS[locale]) Object.assign(STRINGS, (await import('./i18n.extra.ts')).EXTRA_STRINGS)
+}

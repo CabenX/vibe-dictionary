@@ -1,9 +1,11 @@
-export type Locale = 'en' | 'fr'
+/** Languages every source entry in src/data/terms is written in. */
+export type CoreLocale = 'en' | 'fr'
+export type Locale = CoreLocale | 'es' | 'zh' | 'ja' | 'ko' | 'de' | 'pt' | 'ru' | 'ar'
 export type DomainId =
   | 'web-ui' | 'ai-agents' | 'audio' | 'video' | 'gamedev'
   | 'typography' | '3d-lighting' | 'motion-ui' | 'engineering' | 'copy-product'
-export type LocalizedText = Record<Locale, string>
-export type LocalizedList = Record<Locale, string[]>
+export type LocalizedText = Record<CoreLocale, string> & Partial<Record<Locale, string>>
+export type LocalizedList = Record<CoreLocale, string[]> & Partial<Record<Locale, string[]>>
 
 export type ReferenceLink = {
   label: LocalizedText
@@ -52,4 +54,52 @@ export type DomainMeta = {
   tagline: LocalizedText
   searchAliases: LocalizedList
   icon: string
+}
+
+/* Single-language shapes written to public/data/<locale>.json and consumed by the front end. */
+
+type Flat<T> = {
+  [K in keyof T]: T[K] extends LocalizedText ? string
+    : T[K] extends LocalizedText | undefined ? string | undefined
+    : T[K]
+}
+type FlatEach<T> = T extends unknown ? Flat<T> : never
+
+export type FlatDemoSpec = FlatEach<DemoSpec>
+export type FlatReferenceLink = Flat<ReferenceLink>
+
+export type FlatTermEntry = Omit<TermEntry,
+  'subCategory' | 'localTerm' | 'shortDef' | 'whyItMatters' | 'symptoms' | 'promptTemplate' | 'demoSpec' | 'vaguePrompt' | 'references'
+> & {
+  subCategory: string
+  localTerm?: string
+  shortDef: string
+  whyItMatters: string
+  symptoms: string[]
+  promptTemplate: string
+  demoSpec?: FlatDemoSpec
+  vaguePrompt?: string
+  references?: FlatReferenceLink[]
+}
+
+export type LocalizedDomainMeta = {
+  id: DomainId
+  name: string
+  tagline: string
+  searchAliases: string[]
+  icon: string
+}
+
+export type LocaleCatalog = {
+  locale: Locale
+  totalTerms: number
+  domains: LocalizedDomainMeta[]
+  terms: FlatTermEntry[]
+}
+
+export type Manifest = {
+  totalTerms: number
+  totalDomains: number
+  availableLocales: Locale[]
+  upcomingLocales: Locale[]
 }

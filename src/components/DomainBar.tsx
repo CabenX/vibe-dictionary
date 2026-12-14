@@ -1,21 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Strings } from '../i18n'
-import type { DomainId, DomainMeta, Locale } from '../types/dictionary'
+import type { DomainId, LocalizedDomainMeta } from '../types/dictionary'
 
 type Props = {
   t: Strings
-  locale: Locale
-  domains: DomainMeta[]
+  domains: LocalizedDomainMeta[]
   active: DomainId | null
   counts: Record<DomainId | 'all', number>
   onSelect: (domain: DomainId | null) => void
 }
 
-export function DomainBar({ t, locale, domains, active, counts, onSelect }: Props) {
+export function DomainBar({ t, domains, active, counts, onSelect }: Props) {
   const current = domains.find(domain => domain.id === active)
   const items: [DomainId | null, string, number][] = [
     [null, t.all, counts.all],
-    ...domains.map(d => [d.id, d.name[locale], counts[d.id]] as [DomainId, string, number]),
+    ...domains.map(d => [d.id, d.name, counts[d.id]] as [DomainId, string, number]),
   ]
 
   const tabs = useRef<HTMLDivElement>(null)
@@ -24,8 +23,9 @@ export function DomainBar({ t, locale, domains, active, counts, onSelect }: Prop
   function measure() {
     const node = tabs.current
     if (!node) return
-    const start = node.scrollLeft > 1
-    const end = node.scrollLeft + node.clientWidth < node.scrollWidth - 1
+    const offset = Math.abs(node.scrollLeft) // negative in right-to-left layouts
+    const start = offset > 1
+    const end = offset + node.clientWidth < node.scrollWidth - 1
     setEdges(prev => prev.start === start && prev.end === end ? prev : { start, end })
   }
 
@@ -42,8 +42,10 @@ export function DomainBar({ t, locale, domains, active, counts, onSelect }: Prop
     tabs.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [active])
 
-  const scroll = (direction: 1 | -1) =>
-    tabs.current?.scrollBy({ left: direction * tabs.current.clientWidth * 0.7 })
+  const scroll = (direction: 1 | -1) => {
+    const sign = document.documentElement.dir === 'rtl' ? -direction : direction
+    tabs.current?.scrollBy({ left: sign * tabs.current.clientWidth * 0.7 })
+  }
 
   return (
     <nav className="domains" aria-label={t.domainsLabel}>
@@ -69,7 +71,7 @@ export function DomainBar({ t, locale, domains, active, counts, onSelect }: Prop
         </div>
         {current && (
           <div className="domain-info">
-            <p>{current.tagline[locale]}</p>
+            <p>{current.tagline}</p>
             <a className="btn btn-small btn-ghost" href={`${import.meta.env.BASE_URL}skills/${current.id}.SKILL.md`} download>
               ↓ {t.downloadSkill}
             </a>

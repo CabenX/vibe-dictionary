@@ -1,9 +1,23 @@
-import { mkdir, writeFile } from 'node:fs/promises'
-import { ALL_TERMS, DOMAINS } from '../src/data/index.ts'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { DOMAINS } from '../src/data/domains.ts'
+import { DOMAIN_TRANSLATIONS } from '../src/data/domainTranslations.ts'
 import { DEDICATED_DEMOS } from '../src/demos/dedicated.ts'
 import { vibeTranslatorSkill } from './vibe-translator.mjs'
 
 const publicDir = new URL('../public/', import.meta.url)
+const termsDir = new URL('../src/data/terms/', import.meta.url)
+const overlaysDir = new URL('../src/data/overlays/', import.meta.url)
+const LOCALES = ['en', 'fr', 'es', 'zh', 'ja', 'ko', 'de', 'pt', 'ru', 'ar']
+const CORE_LOCALES = ['en', 'fr']
+// Every .ts file in src/data/terms is loaded, so `<domain>-extra-*.ts` files need no registration.
+// Each one exports TermEntry arrays. Sorting without the extension keeps a base file ahead of its extras.
+const termFiles = (await readdir(termsDir)).filter(file => file.endsWith('.ts'))
+  .sort((a, b) => a.slice(0, -3).localeCompare(b.slice(0, -3), 'en'))
+const modules = await Promise.all(termFiles.map(file => import(new URL(file, termsDir))))
+const domainOrder = new Map(DOMAINS.map((domain, i) => [domain.id, i]))
+const ALL_TERMS = modules.flatMap(module => Object.values(module).filter(Array.isArray).flat())
+  .sort((a, b) => domainOrder.get(a.domain) - domainOrder.get(b.domain))
+
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const domainIds = new Set(DOMAINS.map(domain => domain.id))
 const termIds = new Set()
@@ -17,6 +31,96 @@ for (const term of ALL_TERMS) {
     throw new Error(`Dictionary entry without a demo (demoId, demoSpec or vaguePrompt): ${term.id}`)
   }
   termIds.add(term.id)
+}
+
+/** Reads src/data/overlays/<locale>/*.json into one { termId: fields } object, or null if there is none. */
+async function readOverlays(locale) {
+  const dir = new URL(`${locale}/`, overlaysDir)
+  let files
+  try {
+    files = (await readdir(dir)).filter(file => file.endsWith('.json')).sort()
+  } catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw error
+  }
+  if (!files.length) return null
+  const overlays = {}
+  for (const file of files) {
+    let entries
+    try {
+      entries = JSON.parse((await readFile(new URL(file, dir), 'utf8')).replace(/^\uFEFF/, ''))
+    } catch (error) {
+      throw new Error(`Invalid overlay ${locale}/${file}: ${error.message}`)
+    }
+    for (const [id, fields] of Object.entries(entries)) {
+      if (termIds.has(id)) overlays[id] = fields
+      else console.warn(`Overlay ${locale}/${file}: unknown term id "${id}" ignored`)
+    }
+  }
+  return overlays
+}
+
+const isText = value => typeof value === 'string' && value.trim() !== ''
+const isList = value => Array.isArray(value) && value.every(isText)
+
+/** One term in one language. A missing or malformed overlay field falls back to English. */
+function flatTerm(term, locale, overlay) {
+  const text = value => value?.[locale] ?? value?.en
+  const field = (name, valid = isText) => valid(overlay?.[name]) ? overlay[name] : text(term[name])
+  return {
+    ...term,
+    subCategory: field('subCategory'),
+    localTerm: isText(overlay?.localTerm) ? overlay.localTerm : term.localTerm?.[locale],
+    shortDef: field('shortDef'),
+    whyItMatters: field('whyItMatters'),
+    symptoms: field('symptoms', isList),
+    vaguePrompt: field('vaguePrompt'),
+    promptTemplate: field('promptTemplate'),
+    demoSpec: term.demoSpec && Object.fromEntries(Object.entries(term.demoSpec).map(([key, value]) =>
+      [key, value !== null && typeof value === 'object' && 'en' in value ? text(value) : value])),
+    references: term.references?.map(reference => ({ ...reference, label: text(reference.label) })),
+  }
+}
+
+function flatDomain(domain, locale) {
+  const translated = DOMAIN_TRANSLATIONS[locale]?.[domain.id]
+  const text = key => domain[key][locale] ?? translated?.[key] ?? domain[key].en
+  return {
+    id: domain.id,
+    name: text('name'),
+    tagline: text('tagline'),
+    searchAliases: text('searchAliases'),
+    icon: domain.icon,
+  }
+}
+
+async function writeCatalogs() {
+  // Start clean so a removed overlay folder does not leave a stale language behind.
+  await rm(new URL('data/', publicDir), { recursive: true, force: true })
+  await mkdir(new URL('data/', publicDir), { recursive: true })
+  const availableLocales = []
+  for (const locale of LOCALES) {
+    const core = CORE_LOCALES.includes(locale)
+    const overlays = core ? {} : await readOverlays(locale)
+    if (!overlays) continue
+    if (!core) {
+      const missing = ALL_TERMS.filter(term => !overlays[term.id]).length
+      if (missing) console.warn(`Locale ${locale}: ${missing}/${ALL_TERMS.length} terms have no overlay and show in English`)
+    }
+    availableLocales.push(locale)
+    await write(`data/${locale}.json`, JSON.stringify({
+      locale,
+      totalTerms: ALL_TERMS.length,
+      domains: DOMAINS.map(domain => flatDomain(domain, locale)),
+      terms: ALL_TERMS.map(term => flatTerm(term, locale, overlays[term.id])),
+    }))
+  }
+  await write('data/manifest.json', JSON.stringify({
+    totalTerms: ALL_TERMS.length,
+    totalDomains: DOMAINS.length,
+    availableLocales,
+    upcomingLocales: LOCALES.filter(locale => !availableLocales.includes(locale)),
+  }))
 }
 
 await Promise.all(['api/', 'skills/'].map(path => mkdir(new URL(path, publicDir), { recursive: true })))
@@ -87,6 +191,7 @@ const index = [
 ].join('\n')
 
 await Promise.all([
+  writeCatalogs(),
   write('llms.txt', index),
   write('skills/vibe-translator.SKILL.md',
     vibeTranslatorSkill({ terms: ALL_TERMS, domains: DOMAINS, site: process.env.SITE_URL })),

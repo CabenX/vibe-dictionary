@@ -14,7 +14,10 @@
         var theme = localStorage.getItem('vd-theme')
         if (theme === 'paper') document.documentElement.dataset.theme = 'paper'
         var lang = localStorage.getItem('vd-locale')
-        if (lang) document.documentElement.lang = lang
+        if (lang) {
+          document.documentElement.lang = lang
+          if (lang === 'ar') document.documentElement.dir = 'rtl'
+        }
       } catch (e) {}
     </script>
   </head>

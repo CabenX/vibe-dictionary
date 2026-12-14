@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche maquette · Dictionnaire du Vibecoding</title>
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --paper-2: #efe8da;
+    --ink: #1c1a17;
+    --ink-2: #4a453d;
+    --muted: #7d766a;
+    --rule: rgba(28, 26, 23, 0.12);
+    --rule-strong: rgba(28, 26, 23, 0.28);
+    --accent: #b3261e;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet { max-width: 728px; margin: 0 auto; padding: 0 24px 40px; }
+
+  .banner {
+    background: var(--ink);
+    color: var(--paper);
+    font: 11px/1 var(--mono);
+    letter-spacing: 0.06em;
+    padding: 9px 24px;
+    text-align: center;
+  }
+
+  .part { padding-top: 32px; }
+  .part-head {
+    display: flex; align-items: baseline; gap: 12px;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 8px; margin-bottom: 20px;
+  }
+  .part-head .letter { font: 400 14px var(--serif); font-style: italic; color: var(--accent); }
+  .part-head h2 { margin: 0; font: 500 14px var(--sans); color: var(--ink-2); }
+
+  /* --- A. Home --- */
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .wordmark { font: 500 17px var(--serif); }
+  .wordmark span { color: var(--muted); font-style: italic; font-weight: 400; }
+  .lang { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; font: 12px var(--mono); }
+  .lang button { all: unset; cursor: pointer; padding: 5px 10px; color: var(--ink-2); }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  h1 { font: 400 40px/1.1 var(--serif); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 22px; color: var(--ink-2); font-size: 16px; }
+
+  .search {
+    display: flex; align-items: center; gap: 10px;
+    background: #fffdf8; border: 1px solid var(--rule-strong); border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .search svg { flex: none; color: var(--muted); }
+  .search .q { font-size: 16px; }
+  .search .caret { display: inline-block; width: 1px; height: 18px; background: var(--ink); vertical-align: -3px; margin-left: 1px; }
+  .search kbd { margin-left: auto; font: 11px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; }
+
+  .results { border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 8px 8px; margin: -4px 6px 0; background: #fffdf8; }
+  .results li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 12px; border-top: 1px solid var(--rule); }
+  .results li:first-child { border-top: 0; background: var(--paper-2); }
+  .results ul { margin: 0; padding: 0; }
+  .results .term { font: 500 15px var(--serif); }
+  .results .why { grid-column: 1; font-size: 13px; color: var(--muted); }
+  .results .why mark { background: none; color: var(--ink); border-bottom: 1px solid var(--accent); }
+  .results .dom { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 12px var(--mono); color: var(--muted); }
+
+  .hint { font-size: 13px; color: var(--muted); margin: 14px 0 24px; }
+  .hint button { all: unset; cursor: pointer; color: var(--ink-2); border-bottom: 1px dotted var(--rule-strong); margin-right: 10px; }
+
+  .domains { display: grid; grid-template-columns: 1.3fr 1fr; border-top: 1px solid var(--rule-strong); }
+  .domain { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--rule); }
+  .domain:nth-child(odd) { padding-right: 20px; border-right: 1px solid var(--rule); }
+  .domain:nth-child(even) { padding-left: 20px; }
+  .domain b { font: 500 16px var(--serif); display: block; }
+  .domain small { color: var(--muted); font-size: 13px; }
+  .domain .n { font: 13px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  /* --- B. Entries --- */
+  .entry { padding: 4px 0 28px; }
+  .entry + .entry { border-top: 1px solid var(--rule); padding-top: 28px; }
+  .headword { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 4px; }
+  .headword h3 { margin: 0; font: 400 30px/1.15 var(--serif); }
+  .headword .pron { font: italic 14px var(--serif); color: var(--muted); }
+  .headword .tag { margin-left: auto; font: 12px var(--mono); color: var(--ink-2); }
+  .def { margin: 6px 0 4px; font-size: 16px; max-width: 58ch; }
+  .alias { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .alias i { color: var(--ink-2); font-style: normal; border-bottom: 1px solid var(--rule-strong); }
+
+  .demo { border: 1px solid var(--rule-strong); border-radius: 10px; overflow: hidden; background: #fffdf8; }
+  .demo-cap { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+
+  /* glass live */
+  .glass-stage {
+    position: relative; height: 200px; overflow: hidden;
+    background: #2a5d4f;
+    display: grid; place-items: center;
+  }
+  .blob { position: absolute; border-radius: 50%; }
+  .b1 { width: 170px; height: 170px; background: #e9a23b; left: 70px; top: -30px; }
+  .b2 { width: 130px; height: 130px; background: #d4543a; right: 120px; bottom: -40px; }
+  .b3 { width: 70px; height: 70px; background: #f3e3c3; right: 60px; top: 30px; }
+  .glass {
+    position: relative; width: 260px; padding: 18px 20px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(var(--blur, 14px)) saturate(140%);
+    backdrop-filter: blur(var(--blur, 14px)) saturate(140%);
+    color: #fff;
+  }
+  .glass b { display: block; font: 500 16px var(--sans); }
+  .glass span { font-size: 13px; opacity: 0.85; }
+  .ctrl { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+  .ctrl input { accent-color: var(--ink); width: 110px; }
+
+  .prompt {
+    margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+    background: var(--paper-2); border-radius: 8px; padding: 12px 14px;
+  }
+  .prompt code { font: 13px/1.5 var(--mono); color: var(--ink-2); white-space: normal; }
+  .btn {
+    all: unset; cursor: pointer; white-space: nowrap;
+    font: 500 13px var(--sans); padding: 8px 12px; border-radius: 6px;
+    background: var(--ink); color: var(--paper);
+    transition: background-color 0.15s;
+  }
+  .btn:hover { background: #3a362f; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule-strong); }
+  .btn.ghost:hover { background: var(--paper-2); }
+  .btn.done { background: var(--accent); color: #fff; }
+
+  /* sidechain */
+  .symptom { display: inline-block; margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+  .symptom::before { content: "Symptôme : "; color: var(--muted); }
+  .symptom q { font: italic 15px var(--serif); color: var(--ink); }
+  .player { padding: 14px 14px 10px; }
+  .player-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .play { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .ab { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; font-size: 13px; }
+  .ab button { all: unset; cursor: pointer; padding: 6px 12px; color: var(--ink-2); }
+  .ab button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .time { margin-left: auto; font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wave { display: block; width: 100%; height: 96px; }
+  .legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); padding-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  /* --- C. Export --- */
+  .export { display: grid; grid-template-columns: 1fr; }
+  .exp { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .exp .num { font: italic 18px var(--serif); color: var(--muted); }
+  .exp b { display: block; font-weight: 500; }
+  .exp small { color: var(--muted); font-size: 13px; }
+  .exp small code { font: 12px var(--mono); color: var(--ink-2); }
+  .safe { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+  .foot { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 32px; }
+    .domains { grid-template-columns: 1fr; }
+    .domain:nth-child(odd), .domain:nth-child(even) { padding: 14px 4px; border-right: 0; }
+    .prompt, .exp { grid-template-columns: 1fr; }
+    .exp .num { display: none; }
+    .headword .tag { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="banner">PLANCHE MAQUETTE JETABLE · V1 DICTIONNAIRE DU VIBECODING</div>
+
+<main class="sheet">
+
+  <!-- A -->
+  <section class="part">
+    <div class="part-head"><span class="letter">a</span><h2>Accueil et recherche</h2></div>
+
+    <div class="topbar">
+      <div class="wordmark">Vibedex <span>dictionnaire du vibecoding</span></div>
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" aria-pressed="false">EN</button>
+        <button type="button" aria-pressed="true">FR</button>
+      </div>
+    </div>
+
+    <h1>Le bon mot pour ton agent</h1>
+    <p class="lede">Décris ce que tu vois ou entends, on te donne le terme exact à mettre dans ton prompt.</p>
+
+    <div class="search" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="q" id="q">effet verre Apple</span><span class="caret"></span>
+      <kbd>/</kbd>
+    </div>
+    <div class="results">
+      <ul>
+        <li><span class="term">Glassmorphism</span><span class="dom">Web / UI</span><span class="why">correspond à <mark>effet verre</mark>, <mark>Apple</mark>, flou derrière une carte</span></li>
+        <li><span class="term">Backdrop blur</span><span class="dom">Web / UI</span><span class="why">la propriété CSS qui produit l'effet</span></li>
+        <li><span class="term">Vibrancy</span><span class="dom">Web / UI</span><span class="why">nom utilisé par Apple dans macOS et iOS</span></li>
+      </ul>
+    </div>
+    <p class="hint">Essaie aussi :
+      <button type="button" data-q="site internet">site internet</button>
+      <button type="button" data-q="la voix se noie">la voix se noie</button>
+      <button type="button" data-q="animation molle">animation molle</button>
+    </p>
+
+    <div class="domains">
+      <div class="domain"><div><b>Web / UI-UX</b><small>layout, effets, interactions</small></div><span class="n">20 termes</span></div>
+      <div class="domain"><div><b>Audio / Sound Design</b><small>mix, dynamique, effets</small></div><span class="n">18 termes</span></div>
+      <div class="domain"><div><b>Vidéo / Montage</b><small>coupes, rythme, étalonnage</small></div><span class="n">17 termes</span></div>
+      <div class="domain"><div><b>Game Dev</b><small>game feel, caméra, boucles</small></div><span class="n">16 termes</span></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="part">
+    <div class="part-head"><span class="letter">b</span><h2>Fiches : mot, explication, exemple direct</h2></div>
+
+    <article class="entry">
+      <div class="headword">
+        <h3>Glassmorphism</h3>
+        <span class="pron">n. · EN</span>
+        <span class="tag">Web / UI-UX</span>
+      </div>
+      <p class="def">Un panneau semi-transparent qui floute ce qui passe derrière lui, comme du verre dépoli. On voit les couleurs du fond, mais le texte posé dessus reste lisible.</p>
+      <p class="alias">Tu l'aurais peut-être appelé : <i>effet verre Apple</i>, <i>fond flouté</i>, <i>frosted glass</i></p>
+
+      <div class="demo">
+        <div class="glass-stage" id="stage">
+          <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+          <div class="glass"><b>Lecture en cours</b><span>Le fond reste visible, flouté.</span></div>
+        </div>
+        <div class="demo-cap">
+          <span>Exemple en direct, CSS réel</span>
+          <label class="ctrl">flou <input type="range" min="0" max="30" value="14" id="blur"> <span id="blurv" style="font-family:var(--mono);font-variant-numeric:tabular-nums">14px</span></label>
+        </div>
+      </div>
+
+      <div class="prompt">
+        <code>Applique un effet glassmorphism sur la carte : fond blanc à 18 % d'opacité, backdrop-filter: blur(14px), bordure fine blanche semi-transparente, coins arrondis 16px.</code>
+        <button class="btn" type="button" data-copy>Copier dans un prompt</button>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="headword">
+        <h3>Sidechain compression</h3>
+        <span class="pron">n. · EN</span>
+        <span class="tag">Audio / Sound Design</span>
+      </div>
+      <p class="def">La musique baisse automatiquement dès que la voix parle, puis remonte quand elle s'arrête. La voix passe devant sans qu'on coupe la musique à la main.</p>
+      <span class="symptom"><q>la voix se noie dans la musique</q></span>
+      <p class="alias">Aussi appelé : <i>ducking</i>, <i>pompage</i> (quand l'effet est volontairement visible)</p>
+
+      <div class="demo">
+        <div class="player">
+          <div class="player-top">
+            <button class="play" type="button" aria-label="Lecture">
+              <svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="#f6f1e7"/></svg>
+            </button>
+            <div class="ab" role="group" aria-label="Comparer">
+              <button type="button" aria-pressed="true" data-mode="before">Avant</button>
+              <button type="button" aria-pressed="false" data-mode="after">Après</button>
+            </div>
+            <span class="time">0:03 / 0:08</span>
+          </div>
+          <svg class="wave" id="wave" viewBox="0 0 640 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="legend">
+            <span><i style="background:#c9c0ae"></i>Musique</span>
+            <span><i style="background:var(--ink)"></i>Voix</span>
+            <span id="wavenote">Avant : la musique reste au même niveau sous la voix</span>
+          </div>
+        </div>
+        <div class="demo-cap"><span>Son généré dans le navigateur (Web Audio), aucun extrait sous droits</span></div>
+      </div>
+
+      <div class="prompt">
+        <code>Ajoute une sidechain compression sur la musique, déclenchée par la piste voix : environ −8 dB de réduction, attaque 10 ms, relâchement 250 ms.</code>
+        <button class="btn" type="button" data-copy>Copier dans un prompt</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- C -->
+  <section class="part">
+    <div class="part-head"><span class="letter">c</span><h2>Export agent, pour les pressés</h2></div>
+    <div class="export">
+      <div class="exp">
+        <span class="num">1</span>
+        <div><b>Copier le prompt</b><small>Le terme, sa définition courte et la phrase prête à coller</small></div>
+        <button class="btn" type="button" data-copy>Copier</button>
+      </div>
+      <div class="exp">
+        <span class="num">2</span>
+        <div><b>Télécharger SKILL.md du domaine</b><small>Les 18 termes Audio dans un fichier pour Claude Code, Codex ou Cursor : <code>audio-sound-design.SKILL.md</code></small></div>
+        <button class="btn ghost" type="button">Télécharger</button>
+      </div>
+      <div class="exp">
+        <span class="num">3</span>
+        <div><b>Copier le lien /llms.txt</b><small>Ton agent lit tout le dictionnaire tout seul : <code>vibedex.app/llms.txt</code></small></div>
+        <button class="btn ghost" type="button" data-copy>Copier le lien</button>
+      </div>
+    </div>
+    <p class="safe">Tout se passe dans ton navigateur : du texte copié ou un fichier .md téléchargé. Aucun script exécuté, aucun compte.</p>
+  </section>
+
+  <p class="foot">Maquette jetable pour valider direction et structure. Noms, chiffres et URL sont provisoires.</p>
+</main>
+
+<script>
+  // live glass blur
+  const blur = document.getElementById('blur'), stage = document.getElementById('stage'), bv = document.getElementById('blurv');
+  blur.addEventListener('input', () => { stage.style.setProperty('--blur', blur.value + 'px'); bv.textContent = blur.value + 'px'; });
+
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.parentElement.querySelector('code');
+      const text = code ? code.textContent : btn.closest('.exp').querySelector('b').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const old = btn.textContent; btn.textContent = 'Copié'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1400);
+    });
+  });
+
+  // search suggestions
+  document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { document.getElementById('q').textContent = b.dataset.q; }));
+
+  // lang switch
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+
+  // waveform: music (wide, warm grey) + voice (ink); "after" ducks music under voice
+  const W = 640, H = 96, N = 128, mid = H / 2, svg = document.getElementById('wave');
+  const rnd = (i, s) => { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const voiceOn = i => (i > 30 && i < 62) || (i > 80 && i < 110);
+  function draw(mode) {
+    let out = '';
+    const bw = W / N;
+    for (let i = 0; i < N; i++) {
+      let m = 0.55 + 0.35 * rnd(i, 1);
+      if (mode === 'after' && voiceOn(i)) m *= 0.38;
+      const mh = m * (H - 8);
+      out += `<rect x="${(i * bw).toFixed(1)}" y="${(mid - mh / 2).toFixed(1)}" width="${(bw - 1.2).toFixed(1)}" height="${mh.toFixed(1)}" fill="#c9c0ae" rx="1"/>`;
+      if (voiceOn(i)) {
+        const v = (0.3 + 0.45 * rnd(i, 2)) * (H - 8);
+        out += `<rect x="${(i * bw + bw * 0.2).toFixed(1)}" y="${(mid - v / 2).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${v.toFixed(1)}" fill="#1c1a17" rx="1"/>`;
+      }
+    }
+    out += `<line x1="${W * 0.37}" y1="0" x2="${W * 0.37}" y2="${H}" stroke="#b3261e" stroke-width="1.5"/>`;
+    svg.innerHTML = out;
+    document.getElementById('wavenote').textContent = mode === 'after'
+      ? 'Après : la musique se baisse quand la voix parle'
+      : 'Avant : la musique reste au même niveau sous la voix';
+  }
+  document.querySelectorAll('.ab button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ab button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw(b.dataset.mode);
+  }));
+  draw('before');
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ type Props = {
   t: Strings
   locale: Locale
   theme: Theme
+  available: Locale[]
   onLocale: (locale: Locale) => void
   onTheme: (theme: Theme) => void
   onConnect: () => void
@@ -33,7 +34,7 @@ function Segmented<T extends string>({ label, value, options, onChange, icons }:
   )
 }
 
-export function Header({ t, locale, theme, onLocale, onTheme, onConnect }: Props) {
+export function Header({ t, locale, theme, available, onLocale, onTheme, onConnect }: Props) {
   return (
     <header className="site-header">
       <div className="shell header-row">
@@ -46,7 +47,7 @@ export function Header({ t, locale, theme, onLocale, onTheme, onConnect }: Props
           <button type="button" className="btn btn-connect" onClick={onConnect}>
             <span className="connect-full">{t.connect}</span><span className="connect-short">MCP</span>
           </button>
-          <LangMenu t={t} locale={locale} onLocale={onLocale} />
+          <LangMenu t={t} locale={locale} available={available} onLocale={onLocale} />
           <Segmented label={t.themeLabel} value={theme} onChange={onTheme}
             options={[['night', t.theme.night], ['paper', t.theme.paper]]} icons />
         </div>
