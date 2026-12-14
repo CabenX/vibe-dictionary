@@ -1,0 +1,1983 @@
+{
+  "global-illumination": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Simula cómo la luz rebota en paredes, suelos y objetos para iluminar suavemente las zonas en sombra y teñir las superficies cercanas.",
+    "whyItMatters": "Sin la luz indirecta que rebota, cada superficie que no recibe la luz de una lámpara se queda completamente negra y parece un CGI de principios de los 2000.",
+    "symptoms": [
+      "las sombras son completamente negras",
+      "la habitación se ve falsa y sin luz por dentro",
+      "el sol ilumina el suelo pero el techo sigue oscuro",
+      "sangrado de color desde la pared roja",
+      "luz de rebote indirecta"
+    ],
+    "vaguePrompt": "Haz que las sombras dentro del salón 3D se vean luminosas y naturales, como en una foto real.",
+    "localTerm": "Iluminación global (GI)"
+  },
+  "rim-light-backlight": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Una luz colocada detrás del sujeto que dibuja un contorno brillante a lo largo de sus bordes, separándolo limpiamente de un fondo oscuro.",
+    "whyItMatters": "Hace que un personaje o producto oscuro resalte del fondo al instante, sin inundar la cara frontal con luz plana.",
+    "symptoms": [
+      "el personaje oscuro se funde con el fondo oscuro",
+      "contorno brillante alrededor de la silueta",
+      "separación cinematográfica respecto al fondo",
+      "luz de pelo detrás del actor",
+      "destello en el borde de una foto de producto"
+    ],
+    "vaguePrompt": "Haz que los auriculares negros destaquen mejor contra el fondo oscuro del estudio.",
+    "localTerm": "Contraluz (rim light)"
+  },
+  "volumetric-fog-god-rays": {
+    "subCategory": "Atmósfera y efectos",
+    "shortDef": "Polvo o neblina suspendidos en el espacio 3D que dispersan haces de luz direccionales, haciendo visibles columnas de sol que atraviesan ventanas o árboles.",
+    "whyItMatters": "Los haces de luz son invisibles en el vacío; pedir dispersión volumétrica crea aire tangible, escala y columnas de luz.",
+    "symptoms": [
+      "rayos de sol entrando por una ventana de catedral",
+      "el cono de un foco es invisible en el aire",
+      "haz de proyector polvoriento en un cine",
+      "columnas de luz en el bosque",
+      "rayos crepusculares"
+    ],
+    "vaguePrompt": "Muestra haces dramáticos de sol de la mañana entrando por las ventanas del almacén.",
+    "localTerm": "Niebla volumétrica / rayos de sol (god rays)"
+  },
+  "ambient-occlusion-ssao": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Oscurecimiento suave de contacto en esquinas, grietas y allí donde los objetos tocan el suelo, porque la geometría circundante bloquea la luz ambiental del cielo.",
+    "whyItMatters": "Sin oclusión de contacto, muebles y personajes parecen flotar a un centímetro del suelo.",
+    "symptoms": [
+      "los objetos parecen flotar sobre el suelo",
+      "las esquinas de las paredes se ven planas y sin relieve",
+      "falta profundidad en grietas y pliegues",
+      "faltan las sombras de contacto",
+      "la escena en Three.js parece sin peso"
+    ],
+    "vaguePrompt": "Haz que las patas de la silla se vean apoyadas de verdad en el suelo de madera, y no pegadas encima.",
+    "localTerm": "Oclusión ambiental (AO / SSAO)"
+  },
+  "lightmaps-baked-lighting": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Precalcula offline los rebotes costosos y las sombras suaves y los guarda en texturas sobre paredes y suelos estáticos, para que las escenas móviles o WebGL vayan a 60 FPS.",
+    "whyItMatters": "Da a las escenas web y de realidad virtual una iluminación global de calidad offline con un coste casi nulo de GPU por fotograma.",
+    "symptoms": [
+      "las sombras en tiempo real hunden los FPS de WebGL",
+      "recorrido arquitectónico fotorrealista en el móvil",
+      "precalcular la iluminación de Blender Cycles para Three.js",
+      "canal de lightmap UV2",
+      "iluminación de habitación estática rápida"
+    ],
+    "vaguePrompt": "Haz que este piso de Three.js parezca fotorrealista, como en Blender Cycles, y que vaya fluido en los teléfonos.",
+    "localTerm": "Mapas de luz horneados (lightmaps)"
+  },
+  "light-probes": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Puntos de muestreo repartidos por un espacio 3D que registran la luz que llega desde todas las direcciones, para que los personajes en movimiento coincidan con la iluminación horneada de la habitación.",
+    "whyItMatters": "Los lightmaps horneados solo funcionan con geometría estática; las sondas de luz evitan que el jugador brille de forma exagerada dentro de pasillos oscuros.",
+    "symptoms": [
+      "el personaje en movimiento parece pegado sobre una habitación horneada",
+      "el jugador se ilumina de más dentro de un túnel oscuro",
+      "igualar los objetos dinámicos con el GI horneado",
+      "cuadrícula de iluminación con armónicos esféricos",
+      "volumen de irradiancia"
+    ],
+    "vaguePrompt": "Corrige por qué el personaje que camina se ve demasiado brillante al entrar en la habitación con sombra.",
+    "localTerm": "Sondas de luz"
+  },
+  "pbr-rendering": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Un modelo de sombreado basado en la conservación de la energía, en el que los materiales reaccionan de forma creíble bajo cualquier iluminación, desde el sol del mediodía hasta interiores a la luz de una vela.",
+    "whyItMatters": "Pedir materiales PBR asegura que los activos se vean creíbles de día, de noche y con cambios de HDRI, en vez de romperse cada vez que mueves una lámpara.",
+    "symptoms": [
+      "el modelo 3D parece plástico brillante de los 90",
+      "el material se ve bien en una habitación y roto afuera",
+      "MeshStandardMaterial frente a MeshPhongMaterial",
+      "sombreador que conserva la energía",
+      "metal, madera y cuero realistas"
+    ],
+    "vaguePrompt": "Haz que los materiales del reloj 3D se vean realistas y no como plástico brillante barato.",
+    "localTerm": "Renderizado basado en física (PBR)"
+  },
+  "metallic-roughness-workflow": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "La configuración PBR estándar con dos deslizadores: Metallic indica si la superficie es dieléctrica (0: madera, plástico, piel) o metal puro (1), y Roughness va de superficie espejo lisa (0) a mate tipo tiza (1).",
+    "whyItMatters": "Poner valores metálicos fraccionarios como 0,4, u olvidar el espacio de color lineal en los mapas de rugosidad, es la causa número uno de activos 3D turbios y de aspecto falso.",
+    "symptoms": [
+      "el oro se ve gris y apagado",
+      "el metal pintado se ve raro con metallic 0,5",
+      "adoquines mojados frente a secos",
+      "manchas y huellas de dedos",
+      "textura empaquetada glTF ORM"
+    ],
+    "vaguePrompt": "Haz que el latón esté cepillado y un poco desgastado, no como un espejo cromado perfecto.",
+    "localTerm": "Flujo metálico / rugosidad"
+  },
+  "bloom-glow-3d": {
+    "subCategory": "Postprocesado",
+    "shortDef": "Un halo de postprocesado que difumina la luz suavemente alrededor de los píxeles más brillantes que un umbral HDR, haciendo que los letreros de neón, las chispas y los destellos del sol parezcan cegadoramente brillantes.",
+    "whyItMatters": "Los monitores estándar llegan como mucho al blanco puro (#FFFFFF); el bloom HDR selectivo es lo que hace que las fuentes brillantes se vean como luz y no como pintura blanca plana.",
+    "symptoms": [
+      "el letrero de neón parece pintura de color plana",
+      "toda la pantalla se ve borrosa y onírica por el bloom",
+      "sable de luz o tira LED brillante",
+      "brillo emisivo HDR en Unreal Engine",
+      "umbral de luminancia selectivo"
+    ],
+    "vaguePrompt": "Haz que los LED de estado del panel cyber brillen de verdad sin emborronar todo el texto blanco.",
+    "localTerm": "Resplandor (bloom)"
+  },
+  "ray-tracing": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Lanza rayos matemáticos a través de una escena 3D para calcular reflejos especulares exactos, refracciones en el cristal y sombras que van de nítidas a suaves según la distancia.",
+    "whyItMatters": "Resuelve los reflejos fuera de pantalla y la refracción precisa del vidrio, donde los trucos rasterizados en espacio de pantalla fallan.",
+    "symptoms": [
+      "el espejo desaparece cuando el objeto sale de la cámara",
+      "refracción precisa del vidrio y reflejos cromados",
+      "reflejos híbridos raster + trazado de rayos",
+      "las sombras se afilan cerca del contacto y se suavizan a lo lejos",
+      "núcleos RT por hardware"
+    ],
+    "vaguePrompt": "Haz que los reflejos en el charco muestren con precisión el letrero de neón que queda detrás de la cámara.",
+    "localTerm": "Trazado de rayos"
+  },
+  "path-tracing": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Un método de renderizado sin sesgo que lanza cientos de caminos de luz aleatorios que rebotan por píxel hasta que el ruido converge en un realismo de calidad fotográfica.",
+    "whyItMatters": "Es el estándar de oro para las fotos de producto offline (Blender Cycles, Arnold, el path tracer por GPU de Three.js), cambiando segundos de render por una verdad física sin esfuerzo.",
+    "symptoms": [
+      "luciérnagas granulosas en un render de Blender Cycles",
+      "foto de producto fotorrealista de joya o botella",
+      "render progresivo de acumulación cuando la cámara se detiene",
+      "elegir entre Eevee y Cycles",
+      "eliminación de ruido Monte Carlo"
+    ],
+    "vaguePrompt": "Renderiza la foto de nuestra botella de perfume con cristal, líquido y rebotes de estudio perfectos.",
+    "localTerm": "Trazado de caminos"
+  },
+  "subsurface-scattering": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "La luz penetra en un material translúcido (piel humana, cera, jade, hojas, leche), se dispersa dentro y sale por las zonas cercanas con un brillo cálido interior.",
+    "whyItMatters": "Sin dispersión subsuperficial, orejas, narices humanas, velas y frutas parecen yeso muerto o plástico de maniquí.",
+    "symptoms": [
+      "la piel humana 3D parece de maniquí de cera o de arcilla",
+      "brillo rojo a través de orejas y dedos con contraluz",
+      "la cera de vela parece opaca como tiza",
+      "jade o mármol translúcido",
+      "sombra suave en la línea de luz de la cara"
+    ],
+    "vaguePrompt": "Haz que la piel del personaje se vea viva y cálida, no como plástico gris.",
+    "localTerm": "Dispersión subsuperficial (SSS)"
+  },
+  "normal-map": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Una textura RGB azul-violeta que codifica para cada píxel la inclinación de la superficie en X/Y/Z, para que una malla de pocos polígonos reciba la luz direccional como poros finos, tejido de tela o remaches.",
+    "whyItMatters": "Simula millones de detalles finos de iluminación sin coste extra de triángulos, siempre que se cargue en espacio lineal y se respete la lateralidad OpenGL (+Y) frente a DirectX (-Y).",
+    "symptoms": [
+      "los detalles de la superficie reciben la luz desde la dirección invertida",
+      "textura de relieve azul-violeta",
+      "añadir grano de cuero sin añadir polígonos",
+      "inversión del canal verde entre OpenGL y DirectX",
+      "hornear una escultura de alto polígono sobre bajo polígono"
+    ],
+    "vaguePrompt": "Añade hilos de tela diminutos y arañazos a la chaqueta sin que el archivo 3D pese 200 MB.",
+    "localTerm": "Mapa de normales"
+  },
+  "bump-vs-displacement-map": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Un bump map (o normal map) solo simula sombras dentro de una silueta plana; un displacement map empuja físicamente los vértices hacia fuera siguiendo un mapa de altura, cambiando la silueta exterior.",
+    "whyItMatters": "Las paredes de ladrillo o los acantilados rocosos de cerca delatan su falsedad al instante con ángulos rasantes si su perfil exterior sigue siendo recto.",
+    "symptoms": [
+      "la pared de ladrillo se ve plana en el borde de la esquina",
+      "el mapa de altura no cambia el contorno del objeto",
+      "elevación real del terreno 3D a partir de una textura en escala de grises",
+      "el desplazamiento abrió huecos en las costuras UV",
+      "cuándo usar normal frente a desplazamiento"
+    ],
+    "vaguePrompt": "Haz que el pilar de piedra sea rugoso para que las piedras sobresalgan de verdad por los lados.",
+    "localTerm": "Mapa de relieve frente a mapa de desplazamiento"
+  },
+  "cel-shading-toon": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Un shader no fotorrealista que convierte los degradados suaves de luz en dos o tres bandas de color nítidas, a menudo acompañadas de un contorno de tinta.",
+    "whyItMatters": "Especificar el sombreado cel con umbrales de rampa escalonados y contornos de casco invertido evita las sombras grises y sucias que arruinan la estética anime o de cómic.",
+    "symptoms": [
+      "aspecto 3D de Zelda Breath of the Wild o anime",
+      "bandas de sombra planas escalonadas en lugar de degradado",
+      "contorno de tinta de cómic en una malla 3D",
+      "las sombras toon 3D se ven grises y sucias",
+      "renderizado NPR estilizado"
+    ],
+    "vaguePrompt": "Haz que este personaje 3D parezca una ilustración anime dibujada a mano en 2D.",
+    "localTerm": "Sombreado cel (toon)"
+  },
+  "fresnel-effect": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "La regla física por la que las superficies reflejan poco cuando se miran de frente (como al mirar hacia abajo en agua transparente) y se vuelven como espejos en los bordes con ángulo rasante.",
+    "whyItMatters": "Tanto los shaders realistas de cristal, agua o pintura de coche como los brillos de bordes estilizados de hologramas y escudos de energía dependen directamente de `pow(1.0 - dot(N, V), p)`.",
+    "symptoms": [
+      "la esfera de cristal parece un círculo transparente plano",
+      "shader de hologramas o campos de fuerza con bordes brillantes",
+      "el lago refleja el cielo en el horizonte pero es transparente junto a la orilla",
+      "brillo en los bordes de la pintura del coche",
+      "reflectividad en ángulo rasante"
+    ],
+    "vaguePrompt": "Haz que la esfera de energía de ciencia ficción sea transparente en el centro y brille en cian intenso en los bordes exteriores.",
+    "localTerm": "Efecto Fresnel"
+  },
+  "specular-highlight": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "El reflejo directo y brillante de una fuente de luz en una superficie brillante o mojada que rebota hacia la lente de la cámara, como el brillo en el ojo de una persona.",
+    "whyItMatters": "Controlar el tamaño, la suavidad y la forma de los brillos especulares es lo que le dice al ojo humano si un objeto es cerámica mojada, aluminio satinado o arcilla seca.",
+    "symptoms": [
+      "los ojos del personaje parecen muertos y sin vida",
+      "la taza de cerámica parece tiza seca",
+      "punto blanco pequeño y duro de una luz puntual",
+      "tira de reflejo de softbox en la botella de producto",
+      "catchlight en los ojos"
+    ],
+    "vaguePrompt": "Haz que el jarrón de cerámica brille como en una foto de estudio, sin ese punto blanco diminuto y feo.",
+    "localTerm": "Brillo especular"
+  },
+  "golden-hour-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Sol de ángulo bajo cerca del amanecer o el atardecer (entre 5 y 12 grados de elevación, 3000K-3500K) que proyecta sombras largas rellenadas por una cúpula de cielo azul frío.",
+    "whyItMatters": "Da a las escenas exteriores calidez inmediata, sombras arquitectónicas largas y un contraste natural entre color cálido y frío.",
+    "symptoms": [
+      "un render exterior al mediodía se ve duro, plano y clínico",
+      "ambiente cálido de película al atardecer",
+      "sombras largas y dramáticas de edificios",
+      "luz de sol ámbar con sombras azules",
+      "hora mágica en exteriores"
+    ],
+    "vaguePrompt": "Haz que la casa 3D exterior se vea cálida, acogedora y cinematográfica, y no con el blanco duro del mediodía.",
+    "localTerm": "Hora dorada"
+  },
+  "chiaroscuro-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Iluminación dramática de alto contraste inspirada en Caravaggio y Rembrandt, donde un único charco de luz direccional modela al sujeto sacándolo de una oscuridad profunda.",
+    "whyItMatters": "Los modelos generativos y las escenas 3D por defecto iluminan todo por igual, a menos que pidas explícitamente una relación alta entre luz clave y relleno, y sombra negativa.",
+    "symptoms": [
+      "todo en la escena está iluminado por igual y es aburrido",
+      "retrato dramático al estilo Caravaggio o Rembrandt",
+      "estudio oscuro y de alto contraste con ambiente sombrío",
+      "un único haz de luz en una habitación oscura",
+      "relación de sombras de cine negro"
+    ],
+    "vaguePrompt": "Haz que la iluminación del retrato sea súper dramática, sombría y artística.",
+    "localTerm": "Claroscuro"
+  },
+  "three-point-lighting": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "El esquema clásico de estudio con tres luces complementarias: una luz principal (Key) potente que modela la forma, un relleno (Fill) opuesto más suave que controla la oscuridad de las sombras, y una luz de contraluz (Back/Rim) para separar los bordes.",
+    "whyItMatters": "Sustituye lámparas flotantes al azar o la luz ambiental plana por defecto por una jerarquía limpia y controlable para cualquier presentación de producto o personaje 3D.",
+    "symptoms": [
+      "el modelo en Three.js se ve plano con AmbientLight",
+      "configuración estándar de iluminación de estudio para producto",
+      "esquema para entrevista o presentación de personaje",
+      "varias sombras que se cruzan por todas partes",
+      "iluminación limpia para visor 3D"
+    ],
+    "vaguePrompt": "Ilumina bien este visor 3D de zapatilla como en un estudio profesional.",
+    "localTerm": "Iluminación de tres puntos (principal / relleno / contraluz)"
+  },
+  "key-light": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "La fuente de luz direccional dominante de una escena, la que fija los brillos principales, la dirección de la sombra proyectada principal y el tono emocional.",
+    "whyItMatters": "Una escena con dos luces iguales desde lados opuestos destruye el volumen; nombrar una luz principal inequívoca devuelve la profundidad al instante.",
+    "symptoms": [
+      "dos sombras cruzadas hacen que la cara se vea plana",
+      "no se sabe de dónde viene la luz",
+      "colocación del softbox principal de estudio",
+      "esculpir la forma 3D con una sola fuente principal",
+      "la luz frontal desde la cámara parece foto con flash"
+    ],
+    "vaguePrompt": "Pon luces a ambos lados para que se vea bien todo el producto.",
+    "localTerm": "Luz principal"
+  },
+  "fill-light": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Una luz secundaria amplia y suave (o un reflector) colocada en el lado en sombra para levantar las zonas oscuras sin proyectar una segunda sombra que compita.",
+    "whyItMatters": "Ajustar la proporción entre luz principal y relleno regula el ambiente, desde la claridad brillante de un e-commerce (2:1) hasta el drama sombrío de un thriller (8:1).",
+    "symptoms": [
+      "la mitad en sombra del producto oculta toda la textura",
+      "la segunda luz creó una fea doble sombra de nariz",
+      "relleno suave con reflector",
+      "controlar el contraste 2:1 frente a 8:1",
+      "demasiado oscuro en el lado sin luz"
+    ],
+    "vaguePrompt": "Aclara la mitad oscura de la cara sin perder la bonita luz lateral.",
+    "localTerm": "Luz de relleno"
+  },
+  "practical-light": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Una fuente de luz realmente visible dentro del encuadre, como una lámpara de mesa, una vela, una pantalla de TV o un neón, que justifica la iluminación del espacio.",
+    "whyItMatters": "Justificar las luces de área 3D ocultas a partir de lámparas visibles hace que los interiores se sientan habitados y creíbles al instante.",
+    "symptoms": [
+      "la habitación está iluminada desde la nada sin lámparas visibles",
+      "dormitorio nocturno acogedor con lámpara de mesa cálida",
+      "justificar la luz principal desde la TV o un neón",
+      "la pantalla de la lámpara brilla e ilumina el escritorio cercano",
+      "realismo cinematográfico en interiores"
+    ],
+    "vaguePrompt": "Haz que la oficina de noche se sienta atmosférica y creíble en vez de iluminada artificialmente.",
+    "localTerm": "Luz práctica"
+  },
+  "depth-of-field-3d": {
+    "subCategory": "Cámara y óptica",
+    "shortDef": "La zona de enfoque nítido alrededor de la distancia objetivo, mientras el primer plano y el fondo se desenfocan progresivamente según la apertura y la distancia focal de la lente.",
+    "whyItMatters": "La nitidez infinita en todas partes vuelve estéril el CGI, mientras que un DoF exagerado con distancia de enfoque mínima convierte una ciudad en una maqueta de juguete (tilt-shift).",
+    "symptoms": [
+      "todo en la escena 3D está nítido de adelante hacia atrás",
+      "el render de la ciudad parece una miniatura de Lego",
+      "desenfocar el fondo que distrae detrás del objeto protagonista",
+      "apertura f/1.8 frente a f/11",
+      "distancia de enfoque en el rig de cámara"
+    ],
+    "vaguePrompt": "Desenfoca el fondo detrás de nuestro personaje 3D como lo haría una lente de cine real.",
+    "localTerm": "Profundidad de campo"
+  },
+  "bokeh-blur": {
+    "subCategory": "Cámara y óptica",
+    "shortDef": "Los discos circulares o poligonales que aparecen cuando pequeñas luces y destellos fuera de foco se expanden adoptando la forma de las palas del diafragma.",
+    "whyItMatters": "Un desenfoque gaussiano barato convierte las luces del fondo en una papilla gris apagada, mientras que el bokeh real conserva la energía HDR en discos luminosos y definidos.",
+    "symptoms": [
+      "las farolas desenfocadas del fondo se ven apagadas y sucias",
+      "orbes de luz cremosos detrás de un retrato nocturno",
+      "discos hexagonales u ovalados anamórficos",
+      "desenfoque gaussiano frente a desenfoque físico de lente",
+      "guirnaldas de luces fuera de foco"
+    ],
+    "vaguePrompt": "Pon una bonita ciudad nocturna borrosa con círculos brillantes detrás del producto."
+  },
+  "tone-mapping-aces": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Comprimir las amplias intensidades de luz HDR del renderizador 3D a colores mostrables en pantalla, con una caída de altas luces tipo película en vez de un recorte brusco.",
+    "whyItMatters": "Sin tone mapping fílmico/AgX/ACES, las luces de color intensas se recortan en feas bandas amarillas o cian radiactivas alrededor de los brillos.",
+    "symptoms": [
+      "los brillos se recortan en vetas amarillo neón",
+      "los colores en Three.js se ven quemados y agresivos",
+      "ACESFilmicToneMapping frente a AgX",
+      "caída de altas luces cinematográfica",
+      "de HDR lineal a pantalla sRGB"
+    ],
+    "vaguePrompt": "Evita que la luz naranja del fuego se convierta en manchas amarillo neón raras sobre la cara.",
+    "localTerm": "Mapeo de tonos"
+  },
+  "uv-mapping": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "Desplegar la superficie 3D de una malla sobre un cuadrado de coordenadas 2D (U horizontal, V vertical) para que las texturas 2D la envuelvan sin estirarse.",
+    "whyItMatters": "Texturas estiradas, costuras visibles cruzando la frente de un personaje y lightmaps horneados rotos vienen de malas costuras UV o densidad de texel desigual.",
+    "symptoms": [
+      "la textura de madera se estira raro en los lados de la caja",
+      "costura fea visible en el modelo",
+      "prueba de distorsión UV con tablero de ajedrez",
+      "densidad de texel desigual entre piezas",
+      "UV superpuestas rompieron el bake"
+    ],
+    "vaguePrompt": "Arregla por qué la textura de ladrillo se ve aplastada en una pared y gigante en el tejado.",
+    "localTerm": "Mapeado UV"
+  },
+  "texture-atlasing": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Empaquetar las texturas de muchos props pequeños en una sola hoja de imagen compartida para que decenas de objetos usen un único material y se rendericen juntos rápido.",
+    "whyItMatters": "Cuarenta props de un mercadillo con cuarenta juegos de materiales 1K atascan los draw calls y los binds de textura en WebGL; un atlas 4K los dibuja en un solo lote.",
+    "symptoms": [
+      "demasiadas descargas de PNG de texturas en Three.js",
+      "120 props pequeños provocan 120 draw calls",
+      "combinar materiales en una sola hoja de textura",
+      "trim sheet para arte de entornos",
+      "sangrado en los bordes al alejar la cámara del atlas"
+    ],
+    "vaguePrompt": "Acelera la carga y el render de nuestros 60 props de mesa en el navegador.",
+    "localTerm": "Atlas de texturas"
+  },
+  "level-of-detail-lod": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Cambiar automáticamente una malla 3D compleja por versiones más ligeras y con menos polígonos (LOD1, LOD2, billboard) a medida que se aleja de la cámara.",
+    "whyItMatters": "Renderizar 80,000 triángulos en un árbol que ocupa 12 píxeles en el horizonte desperdicia rendimiento de vértices en la GPU y provoca parpadeo subpíxel.",
+    "symptoms": [
+      "los FPS caen al alejar la vista sobre toda la ciudad o el bosque",
+      "árboles lejanos con 50k triángulos cada uno",
+      "salto visible cuando cambia la malla a distancia",
+      "umbrales de THREE.LOD",
+      "simplificación de mallas con gltfpack"
+    ],
+    "vaguePrompt": "Mantén fluido nuestro mapa 3D del campus cuando la cámara se aleja para ver todos los edificios.",
+    "localTerm": "Nivel de detalle"
+  },
+  "frustum-culling": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Omitir el envío a dibujo de cualquier objeto 3D cuya esfera o caja envolvente esté completamente fuera del cono de visión piramidal de la cámara (el frustum).",
+    "whyItMatters": "Fusionar una ciudad entera en una malla gigante o desplazar vértices en un shader sin actualizar las cajas envolventes rompe el frustum culling sin querer.",
+    "symptoms": [
+      "un objeto animado por vertex shader desaparece cerca del borde de la pantalla",
+      "la malla de ciudad fusionada se renderiza incluso detrás de la cámara",
+      "parche frustumCulled = false",
+      "recalcular boundingSphere",
+      "planos de recorte near/far de la cámara"
+    ],
+    "vaguePrompt": "Arregla por qué mi shader de bandera ondeando desaparece al azar cuando giro la cámara a medias."
+  },
+  "draw-calls": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Órdenes individuales que la CPU envía en cada fotograma para que la GPU renderice una malla con un estado de material concreto.",
+    "whyItMatters": "Una escena con solo 50,000 triángulos puede tartamudear a 18 FPS si se reparte en 3,000 draw calls que atascan el driver de la CPU.",
+    "symptoms": [
+      "pocos polígonos pero FPS pésimos en Three.js",
+      "renderer.info.render.calls supera 1500",
+      "escena 3D web limitada por la CPU",
+      "demasiadas mallas y materiales separados",
+      "agrupar geometría estática en lotes"
+    ],
+    "vaguePrompt": "Mi almacén en Three.js solo tiene cajas simples, ¿por qué va a 20 FPS?",
+    "localTerm": "Llamadas de dibujo"
+  },
+  "gpu-instancing": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Subir una malla y un material una sola vez a la GPU y dibujar miles de copias en un único draw call usando un buffer compacto de matrices de transformación y colores por instancia.",
+    "whyItMatters": "Así se renderizan bosques de 50,000 briznas, asientos de estadio, rejillas de vóxeles o cinturones de asteroides a 60 FPS en WebGL/WebGPU.",
+    "symptoms": [
+      "renderizar 20,000 briznas de hierba o árboles a 60fps",
+      "los asientos del estadio atascan el navegador",
+      "tornillos, sillas o vóxeles repetidos",
+      "THREE.InstancedMesh",
+      "variación de color por instancia"
+    ],
+    "vaguePrompt": "Haz un bucle de 10,000 veces con scene.add(treeMesh.clone()) para construir nuestro bosque de pinos.",
+    "localTerm": "Instanciado"
+  },
+  "vertex-vs-fragment-shader": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Pequeños programas de GPU ejecutados en paralelo masivo: el Vertex Shader posiciona cada vértice de la malla en el espacio 3D y el Fragment (Pixel) Shader calcula el color final de cada píxel cubierto.",
+    "whyItMatters": "Saber qué etapa hace qué te indica que las olas del mar se animan en el vertex shader en la GPU (no con bucles JavaScript en CPU) y que patrones e iluminación se calculan por píxel en el fragment shader.",
+    "symptoms": [
+      "animar vértices en JS con requestAnimationFrame es lentísimo",
+      "dónde van las olas y los colores en un shader propio",
+      "pasar datos varying del vértice al píxel",
+      "arte con fragment shaders de Book of Shaders",
+      "ShaderMaterial frente a onBeforeCompile"
+    ],
+    "vaguePrompt": "Recorre los 40,000 vértices del agua en JavaScript cada fotograma para animar las olas."
+  },
+  "glsl-wgsl": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Los lenguajes de shaders de la web: GLSL, parecido a C, mueve los shaders de WebGL, mientras que WGSL, inspirado en Rust (y los shaders de nodos TSL de Three.js), mueve los pipelines de render y cómputo de WebGPU.",
+    "whyItMatters": "Nombrar el lenguaje y la versión exactos (`GLSL ES 3.00` frente a `WGSL` o `TSL` de Three.js) evita errores de sintaxis como mezclar `gl_FragColor` con `@fragment fn`.",
+    "symptoms": [
+      "error de gl_FragColor obsoleto en WebGL2",
+      "portar GLSL de Shadertoy a WGSL de WebGPU",
+      "material de nodos TSL en Three.js",
+      "compute shader en el navegador",
+      "sintaxis vec3 frente a vec3<f32>"
+    ],
+    "vaguePrompt": "Escribe un shader de navegador a medida para nuestro nuevo renderizador WebGPU de Three.js."
+  },
+  "signed-distance-field-sdf": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Representar una forma 2D o 3D como una función matemática que devuelve la distancia más corta de cualquier punto a su borde (negativa dentro, cero en el borde, positiva fuera).",
+    "whyItMatters": "Los SDF permiten texto 3D escalable siempre nítido, mezclas booleanas líquidas y suaves (`smin`) entre formas y geometría procedural sin polígonos.",
+    "symptoms": [
+      "el texto en canvas 3D se ve borroso al acercarse",
+      "metaballs líquidas que se fusionan suavemente",
+      "formas procedurales de Inigo Quilez",
+      "caja redondeada y resta booleana en shader",
+      "renderizado de fuentes nítidas con MSDF"
+    ],
+    "vaguePrompt": "Haz que dos esferas 3D se fundan suavemente como mercurio líquido al acercarse.",
+    "localTerm": "Campo de distancia con signo"
+  },
+  "raymarching": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Avanzar paso a paso por un rayo de cámara dentro de un fragment shader (usando la distancia segura de un SDF o pasos volumétricos fijos) para renderizar mundos 3D procedurales, nubes o fractales en un solo quad a pantalla completa.",
+    "whyItMatters": "El raymarching con esferas renderiza fractales infinitos, nubes volumétricas y esculturas SDF que se transforman, imposibles de construir con mallas de triángulos.",
+    "symptoms": [
+      "mundo 3D completo de Shadertoy en un solo fragment shader",
+      "nubes 3D volumétricas y esponjosas",
+      "escultura procedural que se transforma como fondo de hero",
+      "pasos de sphere tracing con SDF",
+      "geometría 3D que se repite infinitamente"
+    ],
+    "vaguePrompt": "Crea una escultura líquida 3D cambiante estilo Shadertoy en un canvas WebGL a pantalla completa."
+  },
+  "post-processing-stack": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Una secuencia ordenada de pasadas de imagen a pantalla completa aplicadas al fotograma renderizado, como SSAO, DoF, Bloom HDR, tone mapping, corrección de color y antialiasing.",
+    "whyItMatters": "El orden y la fusión de pasadas deciden la calidad y los FPS: bloom y DoF DEBEN ejecutarse en HDR lineal antes del tone mapping y la conversión a sRGB.",
+    "symptoms": [
+      "añadir EffectComposer redujo los FPS a la mitad y oscureció los colores",
+      "orden equivocado de bloom y tone mapping",
+      "fusionar pasadas con pmndrs postprocessing",
+      "doble gamma sRGB que deja la imagen lavada",
+      "pipeline de viñeta, grano y LUT"
+    ],
+    "vaguePrompt": "Añade SSAO, bloom, etalonaje y antialiasing a Three.js sin hundir el rendimiento ni lavar los colores.",
+    "localTerm": "Pila de posprocesado"
+  },
+  "anti-aliasing-msaa-taa": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Técnicas que eliminan los bordes en escalera y el parpadeo de líneas finas: MSAA supermuestrea los bordes geométricos, SMAA filtra bordes en posproceso y TAA mezcla en el tiempo fotogramas con jitter.",
+    "whyItMatters": "`antialias: true` en un WebGLRenderer se ignora en silencio al renderizar con un EffectComposer por defecto, salvo que configures targets MSAA o SMAA/TAA.",
+    "symptoms": [
+      "aparecieron bordes dentados al añadir bloom",
+      "cables y vallas finas parpadean al mover la cámara",
+      "antialias: true dejó de funcionar con EffectComposer",
+      "estelas borrosas fantasma por TAA",
+      "nitidez retina con devicePixelRatio"
+    ],
+    "vaguePrompt": "Quita los bordes dentados y el parpadeo de las barras metálicas finas en nuestro configurador 3D.",
+    "localTerm": "Antialiasing"
+  },
+  "shadow-map-soft-shadows": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Renderizar la profundidad desde el punto de vista de la luz en una textura para saber qué está en sombra, filtrada con PCF o PCSS para que los bordes se suavicen naturalmente con la distancia.",
+    "whyItMatters": "Sombras pixeladas, el feo rayado de \"shadow acne\" en las paredes y los pies flotantes por \"Peter Panning\" vienen de un frustum de sombra holgado y un bias mal ajustado.",
+    "symptoms": [
+      "las sombras se ven pixeladas en Three.js",
+      "líneas moiré en paredes iluminadas (shadow acne)",
+      "sombra separada de los pies del personaje (Peter Panning)",
+      "las sombras se cortan fuera de un cuadrado",
+      "sombras suaves con endurecimiento por contacto PCSS"
+    ],
+    "vaguePrompt": "Arregla las sombras pixeladas y las rayas raras en nuestro suelo 3D.",
+    "localTerm": "Mapa de sombras / sombras suaves"
+  },
+  "environment-map-hdri": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Un panorama de 360 grados y alto rango dinámico (.hdr / .exr) que envuelve la escena y aporta iluminación ambiental realista (Image-Based Lighting) y reflejos del mundo real en superficies brillantes.",
+    "whyItMatters": "El cromo, el cristal, las joyas y la pintura brillante se ven negros sin mapa de entorno porque las superficies metálicas PBR obtienen casi el 100% de su aspecto de lo que reflejan.",
+    "symptoms": [
+      "el cromo y el oro se ven negros en Three.js",
+      "el modelo glTF metálico se ve oscuro al cargarlo",
+      "Image-Based Lighting IBL",
+      "reflejo de estudio con PMREMGenerator",
+      "iluminar la escena sin fondo HDRI visible"
+    ],
+    "vaguePrompt": "Mi anillo de oro glTF importado sale totalmente negro en Three.js, arregla la iluminación.",
+    "localTerm": "Mapa de entorno"
+  },
+  "skybox-3d": {
+    "subCategory": "Atmósfera y efectos",
+    "shortDef": "Un cubo de fondo, esfera equirectangular o shader atmosférico procedural infinitamente lejano que rodea el mundo para que horizonte y cielo nunca muestren un vacío.",
+    "whyItMatters": "Sincronizar la dirección del sol y el color del horizonte del skybox con las sombras direccionales y la niebla integra la geometría cercana en el mundo.",
+    "symptoms": [
+      "vacío negro alrededor del terreno 3D exterior",
+      "shader de cielo procedural con sol en movimiento",
+      "fondo cubemap de 6 caras",
+      "costura en el horizonte entre suelo y cielo",
+      "transición de cielo de día a noche"
+    ],
+    "vaguePrompt": "Añade un cielo realista detrás de nuestra isla 3D que cambie suavemente del mediodía al atardecer."
+  },
+  "reflection-probe": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Una cámara cubemap local de 360 grados colocada en una sala o pasillo concreto para que espejos, azulejos y metales reflejen esa sala real y no el HDRI del cielo exterior.",
+    "whyItMatters": "Sin sondas locales con proyección de caja, un grifo cromado en un baño sin ventanas refleja nubes azules del exterior.",
+    "symptoms": [
+      "el cromo interior refleja el cielo azul a través de las paredes",
+      "el reflejo del suelo de mármol no coincide con las paredes",
+      "corrección de paralaje de cubemap con proyección de caja",
+      "captura local con CubeCamera en Three.js",
+      "reflejos especulares sala por sala"
+    ],
+    "vaguePrompt": "Evita que la encimera brillante de la cocina refleje el cielo soleado del exterior.",
+    "localTerm": "Sonda de reflexión"
+  },
+  "wireframe-mesh": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "Renderizar solo las aristas que unen los polígonos de un modelo 3D como líneas visibles, tanto para inspeccionar la topología como para una estética de plano técnico.",
+    "whyItMatters": "El `material.wireframe = true` estándar dibuja diagonales de triángulos y líneas de 1px; pedir `EdgesGeometry` o wireframe baricéntrico da líneas limpias tipo CAD con grosor controlable.",
+    "symptoms": [
+      "el wireframe muestra diagonales feas en cuadrados planos",
+      "lineWidth mayor de 1px no funciona en WebGL",
+      "superposición de líneas técnicas tipo plano CAD",
+      "toggle de depuración para ver la densidad de polígonos",
+      "ángulo umbral de EdgesGeometry"
+    ],
+    "vaguePrompt": "Dibuja líneas técnicas limpias de 2px en los bordes exteriores de nuestra pieza 3D sin triángulos sucios.",
+    "localTerm": "Malla de alambre"
+  },
+  "polygon-budget-low-poly": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "Un tope de triángulos fijado para un asset o escena (por rendimiento), o una estética facetada intencionada con planos geométricos limpios y escasos.",
+    "whyItMatters": "Una exportación CAD o un escaneo 3D generado por IA sin optimizar suele meter 1.8 millones de triángulos en una silla y congela al instante los navegadores móviles.",
+    "symptoms": [
+      "un archivo glb de 85 MB cuelga Safari en iPhone",
+      "cuántos triángulos para una landing con Three.js",
+      "arte low-poly facetado de una isla",
+      "simplificar una malla 3D de CAD o IA",
+      "gltf-transform simplify"
+    ],
+    "vaguePrompt": "Pon este modelo CAD de máquina de 90 MB en la portada para que cargue al instante en móviles.",
+    "localTerm": "Presupuesto de polígonos / Low-poly"
+  },
+  "subdivision-surface": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "Un modificador no destructivo (Catmull-Clark) que divide y suaviza recursivamente una jaula de quads en curvas orgánicas o industriales continuas.",
+    "whyItMatters": "Una topología de quads limpia con loops de soporte (o edge creases) permite editar 200 puntos de control y obtener curvaturas de calidad automotriz.",
+    "symptoms": [
+      "la botella 3D curva muestra aristas poligonales planas",
+      "Catmull-Clark derritió mi cubo afilado en una masa",
+      "pellizcos por triángulos y n-gons",
+      "edge loops de soporte",
+      "modificador Subdivision Surface de Blender"
+    ],
+    "vaguePrompt": "Suaviza las aristas facetadas de este teléfono 3D sin derretir el bisel afilado de la pantalla.",
+    "localTerm": "Superficie de subdivisión"
+  },
+  "rigging-and-skinning": {
+    "subCategory": "Animación y deformación",
+    "shortDef": "El rigging construye un esqueleto articulado de huesos y controles; el skinning (pintado de pesos) asigna cuánto sigue cada vértice hasta cuatro huesos cercanos.",
+    "whyItMatters": "Codos que se colapsan, hombros que atraviesan el pecho y vértices clavados al suelo en la animación glTF son problemas de pesos de skinning.",
+    "symptoms": [
+      "el codo del personaje se aplasta como una pajita doblada",
+      "un vértice suelto se estira hasta el origen (0,0,0)",
+      "animar una malla de personaje estática",
+      "pintar pesos de influencia de huesos",
+      "exportar SkinnedMesh a glTF"
+    ],
+    "vaguePrompt": "Arregla por qué la chaqueta de mi personaje glTF se rasga y se estira hasta el suelo al caminar.",
+    "localTerm": "Rigging y skinning"
+  },
+  "inverse-kinematics-ik": {
+    "subCategory": "Animación y deformación",
+    "shortDef": "Calcular hacia atrás los ángulos articulares desde un objetivo de mano o pie (la mano en el pomo y el solver dobla muñeca, codo y hombro), en contraste con rotar de padre a hijo (cinemática directa).",
+    "whyItMatters": "Sin IK, los pies resbalan en escaleras irregulares y los brazos robóticos no alcanzan objetivos dinámicos con suavidad.",
+    "symptoms": [
+      "los pies atraviesan y resbalan en escaleras irregulares",
+      "el brazo robótico debe coger un punto 3D clicado",
+      "el codo se dobla al revés",
+      "CCDIKSolver o FABRIK",
+      "fijar los pies al terreno"
+    ],
+    "vaguePrompt": "Haz que el brazo robótico 3D alcance suavemente la pieza que el usuario clica en el configurador.",
+    "localTerm": "Cinemática inversa"
+  },
+  "gpu-particle-system": {
+    "subCategory": "Atmósfera y efectos",
+    "shortDef": "Simular y renderizar decenas de miles de sprites o quads instanciados (chispas, polvo, lluvia, luciérnagas, estelas curl-noise) íntegramente en la GPU con texturas ping-pong o compute shaders de WebGPU.",
+    "whyItMatters": "Actualizar 100,000 posiciones en JavaScript bloquea el hilo principal; una pasada curl-noise en GPU anima un cuarto de millón de partículas sin esfuerzo.",
+    "symptoms": [
+      "50,000 partículas fluyendo atascan el hilo de JavaScript",
+      "efecto hero de galaxia de partículas curl-noise",
+      "motas de polvo flotando en un haz de luz",
+      "partículas con compute shader de WebGPU",
+      "simulación ping-pong con FBO"
+    ],
+    "vaguePrompt": "Anima 150,000 partículas brillantes que giran y reaccionan al cursor a 60 FPS.",
+    "localTerm": "Sistema de partículas (GPU)"
+  },
+  "light-caustics": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Las cintas y arcos brillantes de luz concentrada que caen sobre suelo o mesa cuando los rayos se refractan en agua ondulante, vidrio curvo o copas.",
+    "whyItMatters": "Los shadow maps y path tracers básicos tratan las sombras de vidrio como gris oscuro; pedir cáusticas indica proyectar texturas animadas en tiempo real o activar solvers offline.",
+    "symptoms": [
+      "al fondo de la piscina le faltan patrones de luz del agua",
+      "la copa proyecta una sombra gris maciza sobre el mantel",
+      "ondas de sol submarinas sobre la arena",
+      "cáusticas con Manifold Next Event Estimation en Cycles",
+      "cáusticas de agua proyectadas en tiempo real"
+    ],
+    "vaguePrompt": "Añade esas bonitas líneas de luz bailando en el fondo de nuestra piscina 3D.",
+    "localTerm": "Cáusticas"
+  },
+  "atmospheric-perspective-fog": {
+    "subCategory": "Atmósfera y efectos",
+    "shortDef": "La pérdida progresiva de contraste y el viraje hacia la bruma fría del horizonte a medida que montañas y edificios se alejan kilómetros a través del aire.",
+    "whyItMatters": "Sin niebla de distancia ajustada al horizonte, el terreno lejano se corta en el plano far y los paisajes pierden la sensación de escala.",
+    "symptoms": [
+      "las montañas lejanas se ven tan nítidas como rocas a 2m",
+      "el terreno se corta en seco en el plano de recorte lejano",
+      "falta sensación de escala en el paisaje",
+      "niebla de altura con THREE.FogExp2",
+      "pistas de profundidad por perspectiva aérea"
+    ],
+    "vaguePrompt": "Haz que las cordilleras lejanas parezcan a kilómetros y oculta el borde del terreno 3D.",
+    "localTerm": "Niebla / Perspectiva atmosférica"
+  },
+  "hemisphere-light": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Una luz ambiental de dos colores que mezcla el color del cielo desde arriba con el color de rebote del suelo desde abajo según las normales.",
+    "whyItMatters": "A diferencia de un AmbientLight plano que borra el volumen, HemisphereLight conserva el volumen arriba/abajo con un coste casi nulo en GPU.",
+    "symptoms": [
+      "AmbientLight deja el modelo 3D completamente plano",
+      "relleno barato de cielo y suelo en Three.js",
+      "la parte inferior se ve igual que la superior",
+      "relleno ambiental ligero para móvil"
+    ],
+    "vaguePrompt": "Añade luz ambiente exterior suave para que las sombras no sean negras sin aplanar el objeto.",
+    "localTerm": "Luz hemisférica"
+  },
+  "area-light-softbox": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Un emisor rectangular o circular con anchura y altura físicas reales que envuelve el sujeto en degradados especulares suaves y sombras difuminadas.",
+    "whyItMatters": "Las luces puntuales crean brillos diminutos y sombras durísimas; las grandes luces de área son el secreto de la fotografía de producto de lujo y los retratos de estudio.",
+    "symptoms": [
+      "un reflejo blanco diminuto y duro en el producto brillante",
+      "franja de reflejo suave en packshot de lujo",
+      "RectAreaLight en Three.js",
+      "sombras demasiado duras para un retrato interior"
+    ],
+    "vaguePrompt": "Dale a este render de teléfono reflejos de estudio suaves como en un anuncio de Apple.",
+    "localTerm": "Luz de área / Softbox"
+  },
+  "spot-light-cone-penumbra": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Un haz cónico direccional definido por su ángulo de corte exterior y un porcentaje de penumbra que difumina el borde del centro brillante a la oscuridad.",
+    "whyItMatters": "Dejar la penumbra en 0 produce un círculo recortado de dibujo animado en vez de un foco teatral o arquitectónico creíble.",
+    "symptoms": [
+      "el foco deja un feo círculo duro en el suelo",
+      "el borde de la linterna parece falso",
+      "foco de acento para una obra en un museo",
+      "caída del charco de luz de escenario"
+    ],
+    "vaguePrompt": "Pon un foco suave y bonito sobre el coche protagonista en el suelo del showroom.",
+    "localTerm": "Cono y penumbra del foco"
+  },
+  "point-light-attenuation": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Luz omnidireccional desde un punto cuya intensidad cae con el cuadrado de la distancia (`decay = 2`): ilumina lo cercano y se desvanece rápido a lo lejos.",
+    "whyItMatters": "Un decay lineal o nulo hace que una vela ilumine paredes a 50 metros, destruyendo la profundidad y la intimidad local.",
+    "symptoms": [
+      "una vela ilumina toda la enorme sala",
+      "la lámpara quema lo cercano o no se desvanece",
+      "decay 2 físico y candelas en Three.js",
+      "caída acogedora de un farol"
+    ],
+    "vaguePrompt": "Haz que la lámpara de noche ilumine solo la zona de la mesilla y no todo el dormitorio.",
+    "localTerm": "Atenuación de luz puntual (inverso del cuadrado)"
+  },
+  "directional-sun-light": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Rayos paralelos desde una fuente infinitamente lejana, de modo que todos los objetos proyectan sombras con el mismo ángulo sin caída por distancia.",
+    "whyItMatters": "Usar un PointLight como sol o luna provoca sombras radiales divergentes e iluminación recortada en paisajes grandes.",
+    "symptoms": [
+      "las sombras de los edificios apuntan en direcciones distintas",
+      "el sol se atenúa en un lado del terreno",
+      "frustum ortográfico de la cámara de sombras",
+      "elevación y azimut del sol"
+    ],
+    "vaguePrompt": "Ilumina toda la manzana de forma uniforme con sol nítido de tarde.",
+    "localTerm": "Luz solar direccional"
+  },
+  "volumetric-light-shafts": {
+    "subCategory": "Atmósfera y efectos",
+    "shortDef": "Conos 3D por raymarching o volúmenes de niebla con test de sombra donde los oclusores recortan haces visibles y franjas oscuras en aire polvoriento o neblinoso.",
+    "whyItMatters": "A diferencia de las estelas 2D en espacio de pantalla, los haces 3D siguen visibles aun mirando perpendicular a la ventana o la lámpara.",
+    "symptoms": [
+      "los haces desaparecen al girar la cámara lejos de la ventana",
+      "conos 3D visibles de focos de concierto",
+      "dispersión volumétrica con froxels",
+      "franjas de sombra en aire neblinoso"
+    ],
+    "vaguePrompt": "Mantén visibles los haces de los focos en el aire con humo desde cualquier ángulo.",
+    "localTerm": "Haces de luz volumétricos"
+  },
+  "rim-separation": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Colocar una luz de acento trasera a tres cuartos que roce mejilla, hombro o biseles para que los materiales oscuros no se fundan con el fondo oscuro.",
+    "whyItMatters": "En renders nocturnos o low-key, la separación tonal viene de brillos especulares rasantes, no de subir la exposición general.",
+    "symptoms": [
+      "el producto negro mate desaparece sobre fondo carbón",
+      "el personaje nocturno se funde con las sombras",
+      "brillo kicker trasero a tres cuartos",
+      "destello en biseles de armadura oscura"
+    ],
+    "vaguePrompt": "Deja el dron de fibra de carbono oscuro y sombrío, solo haz legible su forma contra el cielo nocturno.",
+    "localTerm": "Luz de contorno"
+  },
+  "backlit-silhouette": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Exponer solo para un fondo brillante, pared de niebla o atardecer detrás del sujeto, eliminando el relleno frontal para que la figura se lea como un recorte gráfico.",
+    "whyItMatters": "Los generadores de imágenes IA y los setups 3D añaden relleno frontal si no prohíbes explícitamente la luz frontal y expones para el contraluz.",
+    "symptoms": [
+      "la IA sigue iluminando la cara cuando quiero silueta oscura",
+      "plano de recorte en una puerta con niebla",
+      "cero relleno frontal, exposición para el fondo",
+      "figura en sombra contra cielo brillante"
+    ],
+    "vaguePrompt": "Muestra un guerrero misterioso de pie ante un portal brillante completamente en sombra.",
+    "localTerm": "Silueta a contraluz"
+  },
+  "split-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Colocar la luz principal exactamente a 90 grados del rostro u objeto para que una mitad quede iluminada y la otra hundida en sombra.",
+    "whyItMatters": "Señala al instante conflicto interior, dualidad o tensión de thriller con mucha más fiabilidad que pedir \"iluminación de retrato dramática\".",
+    "symptoms": [
+      "media cara en luz y media en sombra",
+      "retrato con luz lateral a 90 grados",
+      "iluminación de dualidad moral en thriller",
+      "sombra dura en la línea central de la nariz"
+    ],
+    "vaguePrompt": "Ilumina dramáticamente la cara del detective para mostrar que tiene un lado oscuro.",
+    "localTerm": "Iluminación partida"
+  },
+  "rembrandt-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Colocación clásica de retrato a 45 grados lateral y desde arriba, reconocible por un pequeño triángulo de luz invertido en la mejilla en sombra bajo el ojo.",
+    "whyItMatters": "Citada en cine, Blender y modelos de imagen IA, esculpe los pómulos y mantiene ambos ojos vivos con brillos.",
+    "symptoms": [
+      "triángulo de luz bajo el ojo en la mejilla sombreada",
+      "retrato 3D pictórico clásico",
+      "luz principal alta a 45 grados que esculpe el rostro",
+      "iluminación de entrevista cinematográfica"
+    ],
+    "vaguePrompt": "Ilumina este retrato como un óleo expresivo con buena profundidad de sombra.",
+    "localTerm": "Iluminación Rembrandt"
+  },
+  "butterfly-paramount-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Una luz principal de belleza centrada delante y por encima del rostro, que proyecta una sombra simétrica en forma de mariposa bajo la nariz y marca los pómulos.",
+    "whyItMatters": "Produce una luz editorial glamurosa y simétrica para moda, cosmética y avatares 3D estilizados, sin sombras laterales desiguales.",
+    "symptoms": [
+      "iluminación de retrato de belleza y moda simétrica",
+      "pequeña sombra de mariposa justo bajo la nariz",
+      "look editorial de pómulos esculpidos",
+      "relleno con reflector tipo clamshell bajo la barbilla"
+    ],
+    "vaguePrompt": "Ilumina la cara del modelo de forma limpia y simétrica como un anuncio de perfume de lujo.",
+    "localTerm": "Iluminación mariposa / Paramount"
+  },
+  "bounce-light-color-bleed": {
+    "subCategory": "Fundamentos de iluminación",
+    "shortDef": "Luz difusa reflejada que arrastra el pigmento de la superficie que tocó (como un suelo de terracota que tiñe paredes blancas) hacia zonas de sombra vecinas.",
+    "whyItMatters": "El sangrado de color une props 3D separados en un mismo entorno en vez de parecer compuestos de renders sin relación.",
+    "symptoms": [
+      "paredes blancas de un gris estéril junto a un suelo de madera cálida",
+      "los props parecen pegados sin armonía de color",
+      "transferencia de tinte indirecto por radiosidad",
+      "relleno con rebote de reflector"
+    ],
+    "vaguePrompt": "Haz que el sofá blanco recoja naturalmente parte de la calidez del patio de terracota.",
+    "localTerm": "Luz rebotada / Sangrado de color"
+  },
+  "high-key-vs-low-key-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "La clave alta inunda el encuadre de tonos claros y bajo contraste (1.5:1) para un optimismo ligero; la clave baja deja casi todo en sombra con alto contraste (8:1+) para misterio y lujo.",
+    "whyItMatters": "Nombrar el régimen de clave fija el histograma y la proporción principal/relleno antes de elegir colores de cada lámpara.",
+    "symptoms": [
+      "escena 3D hero médica o SaaS limpia y luminosa",
+      "look oscuro de anuncio de reloj de lujo",
+      "contraste principal/relleno 2:1 frente a 8:1",
+      "histograma cargado hacia claros u oscuros"
+    ],
+    "vaguePrompt": "Haz que el render de nuestro tarro de cosmética se sienta ligero, limpio y optimista.",
+    "localTerm": "Iluminación en clave alta vs clave baja"
+  },
+  "motivated-lighting": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Diseñar luces de estudio o 3D fuera de campo para que dirección, temperatura y suavidad parezcan venir de una fuente plausible del mundo (ventana, fuego, farola).",
+    "whyItMatters": "Las luces flotantes sin motivo rompen la inmersión porque el espectador nota sombras apuntando a paredes vacías.",
+    "symptoms": [
+      "la iluminación se siente artificial y de videojuego",
+      "las sombras apuntan hacia la ventana en vez de alejarse",
+      "reforzar el alcance de una lámpara práctica sin que se vea",
+      "naturalismo cinematográfico en interior 3D"
+    ],
+    "vaguePrompt": "Ilumina el interior de la cabaña para que se sienta acogedor y creíble de noche con la chimenea encendida.",
+    "localTerm": "Iluminación motivada"
+  },
+  "practical-neon-glow": {
+    "subCategory": "Iluminación cinematográfica",
+    "shortDef": "Combinar un tubo emisivo visible con luces de área/rect equivalentes y rebote especular en superficies mojadas para que el letrero ilumine de verdad caras y paredes.",
+    "whyItMatters": "En motores raster como Three.js, los materiales `emissive` solo pintan píxeles brillantes y activan bloom; no iluminan la geometría vecina sin una luz analítica o GI.",
+    "symptoms": [
+      "el neón emisivo brilla con bloom pero la pared sigue negra",
+      "reflejo de neón en callejón cyberpunk mojado",
+      "la malla emissive de Three.js no proyecta luz",
+      "envoltura de luz de tubo de color en asfalto mojado"
+    ],
+    "vaguePrompt": "Haz que el neón rosa de la pared de ladrillo ilumine de verdad el callejón y el pavimento mojado.",
+    "localTerm": "Brillo de neón práctico"
+  },
+  "emissive-material": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Un canal de shader (`emissive` + `emissiveMap` + `emissiveIntensity`) que emite radiancia propia sin depender de luces externas: pantallas, venas de lava, LEDs y detalles sci-fi.",
+    "whyItMatters": "Una máscara emisiva mantiene LEDs diminutos o pantallas OLED nítidos en la oscuridad mientras la carcasa reacciona normalmente a las sombras.",
+    "symptoms": [
+      "la pantalla del portátil se oscurece al atenuar la sala",
+      "grietas brillantes de armadura sci-fi y LEDs de estado",
+      "espacio de color sRGB de emissiveMap",
+      "partes brillantes sin iluminación en una malla PBR"
+    ],
+    "vaguePrompt": "Mantén la pantalla del reloj y el LED de encendido brillantes aunque el reloj gire a la sombra.",
+    "localTerm": "Material emisivo"
+  },
+  "clearcoat-layer": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Un lóbulo de laca transparente y brillante sobre un material base más rugoso que produce un brillo nítido sobre pintura metalizada, fibra de carbono o madera barnizada.",
+    "whyItMatters": "Un solo valor de roughness no dibuja a la vez el destello de las escamas metálicas y el reflejo afilado de la laca; el clearcoat de `MeshPhysicalMaterial` lo resuelve.",
+    "symptoms": [
+      "la pintura del coche parece spray metálico plano",
+      "resina brillante sobre fibra de carbono tejida",
+      "capa mojada sobre suelo de piedra rugosa",
+      "clearcoatRoughness de MeshPhysicalMaterial"
+    ],
+    "vaguePrompt": "Dale a la carrocería del deportivo una pintura profunda y brillante sobre escamas metálicas.",
+    "localTerm": "Capa de barniz (clearcoat)"
+  },
+  "anisotropic-reflection": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Microsurcos direccionales que estiran los brillos en cintas largas perpendiculares al cepillado, visibles en diales de acero cepillado, vinilos, pelo y seda.",
+    "whyItMatters": "La rugosidad isotrópica siempre da brillos redondos; biseles de reloj cepillados o electrodomésticos inox parecen falsos sin anisotropía.",
+    "symptoms": [
+      "al pomo de acero cepillado le falta la franja radial de luz",
+      "efecto sunburst en la esfera del reloj",
+      "brillo en seda o banda de pelo",
+      "rotación de anisotropy en MeshPhysicalMaterial"
+    ],
+    "vaguePrompt": "Haz que la perilla de volumen parezca aluminio cepillado radial con esas franjas de luz en X.",
+    "localTerm": "Reflexión anisotrópica"
+  },
+  "iridescence-thin-film": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Cambios de tono arcoíris por interferencia de la luz en una capa nanométrica: pompas de jabón, manchas de aceite, recubrimientos de lentes, escapes de titanio y élitros.",
+    "whyItMatters": "Pintar un degradado arcoíris fijo en baseColor se ve muerto al orbitar; el grosor físico de la capa cambia el tono según el ángulo de visión.",
+    "symptoms": [
+      "shader de pompa de jabón o lámina holográfica",
+      "cambio de color de escape de titanio azulado al calor",
+      "tinte violeta-verde antirreflejo de una lente",
+      "glTF KHR_materials_iridescence"
+    ],
+    "vaguePrompt": "Dale a la visera de la zapatilla ese efecto nacarado de mancha de aceite que cambia al girarla.",
+    "localTerm": "Iridiscencia / Interferencia de capa fina"
+  },
+  "transmission-glass-ior": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Refracción física en dieléctricos sólidos (`transmission: 1`) regida por el índice de refracción (agua 1.33, vidrio 1.5, cristal 2.0, diamante 2.42) y el `thickness`, no por opacidad alfa.",
+    "whyItMatters": "Bajar a `opacity: 0.3` también apaga los brillos especulares: el vidrio queda como un fantasma en vez de curvar el fondo manteniendo reflejos blancos.",
+    "symptoms": [
+      "el vidrio de Three.js con opacity 0.2 parece un fantasma desvaído",
+      "desenfoque de acrílico esmerilado tras una tarjeta de cristal",
+      "el frasco de perfume curva las refracciones del fondo",
+      "vidrio grueso teñido con attenuationColor"
+    ],
+    "vaguePrompt": "Haz que el vaso de whisky parezca cristal pesado real y no un cilindro gris transparente.",
+    "localTerm": "Transmisión e IOR del vidrio"
+  },
+  "roughness-map": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Una textura lineal en escala de grises que controla la dispersión de microsuperficie por píxel (negro 0.0 = espejo mojado, blanco 1.0 = tiza mate): huellas, desgaste y charcos.",
+    "whyItMatters": "Un único slider de roughness es la razón de que las superficies 3D de IA o principiantes parezcan estériles; una variación sutil aporta fotorrealismo incluso en color liso.",
+    "symptoms": [
+      "la mesa 3D se ve demasiado limpia y CG",
+      "huellas y manchas solo se ven cuando les da la luz",
+      "charcos en un shader de hormigón seco",
+      "la textura de roughness se ve mal por sRGB"
+    ],
+    "vaguePrompt": "Haz que la tapa negra mate del portátil se vea algo usada, con leves manchas a la luz.",
+    "localTerm": "Mapa de rugosidad"
+  },
+  "specular-map": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Una máscara que controla la reflectividad base no metálica (`F0`, 2% a 8% en dieléctricos) para que poros, cavidades de tela o polvo eliminen brillos sin volverse negros.",
+    "whyItMatters": "Incluso con `roughness: 1.0`, los dieléctricos PBR conservan 4% de brillo Fresnel F0; la oclusión especular en cavidades evita el brillo blanco ceroso en tela, piel y goma polvorienta.",
+    "symptoms": [
+      "la tela de algodón mate aún tiene brillo plástico en los bordes",
+      "los poros de la piel brillan donde deberían ocluirse",
+      "conversión de assets Specular/Glossiness antiguos",
+      "specularIntensityMap en MeshPhysicalMaterial"
+    ],
+    "vaguePrompt": "Quita el extraño brillo plástico en el borde del neumático de goma mate y polvoriento.",
+    "localTerm": "Mapa especular (F0 dieléctrico)"
+  },
+  "occlusion-roughness-metallic-orm": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "La textura empaquetada por canales estándar de glTF que guarda Ambient Occlusion en rojo, Roughness en verde y Metallic en azul en una sola imagen RGB lineal.",
+    "whyItMatters": "Empaquetar tres mapas en una textura lineal recorta dos tercios de VRAM y de muestreos en WebGL y motores de juego.",
+    "symptoms": [
+      "demasiadas texturas que ralentizan la carga WebGL",
+      "canales verde y azul de metallicRoughnessTexture en glTF",
+      "mapa PBR raro rosa-verde-amarillo",
+      "optimización de VRAM empaquetando canales"
+    ],
+    "vaguePrompt": "Reduce la memoria de texturas de nuestro catálogo 3D de muebles sin bajar la calidad visual."
+  },
+  "alpha-cutout-vs-alpha-blend": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Alpha Cutout (`alphaTest: 0.5`) descarta píxeles de forma binaria y escribe bien en el depth buffer; Alpha Blend (`transparent: true`) compone semiopacidad pero desactiva la escritura de profundidad y sufre fallos de orden.",
+    "whyItMatters": "Usar `transparent: true` en hojas, hierba, vallas o pestañas hace que las ramas traseras aparezcan delante de las frontales al rotar la cámara.",
+    "symptoms": [
+      "las hojas del árbol se dibujan en orden incorrecto",
+      "la valla o la hierba parpadean al rotar la cámara",
+      "el follaje no proyecta sombras con forma",
+      "alphaTest 0.5 frente a transparent true en Three.js"
+    ],
+    "vaguePrompt": "Arregla por qué las hojas traseras del árbol 3D se dibujan encima de las delanteras."
+  },
+  "backface-culling": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Omitir los triángulos cuyo orden de vértices mira lejos de la cámara (`FrontSide`), reduciendo a la mitad el trabajo en sólidos cerrados pero mostrando paredes invisibles si las normales están invertidas.",
+    "whyItMatters": "Entenderlo indica cómo arreglar exportaciones de Blender vueltas del revés (recalcular normales hacia fuera) y cuándo una tela o follaje de una sola cara necesita `DoubleSide`.",
+    "symptoms": [
+      "la malla importada de Blender parece del revés o invisible por un lado",
+      "desaparece la parte trasera de la capa o la hoja",
+      "rendimiento DoubleSide frente a FrontSide en Three.js",
+      "orden de vértices invertido"
+    ],
+    "vaguePrompt": "Parte de la pared de mi edificio 3D exportado es invisible hasta que meto la cámara dentro."
+  },
+  "z-fighting": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Parpadeo dentado a rayas cuando dos triángulos coplanares ocupan exactamente la misma profundidad y empatan al azar en la precisión del depth buffer.",
+    "whyItMatters": "Pasa constantemente con decals de suelo, marcas viales, caras CAD superpuestas y planos `near` demasiado pequeños (`0.0001`).",
+    "symptoms": [
+      "rayas de cebra parpadeantes donde se solapan paredes o decals",
+      "las líneas de la carretera tiemblan al mover la cámara",
+      "near 0.001 arruina la precisión de profundidad lejana",
+      "arreglo de decals con polygonOffset"
+    ],
+    "vaguePrompt": "Evita que la alfombra y las líneas del suelo se atraviesen parpadeando al orbitar."
+  },
+  "depth-buffer-z-buffer": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Una textura por píxel que guarda la distancia más cercana dibujada, usada para descartar superficies ocultas y para espuma de intersección, partículas suaves y niebla/DOF de posproceso.",
+    "whyItMatters": "Leer el `DepthTexture` en shaders propios permite que la espuma aparezca sola alrededor de rocas y que el humo no corte bruscamente el suelo.",
+    "symptoms": [
+      "el agua corta las rocas con una línea recta dura",
+      "el sprite de humo se recorta de golpe en la pared",
+      "logarithmicDepthBuffer para escala planetaria",
+      "reconstruir la posición mundial desde la profundidad"
+    ],
+    "vaguePrompt": "Añade espuma blanca automática donde rocas o cascos de barco tocan el agua.",
+    "localTerm": "Búfer de profundidad"
+  },
+  "stencil-buffer": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Una máscara entera de 8 bits por píxel en la GPU que marca zonas en una pasada para que las siguientes solo rendericen dentro (o fuera) de esa silueta exacta.",
+    "whyItMatters": "Es la forma más limpia de crear portales a otros mundos, lentes de rayos X, tapas de cortes CAD y máscaras de UI sin solapamiento.",
+    "symptoms": [
+      "renderizar otro mundo 3D visible solo por una puerta portal",
+      "tapa sólida en un plano de sección CAD recortado",
+      "efecto ventana de rayos X en Three.js",
+      "stencilWrite stencilRef EqualStencilFunc"
+    ],
+    "vaguePrompt": "Haz un arco en la sala que muestre un mundo desértico totalmente distinto al mirar a través."
+  },
+  "render-pass-framebuffer": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Dibujar una escena en una textura fuera de pantalla (`WebGLRenderTarget`) en vez del canvas para que pasadas posteriores muestreen color, normales o profundidad.",
+    "whyItMatters": "Monitores de cámaras de seguridad, fondos de vidrio refractivo, simulaciones de fluidos ping-pong y posprocesado dependen de pasadas FBO.",
+    "symptoms": [
+      "monitor CCTV en vivo dentro de la escena 3D",
+      "WebGLRenderTarget HalfFloatType HDR",
+      "simulación GPU con FBO ping-pong",
+      "error de feedback loop al leer y escribir la misma textura"
+    ],
+    "vaguePrompt": "Muestra en la TV de la sala de control la señal en vivo de la cámara B.",
+    "localTerm": "Pasada de render / Framebuffer (FBO)"
+  },
+  "screen-space-reflections-ssr": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Una pasada de posproceso que lanza rayos por los búferes de profundidad y color ya renderizados para crear reflejos locales en suelos brillantes y charcos sin ray tracing por hardware.",
+    "whyItMatters": "SSR añade reflejos de contacto dinámicos en WebGL y motores, si desvaneces bien los bordes hacia un HDRI/cubemap de respaldo donde faltan datos.",
+    "symptoms": [
+      "el suelo mojado no refleja los personajes en Three.js",
+      "los reflejos SSR se cortan de golpe arriba de la pantalla",
+      "reflejo de suelo brillante en tiempo real sin RT",
+      "fundir SSR hacia envMap de respaldo"
+    ],
+    "vaguePrompt": "Haz que el suelo de mármol pulido del museo refleje las esculturas y visitantes en tiempo real.",
+    "localTerm": "Reflejos en espacio de pantalla"
+  },
+  "planar-reflection": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Renderizar la escena una segunda vez desde una cámara virtual reflejada en un plano (espejo de baño, lago en calma o escenario de showroom) con un plano de recorte oblicuo.",
+    "whyItMatters": "A diferencia de SSR, los reflejos planares no desaparecen cuando los objetos salen del encuadre principal: imbatibles para un espejo plano o suelo de showroom en Three.js (`MeshReflectorMaterial`).",
+    "symptoms": [
+      "reflejo en el suelo del coche en showroom con React Three Fiber",
+      "espejo de pared en WebGL sin perder partes fuera de pantalla",
+      "desenfoque y resolución de MeshReflectorMaterial",
+      "geometría submarina que se cuela en el reflejo del lago"
+    ],
+    "vaguePrompt": "Pon la zapatilla 3D sobre un suelo de estudio oscuro y brillante con un reflejo suave y realista debajo.",
+    "localTerm": "Reflexión planar"
+  },
+  "cubemap-reflection": {
+    "subCategory": "Pipelines de renderizado",
+    "shortDef": "Seis renders cuadrados de 90 grados que forman un cubo de 360 grados alrededor de un punto (`CubeCamera`), opcionalmente con paralaje corregido a los límites de la sala para alinear los reflejos al moverte.",
+    "whyItMatters": "Los cubemaps de distancia infinita hacen que los reflejos de ventanas interiores se deslicen; los proyectados en caja fijan los reflejos a las paredes reales a muy alto FPS.",
+    "symptoms": [
+      "el reflejo del suelo interior se desliza raro al caminar",
+      "esfera cromada en tiempo real con CubeCamera en Three.js",
+      "corrección de paralaje de envMap con proyección de caja",
+      "captura de entorno en 6 caras"
+    ],
+    "vaguePrompt": "Arregla por qué los reflejos de las ventanas en el suelo del piso no coinciden con las ventanas reales.",
+    "localTerm": "Reflexión cubemap (proyección de caja)"
+  },
+  "bloom-threshold-radius": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Los dos controles clave del bloom: Threshold fija el brillo HDR mínimo (`> 1.0`) que emite resplandor y Radius controla cuánto se extiende el halo gaussiano multi-mip.",
+    "whyItMatters": "Poner `threshold < 0.9` es el clásico error de telenovela que hace brillar camisas blancas, papel y etiquetas de UI como vaselina radiactiva.",
+    "symptoms": [
+      "paredes y camisas blancas brillan con bloom",
+      "UnrealBloomPass deja toda la imagen con bruma",
+      "halo LED nítido frente a resplandor atmosférico amplio",
+      "knee del bloom en la cadena de mips"
+    ],
+    "vaguePrompt": "Mantén los propulsores brillando sin que el casco blanco de la nave se vea borroso.",
+    "localTerm": "Umbral y radio del bloom"
+  },
+  "vignette-post-process": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Un oscurecimiento periférico radial sutil (caída óptica `cos⁴(θ)`) aplicado al final de la cadena de posproceso para llevar la mirada al sujeto central.",
+    "whyItMatters": "Las cámaras 3D estenopeicas no tienen caída óptica: las esquinas uniformes se sienten estériles hasta que una viñeta sutil del 10%–20% enmarca el plano.",
+    "symptoms": [
+      "las esquinas del render restan atención al producto central",
+      "una viñeta negra pesada en túnel parece amateur",
+      "shader de caída natural cos4 de lente",
+      "Vignette de pmndrs postprocessing"
+    ],
+    "vaguePrompt": "Enmarca el reloj 3D un poco más oscuro en los bordes para que la vista vaya directo a la esfera.",
+    "localTerm": "Viñeteado en posproceso"
+  },
+  "color-lookup-table-3d-lut": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Una textura volumétrica 3D (normalmente 32³ o 64³ RGB de un archivo `.cube`) que reasigna cada color de salida con una sola consulta trilineal para el etalonaje fílmico.",
+    "whyItMatters": "Un LUT 3D permite etalonar una captura en DaVinci Resolve y aplicar el mismo split-toning y emulación de película en vivo a 120 FPS en Three.js.",
+    "symptoms": [
+      "aplicar un grade .cube de DaVinci Resolve a Three.js",
+      "los colores del render se ven crudos y sin etalonar",
+      "banding en sombras con LUT3dlLoader / LUTCubeLoader",
+      "LUT de textura 3D tetraédrica vs trilineal"
+    ],
+    "vaguePrompt": "Dale a nuestro configurador 3D en tiempo real el mismo tono cálido Kodak de nuestro vídeo de marca.",
+    "localTerm": "LUT 3D"
+  },
+  "film-grain-overlay": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Micro-ruido animado ponderado por luminancia añadido como último paso de posproceso para dar textura orgánica de 35mm y romper el banding de 8 bits en degradados.",
+    "whyItMatters": "Los fondos de estudio y la niebla volumétrica sufren feas bandas Mach concéntricas en monitores estándar si no se hace dithering con grano fino.",
+    "symptoms": [
+      "anillos de color concéntricos en el fondo oscuro degradado",
+      "banding de 8 bits en cielo y niebla en WebGL",
+      "el render se siente clínico y digital",
+      "shader de grano ponderado por luminancia"
+    ],
+    "vaguePrompt": "Quita esos anillos de color feos en el fondo degradado oscuro tras nuestros auriculares 3D.",
+    "localTerm": "Grano de película (anti-banding)"
+  },
+  "chromatic-dispersion": {
+    "subCategory": "Materiales y texturas",
+    "shortDef": "Refracción dependiente de la longitud de onda en diamantes, prismas y cristal grueso: rojo, verde y azul se curvan con IOR distintos y separan la luz blanca en fuego espectral.",
+    "whyItMatters": "A diferencia de la aberración cromática de pantalla (defecto de lente), la `dispersion` del material ocurre físicamente en gemas y cristalería (`KHR_materials_dispersion`).",
+    "symptoms": [
+      "el diamante 3D parece vidrio de ventana sin fuego arcoíris",
+      "refracción espectral de prisma en MeshPhysicalMaterial",
+      "glTF KHR_materials_dispersion",
+      "offset de IOR RGB con varias muestras"
+    ],
+    "vaguePrompt": "Haz que el anillo de diamante tallado brille con colores de prisma reales en sus facetas.",
+    "localTerm": "Dispersión cromática (número de Abbe)"
+  },
+  "god-rays-crepuscular-rays": {
+    "subCategory": "Posprocesado",
+    "shortDef": "Una pasada rápida de desenfoque radial en pantalla desde la posición 2D proyectada del sol, que estira los huecos brillantes del cielo por delante de ramas o pilares.",
+    "whyItMatters": "Cuando la niebla froxel por raymarching pesa demasiado en WebGL móvil, una pasada GodRays con máscara de oclusión da rayos dramáticos en menos de 0.4 ms.",
+    "symptoms": [
+      "rayos de sol ligeros entre hojas en WebGL móvil",
+      "GodRaysEffect de pmndrs con malla solar",
+      "pasada de desenfoque radial con oclusión",
+      "rayos crepusculares con silueta al atardecer"
+    ],
+    "vaguePrompt": "Añade rayos de sol rápidos entre las columnas del templo hacia la cámara sin matar los FPS en móvil.",
+    "localTerm": "Rayos crepusculares (pasada radial)"
+  },
+  "perlin-simplex-noise": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Ruido de gradiente suave y continuo en 2D/3D/4D donde coordenadas vecinas dan valores relacionados en vez de nieve de TV; base de terrenos, nubes y llamas procedurales.",
+    "whyItMatters": "Usar `Math.random()` por vértice crea un puercoespín de ruido blanco; el ruido Simplex 3D coherente (`snoise(vec3(pos * freq + time))`) crea olas y blobs orgánicos.",
+    "symptoms": [
+      "el offset aleatorio de vértices parece nieve de TV",
+      "shader de blob líquido orgánico en Three.js",
+      "mármol o relieve procedural 3D",
+      "artefactos de rejilla direccional Simplex vs Perlin"
+    ],
+    "vaguePrompt": "Anima esta esfera 3D para que se transforme suavemente como una gota viva.",
+    "localTerm": "Ruido Perlin / Simplex"
+  },
+  "voronoi-cellular-pattern": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Dividir el espacio en torno a puntos aleatorizados midiendo la distancia a la semilla más cercana (`F1`) y la segunda (`F2 - F1`): barro agrietado, cáusticas, escamas y vidrieras.",
+    "whyItMatters": "Perlin no dibuja crestas poligonales ni bordes de celda; el Voronoi `F2 - F1` produce grietas orgánicas y cáusticas de piscina nítidas.",
+    "symptoms": [
+      "shader web de cáusticas de piscina procedural",
+      "tierra de desierto agrietada o piedra fracturada",
+      "membrana celular o textura de escamas de dragón",
+      "distancia de borde Worley F2 menos F1"
+    ],
+    "vaguePrompt": "Crea líneas de cáusticas estilizadas animadas bailando por el fondo de la piscina.",
+    "localTerm": "Patrón Voronoi / celular (ruido Worley)"
+  },
+  "fbm-fractal-brownian-motion": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Apilar varias octavas de ruido, cada una doblando la frecuencia (`lacunarity ~ 2.0`) y reduciendo a la mitad la amplitud (`gain / persistence ~ 0.5`), para añadir crestas y jirones sobre colinas o nubes.",
+    "whyItMatters": "Perlin de una octava siempre parece plastilina; 4 a 6 octavas de FBM (o FBM con domain warping) lo convierten en montañas, humo y mármol realistas.",
+    "symptoms": [
+      "el terreno procedural parece colinas de goma lisa",
+      "las nubes carecen de detalle fino en los bordes",
+      "FBM con domain warping de Inigo Quilez",
+      "octavas, lacunaridad y persistencia"
+    ],
+    "vaguePrompt": "Haz que las montañas procedurales se vean rocosas y detalladas en vez de blobs suaves.",
+    "localTerm": "Movimiento browniano fractal"
+  },
+  "uv-unwrapping-seams": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "Cortar costuras estratégicas en una malla para aplanar su piel en el cuadrado UV `[0..1]` con densidad de texel uniforme, poco estirado y padding contra el sangrado de mipmaps.",
+    "whyItMatters": "Unas UV malas causan vetas estiradas y borrosas, costuras oscuras a distancia por sangrado de mipmap y bakes de normales/lightmap rotos.",
+    "symptoms": [
+      "textura estirada en largas rayas en los lados verticales",
+      "líneas negras finas en las costuras del modelo a distancia",
+      "prueba de distorsión UV con tablero",
+      "densidad de texel desigual entre piezas"
+    ],
+    "vaguePrompt": "Arregla la textura estirada en los brazos del sofá y las líneas oscuras en las costuras al alejar.",
+    "localTerm": "Despliegue UV y costuras"
+  },
+  "triplanar-mapping": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Proyectar una textura repetible por los ejes X, Y y Z del mundo/objeto y mezclar las tres muestras según la normal (`abs(normal)^sharpness`), sin desplegar UV ni estirar acantilados.",
+    "whyItMatters": "Terrenos voxel, cuevas marching cubes, booleanos CSG y acantilados no tienen UV limpias; el triplanar los texturiza sin costuras a escala uniforme.",
+    "symptoms": [
+      "la textura del acantilado se estira en vertical",
+      "texturizar mallas de marching cubes o booleanas sin UV",
+      "escala constante de ladrillo u hormigón en objetos CAD",
+      "mezcla de normal maps triplanar"
+    ],
+    "vaguePrompt": "Evita que la textura de roca se estire en feas rayas verticales en los acantilados.",
+    "localTerm": "Mapeado triplanar"
+  },
+  "vertex-displacement": {
+    "subCategory": "Shaders y estilización",
+    "shortDef": "Desplazar dinámicamente vértices en la GPU dentro del vertex shader (senos, olas de Gerstner, texturas FFT de audio o heightmaps) sin tocar arrays JavaScript en CPU.",
+    "whyItMatters": "Recorrer `geometry.attributes.position` en JS cada fotograma se atasca con 20,000 vértices; un shader en GPU anima 500,000 vértices de océano a 120 FPS.",
+    "symptoms": [
+      "actualizar posiciones de BufferGeometry en JS mata los FPS",
+      "olas de Gerstner en tiempo real en Three.js",
+      "terreno o esfera 3D reactivos al audio",
+      "customDepthMaterial para sincronizar sombras de vértices desplazados"
+    ],
+    "vaguePrompt": "Anima una rejilla 3D densa de olas a 60 FPS sin lag de JavaScript.",
+    "localTerm": "Desplazamiento de vértices (shader GPU)"
+  },
+  "billboarding-sprites": {
+    "subCategory": "Optimización en tiempo real",
+    "shortDef": "Girar un quad texturizado de 2 triángulos en el vertex shader para que siempre mire a la cámara (esférico para chispas, cilíndrico en eje Y para árboles y multitudes).",
+    "whyItMatters": "Permite dibujar 50,000 árboles lejanos, etiquetas 3D o bocanadas de humo con dos triángulos cada uno en lugar de mallas completas.",
+    "symptoms": [
+      "la etiqueta 3D se ve de canto y desaparece al orbitar",
+      "renderizar 20,000 árboles lejanos a bajo coste",
+      "billboard cilíndrico en Y frente a sprite esférico",
+      "el quad de humo se voltea al mirar hacia abajo"
+    ],
+    "vaguePrompt": "Mantén los pines de hotspots y los pinos lejanos siempre mirando al espectador."
+  },
+  "mesh-decimation-retopology": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "La decimación colapsa triángulos planos o redundantes en escaneos o CAD; la retopología reconstruye loops de quads limpios sobre un sculpt para que los personajes se deformen bien.",
+    "whyItMatters": "Escaneos de fotogrametría, mallas 3D de IA (Meshy/Tripo/Rodin) y sculpts de ZBrush traen millones de triángulos sucios que cuelgan móviles hasta decimar o retopologizar.",
+    "symptoms": [
+      "un GLB generado por IA pesa 95 MB y da lag",
+      "el escaneo de fotogrametría tiene 4 millones de triángulos",
+      "el codo se pellizca horriblemente al riggear tras decimar",
+      "ratio de simplificación meshopt de gltfpack"
+    ],
+    "vaguePrompt": "Optimiza este GLB de 80 MB de una estatua escaneada para que cargue al instante en una landing.",
+    "localTerm": "Decimación y retopología"
+  },
+  "baking-high-to-low-poly": {
+    "subCategory": "Geometría y UV",
+    "shortDef": "Lanzar rayos desde una malla low-poly limpia (con cage extruido) sobre un sculpt de millones de polígonos para transferir biseles, tornillos, curvatura y AO a mapas 2D.",
+    "whyItMatters": "Una caja low-poly parece mucho más cara con bordes biselados horneados en el normal map sin añadir triángulos de bisel.",
+    "symptoms": [
+      "los bordes duros de 90° no atrapan brillos",
+      "artefactos ondulados oscuros en bordes tras el bake",
+      "extrusión del cage en Substance/Blender",
+      "los bordes duros exigen costuras UV separadas al hornear"
+    ],
+    "vaguePrompt": "Dale a nuestra interfaz de audio low-poly bordes metálicos redondeados y tornillos sin subir triángulos.",
+    "localTerm": "Bake de alta a baja poligonización"
+  },
+  "physically-based-camera": {
+    "subCategory": "Cámara y óptica",
+    "shortDef": "Calibrar luces 3D en unidades fotométricas reales (lumen, lux, candela, nits) y exponer el sensor virtual con controles EV100 (`f-stop`, `shutter speed`, `ISO`).",
+    "whyItMatters": "Los `intensity: 1.5` a ojo se rompen al pasar de sol (100,000 lux) a vela (12 lúmenes); EV100 mantiene proporciones auténticas y liga la apertura al desenfoque DOF.",
+    "symptoms": [
+      "las intensidades del sol y la bombilla no cuadran",
+      "exposición Sunny 16 EV15 exterior frente a EV6 interior",
+      "ligar f-stop al círculo de confusión del DOF",
+      "cámara física EV100 de Unreal / Blender / Filament"
+    ],
+    "vaguePrompt": "Configura luz de día exterior y exposición de cámara realistas para el render de nuestra villa.",
+    "localTerm": "Cámara física (ISO / apertura / obturación)"
+  },
+  "focal-length-24mm-vs-85mm": {
+    "subCategory": "Cámara y óptica",
+    "shortDef": "Un 24mm angular (`fov ~ 74°`) de cerca exagera la perspectiva y deforma nariz y esquinas; un 85–105mm (`fov ~ 20°–28°`) desde más lejos comprime las proporciones y favorece la forma.",
+    "whyItMatters": "Three.js usa `fov = 75` (~21mm) o `50` (~40mm), que abombaza productos y caras de cerca como una webcam ojo de pez hasta que pasas a `fov = 25–32` y alejas la cámara.",
+    "symptoms": [
+      "el producto se ve abombado con la cámara por defecto de Three.js",
+      "la nariz del personaje se ve enorme en primer plano",
+      "distorsión ojo de pez de PerspectiveCamera fov 75",
+      "compresión de packshot de lujo a 85 o 105mm"
+    ],
+    "vaguePrompt": "¿Por qué mi reloj 3D se ve estirado y barato comparado con renders de estudio de Blender?",
+    "localTerm": "Distancia focal (24mm vs 85mm)"
+  },
+  "orthographic-vs-perspective-camera": {
+    "subCategory": "Cámara y óptica",
+    "shortDef": "La perspectiva converge las paralelas en puntos de fuga y encoge lo lejano; la ortográfica proyecta rayos paralelos sin escorzo, manteniendo paralelas y escala en profundidad.",
+    "whyItMatters": "Dioramas isométricos, diagramas SaaS, planos CAD y juegos tácticos requieren `OrthographicCamera` (a menudo yaw 45° y pitch ~35.264° para isométrica real).",
+    "symptoms": [
+      "look de diorama isométrico de una sala 3D",
+      "las líneas de la rejilla deben seguir paralelas sin punto de fuga",
+      "vista de alzado CAD en Three.js",
+      "zoom, frustum y resize de OrthographicCamera"
+    ],
+    "vaguePrompt": "Renderiza esta pequeña sala de servidores 3D en estilo ilustración isométrica limpia con todo paralelo.",
+    "localTerm": "Cámara ortográfica vs en perspectiva"
+  },
+  "three-instanced-mesh": {
+    "subCategory": "Three.js",
+    "shortDef": "Una malla de Three.js que dibuja muchas transformaciones de una geometría y unos materiales compartidos.",
+    "whyItMatters": "Un bosque de troncos idénticos puede enviar menos draw calls conservando la colocación independiente.",
+    "symptoms": [
+      "cientos de mallas idénticas van lentas",
+      "los árboles solo difieren en la transformación",
+      "muchos draw calls para un mismo material",
+      "las instancias movidas desaparecen cerca del borde del encuadre"
+    ],
+    "vaguePrompt": "Haz que este bosque vaya fluido."
+  },
+  "buffer-geometry": {
+    "subCategory": "Three.js",
+    "shortDef": "Geometría de Three.js almacenada como arrays de atributos de vértice con un buffer de índices opcional.",
+    "whyItMatters": "Un generador de mallas puede reutilizar vértices indexados y controlar explícitamente coordenadas UV y normales.",
+    "symptoms": [
+      "una rejilla procedural necesita triángulos",
+      "las UV se deslizan en una malla propia",
+      "las esquinas compartidas están duplicadas",
+      "la iluminación se rompe entre caras adyacentes"
+    ],
+    "vaguePrompt": "Construye un plano procedural."
+  },
+  "orbit-controls-damping": {
+    "subCategory": "Three.js",
+    "shortDef": "Una opción de OrbitControls que deja que el movimiento de cámara se asiente progresivamente tras la entrada.",
+    "whyItMatters": "El visor de objetos se siente más suave al terminar un arrastre o cambiar de dirección.",
+    "symptoms": [
+      "la órbita se detiene de golpe",
+      "el arrastre táctil se siente rígido",
+      "el damping está activado pero el movimiento no se asienta",
+      "la cámara se pasa en giros pequeños"
+    ],
+    "vaguePrompt": "Haz que orbitar el objeto se sienta más suave.",
+    "localTerm": "Amortiguación de OrbitControls"
+  },
+  "environment-intensity": {
+    "subCategory": "Three.js",
+    "shortDef": "La escala de la iluminación que aporta el mapa de entorno.",
+    "whyItMatters": "Un solo control puede domar reflejos excesivos conservando el fondo visible y las luces directas.",
+    "symptoms": [
+      "los reflejos HDR eclipsan la luz principal",
+      "el fondo está bien pero el objeto brilla demasiado",
+      "los brillos del metal se recortan",
+      "el relleno indirecto apaga el contraste del material"
+    ],
+    "vaguePrompt": "Baja la intensidad del HDR de estudio.",
+    "localTerm": "Intensidad del entorno"
+  },
+  "pmrem-prefiltered-envmap": {
+    "subCategory": "Three.js",
+    "shortDef": "Una representación del entorno filtrada a varios niveles de rugosidad para iluminación basada en imagen.",
+    "whyItMatters": "Las superficies pulidas conservan reflejos definidos y las rugosas reciben brillos más amplios y suaves.",
+    "symptoms": [
+      "el metal rugoso refleja ventanas nítidas",
+      "una esfera brillante se ve demasiado borrosa",
+      "los reflejos HDR centellean en movimiento",
+      "distintos valores de roughness se ven iguales"
+    ],
+    "vaguePrompt": "Haz que los reflejos del entorno correspondan al material.",
+    "localTerm": "Mapa de entorno prefiltrado PMREM"
+  },
+  "shadow-bias-acne": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "Un desplazamiento de profundidad o normal que compensa errores de precisión al comparar el shadow map.",
+    "whyItMatters": "Un pequeño offset elimina el autosombreado falso conservando el contacto en la base de los objetos.",
+    "symptoms": [
+      "sombras a rayas en caras iluminadas",
+      "el moteado cambia con el ángulo de la luz",
+      "las sombras se despegan de los pies",
+      "las superficies inclinadas muestran acné"
+    ],
+    "vaguePrompt": "Arregla las sombras moteadas.",
+    "localTerm": "Bias de sombra / acné de sombra"
+  },
+  "cascaded-shadow-maps-csm": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "Sombras direccionales renderizadas en mapas separados para rangos sucesivos de profundidad de cámara.",
+    "whyItMatters": "Cada mapa cubre una parte menor de la vista, preservando el detalle cercano en escenas exteriores amplias.",
+    "symptoms": [
+      "las sombras cercanas salen pixeladas",
+      "un solo shadow map cubre todo el valle",
+      "la nitidez de la sombra salta por bandas de distancia",
+      "las sombras tiemblan al caminar"
+    ],
+    "vaguePrompt": "Afila las sombras de este nivel exterior.",
+    "localTerm": "Mapas de sombra en cascada"
+  },
+  "contact-shadows": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "Sombras de corto alcance cerca de superficies que se tocan o están muy juntas.",
+    "whyItMatters": "El anclaje local muestra dónde se apoyan los objetos aunque el shadow map principal no capte detalles pequeños.",
+    "symptoms": [
+      "las sillas parecen flotar",
+      "los zapatos flotan sobre el suelo",
+      "los pliegues pequeños pierden anclaje",
+      "las bases de los objetos necesitan una huella oscura suave"
+    ],
+    "vaguePrompt": "Haz que el producto se asiente sobre la mesa.",
+    "localTerm": "Sombras de contacto"
+  },
+  "baked-ambient-occlusion": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "Una textura que guarda el bloqueo local de luz ambiental calculado offline para una malla estática.",
+    "whyItMatters": "Las grietas finas conservan profundidad en tiempo real aun cuando son demasiado pequeñas para un efecto en pantalla.",
+    "symptoms": [
+      "las juntas de paneles desaparecen con luz suave",
+      "las grietas estáticas se ven uniformemente claras",
+      "la AO centellea al mover la cámara",
+      "cavidades pequeñas necesitan sombreado estable en móvil"
+    ],
+    "vaguePrompt": "Añade profundidad a las juntas de los paneles estáticos.",
+    "localTerm": "Oclusión ambiental horneada"
+  },
+  "real-time-gi-ddgi": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "La iluminación global difusa dinámica (DDGI) actualiza luz indirecta muestreada en un volumen de sondas.",
+    "whyItMatters": "Una luz en movimiento puede cambiar el rebote difuso y el sangrado de color durante el juego.",
+    "symptoms": [
+      "al cambiar la luz queda el rebote horneado",
+      "una pared roja nunca tiñe las superficies vecinas",
+      "la luz indirecta se filtra por paredes finas",
+      "la luz indirecta va con retraso respecto a las lámparas"
+    ],
+    "vaguePrompt": "Actualiza la luz rebotada de la sala según se mueve la lámpara.",
+    "localTerm": "Iluminación global en tiempo real / DDGI"
+  },
+  "path-traced-reference": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "Un render path tracing convergido usado como objetivo de comparación para otro renderizador o ajuste.",
+    "whyItMatters": "Una comparación controlada revela diferencias en suavidad de sombras, luz indirecta y respuesta del material.",
+    "symptoms": [
+      "el render en tiempo real se siente plano",
+      "no hay referencia para la luz indirecta",
+      "exposiciones distintas ocultan errores de sombreado",
+      "el ruido hace inconcluyentes las comparaciones"
+    ],
+    "vaguePrompt": "Haz que el render en tiempo real se vea más fiel.",
+    "localTerm": "Referencia path tracing"
+  },
+  "caustics-projection": {
+    "subCategory": "Sombras y luz indirecta",
+    "shortDef": "Un patrón proyectado o calculado que representa luz concentrada por refracción o reflexión.",
+    "whyItMatters": "Una proyección animada puede sugerir agua en movimiento en el fondo de una piscina con poco coste de render.",
+    "symptoms": [
+      "la luz del fondo de la piscina se ve plana",
+      "faltan las ondas refractadas",
+      "las ondas brillantes se deslizan por las paredes",
+      "la textura de cáusticas parece papel pintado estático"
+    ],
+    "vaguePrompt": "Añade luz acuática en el fondo de la piscina.",
+    "localTerm": "Proyección de cáusticas"
+  },
+  "volumetric-clouds-raymarch": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Nubes modeladas como un campo de densidad 3D muestreado por pasos a lo largo de los rayos de vista.",
+    "whyItMatters": "Un campo de densidad real permite sombreado interno y un paralaje convincente alrededor del banco de nubes.",
+    "symptoms": [
+      "las nubes parecen recortes de papel",
+      "la cámara atraviesa una lámina plana",
+      "los núcleos sombreados carecen de profundidad",
+      "el cielo parpadea y se ven los pasos"
+    ],
+    "vaguePrompt": "Dale más volumen a las nubes.",
+    "localTerm": "Nubes volumétricas / Raymarching"
+  },
+  "height-fog-vs-distance-fog": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "La niebla de altura varía la densidad con la elevación; la de distancia varía el efecto acumulado con la profundidad de cámara bajo un modelo más simple.",
+    "whyItMatters": "Un perfil de altitud puede sumergir un valle dejando despejadas las cumbres a distancias similares.",
+    "symptoms": [
+      "valle y cumbres tienen la misma bruma",
+      "la bruma se mueve con la cámara",
+      "la niebla cubre las plantas altas",
+      "la niebla baja no tiene un techo definido"
+    ],
+    "vaguePrompt": "Mantén la niebla matinal en el valle.",
+    "localTerm": "Niebla de altura vs de distancia"
+  },
+  "exponential-fog": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Niebla de distancia en la que la luz transmitida decae exponencialmente con la profundidad óptica.",
+    "whyItMatters": "Un parámetro de densidad da un fundido suave desde objetos legibles en primer plano hasta un horizonte brumoso.",
+    "symptoms": [
+      "la niebla se corta en una línea dura",
+      "objetos cercanos y lejanos se desvanecen igual",
+      "el horizonte está demasiado limpio con humo",
+      "al avanzar aparecen bandas de niebla"
+    ],
+    "vaguePrompt": "Haz que el pasillo se pierda en la bruma.",
+    "localTerm": "Niebla exponencial"
+  },
+  "sky-shader-rayleigh-mie": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Un modelo de cielo procedural que aproxima la dispersión por moléculas de aire y partículas atmosféricas mayores.",
+    "whyItMatters": "Horizonte, halo solar y cénit responden de forma coherente al moverse el sol.",
+    "symptoms": [
+      "el horizonte está demasiado saturado",
+      "los atardeceres conservan el azul del mediodía",
+      "el sol no tiene halo atmosférico",
+      "los colores del cielo no responden al ángulo del sol"
+    ],
+    "vaguePrompt": "Haz que el cielo responda a la hora del día.",
+    "localTerm": "Shader de cielo (Rayleigh / Mie)"
+  },
+  "fresnel-rim-shader": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Una máscara de shader dependiente del ángulo que refuerza un tinte en el borde en ángulos rasantes.",
+    "whyItMatters": "El escudo de un personaje gana un contorno que sigue su forma redondeada al moverse la cámara.",
+    "symptoms": [
+      "el escudo se ve teñido uniformemente",
+      "el borde se queda pintado en su sitio",
+      "la emisión del borde cubre la cara",
+      "al campo de fuerza esférico le falta contorno"
+    ],
+    "vaguePrompt": "Dale al escudo un borde brillante.",
+    "localTerm": "Shader de borde Fresnel"
+  },
+  "matcap-shading": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Sombreado que lee la apariencia de un material capturado desde una textura usando las normales en espacio de vista.",
+    "whyItMatters": "Una sola textura da una vista de escultura legible sin montar luces de estudio.",
+    "symptoms": [
+      "una vista de sculpt necesita brillos rápidos y legibles",
+      "las miniaturas cambian según las luces de la escena",
+      "un objeto necesita material de arcilla para inspección",
+      "los brillos horneados deben seguir la base de la cámara"
+    ],
+    "vaguePrompt": "Dale al sculpt una vista tipo arcilla.",
+    "localTerm": "Sombreado matcap"
+  },
+  "halftone-dither-shader": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "El semitono usa una cobertura de puntos variable; el dithering distribuye muestras entre niveles para sugerir tonos intermedios.",
+    "whyItMatters": "Una paleta limitada puede conservar el sombreado o evocar la textura de impresión con un patrón controlado.",
+    "symptoms": [
+      "las rampas de color muestran bandas",
+      "el render cómic carece de trama de puntos",
+      "los puntos de impresión se arrastran en un paneo",
+      "las sombras posterizadas pierden detalle"
+    ],
+    "vaguePrompt": "Dale a este plano un aspecto impreso.",
+    "localTerm": "Shader de semitono / tramado"
+  },
+  "outline-inverted-hull": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Un efecto de silueta dibujado con una copia expandida de la malla cuyas caras frontales se descartan.",
+    "whyItMatters": "La superficie original tapa casi toda la carcasa expandida, dejando una línea exterior controlable.",
+    "symptoms": [
+      "los personajes cartoon se confunden con el fondo",
+      "el contorno se dibuja sobre la cara",
+      "las esquinas duras de la malla parten la línea",
+      "el grosor cambia demasiado con el zoom"
+    ],
+    "vaguePrompt": "Dibuja contornos anime limpios en el modelo.",
+    "localTerm": "Contorno / casco invertido"
+  },
+  "dissolve-noise-shader": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Un shader que elimina fragmentos a medida que un umbral móvil atraviesa un campo de ruido.",
+    "whyItMatters": "Un campo de ruido estable da un patrón de ruptura que se queda pegado al objeto en movimiento.",
+    "symptoms": [
+      "un objeto que desaparece solo se desvanece uniformemente",
+      "el patrón de disolución nada al moverse el objeto",
+      "los agujeros aparecen en toda la malla a la vez",
+      "el borde ardiente tiene anchura desigual"
+    ],
+    "vaguePrompt": "Haz que este prop se disuelva en fragmentos brillantes.",
+    "localTerm": "Shader de disolución con ruido"
+  },
+  "water-ripples-normal-scroll": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Texturas de normales en movimiento que alteran los brillos del agua sin cambiar la geometría.",
+    "whyItMatters": "Combinar dos flujos produce detalle de olas cambiante en una superficie plana barata.",
+    "symptoms": [
+      "los reflejos del agua están congelados",
+      "un mosaico de ondas se repite visiblemente",
+      "todo el lago se desplaza al unísono",
+      "las ondas pequeñas necesitan movimiento sin vértices extra"
+    ],
+    "vaguePrompt": "Haz que la superficie del lago ondule suavemente.",
+    "localTerm": "Ondas de agua / normales en desplazamiento"
+  },
+  "parallax-occlusion-mapping-pom": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Un shader que recorre un height map en la dirección de vista para desplazar el muestreo de textura y simular huecos.",
+    "whyItMatters": "Los detalles hundidos ganan profundidad dependiente del punto de vista en una malla plana sin siluetas expuestas.",
+    "symptoms": [
+      "las juntas de ladrillo parecen pintadas",
+      "las ranuras de azulejos siguen planas en ángulos oblicuos",
+      "la textura de altura nada en vistas rasantes",
+      "una pared en relieve necesita detalle con poco presupuesto de malla"
+    ],
+    "vaguePrompt": "Dale a las juntas de ladrillo una profundidad de aspecto real."
+  },
+  "detail-normal-map": {
+    "subCategory": "Atmósfera y shaders",
+    "shortDef": "Una textura de normales repetida y de escala fina combinada con el normal map principal del material.",
+    "whyItMatters": "Los primeros planos conservan microestructura sin subir la resolución de cada mapa específico.",
+    "symptoms": [
+      "el cuero en primer plano se ve liso",
+      "los pliegues tienen detalle pero los poros se emborronan",
+      "los bultos finos centellean a distancia",
+      "añadir detalle aplana el normal map original"
+    ],
+    "vaguePrompt": "Añade poros al primer plano de cuero.",
+    "localTerm": "Mapa de normales de detalle"
+  },
+  "vertex-colors": {
+    "subCategory": "Geometría y animación",
+    "shortDef": "Atributos de color guardados por vértice e interpolados entre caras.",
+    "whyItMatters": "Una malla puede llevar tintes, máscaras de mezcla o colores de equipo en su propia geometría.",
+    "symptoms": [
+      "las transiciones del terreno son bruscas",
+      "una malla importada pierde su tinte pintado",
+      "un material necesita un degradado sin textura",
+      "el detalle de máscara desaparece en triángulos dispersos"
+    ],
+    "vaguePrompt": "Pinta en el terreno un fundido de hierba a roca.",
+    "localTerm": "Colores por vértice"
+  },
+  "morph-targets-blendshapes": {
+    "subCategory": "Geometría y animación",
+    "shortDef": "Formas de vértices alternativas mezcladas sobre una malla base con pesos ajustables.",
+    "whyItMatters": "Poses faciales y cambios de forma pueden combinarse de forma continua en tiempo real.",
+    "symptoms": [
+      "las expresiones saltan entre mallas",
+      "una sonrisa retuerce los vértices equivocados",
+      "parpadeo y sonrisa interfieren",
+      "la respiración necesita un pequeño cambio de forma"
+    ],
+    "vaguePrompt": "Dale al personaje una sonrisa y parpadeo suaves."
+  },
+  "skeletal-animation-blending": {
+    "subCategory": "Geometría y animación",
+    "shortDef": "Combinar poses de huesos de varios clips según pesos y transiciones.",
+    "whyItMatters": "Un personaje puede cambiar de paso o añadir un gesto manteniendo el movimiento continuo.",
+    "symptoms": [
+      "el personaje salta de caminar a correr",
+      "los pies resbalan en la transición",
+      "una pose de apuntar detiene las piernas",
+      "los cambios de movimiento se sienten bruscos"
+    ],
+    "vaguePrompt": "Suaviza la transición de caminar a correr.",
+    "localTerm": "Mezcla de animaciones esqueléticas"
+  },
+  "spring-bone-physics": {
+    "subCategory": "Geometría y animación",
+    "shortDef": "Movimiento secundario de huesos mediante muelles amortiguados y restricciones de colisión opcionales.",
+    "whyItMatters": "Pelo, correas o colas pueden retrasarse respecto al cuerpo y asentarse naturalmente entre gestos.",
+    "symptoms": [
+      "el pelo atraviesa los hombros",
+      "la cola parece soldada al cuerpo",
+      "las borlas se tambalean sin parar",
+      "los giros rápidos causan movimiento errático"
+    ],
+    "vaguePrompt": "Dale a la coleta un seguimiento suave.",
+    "localTerm": "Física de huesos con muelles"
+  },
+  "cloth-simulation": {
+    "subCategory": "Geometría y animación",
+    "shortDef": "Un solver que actualiza una malla textil con fuerzas, restricciones de estiramiento y flexión y colisiones.",
+    "whyItMatters": "Un estandarte o capa puede formar pliegues y responder al viento y a objetos cercanos.",
+    "symptoms": [
+      "la capa se ve rígida",
+      "la tela se estira como goma",
+      "la bandera se suelta del mástil",
+      "los pliegues atraviesan al personaje"
+    ],
+    "vaguePrompt": "Haz que este estandarte ondee al viento.",
+    "localTerm": "Simulación de tela"
+  },
+  "gpu-compute-shader": {
+    "subCategory": "Geometría y animación",
+    "shortDef": "Un shader que ejecuta elementos de trabajo en paralelo y puede escribir datos para pasadas posteriores.",
+    "whyItMatters": "Las actualizaciones grandes de partículas o simulaciones pueden quedarse en la GPU entre fotogramas.",
+    "symptoms": [
+      "las partículas en CPU dominan el tiempo de fotograma",
+      "los datos de GPU se copian de vuelta cada fotograma",
+      "la malla se deforma con resultados de simulación",
+      "el último grupo de dispatch escribe fuera del array"
+    ],
+    "vaguePrompt": "Acelera la simulación de partículas."
+  },
+  "tone-mapping-exposure": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Un multiplicador aplicado a los valores lineales de la escena antes de mapearlos al rango de pantalla.",
+    "whyItMatters": "Ajustar la exposición cambia dónde caen sombras, medios y altas luces en la misma curva de visualización.",
+    "symptoms": [
+      "los brillos de estudio eclipsan el producto",
+      "las imágenes de día tienen medios oscuros",
+      "el bracketing es inconsistente entre renders",
+      "cambiar la potencia de luz altera el equilibrio de materiales"
+    ],
+    "vaguePrompt": "Aclara el producto conservando el detalle en las luces.",
+    "localTerm": "Exposición del tone mapping"
+  },
+  "filmic-vs-reinhard-vs-agx": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Tres enfoques para comprimir el rango dinámico de la escena a pantalla, con distinto contraste en altas luces y manejo del color.",
+    "whyItMatters": "La misma imagen HDR puede conservar separación de altas luces y color muy distinta según la transformación.",
+    "symptoms": [
+      "los colores neón viran al acercarse al blanco",
+      "desaparecen los detalles de las ventanas",
+      "el contraste de medios varía entre previsualizaciones",
+      "las altas luces se sienten recortadas de golpe"
+    ],
+    "vaguePrompt": "Dale al plano unas altas luces más suaves."
+  },
+  "gamma-correction-srgb-linear": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "La conversión entre valores sRGB codificados para pantalla y valores de luz lineal usados en iluminación y mezclas.",
+    "whyItMatters": "Una conversión correcta evita mezclas oscuras, colores lavados y mapas de datos corruptos.",
+    "symptoms": [
+      "un degradado gris se ve demasiado oscuro",
+      "los colores base están lavados",
+      "los normal maps se ven distorsionados tras importar",
+      "la salida cambia tras una pasada de posproceso"
+    ],
+    "vaguePrompt": "Arregla los colores inconsistentes de mi render.",
+    "localTerm": "Corrección gamma / sRGB y lineal"
+  },
+  "hdr-bloom-pipeline": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Una cadena de posproceso que extrae y difunde valores brillantes de la escena antes de la conversión final a pantalla.",
+    "whyItMatters": "Usar la señal HDR separa los brillos realmente luminosos de las superficies claras normales.",
+    "symptoms": [
+      "las paredes blancas brillan como neón",
+      "los letreros se recortan antes del bloom",
+      "los halos desaparecen al activar tone mapping",
+      "el resplandor lava todo el encuadre"
+    ],
+    "vaguePrompt": "Haz brillar el letrero y deja las paredes limpias.",
+    "localTerm": "Pipeline de bloom HDR"
+  },
+  "dof-bokeh-shape": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "La huella con forma de diafragma que toma un punto brillante al quedar desenfocado.",
+    "whyItMatters": "La forma del diafragma da a un retrato o plano nocturno un patrón de luces desenfocadas reconocible.",
+    "symptoms": [
+      "toda luz desenfocada se vuelve el mismo disco suave",
+      "falta el bokeh hexagonal",
+      "las luces del fondo manchan los bordes del primer plano",
+      "el sujeto se suaviza junto con el fondo"
+    ],
+    "vaguePrompt": "Dale a las luces de la ciudad un bokeh cinematográfico.",
+    "localTerm": "Forma del bokeh"
+  },
+  "lens-flare-anamorphic-streak": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "El lens flare simula luz parásita en el objetivo; una raya alargada es uno de sus posibles artefactos.",
+    "whyItMatters": "Una colocación y oclusión dependientes de la fuente mantienen el destello estilizado ligado a la luz del plano.",
+    "symptoms": [
+      "el destello flota sin relación con las luces",
+      "una raya atraviesa una pared",
+      "cada brillo crea una línea azul",
+      "un plano a contraluz necesita una traza óptica horizontal"
+    ],
+    "vaguePrompt": "Añade un destello horizontal desde los faros.",
+    "localTerm": "Destello de lente / raya anamórfica"
+  },
+  "motion-vector-blur": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Un desenfoque en pantalla que muestrea a lo largo del movimiento por píxel entre fotogramas.",
+    "whyItMatters": "El movimiento de cámara y objetos independientes pueden recibir longitudes y direcciones de desenfoque distintas.",
+    "symptoms": [
+      "los props rápidos se ven estroboscópicos",
+      "todo el encuadre se desenfoca cuando se mueve un objeto",
+      "un objeto animado secundario queda demasiado nítido",
+      "las siluetas arrastran color del primer plano al fondo"
+    ],
+    "vaguePrompt": "Añade un desenfoque de velocidad creíble al patinete.",
+    "localTerm": "Desenfoque de movimiento por vectores"
+  },
+  "gtao-screen-space": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Un método de oclusión ambiental en pantalla que estima la visibilidad buscando horizontes de profundidad en torno a cada píxel.",
+    "whyItMatters": "Las sombras ambientales locales ganan forma, aunque la entrada se limita a superficies visibles en pantalla.",
+    "symptoms": [
+      "las esquinas de las paredes se ven planas",
+      "aparecen halos oscuros alrededor de las siluetas",
+      "la oclusión desaparece cerca de los bordes de la imagen",
+      "las patas de la mesa carecen de sombra de contacto"
+    ],
+    "vaguePrompt": "Añade sombreado natural en las esquinas de la sala.",
+    "localTerm": "Oclusión ambiental GTAO"
+  },
+  "taa-history-reprojection": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Reutilizar muestras de fotogramas anteriores reproyectándolas al actual y rechazando el historial inválido.",
+    "whyItMatters": "Una buena reproyección estabiliza el detalle fino limitando las estelas tras geometría en movimiento.",
+    "symptoms": [
+      "las barandillas finas centellean al mover la cámara",
+      "los personajes en movimiento dejan estelas fantasma",
+      "las superficies recién visibles heredan colores antiguos",
+      "la imagen se emborrona tras un corte"
+    ],
+    "vaguePrompt": "Estabiliza las líneas finas sin dejar estelas.",
+    "localTerm": "Reproyección de historial TAA"
+  },
+  "fxaa-vs-smaa": {
+    "subCategory": "Posprocesado y color",
+    "shortDef": "Dos métodos de antialiasing de posproceso de un solo fotograma: FXAA usa contraste local y SMAA analiza patrones de borde.",
+    "whyItMatters": "Comparar tiempo de fotograma y nitidez ayuda a elegir una opción ligera para el dispositivo objetivo.",
+    "symptoms": [
+      "los bordes inclinados se ven dentados",
+      "el antialiasing de posproceso suaviza las letras",
+      "una pasada barata no capta escalones",
+      "el presupuesto de fotograma descarta un efecto caro"
+    ],
+    "vaguePrompt": "Suaviza los bordes dentados a bajo coste."
+  },
+  "mipmapping-anisotropic-filtering": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "El mipmapping muestrea niveles de textura reducidos; el filtrado anisotrópico mejora el muestreo en huellas alargadas vistas en ángulos oblicuos.",
+    "whyItMatters": "Un suelo texturizado se mantiene más nítido en ángulo y centellea menos a lo lejos.",
+    "symptoms": [
+      "la textura del suelo se vuelve papilla en ángulos bajos",
+      "los patrones de ladrillo lejanos centellean",
+      "el detalle del suelo parpadea en un paneo",
+      "texturas nítidas de cerca se ven inestables a lo lejos"
+    ],
+    "vaguePrompt": "Mantén el pavimento nítido cuando la cámara se incline hacia abajo.",
+    "localTerm": "Mipmapping / filtrado anisotrópico"
+  },
+  "texture-compression-ktx2-basis": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "KTX2 puede contener datos de textura Basis Universal que se transcodifican a formatos GPU compatibles con el dispositivo.",
+    "whyItMatters": "Las texturas comprimidas reducen descargas y memoria de GPU manteniendo separado el tratamiento de color y datos.",
+    "symptoms": [
+      "las texturas dominan el tamaño de descarga",
+      "el visor se queda sin memoria de GPU",
+      "los normal maps muestran artefactos de compresión",
+      "los colores comprimidos parecen mal codificados"
+    ],
+    "vaguePrompt": "Aligera las texturas del modelo en móvil.",
+    "localTerm": "Compresión de texturas (KTX2 / Basis)"
+  },
+  "draco-mesh-compression": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "Compresión de geometría para índices y atributos de vértice, soportada por una extensión de glTF.",
+    "whyItMatters": "La menor transferencia se paga con tiempo de decodificación y posibles artefactos de cuantización.",
+    "symptoms": [
+      "la geometría densa domina la descarga del modelo",
+      "el decodificador provoca una pausa de carga",
+      "las siluetas comprimidas muestran facetas",
+      "las UV cuantizadas se desplazan en las costuras"
+    ],
+    "vaguePrompt": "Haz que el modelo de entrega se descargue más rápido.",
+    "localTerm": "Compresión de mallas Draco"
+  },
+  "gltf-glb-asset-pipeline": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "Un flujo para exportar y validar assets 3D de runtime usando glTF JSON con recursos o su contenedor binario GLB.",
+    "whyItMatters": "Validar la exportación ayuda a conservar unidades, colores, UV y animaciones entre herramientas.",
+    "symptoms": [
+      "faltan texturas tras el despliegue",
+      "cambian los nombres de las animaciones exportadas",
+      "el asset se importa con un tamaño erróneo",
+      "el binario aún referencia archivos externos"
+    ],
+    "vaguePrompt": "Prepara esta escena de Blender para la web.",
+    "localTerm": "Pipeline de assets glTF / GLB"
+  },
+  "draw-call-batching": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "Agrupar geometría con estado de render compatible para reducir envíos de dibujo separados.",
+    "whyItMatters": "El coste de envío en CPU puede bajar cuando muchos objetos pequeños ya comparten materiales y estado.",
+    "symptoms": [
+      "tiempo de fotograma alto pese a pocos triángulos",
+      "miles de props estáticos comparten un material",
+      "las mallas fusionadas hacen mal culling",
+      "el cambio de materiales domina el fotograma"
+    ],
+    "vaguePrompt": "Optimiza los cachivaches del almacén.",
+    "localTerm": "Agrupado de draw calls"
+  },
+  "frustum-vs-occlusion-culling": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "El frustum culling omite objetos fuera del volumen de la cámara; el occlusion culling omite los ocultos tras otra geometría dentro de él.",
+    "whyItMatters": "Grandes interiores ahorran trabajo en objetos tras paredes cerradas aunque estén en el campo de visión.",
+    "symptoms": [
+      "las salas cerradas aún cuestan render",
+      "la escena va lenta al mirar una pared maciza",
+      "los objetos saltan al cambiar la visibilidad",
+      "solo los objetos fuera de pantalla salen de las estadísticas de dibujo"
+    ],
+    "vaguePrompt": "Omite las salas ocultas tras las paredes.",
+    "localTerm": "Culling por frustum vs por oclusión"
+  },
+  "webgpu-compute-pipeline": {
+    "subCategory": "Assets y rendimiento",
+    "shortDef": "El pipeline de WebGPU que une un punto de entrada de cómputo con un diseño de recursos para lanzar workgroups.",
+    "whyItMatters": "Buffers explícitos de entrada y salida permiten que pasadas posteriores usen directamente los resultados paralelos.",
+    "symptoms": [
+      "un dispatch falla la validación de bindings",
+      "las salidas de cómputo se copian sin necesidad",
+      "el último workgroup escribe fuera de rango",
+      "la aplicación recompila pipelines cada fotograma"
+    ],
+    "vaguePrompt": "Ejecuta mi deformación en la tarjeta gráfica.",
+    "localTerm": "Pipeline de cómputo WebGPU"
+  },
+  "studio-cyclorama-backdrop": {
+    "subCategory": "Iluminación de estudio",
+    "shortDef": "Un fondo curvo de estudio que une suelo y pared sin costura dura en la vista de cámara.",
+    "whyItMatters": "Un tono continuo tras el sujeto facilita iluminar y etalonar una foto de producto.",
+    "symptoms": [
+      "la línea suelo-pared distrae del sujeto",
+      "el ciclorama tiene un pliegue duro",
+      "el fondo se ve irregular",
+      "un fondo sin costuras aún necesita anclaje"
+    ],
+    "vaguePrompt": "Dale al packshot un fondo de estudio sin costuras.",
+    "localTerm": "Ciclorama de estudio"
+  },
+  "gobo-light-pattern": {
+    "subCategory": "Iluminación de estudio",
+    "shortDef": "Un patrón creado enmascarando o texturizando un haz de luz, como una plantilla de ventana o follaje.",
+    "whyItMatters": "Las luces y sombras proyectadas sugieren una fuente fuera del encuadre y organizan la composición.",
+    "symptoms": [
+      "la pared se ve vacía bajo la luz principal",
+      "la escena necesita sombras de ventana sin ventanas visibles",
+      "los bordes del follaje proyectado son demasiado nítidos",
+      "el brillo del patrón distrae del sujeto"
+    ],
+    "vaguePrompt": "Añade patrones de ventana de tarde en la pared.",
+    "localTerm": "Patrón de luz con gobo"
+  },
+  "practical-color-contrast-warm-cool": {
+    "subCategory": "Iluminación de estudio",
+    "shortDef": "Un diseño de iluminación que combina fuentes visibles con apariencias de color cálidas y frías contrastadas.",
+    "whyItMatters": "La temperatura de color separa zonas del set e indica qué aparato visible ilumina cada superficie.",
+    "symptoms": [
+      "el set tiene una dominante plana",
+      "la lámpara de mesa no destaca",
+      "las sombras azules ensucian la piel",
+      "las fuentes cálidas y frías se anulan"
+    ],
+    "vaguePrompt": "Haz que la sala se sienta cálida dentro y fría en la ventana.",
+    "localTerm": "Contraste de color cálido / frío"
+  }
+}

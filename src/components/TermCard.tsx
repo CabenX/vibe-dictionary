@@ -57,7 +57,7 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
           <p className="card-label">{t.prompt}</p>
           <CopyButton text={prompt} label={t.copy} done={t.copied} className="btn btn-small" />
         </div>
-        <p className="prompt-text" dir="auto">{prompt}</p>
+        <p className="prompt-text" lang={locale === 'fr' ? 'fr' : 'en'} dir="auto">{prompt}</p>
       </div>
 
       {term.references && term.references.length > 0 && (

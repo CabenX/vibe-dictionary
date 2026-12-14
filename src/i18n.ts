@@ -4,8 +4,27 @@ export const LOCALES: Locale[] = ['en', 'fr', 'es', 'zh', 'ja', 'ko', 'de', 'pt'
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English', fr: 'Français', es: 'Español', zh: '中文', ja: '日本語',
-  ko: '한국어', de: 'Deutsch', pt: 'Português', ru: 'Русский', ar: 'العربية',
+  ko: '한국어', de: 'Deutsch', pt: 'Português (Brasil)', ru: 'Русский', ar: 'العربية',
 }
+const PARTIAL_COVERAGE: Partial<Record<Locale, (done: string, total: string) => string>> = {
+  es: (done, total) => `Traducción parcial: ${done} de ${total} fichas. El contenido sin traducir y los prompts para copiar están en inglés.`,
+  ko: (done, total) => `일부 번역: 전체 ${total}개 항목 중 ${done}개를 번역했습니다. 미번역 내용과 복사할 프롬프트는 영어입니다.`,
+  de: (done, total) => `Teilweise übersetzt: ${done} von ${total} Einträgen. Nicht übersetzte Inhalte und kopierbare Prompts sind auf Englisch.`,
+  pt: (done, total) => `Tradução parcial: ${done} de ${total} verbetes. O conteúdo não traduzido e os prompts para copiar estão em inglês.`,
+  ru: (done, total) => `Перевод неполный: ${done} из ${total} карточек. Непереведённые материалы и промпты для копирования — на английском.`,
+  ar: (done, total) => `ترجمة جزئية: ${done} من ${total} مدخلًا. المحتوى غير المترجم والمطالبات القابلة للنسخ باللغة الإنجليزية.`,
+}
+
+export const languageTag = (locale: Locale) => locale === 'pt' ? 'pt-BR' : locale
+
+export function partialCoverage(locale: Locale, done: number, total: number) {
+  if (done >= total) return undefined
+  const format = new Intl.NumberFormat(languageTag(locale)).format
+  const describe = PARTIAL_COVERAGE[locale] ?? ((a, b) =>
+    `Partial translation: ${a} of ${b} entries. Untranslated content and copyable prompts are in English.`)
+  return describe(format(done), format(total))
+}
+
 const LOCALE_KEY = 'vd-locale'
 const THEME_KEY = 'vd-theme'
 

@@ -93,6 +93,7 @@ export type LocalizedDomainMeta = {
 export type LocaleCatalog = {
   locale: Locale
   totalTerms: number
+  localizedTerms?: number
   domains: LocalizedDomainMeta[]
   terms: FlatTermEntry[]
 }
@@ -101,5 +102,6 @@ export type Manifest = {
   totalTerms: number
   totalDomains: number
   availableLocales: Locale[]
+  localeCoverage?: Partial<Record<Locale, number>>
   upcomingLocales: Locale[]
 }
