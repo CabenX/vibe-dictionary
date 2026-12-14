@@ -2,8 +2,12 @@
 
 /** @param {string} text */
 function normalize(text) {
-  return text.toLowerCase().normalize('NFD')
-    .replace(/\p{M}/gu, '')
+  // Width variants should match (e.g. ｶﾞ and ガ). Fold accents for Latin and
+  // Arabic input, but recompose other scripts so marks that distinguish letters
+  // survive (e.g. Japanese バ vs パ and Russian И vs Й).
+  return text.normalize('NFKC').toLowerCase().normalize('NFD')
+    .replace(/([\p{Script=Latin}\p{Script=Arabic}])\p{M}+/gu, '$1')
+    .normalize('NFC')
     .replace(/œ/g, 'oe')
     .replace(/æ/g, 'ae')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
