@@ -1,0 +1,1930 @@
+{
+  "glassmorphism": {
+    "subCategory": "视觉效果",
+    "localTerm": "玻璃拟态",
+    "shortDef": "在内容下方放一层半透明面板，把后面的画面虚化成磨砂玻璃效果。面板上的内容仍然清晰。",
+    "whyItMatters": "告诉智能体虚化卡片背后的画面，而不是单纯降低卡片的不透明度。",
+    "symptoms": [
+      "Apple 玻璃效果",
+      "磨砂玻璃",
+      "背景虚化的半透明卡片",
+      "透明导航栏",
+      "网站"
+    ]
+  },
+  "skeleton-loader": {
+    "subCategory": "加载状态",
+    "localTerm": "骨架屏",
+    "shortDef": "内容加载时，用灰色占位块先显示页面的大致布局。",
+    "whyItMatters": "让占位块贴合最终内容的形状，避免只显示一个通用的加载转圈。",
+    "symptoms": [
+      "加载时出现灰色占位块",
+      "内容加载前页面空白",
+      "转圈等得太久",
+      "加载完成后布局跳动",
+      "Web 应用"
+    ]
+  },
+  "bento-grid": {
+    "subCategory": "布局",
+    "localTerm": "便当盒网格",
+    "shortDef": "把不同大小的矩形模块像日式便当的格子一样排成网格。",
+    "whyItMatters": "模块大小可以不同，边缘仍然对齐。最重要的内容可以占据更大的模块。",
+    "symptoms": [
+      "Apple 的功能卡片",
+      "大小不一的方块",
+      "仪表盘卡片",
+      "落地页的功能展示",
+      "网站"
+    ]
+  },
+  "micro-interaction": {
+    "subCategory": "动效与反馈",
+    "localTerm": "微交互",
+    "shortDef": "一个响应一个动作的小动画，例如按下时会下沉的按钮或喜欢时会弹出的心形。",
+    "whyItMatters": "它将智能体集中在对一个手势的响应上，而不需要对整个页面进行动画处理。",
+    "symptoms": [
+      "按钮感觉死了",
+      "点击没有反馈",
+      "界面感觉扁平化",
+      "喜欢按钮动画",
+      "应用程序"
+    ]
+  },
+  "sticky-header": {
+    "subCategory": "导航",
+    "localTerm": "吸顶页头",
+    "shortDef": "顶部栏随页面滚动，然后固定在屏幕顶部。",
+    "whyItMatters": "它指定当访问者滚动时导航必须保持可达。",
+    "symptoms": [
+      "菜单在滚动时消失",
+      "导航栏保持在顶部",
+      "保持菜单可见",
+      "固定顶栏",
+      "网站"
+    ]
+  },
+  "drawer-vs-modal": {
+    "subCategory": "浮层",
+    "shortDef": "抽屉从屏幕边缘滑入。中间会弹出一个模式并阻止页面，直到您回答或关闭它。",
+    "whyItMatters": "它决定了要构建哪个覆盖层：用于辅助任务和过滤器的抽屉，用于迫不及待的决策的模式。",
+    "symptoms": [
+      "中间弹出",
+      "面板从侧面滑动",
+      "移动设备上的底页",
+      "删除前确认",
+      "过滤器面板"
+    ]
+  },
+  "toast-notification": {
+    "subCategory": "反馈消息",
+    "localTerm": "轻提示",
+    "shortDef": "屏幕一角出现一条小消息，几秒钟后自行消失。",
+    "whyItMatters": "它要求确认，但不会中断用户正在做的事情。",
+    "symptoms": [
+      "保存在角落里的消息",
+      "弹出窗口消失",
+      "我的点击起作用了吗",
+      "右下角小提醒",
+      "应用程序"
+    ]
+  },
+  "accordion-disclosure": {
+    "subCategory": "内容组织",
+    "localTerm": "手风琴折叠面板",
+    "shortDef": "单击标题可展开或隐藏其下方的内容。手风琴是这些部分的堆叠。",
+    "whyItMatters": "它可以让您隐藏详细信息而不删除它们，并说明是否有多个部分可以保持打开状态。",
+    "symptoms": [
+      "打开的常见问题解答",
+      "点击展开",
+      "显示更多部分",
+      "页面太长",
+      "网站"
+    ]
+  },
+  "breadcrumbs": {
+    "subCategory": "导航",
+    "localTerm": "面包屑导航",
+    "shortDef": "简短的链接轨迹，例如主页 > 商店 > 鞋子，显示您所在的位置并让您返回。",
+    "whyItMatters": "它要求基于站点层次结构而不是浏览历史记录的导航路径。",
+    "symptoms": [
+      "我在网站的什么位置",
+      "页面顶部的路径",
+      "返回父类别",
+      "迷失在页面中",
+      "网站"
+    ]
+  },
+  "empty-state": {
+    "subCategory": "界面状态",
+    "localTerm": "空状态",
+    "shortDef": "当还没有任何内容可显示时显示的屏幕，理想地解释了原因以及下一步要做什么。",
+    "whyItMatters": "它提醒智能体设计零数据案例，而不是留下空白区域。",
+    "symptoms": [
+      "新用户黑屏",
+      "没有找到结果",
+      "空列表看起来已损坏",
+      "第一次使用该应用程序",
+      "仪表板没有数据"
+    ]
+  },
+  "optimistic-ui": {
+    "subCategory": "感知速度",
+    "localTerm": "乐观更新",
+    "shortDef": "您一采取行动，在服务器确认之前，屏幕就会更新，如果请求失败，则屏幕会回滚。",
+    "whyItMatters": "它要求立即响应以及错误的回滚计划。",
+    "symptoms": [
+      "点赞按钮很慢",
+      "每次点击后等待",
+      "应用程序感觉很慢",
+      "即时更新",
+      "网络应用程序"
+    ]
+  },
+  "visual-hierarchy": {
+    "subCategory": "构图",
+    "localTerm": "视觉层级",
+    "shortDef": "尺寸、重量、颜色和间距使眼睛首先读取最重要的元素，然后才是下一个。",
+    "whyItMatters": "它可以让您说出必须突出的一件事，而不是要求一个“更好”的页面。",
+    "symptoms": [
+      "一切看起来都一样",
+      "不知道去哪里看",
+      "主按钮丢失",
+      "感觉页面很乱",
+      "网站"
+    ]
+  },
+  "focus-ring": {
+    "subCategory": "无障碍",
+    "localTerm": "焦点环",
+    "shortDef": "当前选定的按钮或字段周围的轮廓，当您使用 Tab 键移动时可见。",
+    "whyItMatters": "它阻止智能体删除轮廓而不提供可见的替换。",
+    "symptoms": [
+      "按钮周围的蓝色轮廓",
+      "键盘导航不可见",
+      "单击时丑陋的边框",
+      "tab键什么也不显示",
+      "无障碍网站"
+    ]
+  },
+  "whitespace-breathing": {
+    "subCategory": "构图",
+    "localTerm": "留白",
+    "shortDef": "元素周围和元素之间的空白空间，将所属的内容组合在一起并让内容呼吸。",
+    "whyItMatters": "它要求更多的空间和一致的间距，而不改变颜色或内容。",
+    "symptoms": [
+      "设计感觉很局促",
+      "需要呼吸",
+      "太多东西挤在一起",
+      "让它感觉很高级",
+      "网站"
+    ]
+  },
+  "responsive-breakpoints": {
+    "subCategory": "响应式设计",
+    "localTerm": "响应式断点",
+    "shortDef": "布局自行重新排列的屏幕宽度，例如在手机上从三列变为一列。",
+    "whyItMatters": "它为智能体提供了每一处的精确宽度和预期布局。",
+    "symptoms": [
+      "手机上坏了",
+      "手机上水平滚动",
+      "iPhone 上的文字太小",
+      "仅适用于桌面",
+      "网站"
+    ]
+  },
+  "neobrutalism": {
+    "subCategory": "视觉风格",
+    "localTerm": "新粗野主义",
+    "shortDef": "原始风格，具有粗黑边框、平坦明亮的色彩和硬偏移阴影，不模糊。",
+    "whyItMatters": "它命名了一整套视觉规则，而不是要求一些“大胆”的东西。",
+    "symptoms": [
+      "粗黑色轮廓",
+      "按钮下的硬阴影",
+      "响亮的平面色彩",
+      "古姆路风格",
+      "复古海报外观"
+    ],
+    "vaguePrompt": "让我的卡片更大胆、更有趣。"
+  },
+  "neumorphism": {
+    "subCategory": "视觉风格",
+    "localTerm": "新拟物设计",
+    "shortDef": "元素看起来是从背景中挤出来的，在相同的颜色上使用一种浅色和一种深色的柔和阴影。",
+    "whyItMatters": "它指定了双重软阴影并警告对比度需要额外注意。",
+    "symptoms": [
+      "软塑料按钮",
+      "浮雕界面",
+      "两个影子颜色相同",
+      "推入式拨动开关",
+      "软用户界面"
+    ],
+    "vaguePrompt": "让按钮看起来柔和且具有 3D 效果。"
+  },
+  "claymorphism": {
+    "subCategory": "视觉风格",
+    "localTerm": "黏土拟态",
+    "shortDef": "蓬松的圆形形状，带有内部阴影，看起来像是由软粘土模制而成。",
+    "whyItMatters": "它通过内部阴影和大半径而不是通过图像来要求体积。",
+    "symptoms": [
+      "浮肿的 3D 卡",
+      "玩具般的界面",
+      "橡皮泥纽扣",
+      "非常圆的气泡形状",
+      "好玩的孩子应用程序"
+    ],
+    "vaguePrompt": "给它一个可爱的 3D 外观。"
+  },
+  "liquid-glass": {
+    "subCategory": "视觉效果",
+    "shortDef": "一种玻璃材料，可弯曲并反射其背后的内容，其明亮的边缘可对运动做出反应。 2025年由Apple普及。",
+    "whyItMatters": "它要求折射和边缘高光，而不仅仅是玻璃形态的简单模糊。",
+    "symptoms": [
+      "新款iPhone玻璃",
+      "扭曲的玻璃",
+      "菜单上的镜头效果",
+      "闪亮的浮动标签栏",
+      "湿玻璃外观"
+    ],
+    "vaguePrompt": "让导航栏看起来像新的 iPhone。"
+  },
+  "mesh-gradient": {
+    "subCategory": "色彩",
+    "localTerm": "网格渐变",
+    "shortDef": "几种颜色从不同的点扩散并混合成柔软的有机斑点。",
+    "whyItMatters": "它要求多点混合而不是平坦的双色线性渐变。",
+    "symptoms": [
+      "模糊的颜色斑点",
+      "Stripe风格背景",
+      "极光背景",
+      "颜色融合在一起",
+      "英雄背景"
+    ],
+    "vaguePrompt": "添加漂亮的彩色背景。"
+  },
+  "command-palette": {
+    "subCategory": "导航",
+    "localTerm": "命令面板",
+    "shortDef": "通过键盘快捷键打开的搜索框，可运行操作或跳转到任何页面。",
+    "whyItMatters": "它要求对操作进行模糊搜索，并具有完整的键盘控制。",
+    "symptoms": [
+      "Cmd K 菜单",
+      "我的应用程序的焦点",
+      "键盘快捷键搜索",
+      "菜单太多",
+      "线性式搜索"
+    ],
+    "vaguePrompt": "添加带有快捷方式的快速搜索。"
+  },
+  "bottom-tab-navigation": {
+    "subCategory": "导航",
+    "shortDef": "移动屏幕底部的固定栏，拇指可触及的范围内有 3 到 5 个主要部分。",
+    "whyItMatters": "它将主导航移动到拇指所在的位置，而不是将其隐藏在菜单中。",
+    "symptoms": [
+      "底部的图标",
+      "汉堡菜单被隐藏",
+      "Instagram风格酒吧",
+      "用拇指很难够到",
+      "移动应用导航"
+    ],
+    "vaguePrompt": "改进移动菜单。"
+  },
+  "splash-screen": {
+    "subCategory": "加载状态",
+    "shortDef": "应用程序启动时显示的简短品牌屏幕。",
+    "whyItMatters": "它要求启动屏幕涵盖真实的加载，并且不会添加虚假的延迟。",
+    "symptoms": [
+      "启动时的徽标屏幕",
+      "启动时白色闪烁",
+      "应用程序打开屏幕",
+      "加载标志",
+      "PWA 启动屏幕"
+    ],
+    "vaguePrompt": "应用程序打开时显示我的徽标。"
+  },
+  "sideways-scrolling": {
+    "subCategory": "滚动",
+    "shortDef": "一行内容故意左右滚动，下一个项目会吸引滑动。",
+    "whyItMatters": "它将故意的轮播行与意外的溢出错误区分开来。",
+    "symptoms": [
+      "Netflix行",
+      "向左刷卡",
+      "水平列表",
+      "多看看侧面",
+      "页面错误地横向滚动"
+    ],
+    "vaguePrompt": "将卡片排成一排，我们可以刷卡。"
+  },
+  "design-system": {
+    "subCategory": "设计系统",
+    "localTerm": "设计系统",
+    "shortDef": "一组共享的颜色、类型、间距和组件以及使用它们的规则。",
+    "whyItMatters": "它使智能体重用一个事实来源，而不是为每个屏幕发明一种样式。",
+    "symptoms": [
+      "每个页面看起来都不一样",
+      "按钮不匹配",
+      "需要一致性",
+      "用户界面套件",
+      "品牌规则"
+    ],
+    "vaguePrompt": "让我的所有页面看起来都一样。"
+  },
+  "design-md": {
+    "subCategory": "设计系统",
+    "shortDef": "项目中的 Markdown 文件告诉 AI 智能体视觉规则：颜色、类型、间距、组件以及要避免的内容。",
+    "whyItMatters": "它使各个会话的风格保持一致，而无需在每个提示中重复。",
+    "symptoms": [
+      "AI 忘记了我的风格",
+      "每次会议看起来都不一样",
+      "给代理商我的品牌",
+      "样式规则文件",
+      "氛围编码一致性"
+    ],
+    "vaguePrompt": "下次记住我的风格。"
+  },
+  "design-tokens": {
+    "subCategory": "设计系统",
+    "localTerm": "设计令牌",
+    "shortDef": "颜色、大小和间距的命名值（例如 color-action 或 space-4）在各处使用，而不是原始数字。",
+    "whyItMatters": "它可以让一个更改更新整个界面，包括黑暗模式。",
+    "symptoms": [
+      "到处都是十六进制代码",
+      "更改品牌颜色一次",
+      "CSS 变量",
+      "灰色略有不同",
+      "主题切换"
+    ],
+    "vaguePrompt": "清理我的颜色。"
+  },
+  "atomic-design": {
+    "subCategory": "设计系统",
+    "localTerm": "原子设计",
+    "shortDef": "一种构建从原子（按钮）到分子（搜索字段）、有机体（标题）、模板和页面的界面的方法。",
+    "whyItMatters": "它为智能体提供了分割组件而不重复的规则。",
+    "symptoms": [
+      "复制粘贴组件",
+      "一个巨大的组件",
+      "如何组织UI代码",
+      "可重复使用的部件",
+      "元件库"
+    ],
+    "vaguePrompt": "更好地组织我的组件。"
+  },
+  "card-elevation": {
+    "subCategory": "层次与景深",
+    "shortDef": "阴影深度显示表面在页面上方漂浮的高度。",
+    "whyItMatters": "它要求一些与重要性相关的一致的阴影级别。",
+    "symptoms": [
+      "卡片看起来很平",
+      "沉重丑陋的阴影",
+      "悬停时抬起",
+      "没有深度",
+      "材质阴影"
+    ],
+    "vaguePrompt": "为卡片添加更好的阴影。"
+  },
+  "safe-area-inset": {
+    "subCategory": "响应式设计",
+    "localTerm": "安全区内边距",
+    "shortDef": "使内容远离凹口、圆角和主页指示器的边距。",
+    "whyItMatters": "它命名了阻止按钮隐藏在手机硬件下的确切 CSS 值。",
+    "symptoms": [
+      "主页栏下方的按钮",
+      "凹口后面的文字",
+      "在 iPhone 上切断",
+      "底部栏重叠",
+      "动态岛重叠"
+    ],
+    "vaguePrompt": "修复iPhone上按钮被切断的问题。"
+  },
+  "pull-to-refresh": {
+    "subCategory": "手势",
+    "shortDef": "从顶部向下拖动列表会重新加载其内容。",
+    "whyItMatters": "它需要一个带有阈值的手势、进度提示和桌面替代方案。",
+    "symptoms": [
+      "向下滑动以重新加载",
+      "更新提要",
+      "顶部的微调器",
+      "在手机上刷新",
+      "Twitter 风格的重新加载"
+    ],
+    "vaguePrompt": "让用户通过滑动重新加载。"
+  },
+  "infinite-scroll-vs-pagination": {
+    "subCategory": "滚动",
+    "shortDef": "当您到达底部时，无限滚动会加载更多内容。分页将结果拆分为编号的页面。",
+    "whyItMatters": "它决定了选择：要浏览的提要，还是要再次查找的结果。",
+    "symptoms": [
+      "自动加载更多",
+      "页码",
+      "无法到达页脚",
+      "失去了我的位置",
+      "很长的清单"
+    ],
+    "vaguePrompt": "列表太长，修改一下。"
+  },
+  "faceted-search": {
+    "subCategory": "搜索与筛选",
+    "shortDef": "可按属性（例如价格和尺寸）组合过滤器，并为每个选项提供结果计数。",
+    "whyItMatters": "它要求实时计数和组合过滤器，而不是单个类别下拉列表。",
+    "symptoms": [
+      "亚马逊侧边栏过滤器",
+      "按几件事过滤",
+      "复选框过滤器",
+      "结果太多",
+      "店铺过滤"
+    ],
+    "vaguePrompt": "向商店添加过滤器。"
+  },
+  "inline-editing": {
+    "subCategory": "表单与输入",
+    "shortDef": "单击一个值即可在其所在位置对其进行编辑，而无需打开单独的表单。",
+    "whyItMatters": "它要求在列表中定义保存和取消行为。",
+    "symptoms": [
+      "点击重命名",
+      "在表中编辑",
+      "弹出窗口太多无法编辑",
+      "Notion风格编辑",
+      "直接改标题"
+    ],
+    "vaguePrompt": "使编辑名称变得容易。"
+  },
+  "popover-vs-tooltip": {
+    "subCategory": "浮层",
+    "shortDef": "工具提示是关于悬停或焦点的简短提示。单击时会打开一个弹出窗口，其中可以包含按钮和字段。",
+    "whyItMatters": "它避免将可点击的内容放入消失的气泡中。",
+    "symptoms": [
+      "悬停时出现小气泡",
+      "信息图标说明",
+      "附加到按钮的菜单",
+      "在我点击之前气泡关闭",
+      "帮助文本弹出"
+    ],
+    "vaguePrompt": "添加带有选项的小气泡。"
+  },
+  "segmented-control": {
+    "subCategory": "控件",
+    "shortDef": "一排连接按钮，可从 2 到 5 个选项中选择一个。",
+    "whyItMatters": "它要求可见的、相互排斥的选择，而不是下拉菜单。",
+    "symptoms": [
+      "在日、周、月之间切换",
+      "连接按钮",
+      "iOS 具有三个选项的开关",
+      "每月或每年切换",
+      "视图选择器"
+    ],
+    "vaguePrompt": "添加按钮以更改视图。"
+  },
+  "stepper-wizard": {
+    "subCategory": "表单与输入",
+    "shortDef": "一项冗长的任务分为多个编号的步骤，具有可见的进度和返回方式。",
+    "whyItMatters": "它要求在步骤之间保留输入的数据并验证每个数据。",
+    "symptoms": [
+      "表格太长",
+      "第 1 步（共 3 步）",
+      "入职流程",
+      "结账步骤",
+      "进度点"
+    ],
+    "vaguePrompt": "注册表单太长。"
+  },
+  "split-view": {
+    "subCategory": "布局",
+    "shortDef": "两个并排的窗格，通常是左侧的列表和右侧的所选项目。",
+    "whyItMatters": "它要求在阅读详细信息时保留上下文，并具有定义的移动行为。",
+    "symptoms": [
+      "邮件样式布局",
+      "清单和详细信息",
+      "并排的两列",
+      "可调整大小的面板",
+      "继续来回"
+    ],
+    "vaguePrompt": "在列表旁边显示消息。"
+  },
+  "masonry-grid": {
+    "subCategory": "布局",
+    "shortDef": "不同高度的物品列紧密堆叠，就像砖块一样，没有行对齐。",
+    "whyItMatters": "它要求保持每个图像比例的无间隙布局。",
+    "symptoms": [
+      "Pinterest 布局",
+      "卡之间的间隙",
+      "不同身高的照片",
+      "图片墙",
+      "没有裁剪的画廊"
+    ],
+    "vaguePrompt": "让画廊像 Pinterest 一样。"
+  },
+  "sticky-cta-bar": {
+    "subCategory": "操作",
+    "shortDef": "固定在屏幕底部的栏，可让主要操作保持可访问性。",
+    "whyItMatters": "它要求持续的号召性用语，永远不要覆盖最后的内容。",
+    "symptoms": [
+      "购买按钮消失",
+      "按钮始终在底部可见",
+      "向上滚动至订单",
+      "浮动结账栏",
+      "移动转化"
+    ],
+    "vaguePrompt": "保持购买按钮可见。"
+  },
+  "dark-mode-elevation": {
+    "subCategory": "色彩",
+    "shortDef": "在深色主题中，较高的表面以浅灰色显示，因为阴影几乎不显示。",
+    "whyItMatters": "它要求分层的灰色而不是反转浅色主题。",
+    "symptoms": [
+      "深色模式看起来很平淡",
+      "卡片消失在黑色",
+      "纯黑色很刺眼",
+      "模态混合到页面中",
+      "糟糕的夜晚主题"
+    ],
+    "vaguePrompt": "修复我的黑暗模式。"
+  },
+  "aspect-ratio-container": {
+    "subCategory": "布局",
+    "shortDef": "任何尺寸都保持固定宽高比的盒子，例如 16:9。",
+    "whyItMatters": "它在媒体加载之前保留空间，因此不会发生跳跃。",
+    "symptoms": [
+      "拉伸图像",
+      "视频形状不正确",
+      "高度不均匀的卡片",
+      "布局随负载变化",
+      "压扁的缩略图"
+    ],
+    "vaguePrompt": "停止图像拉伸。"
+  },
+  "scroll-snap": {
+    "subCategory": "滚动",
+    "shortDef": "滚动停止在某个项目上整齐地对齐，而不是中间对齐。",
+    "whyItMatters": "它需要原生 CSS 捕捉，而不是脆弱的滚动脚本。",
+    "symptoms": [
+      "轮播在幻灯片之间停止",
+      "吸附到每张卡上",
+      "全屏部分",
+      "TikTok风格滑动",
+      "半可见幻灯片"
+    ],
+    "vaguePrompt": "使转盘正常停止。"
+  },
+  "drag-drop-reorder": {
+    "subCategory": "手势",
+    "shortDef": "用户通过将项目拖动到新位置来更改项目的顺序。",
+    "whyItMatters": "它需要一个下降指示器、保存的顺序和非拖动替代方案。",
+    "symptoms": [
+      "移动物品",
+      "Trello 卡片",
+      "手动对我的列表进行排序",
+      "改变顺序",
+      "拖动手柄"
+    ],
+    "vaguePrompt": "让用户移动任务。"
+  },
+  "keyboard-navigation": {
+    "subCategory": "无障碍",
+    "shortDef": "每个操作都可以按逻辑顺序使用 Tab、箭头、Enter 和 Escape 来完成。",
+    "whyItMatters": "它需要本机控件和托管焦点，而不是可点击的 div。",
+    "symptoms": [
+      "没有鼠标就无法使用",
+      "制表符到处跳转",
+      "菜单卡在打开状态",
+      "可点击的 div 被忽略",
+      "可访问性审核失败"
+    ],
+    "vaguePrompt": "让它在没有鼠标的情况下工作。"
+  },
+  "aria-landmark": {
+    "subCategory": "无障碍",
+    "shortDef": "屏幕阅读器可以跳转到的带标签的页面区域，例如页眉、导航、主页面或页脚。",
+    "whyItMatters": "它要求语义 HTML 结构而不是一堆 div。",
+    "symptoms": [
+      "div 无处不在",
+      "屏幕阅读器读取所有内容",
+      "无页面结构",
+      "语义HTML",
+      "跳转到主要内容"
+    ],
+    "vaguePrompt": "使屏幕阅读器可以阅读页面。"
+  },
+  "color-contrast-wcag": {
+    "subCategory": "无障碍",
+    "shortDef": "测量的文本和背景之间的差异。 WCAG AA 要求至少 4.5:1，或者 3:1 对于大文本。",
+    "whyItMatters": "它将“难以阅读”变成了可以检查的数字。",
+    "symptoms": [
+      "浅灰色文字不可读",
+      "褪色的纽扣",
+      "无法在阳光下阅读",
+      "对比警告",
+      "褪色的占位符"
+    ],
+    "vaguePrompt": "文字很难读。"
+  },
+  "reduced-motion": {
+    "subCategory": "无障碍",
+    "shortDef": "当用户要求系统减少运动时，大的运动就会被消除或减弱。",
+    "whyItMatters": "它命名了媒体查询，以保护因运动而头晕的人。",
+    "symptoms": [
+      "动画让我头晕",
+      "视差太大",
+      "尊重系统设置",
+      "晕车",
+      "关闭动画"
+    ],
+    "vaguePrompt": "有些人讨厌动画。"
+  },
+  "adaptive-vs-responsive": {
+    "subCategory": "响应式设计",
+    "shortDef": "响应式布局随着宽度的变化而流畅。自适应布局可在为设定尺寸或设备构建的不同版本之间切换。",
+    "whyItMatters": "它表示是应该拉伸一种布局还是应该设计多种布局。",
+    "symptoms": [
+      "不同手机版本",
+      "到处都是同一页面",
+      "平板电脑看起来像一部大手机",
+      "单独的桌面布局",
+      "网站不适合"
+    ],
+    "vaguePrompt": "制作一个移动版本。"
+  },
+  "container-queries": {
+    "subCategory": "响应式设计",
+    "shortDef": "CSS 规则对父框的宽度而不是整个屏幕的宽度做出反应。",
+    "whyItMatters": "它允许一个组件适应侧边栏和主列。",
+    "symptoms": [
+      "侧边栏中的卡片中断",
+      "组件取决于屏幕尺寸",
+      "在任何地方重复使用卡",
+      "@容器",
+      "媒体查询不够"
+    ],
+    "vaguePrompt": "卡片在侧边栏中损坏。"
+  },
+  "fluid-grid": {
+    "subCategory": "布局",
+    "shortDef": "列的大小按比例调整，而不是固定像素，因此它们会自行拉伸和换行。",
+    "whyItMatters": "它要求网格能够在没有断点的情况下适应每个屏幕。",
+    "symptoms": [
+      "宽屏幕上的空白区域",
+      "列太挤",
+      "自动调整卡片",
+      "固定宽度布局",
+      "调整大小会破坏网格"
+    ],
+    "vaguePrompt": "使列自动调整。"
+  },
+  "truncation-ellipsis": {
+    "subCategory": "内容适配",
+    "shortDef": "太长的文本会被剪切，并在一行或一组行后以“...”结尾。",
+    "whyItMatters": "它可以保护布局，同时保持全文可达。",
+    "symptoms": [
+      "长标题打破卡片",
+      "文本溢出",
+      "三个点",
+      "卡高度不均匀",
+      "长文件名"
+    ],
+    "vaguePrompt": "阻止长标题破坏事物。"
+  },
+  "input-masking": {
+    "subCategory": "表单与输入",
+    "shortDef": "当您键入时，字段会格式化值，例如卡号中的空格。",
+    "whyItMatters": "它要求自动格式化，但仍允许粘贴和编辑。",
+    "symptoms": [
+      "格式化电话号码",
+      "卡号空格",
+      "带斜线的日期",
+      "用户输入错误",
+      "自动格式化字段"
+    ],
+    "vaguePrompt": "很好地格式化电话字段。"
+  },
+  "inline-validation": {
+    "subCategory": "表单与输入",
+    "shortDef": "填写表单时，不仅在提交后，每个字段旁边都会出现错误。",
+    "whyItMatters": "它设置何时检查以及在何处显示消息。",
+    "symptoms": [
+      "提交后才出现错误",
+      "哪个字段是错误的",
+      "字段下有红色消息",
+      "无故拒绝表格",
+      "打字时检查电子邮件"
+    ],
+    "vaguePrompt": "更好地显示表单错误。"
+  },
+  "confirmation-dialog": {
+    "subCategory": "浮层",
+    "shortDef": "一个小模态，要求在重要操作发生之前确认该操作。",
+    "whyItMatters": "它要求有明确的结果和命名操作的按钮标签。",
+    "symptoms": [
+      "你确定弹出窗口吗",
+      "误删",
+      "发送前询问",
+      "确定 取消 窗口",
+      "确认操作"
+    ],
+    "vaguePrompt": "删除前询问。"
+  },
+  "destructive-action-guard": {
+    "subCategory": "操作",
+    "shortDef": "与风险成正比的保护：撤消、键入名称进行确认或延迟删除。",
+    "whyItMatters": "它要求的不仅仅是每个人都点击的弹出窗口。",
+    "symptoms": [
+      "用户丢失了所有数据",
+      "键入 DELETE 进行确认",
+      "删除后撤消",
+      "保存旁边的删除按钮",
+      "危险的红色按钮"
+    ],
+    "vaguePrompt": "让删除更安全。"
+  },
+  "bulk-actions": {
+    "subCategory": "操作",
+    "shortDef": "选择多个项目并对所有项目应用一项操作。",
+    "whyItMatters": "它要求进行选择、计数和工具栏，而不是重复单击。",
+    "symptoms": [
+      "一次删除多个",
+      "选择所有复选框",
+      "一件一件的都是痛苦的",
+      "多选",
+      "批量编辑"
+    ],
+    "vaguePrompt": "让我一次删除几个。"
+  },
+  "status-badge": {
+    "subCategory": "反馈消息",
+    "shortDef": "显示状态的小彩色标签，例如已付费、待处理或失败。",
+    "whyItMatters": "它要求一组固定的状态，从不单独依赖颜色。",
+    "symptoms": [
+      "绿色或红色标签",
+      "订购国家药丸",
+      "显示是否处于活动状态",
+      "彩色标签",
+      "状态一目了然"
+    ],
+    "vaguePrompt": "用颜色显示订单状态。"
+  },
+  "avatar-stack": {
+    "subCategory": "内容组织",
+    "shortDef": "重叠圆形个人资料图片，其余部分带有“+N”计数器。",
+    "whyItMatters": "它简洁地显示了一个组，并定义了超出限制后会发生什么。",
+    "symptoms": [
+      "重叠的个人资料图片",
+      "谁在这个项目中",
+      "加5个圆圈",
+      "社会证明面孔",
+      "团队成员泡泡"
+    ],
+    "vaguePrompt": "一起展示团队的面孔。"
+  },
+  "command-bar": {
+    "subCategory": "控件",
+    "shortDef": "可见的工具栏，其中包含当前屏幕的主要操作，以及溢出菜单中的附加功能。",
+    "whyItMatters": "它与隐藏的 Cmd+K 调色板不同：操作保留在屏幕上。",
+    "symptoms": [
+      "带有操作的工具栏",
+      "按钮散落各处",
+      "编辑器顶栏",
+      "三点表示更多",
+      "办公室风格丝带"
+    ],
+    "vaguePrompt": "将按钮放在一处。"
+  },
+  "bottom-sheet": {
+    "subCategory": "移动端模式",
+    "shortDef": "从底部边缘向上滑动并部分保留在当前屏幕上方的面板。",
+    "whyItMatters": "它需要一个带有捕捉点的拇指友好的辅助视图，而不是新页面或居中模式。",
+    "symptoms": [
+      "从底部弹出",
+      "Google 地图样式面板",
+      "向上拖动查看详情",
+      "手机上的模态太高"
+    ],
+    "vaguePrompt": "在移动设备上的弹出窗口中显示详细信息。"
+  },
+  "action-sheet": {
+    "subCategory": "移动端模式",
+    "shortDef": "关于从底部升起的一项的简短操作列表，带有单独的“取消”按钮。",
+    "whyItMatters": "它告诉智能体在拇指高度提供一些大的选择，而不是一个小的下拉菜单。",
+    "symptoms": [
+      "iPhone 菜单带取消",
+      "共享或删除选项",
+      "下拉菜单太小，无法点击",
+      "长按动作"
+    ],
+    "vaguePrompt": "当我点击三个点时给出选项。"
+  },
+  "floating-action-button": {
+    "subCategory": "移动端模式",
+    "shortDef": "浮动在内容上方的圆形或药丸按钮，用于屏幕的单个主要操作。",
+    "whyItMatters": "它命名了一个持久的主要操作，并防止其被隐藏在工具栏中。",
+    "symptoms": [
+      "圆形加号按钮",
+      "按钮卡在右下角",
+      "创建浮动按钮",
+      "Gmail 撰写按钮"
+    ],
+    "vaguePrompt": "添加一个按钮来创建新笔记。"
+  },
+  "tab-bar": {
+    "subCategory": "导航",
+    "shortDef": "一行选项卡，无需离开页面即可在同一级别的同级视图之间切换。",
+    "whyItMatters": "它要求可见的选定状态、真实的选项卡语义和可交换的内容。",
+    "symptoms": [
+      "在部分之间切换",
+      "活动选项卡下有下划线",
+      "概览设置活动",
+      "太多按钮无法过滤视图"
+    ],
+    "vaguePrompt": "将各个部分放入选项卡中。"
+  },
+  "sidebar-rail": {
+    "subCategory": "导航",
+    "shortDef": "一个窄的垂直图标条，代表整个侧边栏并且可以扩展。",
+    "whyItMatters": "它释放了工作区域的宽度，同时保持一键导航。",
+    "symptoms": [
+      "折叠侧边栏",
+      "仅图标菜单",
+      "侧边栏占用太多空间",
+      "VS Code 活动栏"
+    ],
+    "vaguePrompt": "使侧边栏变小。"
+  },
+  "mega-menu": {
+    "subCategory": "导航",
+    "shortDef": "一个宽下拉面板，将许多链接分组到标题列中。",
+    "whyItMatters": "它组织了一个一目了然的大目录，而不是嵌套的子菜单。",
+    "symptoms": [
+      "带列的巨大下拉列表",
+      "菜单如 Stripe 或亚马逊",
+      "子菜单太多",
+      "按类别分组的产品"
+    ],
+    "vaguePrompt": "产品菜单太长。"
+  },
+  "combobox-autocomplete": {
+    "subCategory": "表单与输入",
+    "shortDef": "一个文本字段，其中包含经过筛选的建议列表，您可以使用鼠标或键盘从中进行选择。",
+    "whyItMatters": "它要求在一个长列表中进行搜索，具有 ARIA 模式以及空和加载状态。",
+    "symptoms": [
+      "下拉菜单太长而无法滚动",
+      "输入以查找国家/地区",
+      "我一边输入一边搜索",
+      "输入下的建议"
+    ],
+    "vaguePrompt": "让用户在下拉列表中搜索。"
+  },
+  "multi-select-chips": {
+    "subCategory": "表单与输入",
+    "shortDef": "几个选定的值显示为字段内部或下方的可移动小药丸。",
+    "whyItMatters": "它使每个选择都可见且可移除，而无需重新打开列表。",
+    "symptoms": [
+      "选择几个选项",
+      "带x的小气泡",
+      "看不到我选择的内容",
+      "复选框下拉菜单很乱"
+    ],
+    "vaguePrompt": "让我选择几个类别。"
+  },
+  "date-range-picker": {
+    "subCategory": "表单与输入",
+    "shortDef": "一种日历控件，可一次性选择开始日期和结束日期。",
+    "whyItMatters": "它要求预设、突出显示的范围和禁止在开始之前结束的规则。",
+    "symptoms": [
+      "两个日历",
+      "入住退房",
+      "按过去 30 天过滤",
+      "从 到 日期"
+    ],
+    "vaguePrompt": "添加日期以过滤报告。"
+  },
+  "file-dropzone": {
+    "subCategory": "表单与输入",
+    "shortDef": "一个标记区域，可以通过单击拖放或拾取文件。",
+    "whyItMatters": "它涵盖了拖动反馈、可接受的类型、大小限制、每个文件的进度和错误。",
+    "symptoms": [
+      "拖放上传",
+      "文件的虚线框",
+      "上传按钮是基本的",
+      "显示上传进度"
+    ],
+    "vaguePrompt": "使上传文件更加顺畅。"
+  },
+  "inline-banner": {
+    "subCategory": "状态与错误",
+    "shortDef": "消息条放置在页面内，位于其所关注的内容旁边，一直保留到解决为止。",
+    "whyItMatters": "它需要一个持久的、上下文相关的消息，而不是一个消失的祝酒词。",
+    "symptoms": [
+      "顶部警告框",
+      "消息消失得太快",
+      "审判结束通知",
+      "黄色警报条"
+    ],
+    "vaguePrompt": "警告用户支付失败。"
+  },
+  "empty-search-state": {
+    "subCategory": "状态与错误",
+    "shortDef": "当搜索或过滤器没有返回任何内容时显示的屏幕，并有一条出路。",
+    "whyItMatters": "它将无匹配项与尚无数据区分开来，并提供清除过滤器或修复查询的功能。",
+    "symptoms": [
+      "搜索后空白页",
+      "没有找到结果",
+      "过滤后用户卡住",
+      "列表就消失了"
+    ],
+    "vaguePrompt": "未发现任何情况时进行处理。"
+  },
+  "error-boundary-ui": {
+    "subCategory": "状态与错误",
+    "shortDef": "当界面的一部分崩溃而其余部分继续工作时，会显示一个后备块。",
+    "whyItMatters": "它包含对一个区域的崩溃，而不是留下白屏。",
+    "symptoms": [
+      "白屏死机",
+      "一个小部件打破了一切",
+      "应用程序完全崩溃",
+      "出了问题框"
+    ],
+    "vaguePrompt": "该应用程序有时会变白。"
+  },
+  "retry-banner": {
+    "subCategory": "状态与错误",
+    "shortDef": "一条消息，提示加载或保存失败并建议立即重试。",
+    "whyItMatters": "它要求将数据保留在屏幕上和键入的输入上，同时提供恢复。",
+    "symptoms": [
+      "请求失败并且没有任何反应",
+      "需要重试按钮",
+      "错误后丢失了我的表格",
+      "永远的旋转者"
+    ],
+    "vaguePrompt": "加载失败时做一些事情。"
+  },
+  "offline-indicator": {
+    "subCategory": "状态与错误",
+    "shortDef": "一个谨慎的信号，表明连接已丢失并且仍然有效。",
+    "whyItMatters": "它要求界面说明更改何时仅存储在本地并稍后同步。",
+    "symptoms": [
+      "没有互联网，也没有警告",
+      "火车上丢失的零钱",
+      "应用程序假装已保存",
+      "离线模式徽章"
+    ],
+    "vaguePrompt": "处理没有互联网。"
+  },
+  "optimistic-delete-undo": {
+    "subCategory": "状态与错误",
+    "shortDef": "该项目立即消失，并且在真正删除之前，撤消功能会保持可用状态几秒钟。",
+    "whyItMatters": "它用保持可逆的更快操作取代了“您确定吗”弹出窗口。",
+    "symptoms": [
+      "太多确认弹出窗口",
+      "误删",
+      "Gmail 撤消",
+      "删除感觉很慢"
+    ],
+    "vaguePrompt": "让删除更安全、更快捷。"
+  },
+  "hover-card": {
+    "subCategory": "浮层与菜单",
+    "shortDef": "当您将鼠标悬停或聚焦链接或名称时，会出现一个丰富的小预览。",
+    "whyItMatters": "它要求预览有延迟，这样它就不会闪烁，并且需要触摸替代方案。",
+    "symptoms": [
+      "悬停时预览配置文件",
+      "当我指着名字时卡片",
+      "维基百科链接预览",
+      "弹出窗口闪烁"
+    ],
+    "vaguePrompt": "悬停时显示用户信息。"
+  },
+  "context-menu": {
+    "subCategory": "浮层与菜单",
+    "shortDef": "右键单击或长按后在指针处打开关于该目标的菜单。",
+    "whyItMatters": "只要可见按钮中存在相同的操作，它就为高级用户提供快捷方式。",
+    "symptoms": [
+      "右键菜单",
+      "长按选项",
+      "对文件的操作",
+      "桌面应用的感觉"
+    ],
+    "vaguePrompt": "添加右键菜单。"
+  },
+  "resizable-panels": {
+    "subCategory": "布局",
+    "shortDef": "面板由可拖动的分隔线分隔开，让人们可以设置自己的比例。",
+    "whyItMatters": "它要求最小和最大尺寸、键盘大小调整和记住的布局。",
+    "symptoms": [
+      "拖动以调整列大小",
+      "IDE风格布局",
+      "预览太小",
+      "调整分隔线"
+    ],
+    "vaguePrompt": "让我更改面板宽度。"
+  },
+  "virtualized-list": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "一个长列表，仅呈现当前可见的行，加上一个小边距。",
+    "whyItMatters": "它通过不在页面中创建所有行来保持数千行的顺利进行。",
+    "symptoms": [
+      "页面因多行而冻结",
+      "滚动很慢",
+      "10000 项列表",
+      "浏览器内存爆炸"
+    ],
+    "vaguePrompt": "大名单很慢。"
+  },
+  "sticky-table-header": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "当表行滚动时，列标题在顶部保持可见。",
+    "whyItMatters": "它使每个数字都可读，无需向上滚动即可了解其含义。",
+    "symptoms": [
+      "滚动时丢失列名",
+      "像 Excel 一样冻结顶行",
+      "长桌子令人困惑",
+      "标题应该保留"
+    ],
+    "vaguePrompt": "保持表格标题可见。"
+  },
+  "column-pinning": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "选定的列保持在左侧或右侧，而其他列则横向滚动。",
+    "whyItMatters": "它使行标识和操作在宽表中可见。",
+    "symptoms": [
+      "桌子太宽",
+      "保持名称可见",
+      "屏幕外的操作列",
+      "冻结第一列"
+    ],
+    "vaguePrompt": "桌子太宽，看不清。"
+  },
+  "expandable-row": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "打开的表格行可在其下方显示额外的详细信息。",
+    "whyItMatters": "它按需显示详细信息，无需额外的列或离开列表。",
+    "symptoms": [
+      "该行旁边的 V 字形",
+      "太多列",
+      "查看内联订单详细信息",
+      "开一条线"
+    ],
+    "vaguePrompt": "显示每行的更多信息。"
+  },
+  "filter-pill-bar": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "一排药丸按钮显示活动过滤器并允许您添加或删除它们。",
+    "whyItMatters": "它使当前的过滤变得明显并且可以一键编辑。",
+    "symptoms": [
+      "过滤芯片上表",
+      "不确定过滤了什么",
+      "移除一个过滤器",
+      "线性式过滤器"
+    ],
+    "vaguePrompt": "在列表上方添加过滤器。"
+  },
+  "saved-view": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "过滤器、排序和列的命名组合，可以稍后重新打开。",
+    "whyItMatters": "它使人们无需每天重新构建相同的设置，并允许团队共享它。",
+    "symptoms": [
+      "保存我的过滤器",
+      "每天早上都进行同样的设置",
+      "Notion 浏览次数",
+      "分享此表配置"
+    ],
+    "vaguePrompt": "让用户保留他们的过滤器。"
+  },
+  "progress-stepper": {
+    "subCategory": "导航",
+    "shortDef": "一行带标签的步骤，显示已完成的操作、当前位置以及剩余操作。",
+    "whyItMatters": "它是进度显示本身，即使没有表单，对于订单和设置也很有用。",
+    "symptoms": [
+      "订单跟踪步骤",
+      "我在这个过程中处于什么位置",
+      "由线连接的圆圈",
+      "交货状态"
+    ],
+    "vaguePrompt": "显示订单进度。"
+  },
+  "wizard-modal": {
+    "subCategory": "浮层与菜单",
+    "shortDef": "一个对话框，可在不离开页面的情况下通过多个屏幕引导简短任务。",
+    "whyItMatters": "它要求保护输入的数据，因此意外关闭不会擦除工作内容。",
+    "symptoms": [
+      "弹出带有下一个和后退的窗口",
+      "逐步设置窗口",
+      "点击外部就失去了一切",
+      "创建项目对话框"
+    ],
+    "vaguePrompt": "指导创建项目。"
+  },
+  "keyboard-shortcut-hint": {
+    "subCategory": "无障碍实践",
+    "shortDef": "操作旁边显示的小按键标签用于教授其快捷方式。",
+    "whyItMatters": "它使快捷方式无需手册即可发现。",
+    "symptoms": [
+      "在搜索旁边显示 Ctrl K",
+      "小钥匙徽章",
+      "没有人知道捷径",
+      "kbd风格"
+    ],
+    "vaguePrompt": "告诉用户有关快捷方式的信息。"
+  },
+  "skip-to-content-link": {
+    "subCategory": "无障碍实践",
+    "shortDef": "一个隐藏的链接，直到聚焦为止，它会跳过菜单直接跳到主要内容。",
+    "whyItMatters": "它使键盘用户无需在每个页面上的整个导航中进行 Tab 键切换。",
+    "symptoms": [
+      "内容之前的选项卡过多",
+      "键盘用户卡在菜单中",
+      "可访问性审核失败",
+      "旁路块"
+    ],
+    "vaguePrompt": "使键盘导航更快。"
+  },
+  "aria-live-region": {
+    "subCategory": "无障碍实践",
+    "shortDef": "文本更改由屏幕阅读器大声朗读而无需移动焦点的区域。",
+    "whyItMatters": "它使盲人用户可以感知 toast、计数器和异步结果。",
+    "symptoms": [
+      "屏幕阅读器什么也没说",
+      "保存的消息无声",
+      "搜索结果未公布",
+      "咏叹调现场"
+    ],
+    "vaguePrompt": "盲人用户会错过确认。"
+  },
+  "color-blind-safe-palette": {
+    "subCategory": "无障碍实践",
+    "shortDef": "选择的颜色应与常见的色觉缺陷保持鲜明的区别。",
+    "whyItMatters": "它要求用标签、图标或图案来支持颜色，主要是在图表和状态中。",
+    "symptoms": [
+      "红色和绿色看起来一样",
+      "图表线条无法区分",
+      "道尔顿主义",
+      "仅按颜色显示状态"
+    ],
+    "vaguePrompt": "为每个人修复图表颜色。"
+  },
+  "high-contrast-mode": {
+    "subCategory": "无障碍实践",
+    "shortDef": "强制形成强烈对比并取代站点颜色的显示设置。",
+    "whyItMatters": "它要求在强制颜色下保持边框、焦点和图标可见。",
+    "symptoms": [
+      "Windows对比主题破解现场",
+      "按钮变得不可见",
+      "喜欢对比",
+      "强制颜色"
+    ],
+    "vaguePrompt": "使其在高对比度下工作。"
+  },
+  "touch-target-44px": {
+    "subCategory": "无障碍实践",
+    "shortDef": "即使图标看起来更小，可点击区域也至少为 44 x 44 CSS 像素。",
+    "whyItMatters": "它通过扩大点击区域而不放大绘图来防止误点击。",
+    "symptoms": [
+      "按钮难以点击",
+      "我点击了错误的图标",
+      "链接太近",
+      "胖手指问题"
+    ],
+    "vaguePrompt": "手机上的按钮太小。"
+  },
+  "thumb-zone": {
+    "subCategory": "移动端模式",
+    "shortDef": "握持手的拇指可以轻松触及的手机屏幕部分。",
+    "whyItMatters": "它指导在哪里采取频繁的行动以及在哪里避免危险的行动。",
+    "symptoms": [
+      "顶部按钮太远",
+      "一只手使用",
+      "伸展到达",
+      "主要动作放置"
+    ],
+    "vaguePrompt": "使其可以用一只手使用。"
+  },
+  "pull-to-dismiss": {
+    "subCategory": "移动端模式",
+    "shortDef": "向下拖动工作表或图像将其关闭，视图将跟随手指。",
+    "whyItMatters": "它要求距离和速度阈值以及未达到时的回弹。",
+    "symptoms": [
+      "向下滑动关闭",
+      "Instagram 照片驳回",
+      "关闭按钮无法触及",
+      "模态跟随手指"
+    ],
+    "vaguePrompt": "让我滑动关闭。"
+  },
+  "swipe-actions": {
+    "subCategory": "移动端模式",
+    "shortDef": "向侧面滑动列表行会显示存档或删除等按钮。",
+    "whyItMatters": "它加快了重复列表琐事的速度，为那些无法滑动的人提供了一个可见的替代方案。",
+    "symptoms": [
+      "滑动删除",
+      "邮件应用手势",
+      "显示存档按钮",
+      "行向左滑动"
+    ],
+    "vaguePrompt": "添加滑动删除。"
+  },
+  "carousel-dots-vs-peek": {
+    "subCategory": "移动端模式",
+    "shortDef": "有两种方式表示更多幻灯片：下面的点，或边缘显示的下一张卡片的切片。",
+    "whyItMatters": "窥视可以更好地吸引滑动，而点只能给出一个位置。",
+    "symptoms": [
+      "用户不滑动",
+      "显示下一张卡片的一部分",
+      "滑块下的点",
+      "轮播被忽略"
+    ],
+    "vaguePrompt": "改进轮播。"
+  },
+  "lightbox-gallery": {
+    "subCategory": "浮层与菜单",
+    "shortDef": "打开全屏查看器的缩略图，其中包含上一个、下一个和关闭。",
+    "whyItMatters": "它要求缩放、键盘控制、焦点返回和大图像的延迟加载。",
+    "symptoms": [
+      "点击图片放大",
+      "照片浏览器",
+      "图片在新标签中打开",
+      "全屏画廊"
+    ],
+    "vaguePrompt": "单击时使照片变大。"
+  },
+  "comparison-slider": {
+    "subCategory": "产品组件",
+    "shortDef": "两张重叠的图像被手柄分开，您可以拖动以显示其中一个。",
+    "whyItMatters": "事实证明，这种变换比并排的两张图像更好。",
+    "symptoms": [
+      "前后照片",
+      "拖动以显示",
+      "显示修饰",
+      "分割图像句柄"
+    ],
+    "vaguePrompt": "显示之前和之后。"
+  },
+  "pricing-toggle": {
+    "subCategory": "产品组件",
+    "shortDef": "显示按月或按年计费的计划价格的开关。",
+    "whyItMatters": "它要求说明节省的金额和实际账单金额，不得产生误导。",
+    "symptoms": [
+      "每月 每年 切换",
+      "2 个月免费徽章",
+      "定价页面切换",
+      "显示年度折扣"
+    ],
+    "vaguePrompt": "添加年度定价。"
+  },
+  "feature-matrix": {
+    "subCategory": "产品组件",
+    "shortDef": "完整的网格列出了行中的每个功能和列中的每个计划，并按主题分组。",
+    "whyItMatters": "这是定价卡下方的详尽参考，供买家查看详细信息。",
+    "symptoms": [
+      "哪个计划包括什么",
+      "复选标记表",
+      "一长串功能",
+      "比较所有计划按钮"
+    ],
+    "vaguePrompt": "详细说明每个计划的内容。"
+  },
+  "changelog-feed": {
+    "subCategory": "产品组件",
+    "shortDef": "产品更新的日期列表，最新的在前，带有新的、修复的或改进的标签。",
+    "whyItMatters": "它表明产品还活着，并告诉用户发生了什么变化。",
+    "symptoms": [
+      "什么是新页面",
+      "发行说明",
+      "显示最近更新",
+      "用户错过新功能"
+    ],
+    "vaguePrompt": "添加有关更新的页面。"
+  },
+  "notification-center": {
+    "subCategory": "产品组件",
+    "shortDef": "收集过去通知的已读和未读状态的面板。",
+    "whyItMatters": "它可以在祝酒结束后保持消息可用，并让人们调整它们。",
+    "symptoms": [
+      "带徽章的响铃图标",
+      "错过通知",
+      "警报收件箱",
+      "将全部标记为已读"
+    ],
+    "vaguePrompt": "添加通知。"
+  },
+  "activity-timeline": {
+    "subCategory": "数据展示",
+    "shortDef": "一条垂直的日期事件线，告诉人们谁对某个项目做了什么。",
+    "whyItMatters": "它提供了可读的历史记录而不是原始日志。",
+    "symptoms": [
+      "历史变迁",
+      "谁编辑了这个",
+      "带点的垂直线",
+      "订购活动"
+    ],
+    "vaguePrompt": "显示该记录的历史记录。"
+  },
+  "metric-sparkline": {
+    "subCategory": "数据展示",
+    "shortDef": "没有轴的小折线图放置在数字旁边以显示其趋势。",
+    "whyItMatters": "它在很小的空间内为图形添加了方向和波动性。",
+    "symptoms": [
+      "数字旁边的小图表",
+      "正在上涨吗",
+      "表格中的迷你图表",
+      "库存风格线"
+    ],
+    "vaguePrompt": "在每个数字旁边显示趋势。"
+  },
+  "kpi-card": {
+    "subCategory": "数据展示",
+    "shortDef": "一张卡片，显示一个关键数字、其标签以及与上一时期的比较。",
+    "whyItMatters": "它要求提供数字周围的上下文，以便一目了然地判断。",
+    "symptoms": [
+      "仪表盘上的大数字",
+      "统计卡",
+      "这是好是坏",
+      "顶部的指标"
+    ],
+    "vaguePrompt": "在顶部添加统计信息。"
+  },
+  "radial-progress": {
+    "subCategory": "数据展示",
+    "shortDef": "一个充满的圆环，显示已达到目标的比例。",
+    "whyItMatters": "它适用于紧凑位置中的单个百分比，值写在中间。",
+    "symptoms": [
+      "带百分比的圆圈加载",
+      "像Apple手表这样的戒指图",
+      "轮廓完成圆",
+      "目标计"
+    ],
+    "vaguePrompt": "将完成情况显示为圆圈。"
+  },
+  "heat-map-grid": {
+    "subCategory": "数据展示",
+    "shortDef": "单元格网格，其颜色强度显示值，如捐款日历。",
+    "whyItMatters": "它揭示了数字表隐藏的按天或按小时的模式。",
+    "symptoms": [
+      "GitHub 绿色方块",
+      "活动日历",
+      "最繁忙的时间",
+      "颜色强度表"
+    ],
+    "vaguePrompt": "可视化一年中的活动。"
+  },
+  "tree-view": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "其分支打开和关闭的嵌套列表，如文件夹和文件。",
+    "whyItMatters": "它要求键盘箭头、缩进和深度分支的延迟加载。",
+    "symptoms": [
+      "文件夹内的文件夹",
+      "文件浏览器",
+      "嵌套类别",
+      "展开折叠层次结构"
+    ],
+    "vaguePrompt": "显示文件夹结构。"
+  },
+  "tag-input": {
+    "subCategory": "表单与输入",
+    "shortDef": "当您按 Enter 或逗号时，自由文本将成为标记的字段。",
+    "whyItMatters": "它可以让人们创造新的价值，与仅限于固定列表的多项选择不同。",
+    "symptoms": [
+      "输入并按 Enter 键添加",
+      "添加关键词",
+      "电子邮件收件人字段",
+      "逗号分隔值"
+    ],
+    "vaguePrompt": "让我添加关键字。"
+  },
+  "command-first-ui": {
+    "subCategory": "工作区架构",
+    "shortDef": "一种架构，其中每个用户操作都注册为可从菜单、按钮、快捷方式或调色板调用的命名命令。",
+    "whyItMatters": "它避免了点击处理程序中的分散逻辑，并为高级用户提供即时搜索和可重新绑定的快捷方式。",
+    "symptoms": [
+      "线性风格的应用架构",
+      "菜单和快捷方式中重复的操作",
+      "让每一个动作都可搜索",
+      "中央行动登记处"
+    ],
+    "vaguePrompt": "让应用程序通过菜单和快捷方式同样良好地工作。"
+  },
+  "keyboard-driven-workflow": {
+    "subCategory": "工作区架构",
+    "shortDef": "单键和和弦快捷键让用户无需触摸鼠标即可移动项目、分类和编辑。",
+    "whyItMatters": "它超越了基本的 Tab 键顺序，具有 J/K 列表移动、快速操作和输入焦点防护。",
+    "symptoms": [
+      "超人或线速度",
+      "j 和 k 在行中移动",
+      "无需鼠标即可分类收件箱",
+      "单键快捷键在输入中触发"
+    ],
+    "vaguePrompt": "让高级用户可以使用键盘完成所有操作。"
+  },
+  "multi-pane-workspace": {
+    "subCategory": "工作区架构",
+    "shortDef": "一种应用程序外壳，将导航、主画布、辅助选项卡以及底部或侧面板组合在一个屏幕上。",
+    "whyItMatters": "它使参考文档、编辑器和输出保持可见，无需浏览器选项卡杂耍。",
+    "symptoms": [
+      "VS Code 风格的工作区",
+      "在应用程序中并排打开两个文档",
+      "可对接面板",
+      "页面之间来回过多"
+    ],
+    "vaguePrompt": "让用户一次打开多个面板。"
+  },
+  "inspector-sidebar": {
+    "subCategory": "工作区架构",
+    "shortDef": "上下文侧面板显示和编辑当前所选对象的属性。",
+    "whyItMatters": "它允许用户实时检查和调整属性，而无需用模态覆盖画布。",
+    "symptoms": [
+      "Figma右侧属性面板",
+      "编辑选定节点属性",
+      "单击详细信息面板更新",
+      "每次编辑属性时都会打开模式"
+    ],
+    "vaguePrompt": "单击某个项目时在右侧显示设置。"
+  },
+  "collapsible-rail-flyout": {
+    "subCategory": "导航",
+    "shortDef": "折叠的侧栏栏，在边缘悬停或聚焦时暂时在画布上浮动打开，而不会改变页面宽度。",
+    "whyItMatters": "它可以避免浏览导航时出现不和谐的布局回流，同时保持引脚切换以实现永久扩展。",
+    "symptoms": [
+      "Notion 悬停侧边栏预览",
+      "侧边栏每次都会推送内容",
+      "无需布局转换即可查看菜单",
+      "固定或浮动导航"
+    ],
+    "vaguePrompt": "让折叠的侧边栏在悬停时顺利打开。"
+  },
+  "resizable-split-canvas": {
+    "subCategory": "布局",
+    "shortDef": "两轴分割视图分割编辑器、预览和控制台，具有捕捉预设和即时折叠切换功能。",
+    "whyItMatters": "它通过将捕捉点（50/50、70/30）与低于阈值的完全折叠相结合来防止无法使用的条子窗格。",
+    "symptoms": [
+      "CodePen 编辑器预览控制台拆分",
+      "窗格被压得太窄",
+      "水平和垂直分割切换",
+      "按扣分隔器至 50%"
+    ],
+    "vaguePrompt": "拆分代码、预览和日志的屏幕。"
+  },
+  "canvas-zoom-pan": {
+    "subCategory": "编辑器与画布",
+    "shortDef": "通过拖动来平移并围绕指针位置缩放的 2D 无限或有界表面。",
+    "whyItMatters": "向屏幕中心而不是光标缩放会使用户在节点图和白板上迷失方向。",
+    "symptoms": [
+      "Miro 或 Figma 白板控件",
+      "缩放跳离我的光标",
+      "空格键拖动以移动画布",
+      "适合屏幕按钮"
+    ],
+    "vaguePrompt": "使图表区域可缩放和可拖动。"
+  },
+  "minimap-navigator": {
+    "subCategory": "编辑器与画布",
+    "shortDef": "大画布或文档的按比例缩小的角落概览，带有标记可见视口的可拖动框架。",
+    "whyItMatters": "它在巨大的工作流程中保持空间方向，用户可以轻松地平移到空白空间。",
+    "symptoms": [
+      "迷失在巨大的节点图上",
+      "React 流角概述",
+      "小地图右下角",
+      "快速跳跃穿过画布"
+    ],
+    "vaguePrompt": "在角落添加一个小概览图。"
+  },
+  "rich-text-slash-menu": {
+    "subCategory": "编辑器与画布",
+    "shortDef": "通过在编辑器中键入 `/` 触发的块插入弹出窗口，并在用户继续键入时进行过滤。",
+    "whyItMatters": "它允许编写者插入标题、表格、标注或代码块，而无需将手从键盘上移开。",
+    "symptoms": [
+      "Notion 斜杠命令",
+      "输入 / 插入一个块",
+      "编辑器工具栏占用太多空间",
+      "内嵌插入表格或标题"
+    ],
+    "vaguePrompt": "将斜杠菜单添加到文本编辑器。"
+  },
+  "floating-selection-toolbar": {
+    "subCategory": "编辑器与画布",
+    "shortDef": "紧凑的格式栏出现在突出显示的文本上方，并在清除选择时消失。",
+    "whyItMatters": "它将粗体、链接和注释操作放在光标旁边，而不是迫使视线移动到顶部功能区。",
+    "symptoms": [
+      "中气泡工具栏",
+      "突出显示单词时的格式菜单",
+      "隐藏沉重的顶部编辑栏",
+      "气泡菜单在屏幕边缘被切断"
+    ],
+    "vaguePrompt": "选择文本时显示格式按钮。"
+  },
+  "inline-comment-thread": {
+    "subCategory": "编辑器与画布",
+    "shortDef": "锚定到突出显示的短语或元素的讨论线程，包含回复、提及和解决操作。",
+    "whyItMatters": "它将反馈与正在审查的确切行联系起来，而不是在底部丢弃不连贯的评论。",
+    "symptoms": [
+      "Google 文档边距注释",
+      "讨论一句话",
+      "解决反馈线程",
+      "评论在页边空白处重叠"
+    ],
+    "vaguePrompt": "让团队成员对文档的部分内容进行评论。"
+  },
+  "diff-viewer-side-by-side": {
+    "subCategory": "开发者与 AI 界面",
+    "shortDef": "两列同步视图，比较新旧文本或代码，并突出显示添加、删除和更改的段。",
+    "whyItMatters": "单词级突出显示和折叠的未更改块让审阅者可以在几秒钟内验证编辑。",
+    "symptoms": [
+      "GitHub 分体式差速器",
+      "比较提示的两个版本",
+      "很难看出哪个词改变了",
+      "切换统一与拆分差异"
+    ],
+    "vaguePrompt": "显示新旧文本之间发生了什么变化。"
+  },
+  "code-block-copy-badge": {
+    "subCategory": "开发者与 AI 界面",
+    "shortDef": "受保护的代码片段上的标题栏显示语言标签和带有确认反馈的一键复制按钮。",
+    "whyItMatters": "它避免了在水平滚动代码上手动拖动选择，并防止错误地复制 shell 提示符。",
+    "symptoms": [
+      "代码片段上的复制按钮",
+      "显示 TypeScript 或 Bash 标签",
+      "复制复选标记 2 秒",
+      "不小心复制了行号"
+    ],
+    "vaguePrompt": "使代码块更好并且更容易复制。"
+  },
+  "terminal-log-viewer": {
+    "subCategory": "开发者与 AI 界面",
+    "shortDef": "用于构建或服务器日志的深色等宽流，具有严重性过滤、搜索和智能尾部滚动锁定功能。",
+    "whyItMatters": "当开发人员读取较早的堆栈跟踪时强制自动滚动会使实时日志无法使用。",
+    "symptoms": [
+      "Vercel 或 GitHub Actions 构建日志",
+      "自动滚动在读取错误时与我战斗",
+      "ANSI 颜色代码打印原始",
+      "跳到底部药丸"
+    ],
+    "vaguePrompt": "在控制台框中显示实时构建日志。"
+  },
+  "streaming-output-box": {
+    "subCategory": "开发者与 AI 界面",
+    "shortDef": "一个响应容器，可在令牌到达时增量呈现令牌，并带有“停止”按钮和稳定的降价格式。",
+    "whyItMatters": "未封闭的代码围栏和令牌流期间的布局跳跃使 AI 界面疯狂闪烁。",
+    "symptoms": [
+      "ChatGPT 打字回复框",
+      "Markdown 中途中断",
+      "需要一个停止生成按钮",
+      "AI书写时屏幕抖动"
+    ],
+    "vaguePrompt": "将人工智能答案完美地显示在屏幕上。"
+  },
+  "skeleton-table-rows": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "占位符行在真实表结构内呈现，因此当数据到达时标题和列宽不会跳跃。",
+    "whyItMatters": "在排序或分页时，用大的灰色矩形替换整个表格会破坏列的对齐和方向。",
+    "symptoms": [
+      "页面更改时表格消失",
+      "加载后列移动宽度",
+      "在获取期间保留表头",
+      "单元格中不同宽度的条形"
+    ],
+    "vaguePrompt": "为表添加加载状态。"
+  },
+  "density-toggle": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "表格或收件箱控件，用于在通风阅读和高行数扫描之间切换行高和单元格填充。",
+    "whyItMatters": "比较 40 行的分析师希望间距紧凑，而偶尔的用户会发现密集的网格令人难以接受。",
+    "symptoms": [
+      "Gmail 舒适温馨紧凑",
+      "数据表中滚动过多",
+      "行感觉要么狭窄要么巨大",
+      "让用户打包更多行"
+    ],
+    "vaguePrompt": "让用户使表格更加紧凑。"
+  },
+  "column-visibility-picker": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "表格工具栏中的弹出清单允许用户打开或关闭可选列并重置默认值。",
+    "whyItMatters": "它避免了 18 列水平滚动的噩梦，同时保持辅助字段一键点击即可。",
+    "symptoms": [
+      "显示或隐藏表格列",
+      "默认列太多",
+      "自定义列按钮",
+      "用户不小心隐藏了主列"
+    ],
+    "vaguePrompt": "让用户选择显示哪些列。"
+  },
+  "saved-filter-presets": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "精心策划的一键式过滤药丸，例如“需要审查”或“今天到期”，放置在常见日常切片列表上方。",
+    "whyItMatters": "与自定义保存的视图不同，内置预设可在第一天引导新用户直接进行高优先级工作。",
+    "symptoms": [
+      "快速过滤选项卡，例如“所有未读标记”",
+      "用户无需构建复杂的过滤器",
+      "一键分配给我",
+      "突出显示活动预设"
+    ],
+    "vaguePrompt": "为常见情况添加快速过滤按钮。"
+  },
+  "facet-count-badge": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "每个过滤器选项旁边的实时数字告诉您如果选择它，还剩下多少匹配的项目。",
+    "whyItMatters": "它可以阻止用户点击导致零结果的死胡同过滤器。",
+    "symptoms": [
+      "电子商务侧边栏数量 (24)",
+      "过滤器导致空列表",
+      "灰色 0 结果复选框",
+      "显示每个状态的项目计数"
+    ],
+    "vaguePrompt": "显示有多少项目与每个过滤器匹配。"
+  },
+  "bulk-selection-bar": {
+    "subCategory": "数据表格与列表",
+    "shortDef": "选中行时滑入的浮动底座，显示所选计数、批处理按钮和清除选择。",
+    "whyItMatters": "页面顶部的批量按钮在长桌上滚动到看不见的地方；浮动底部栏在用户工作的地方保持可见。",
+    "symptoms": [
+      "检查行时弹出栏",
+      "选择页面中的所有 240 个项目",
+      "Shift+单击范围选择",
+      "退出清除选中的项目"
+    ],
+    "vaguePrompt": "勾选复选框时显示批量操作。"
+  },
+  "undo-toast-action": {
+    "subCategory": "状态与错误",
+    "shortDef": "一个简短的确认吐司，带有一个高对比度的“撤消”按钮，并在悬停或聚焦时暂停计时器。",
+    "whyItMatters": "当用户伸手进行“撤消”操作时，Toast 将在 3 秒内消失，这会导致键盘和低视力用户失败。",
+    "symptoms": [
+      "在我单击“撤消”之前，吐司就消失了",
+      "toast 内可访问的操作",
+      "Cmd+Z 应该与 toast 撤消匹配",
+      "悬停时暂停计时器"
+    ],
+    "vaguePrompt": "在通知中放置撤消按钮。"
+  },
+  "optimistic-reorder": {
+    "subCategory": "状态与错误",
+    "shortDef": "立即将拖动的列表项或看板卡移动到新插槽，并仅在保存失败时干净地回滚。",
+    "whyItMatters": "丢弃卡后等待网络往返会导致卡弹回然后传送的双跳。",
+    "symptoms": [
+      "卡掉落后弹回然后跳跃",
+      "看板拖滞",
+      "分数等级指数",
+      "键盘重新排序替代方案"
+    ],
+    "vaguePrompt": "修复拖动项目重新排序时的闪烁问题。"
+  },
+  "conflict-resolution-banner": {
+    "subCategory": "状态与错误",
+    "shortDef": "当您编辑记录时服务器上的记录发生更改时会显示警报，提供比较、重新加载或覆盖。",
+    "whyItMatters": "静默的最后写入胜利会覆盖队友的编辑，而任何人都没有意识到。",
+    "symptoms": [
+      "两个人编辑同一份表格",
+      "409冲突响应UI",
+      "过时的选项卡覆盖了数据",
+      "保持我的与加载最新"
+    ],
+    "vaguePrompt": "如果其他人编辑了该页面，则发出警告。"
+  },
+  "quota-usage-meter": {
+    "subCategory": "SaaS 与计费",
+    "shortDef": "进度条显示针对计划限制消耗的积分、存储或 API 调用，以及警告阈值和重置日期。",
+    "whyItMatters": "令人惊讶的硬性阻碍会破坏信任；清除 80% 警告状态和重置日期可防止客户流失并推动及时升级。",
+    "symptoms": [
+      "存储使用10 GB的8.4",
+      "设置中的 API 积分栏",
+      "接近极限时变为橙色",
+      "我的配额什么时候重置"
+    ],
+    "vaguePrompt": "显示用户已使用了多少计划。"
+  },
+  "billing-plan-comparison-card": {
+    "subCategory": "SaaS 与计费",
+    "shortDef": "应用内或定价页面分层卡，显示价格、计费节奏、主要区别以及当前计划与升级状态。",
+    "whyItMatters": "应用内计费卡必须禁用或重新标记用户的活动等级，并解释按比例分配，而不是盲目复制营销卡。",
+    "symptoms": [
+      "应用内升级计划卡",
+      "突出显示最受欢迎的级别",
+      "显示当前计划禁用按钮",
+      "仅列出与上一层相比发生的变化"
+    ],
+    "vaguePrompt": "为账单页面创建计划卡。"
+  },
+  "seat-selector-stepper": {
+    "subCategory": "SaaS 与计费",
+    "shortDef": "团队许可证的数量控制，强制执行活动成员最低数量并预览每个周期的确切总实时数量。",
+    "whyItMatters": "让管理员在没有警告的情况下将席位降低到当前分配的成员以下会破坏计费验证。",
+    "symptoms": [
+      "添加或删除团队席位",
+      "显示每个座位的时间 座位数学",
+      "活跃会员数不得低于 7 名",
+      "按比例收费预览"
+    ],
+    "vaguePrompt": "让团队选择购买多少座位。"
+  },
+  "api-key-reveal-copy": {
+    "subCategory": "SaaS 与计费",
+    "shortDef": "秘密令牌行仅显示安全前缀 (`sk_live_…4f9a`)，具有一次性创建模式副本、上次使用日期和撤销。",
+    "whyItMatters": "永久存储和重新公开完整的原始 API 密钥是一种安全反模式；显示前缀+最后使用的有助于安全轮换。",
+    "symptoms": [
+      "Stripe 样式 API 密钥表",
+      "创建时仅显示一次秘密",
+      "屏蔽代币 sk_live_****",
+      "轮换或撤销 API 密钥"
+    ],
+    "vaguePrompt": "在设置中构建 API 密钥部分。"
+  },
+  "webhook-event-log-table": {
+    "subCategory": "开发者与 AI 界面",
+    "shortDef": "出站 Webhook 传输的诊断表，显示 HTTP 状态标志、延迟、request/response 负载和重新发送。",
+    "whyItMatters": "如果没有看到确切的响应标头、正文和一键重播按钮，集成商就无法调试失败的 Webhook。",
+    "symptoms": [
+      "客户说 webhook 未到达",
+      "200 个正常与 500 个失败日志行",
+      "检查 JSON 负载和响应",
+      "重播失败的 webhook 传递"
+    ],
+    "vaguePrompt": "向开发人员显示 Webhook 日志。"
+  },
+  "empty-state-template-gallery": {
+    "subCategory": "用户引导与增长",
+    "shortDef": "首次运行屏幕用 3 到 6 个可点击的入门模板以及从空白开始选项替换空列表。",
+    "whyItMatters": "空白的画布会造成写作障碍；一键逼真模板让新用户十秒实现价值。",
+    "symptoms": [
+      "新的工作空间看起来贫瘠",
+      "用户在空白编辑器上退出",
+      "从示例项目开始",
+      "空仪表板上的模板卡"
+    ],
+    "vaguePrompt": "当新用户没有项目时，为他们提供模板。"
+  },
+  "onboarding-checklist-card": {
+    "subCategory": "用户引导与增长",
+    "shortDef": "持久的、可关闭的设置卡，显示 3 到 5 个激活任务、完成栏和直接深层链接。",
+    "whyItMatters": "预先检查步骤 1（创建帐户）并直接链接到目标屏幕可以比被动文档更好地提升激活效果。",
+    "symptoms": [
+      "开始使用 5 个小部件中的 2 个",
+      "在侧边栏角设置清单",
+      "引导用户完成第一步",
+      "可关闭的入职框"
+    ],
+    "vaguePrompt": "将入门清单添加到仪表板。"
+  },
+  "interactive-walkthrough-popover": {
+    "subCategory": "用户引导与增长",
+    "shortDef": "锚定到实时 UI 控件的聚光灯步骤弹出框，当用户单击“下一步”或执行实际操作时前进。",
+    "whyItMatters": "十步强行让大家秒杀Skip； 3 个带有 Escape 和 Skip 的上下文指导标记尊重用户。",
+    "symptoms": [
+      "按钮周围的聚光灯切口",
+      "第 1 步（共 3 步）工具提示导览",
+      "用户立即关闭产品浏览",
+      "Coachmark 在移动设备上指向屏幕外"
+    ],
+    "vaguePrompt": "进行指向主要按钮的导游。"
+  },
+  "feature-spotlight-pill": {
+    "subCategory": "用户引导与增长",
+    "shortDef": "一个细长的可点击胶囊，放置在英雄标题上方或应用程序标题内，以宣布一个新版本。",
+    "whyItMatters": "它以零模式中断的方式吸引人们的注意力，并为落地页提供直接的动力。",
+    "symptoms": [
+      "英雄标题上方的药丸，例如 Stripe 或 Vercel",
+      "新：人工智能工作流程 →",
+      "宣布发布而不阻塞模态",
+      "眉毛公告胶囊"
+    ],
+    "vaguePrompt": "在顶部宣布我们新的 v2 版本。"
+  },
+  "beta-new-feature-badge": {
+    "subCategory": "设计系统",
+    "shortDef": "菜单项或设置旁边的微型标签，表示实验成熟度、计划门控或最近添加的内容。",
+    "whyItMatters": "它设定了对实验性功能的期望，并在到期日期后自动退出，因此“新”永远不会停留两年。",
+    "symptoms": [
+      "导航链接旁边的 Beta 标签",
+      "新徽章卡在旧功能上",
+      "Pro 锁定药丸在设置中",
+      "徽章使侧边栏太宽"
+    ],
+    "vaguePrompt": "将此菜单项标记为测试版。"
+  },
+  "keyboard-shortcut-cheatsheet": {
+    "subCategory": "浮层与菜单",
+    "shortDef": "按 `?` 打开多列引用对话框，该对话框按部分对每个键盘快捷键进行分组。",
+    "whyItMatters": "高级用户应用程序隐藏了数十个绑定；按 `?` 是人们首先尝试的通用约定。",
+    "symptoms": [
+      "按？对于 GitHub 或 Gmail 等快捷方式",
+      "在一个对话框中列出所有热键",
+      "Mac 符号与 Windows Ctrl",
+      "可搜索的快捷方式列表"
+    ],
+    "vaguePrompt": "添加显示所有键盘快捷键的弹出窗口。"
+  },
+  "theme-switcher-tri-state": {
+    "subCategory": "设计系统",
+    "shortDef": "一个三选项主题控件，支持显式浅色、显式深色和自动系统偏好跟踪，无需加载闪光灯。",
+    "whyItMatters": "二进制切换开关会吸引那些想要在触摸一次时自动切换 day/night 的用户。",
+    "symptoms": [
+      "深色模式刷新时白色闪烁",
+      "无法返回自动系统主题",
+      "日月监控分段控制",
+      "配色方案元未更新"
+    ],
+    "vaguePrompt": "添加明暗模式切换。"
+  },
+  "high-contrast-focus-visible": {
+    "subCategory": "无障碍实践",
+    "shortDef": "双色调键盘焦点指示器（内光环 + 外暗环）在黑暗和明亮的表面上都保持清晰。",
+    "whyItMatters": "蓝色英雄横幅或深色按钮上的单个蓝色轮廓消失，不符合 WCAG 2.4.11 焦点外观。",
+    "symptoms": [
+      "聚焦环在主蓝色按钮上不可见",
+      "鼠标点击时显示轮廓",
+      "键盘用户在黑暗部分失去光标",
+      "双环焦点令牌"
+    ],
+    "vaguePrompt": "使键盘焦点在每个背景上都可见。"
+  },
+  "skip-link-landmark-nav": {
+    "subCategory": "无障碍实践",
+    "shortDef": "一组紧凑的第一个选项卡绕过链接直接跳转到主要内容、搜索、过滤器侧边栏或页脚。",
+    "whyItMatters": "在具有三个侧边栏的复杂仪表板和文档应用程序中，单个跳到主链接仍然会使搜索和过滤器远离 40 个选项卡。",
+    "symptoms": [
+      "文档站点有标题+树+目录",
+      "通过键盘直接跳转到搜索或过滤器",
+      "太多区域无法切换",
+      "地标性跳吧"
+    ],
+    "vaguePrompt": "让键盘用户跳转到应用程序的主要部分。"
+  },
+  "responsive-drawer-nav": {
+    "subCategory": "导航",
+    "shortDef": "单个导航树呈现为桌面上的永久左列和断点下可访问的滑盖抽屉。",
+    "whyItMatters": "维护两个独立的导航组件会导致移动链接失效；在抽屉模式下与适当的焦点陷阱共享一个列表可以避免漂移。",
+    "symptoms": [
+      "桌面侧边栏需要移动汉堡抽屉",
+      "单击路线后抽屉保持打开状态",
+      "背景滚动在打开的移动菜单后面",
+      "重复的导航代码"
+    ],
+    "vaguePrompt": "将侧边栏变成手机上的移动菜单。"
+  },
+  "bottom-nav-safe-area": {
+    "subCategory": "移动端模式",
+    "shortDef": "固定移动底部导航栏通过 `env(safe-area-inset-bottom)` 扩展，因此手势栏永远不会与标签重叠。",
+    "whyItMatters": "如果没有 `viewport-fit=cover` 和底部插入填充，iPhone 和 Android 手势栏会直接切过选项卡标签。",
+    "symptoms": [
+      "iPhone 家庭栏盖底部标签",
+      "点击底部导航会触发操作系统滑动",
+      "最后一张卡隐藏在固定底栏后面",
+      "PWA 底部填充错误"
+    ],
+    "vaguePrompt": "修复底部栏与 iPhone 手势栏重叠的问题。"
+  },
+  "sticky-section-header": {
+    "subCategory": "导航",
+    "shortDef": "分组列表子标题（例如日期或 A-Z 字母）固定在滚动视口的顶部，直到下一组将它们推出。",
+    "whyItMatters": "将每个组包装在自己的 `<section>` 中，可以通过纯 CSS `position: sticky` 和零滚动侦听器提供本机切换滚动。",
+    "symptoms": [
+      "iOS 联系人 A B C 粘性标头",
+      "按日横幅分组的聊天消息",
+      "粘性标头相互堆叠",
+      "忘记我正在滚动哪个月份"
+    ],
+    "vaguePrompt": "滚动每个组时保持日期标题可见。"
+  },
+  "card-grid-aspect-lock": {
+    "subCategory": "布局",
+    "shortDef": "将每个卡片缩略图包装锁定为固定比例，例如 `16 / 9` 或 `4 / 3` 与 `object-fit: cover`，以便卡片行整齐对齐。",
+    "whyItMatters": "用户上传的照片以混合的肖像和风景形状出现；锁定框架可防止锯齿状行和图像 CLS。",
+    "symptoms": [
+      "产品卡的图像高度不均匀",
+      "上传的肖像奇怪地拉伸",
+      "缩略图加载时页面跳转",
+      "跨行锯齿状卡片标题"
+    ],
+    "vaguePrompt": "使所有卡片图像形状相同，无需拉伸。"
+  },
+  "masonry-image-gallery": {
+    "subCategory": "布局",
+    "shortDef": "多列照片墙，以自然长宽比包含肖像、方形和全景照片，无需裁剪。",
+    "whyItMatters": "与统一的产品卡不同，如果每张垂直肖像都被裁剪为 16:9，摄影和情绪板就会失去其构图。",
+    "symptoms": [
+      "Unsplash 或 Pinterest 照片墙",
+      "不要裁剪垂直照片",
+      "风景照片下巨大的白色间隙",
+      "图像加载和随机排列"
+    ],
+    "vaguePrompt": "在漂亮的瀑布图库中显示照片而无需裁剪。"
+  },
+  "lightbox-zoom-pan": {
+    "subCategory": "浮层与菜单",
+    "shortDef": "通过双击、滚轮或捏缩放以及有界平移来检查打开的图像查看器内的精细细节。",
+    "whyItMatters": "在缺乏 2x-4x 缩放和平移夹紧的基本屏幕灯箱中，地图、屏幕截图和产品纹理无法读取。",
+    "symptoms": [
+      "无法读取灯箱中屏幕截图内的文本",
+      "双击照片即可放大",
+      "缩放时图像完全平移到屏幕之外",
+      "变焦时切换到高清源"
+    ],
+    "vaguePrompt": "让用户在照片查看器内放大并移动。"
+  },
+  "print-friendly-stylesheet": {
+    "subCategory": "设计系统",
+    "shortDef": "专用的 `@media print` 尺子可以去除铬，将深色墨水压在白纸上，并防止桌子或卡片笨拙地分裂。",
+    "whyItMatters": "发票、食谱、票据和报告通常通过 Ctrl+P 保存为 PDF；如果没有打印 CSS，它们会导出深色背景和导航栏。",
+    "symptoms": [
+      "Ctrl+P 打印侧边栏和聊天小部件",
+      "深色模式发票浪费黑色墨水",
+      "卡片在两个 PDF 页面上被切成两半",
+      "第 2 页缺少表格标题"
+    ],
+    "vaguePrompt": "将发票和报告清晰地打印为 PDF。"
+  }
+}

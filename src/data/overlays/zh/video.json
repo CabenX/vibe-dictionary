@@ -1,0 +1,1865 @@
+{
+  "j-cut": {
+    "subCategory": "剪辑转场",
+    "localTerm": "J 剪辑",
+    "shortDef": "上一镜头仍在画面上时，下一镜头的声音已经开始。",
+    "whyItMatters": "明确音画剪切的先后顺序，先切声音，再切画面。",
+    "symptoms": [
+      "先听到下一个场景",
+      "声音先于画面",
+      "场景切换太突兀",
+      "想让转场更顺畅",
+      "YouTube 剪辑"
+    ]
+  },
+  "l-cut": {
+    "subCategory": "剪辑转场",
+    "localTerm": "L 剪辑",
+    "shortDef": "画面移至下一个镜头，同时继续播放上一个镜头的声音。",
+    "whyItMatters": "当观众看到反应或插图时，它会保持句子继续。",
+    "symptoms": [
+      "在下一个镜头中保留声音",
+      "当有人说话时表现出反应",
+      "花絮采访",
+      "画面改变，但言语仍在继续",
+      "Youtube 视频"
+    ]
+  },
+  "jump-cut": {
+    "subCategory": "剪辑转场",
+    "localTerm": "跳切",
+    "shortDef": "在同一镜头和角度内进行剪辑，使拍摄对象稍微跳跃，消除停顿或错误。",
+    "whyItMatters": "它要求紧凑的节奏，公开地减少说话者的停顿时间。",
+    "symptoms": [
+      "删除 um 和停顿",
+      "视频太慢",
+      "YouTube 快速编辑",
+      "说话的头很无聊",
+      "打破沉默"
+    ]
+  },
+  "smash-cut": {
+    "subCategory": "剪辑转场",
+    "localTerm": "突切",
+    "shortDef": "两个截然不同的时刻之间的突然切换，例如完全平静到喧闹混乱，以带来惊喜或笑声。",
+    "whyItMatters": "它要求图像和声音之间有故意的对比，并且没有任何过渡来软化它。",
+    "symptoms": [
+      "喜剧剪辑",
+      "突然的变化带来惊喜",
+      "平静然后混乱",
+      "笑点编辑",
+      "从梦中醒来"
+    ]
+  },
+  "whip-pan": {
+    "subCategory": "运镜",
+    "localTerm": "甩镜",
+    "shortDef": "摄影机向侧面摆动的速度太快，以至于图像变得模糊，常常掩盖了下一个镜头的剪辑。",
+    "whyItMatters": "它描述了一种有方向、模糊且持续时间非常短的能量转变。",
+    "symptoms": [
+      "旋风过渡",
+      "快速相机滑动",
+      "镜头之间的幻灯片模糊",
+      "精力充沛 TikTok 过渡",
+      "旅游视频"
+    ]
+  },
+  "ken-burns": {
+    "subCategory": "静态图像动效",
+    "localTerm": "肯·伯恩斯效果",
+    "shortDef": "缓慢变焦和平移静态照片，使其感觉充满活力。",
+    "whyItMatters": "它要求剧照上有缓慢的运动，并有开始和结束的取景。",
+    "symptoms": [
+      "为照片添加动画效果",
+      "缓慢缩放图片",
+      "幻灯片给人一种静态的感觉",
+      "纪实照片运动",
+      "YouTube 纪录片"
+    ]
+  },
+  "easing-curves": {
+    "subCategory": "动态图形设计",
+    "localTerm": "缓动曲线",
+    "shortDef": "运动加速和减速的方式，而不是以恒定的机器人速度移动。",
+    "whyItMatters": "它可以让您用精确的曲线来命名运动的感觉。",
+    "symptoms": [
+      "动画感觉像机器人",
+      "动作僵硬",
+      "文字停止得太突然",
+      "使其顺利",
+      "动作设计"
+    ]
+  },
+  "match-cut": {
+    "subCategory": "剪辑转场",
+    "localTerm": "匹配剪辑",
+    "shortDef": "通过相似的形状、位置或动作将两个镜头连接起来的剪辑，因此一个镜头似乎变成了另一个镜头。",
+    "whyItMatters": "它要求在共享元素上对齐两个镜头，而不是装饰性过渡。",
+    "symptoms": [
+      "一个物体变成另一个物体",
+      "巧妙的过渡",
+      "下一个镜头中的形状相同",
+      "转换前和转换后",
+      "电影剪辑"
+    ]
+  },
+  "aspect-ratio-letterbox": {
+    "subCategory": "构图与画幅",
+    "shortDef": "长宽比是框架的形状（16:9，9:16）。信箱添加黑条以适应不同的形状而无需裁剪。",
+    "whyItMatters": "它说明输出形状以及是否裁剪或保留整个图片的条形。",
+    "symptoms": [
+      "视频上出现黑条",
+      "垂直视频 TikTok",
+      "电影院的样子",
+      "头被砍掉",
+      "YouTube 短裤"
+    ]
+  },
+  "rule-of-thirds": {
+    "subCategory": "构图与画幅",
+    "localTerm": "三分法",
+    "shortDef": "将画面分割成 3x3 网格，并将拍摄对象放置在一条直线或交叉点上，而不是死点上。",
+    "whyItMatters": "它为重构和放置文本提供了清晰的构图规则。",
+    "symptoms": [
+      "取景看起来很业余",
+      "主题总是在中间",
+      "脸部放置在哪里",
+      "更好的构图",
+      "YouTube 缩略图"
+    ]
+  },
+  "color-grading-lut": {
+    "subCategory": "色彩",
+    "localTerm": "调色 LUT",
+    "shortDef": "调整颜色以赋予素材情绪。 LUT 是一张预设表，可一步将颜色转换为给定的外观。",
+    "whyItMatters": "它将创意外观与曝光和白平衡的基本校正分开。",
+    "symptoms": [
+      "颜色看起来很平淡",
+      "电影般的青色和橙色",
+      "镜头不匹配",
+      "添加电影气氛",
+      "视频过滤器"
+    ]
+  },
+  "rack-focus": {
+    "subCategory": "运镜",
+    "localTerm": "移焦",
+    "shortDef": "在一次拍摄过程中，清晰度从前面的拍摄对象转移到后面的拍摄对象，或者反过来，以移动观看者的眼睛。",
+    "whyItMatters": "它引导注意力而不剪切，并说明焦点的开始和结束内容。",
+    "symptoms": [
+      "焦点从前到后变化",
+      "背景变得锐利",
+      "模糊前景然后显示",
+      "电影焦点",
+      "产品视频"
+    ]
+  },
+  "motion-blur": {
+    "subCategory": "动态图形设计",
+    "localTerm": "运动模糊",
+    "shortDef": "沿着运动方向的条纹，就像真实的摄像机记录一样，使快速运动看起来很流畅。",
+    "whyItMatters": "它可以在不提高帧速率的情况下修复看起来不稳定的快速动画。",
+    "symptoms": [
+      "快速的运动看起来不稳定",
+      "频闪动画",
+      "速度条纹",
+      "动画看起来很假",
+      "动作设计"
+    ]
+  },
+  "lower-third": {
+    "subCategory": "字幕与叠加元素",
+    "localTerm": "画面下方字幕条",
+    "shortDef": "屏幕底部的文本横幅，提供演讲者的姓名、角色或关键事实。",
+    "whyItMatters": "它用其位置、内容和时间来命名标准叠加。",
+    "symptoms": [
+      "扬声器下方的姓名横幅",
+      "谁在说话",
+      "电视风格的字幕",
+      "底部的文字",
+      "采访视频"
+    ]
+  },
+  "speed-ramp": {
+    "subCategory": "节奏",
+    "localTerm": "速度渐变",
+    "shortDef": "播放速度在一个镜头内平滑变化，例如快，然后在关键时刻慢动作，然后又快。",
+    "whyItMatters": "它指定逐渐的速度变化和减速的确切时刻。",
+    "symptoms": [
+      "先快后慢的动作",
+      "跳跃时放慢速度",
+      "体育编辑效果",
+      "突出行动",
+      "游戏蒙太奇"
+    ]
+  },
+  "dolly-zoom-vertigo": {
+    "subCategory": "运镜",
+    "localTerm": "滑动变焦",
+    "shortDef": "相机靠近或远离拍摄对象，同时以相反的方式变焦：拍摄对象保持其大小，背景扭曲。",
+    "whyItMatters": "它命名了一种精确的光学效果，表达突然的不安或认识。",
+    "symptoms": [
+      "背景延伸到脸部后面",
+      "眩晕感",
+      "世界围绕角色扭曲",
+      "震惊的实现",
+      "希区柯克效应"
+    ],
+    "vaguePrompt": "让拍摄感觉头晕。"
+  },
+  "tracking-shot": {
+    "subCategory": "运镜",
+    "localTerm": "跟拍镜头",
+    "shortDef": "相机与拍摄对象一起物理移动，在其行走、跑步或驾驶时跟随其移动。",
+    "whyItMatters": "它要求相机本身移动，而不是变焦。",
+    "symptoms": [
+      "相机跟随人",
+      "走在某人旁边",
+      "车追逐视图",
+      "长时间持续关注",
+      "沉浸式运动"
+    ],
+    "vaguePrompt": "跟随拿着相机的人。"
+  },
+  "crane-jib-shot": {
+    "subCategory": "运镜",
+    "shortDef": "相机在长臂上上升、下降或扫过，通常可以揭示一个地方的规模。",
+    "whyItMatters": "它规定了垂直移动以及它应该揭示的内容。",
+    "symptoms": [
+      "出人头地",
+      "从上方揭示城市",
+      "结束镜头上升",
+      "扫地开口",
+      "相机升空"
+    ],
+    "vaguePrompt": "从高处展示整个地方。"
+  },
+  "pov-shot": {
+    "subCategory": "构图与画幅",
+    "localTerm": "主观镜头",
+    "shortDef": "摄像机准确地显示了角色所看到的内容，就好像观众就是他们一样。",
+    "whyItMatters": "它固定了视角并经常展示双手。",
+    "symptoms": [
+      "就好像我在那里一样",
+      "第一人称视角",
+      "通过他们的眼睛看",
+      "从我的角度拆箱",
+      "沉浸式教程"
+    ],
+    "vaguePrompt": "从我的角度来展示一下。"
+  },
+  "two-shot": {
+    "subCategory": "构图与画幅",
+    "localTerm": "双人镜头",
+    "shortDef": "将两个人固定在一起的框架，在一张图像中展示他们的关系。",
+    "whyItMatters": "它让两个人都可见，而不是隔断他们。",
+    "symptoms": [
+      "框架内的两个人",
+      "播客主持人并排",
+      "情侣拍摄",
+      "采访两位嘉宾",
+      "显示他们的关系"
+    ],
+    "vaguePrompt": "显示两个人。"
+  },
+  "shallow-depth-of-field": {
+    "subCategory": "对焦与镜头",
+    "localTerm": "浅景深",
+    "shortDef": "图像中只有一小部分是清晰的，因此拍摄对象在柔和、模糊的背景下显得格外突出。",
+    "whyItMatters": "它要求通过光学进行分离，而不是通过对所有东西进行模糊滤镜。",
+    "symptoms": [
+      "模糊的背景",
+      "肖像模式外观",
+      "背景分散注意力",
+      "散景灯",
+      "电影般的面孔"
+    ],
+    "vaguePrompt": "让背景变得模糊。"
+  },
+  "deep-focus": {
+    "subCategory": "对焦与镜头",
+    "shortDef": "前景、中景和背景同时清晰。",
+    "whyItMatters": "它可以在一张图像中读取多个动作。",
+    "symptoms": [
+      "一切都必须锋利",
+      "背景不小心模糊了",
+      "发生了几件事",
+      "景观清晰度",
+      "建筑拍摄"
+    ],
+    "vaguePrompt": "保持一切清晰。"
+  },
+  "dutch-angle": {
+    "subCategory": "构图与画幅",
+    "localTerm": "荷兰角",
+    "shortDef": "相机被故意倾斜，使地平线倾斜，产生不安或能量。",
+    "whyItMatters": "它有意地倾斜并赋予它一个角度。",
+    "symptoms": [
+      "倾斜相机",
+      "感觉有些不对劲",
+      "恶棍射击",
+      "故意弯曲地平线",
+      "失去平衡"
+    ],
+    "vaguePrompt": "让拍摄感到不安。"
+  },
+  "b-roll": {
+    "subCategory": "剪辑语言",
+    "shortDef": "支持镜头覆盖主要演讲，以显示正在讨论的内容或隐藏剪辑。",
+    "whyItMatters": "它要求插图，而主要声音仍在继续。",
+    "symptoms": [
+      "说话的头很无聊",
+      "显示我所描述的内容",
+      "隐藏跳切",
+      "通过语音添加素材",
+      "YouTube 视频感觉静态"
+    ],
+    "vaguePrompt": "在我说话的时候添加一些图像。"
+  },
+  "a-roll": {
+    "subCategory": "剪辑语言",
+    "shortDef": "承载故事的主要镜头，通常是采访或对着镜头说话的人。",
+    "whyItMatters": "它确定了幕后花絮永远不能长期取代的支柱。",
+    "symptoms": [
+      "主要谈话片段",
+      "哪个剪辑是基础",
+      "围绕我的演讲进行编辑",
+      "采访轨迹",
+      "构建视频"
+    ],
+    "vaguePrompt": "使用重要部分编辑我的视频。"
+  },
+  "hard-cut": {
+    "subCategory": "剪辑转场",
+    "shortDef": "从一个镜头即时切换到另一个镜头，没有过渡效果。",
+    "whyItMatters": "它排除了淡入淡出和动画过渡。",
+    "symptoms": [
+      "没有花哨的过渡",
+      "简单干净的剪裁",
+      "过渡看起来很便宜",
+      "立即改变",
+      "跟着节拍切"
+    ],
+    "vaguePrompt": "不要使用奇怪的过渡。"
+  },
+  "cross-dissolve": {
+    "subCategory": "剪辑转场",
+    "localTerm": "交叉叠化",
+    "shortDef": "一幅图像逐渐淡入下一幅图像，两幅图像有片刻重叠。",
+    "whyItMatters": "它表明在选定的持续时间内消逝时间或温和的联系。",
+    "symptoms": [
+      "软过渡",
+      "图像相互融合",
+      "记忆效应",
+      "时间流逝",
+      "婚礼幻灯片"
+    ],
+    "vaguePrompt": "在图片之间进行柔和的更改。"
+  },
+  "cutaway": {
+    "subCategory": "剪辑语言",
+    "localTerm": "切出镜头",
+    "shortDef": "返回主要动作之前，拍摄其他事物（指针、时钟、反应）的简短镜头。",
+    "whyItMatters": "它无需离开场景即可隐藏拼接或添加信息。",
+    "symptoms": [
+      "隐藏采访中的编辑",
+      "显示反应",
+      "仔细看看手",
+      "掩盖错误",
+      "细节插入"
+    ],
+    "vaguePrompt": "隐藏采访中的剪辑。"
+  },
+  "montage-sequence": {
+    "subCategory": "剪辑语言",
+    "shortDef": "一系列简短的镜头，配以音乐，压缩时间或显示进展。",
+    "whyItMatters": "它需要许多短暂的瞬间，而不是一个连续的场景。",
+    "symptoms": [
+      "训练序列",
+      "30 秒内几个月",
+      "旅行之前和之后",
+      "旅行回顾",
+      "快速显示进度"
+    ],
+    "vaguePrompt": "表明他们工作了很长时间。"
+  },
+  "establishing-shot": {
+    "subCategory": "构图与画幅",
+    "localTerm": "交代镜头",
+    "shortDef": "在靠近之前显示场景发生位置的广角镜头。",
+    "whyItMatters": "它引导观看者在一天中的地点和时间。",
+    "symptoms": [
+      "我们在哪里",
+      "场景开始太近",
+      "首先展示建筑物",
+      "城市视野开阔",
+      "新地点"
+    ],
+    "vaguePrompt": "首先展示地点。"
+  },
+  "close-up-extreme": {
+    "subCategory": "构图与画幅",
+    "shortDef": "特写镜头用脸部或物体填充画面；极端特写可以隔离一个细节，例如眼睛。",
+    "whyItMatters": "它决定了观众对情感或细节的接近程度。",
+    "symptoms": [
+      "表现出情感",
+      "太远了",
+      "看纹理",
+      "放大眼睛",
+      "产品详情"
+    ],
+    "vaguePrompt": "靠近脸。"
+  },
+  "over-the-shoulder-ots": {
+    "subCategory": "构图与画幅",
+    "shortDef": "镜头越过一个人的肩膀，保持在前景，朝向另一个人或屏幕。",
+    "whyItMatters": "它将观众置于一种交流之中，清楚地知道谁面对着谁。",
+    "symptoms": [
+      "背后的谈话",
+      "越过他们的肩膀看屏幕",
+      "对话框架",
+      "角落里的肩膀",
+      "对抗镜头"
+    ],
+    "vaguePrompt": "拍摄他们在其中一人背后说话的情景。"
+  },
+  "color-temperature": {
+    "subCategory": "色彩",
+    "shortDef": "光看起来呈橙色或蓝色，以开尔文为单位：低值是暖色，高值是冷色。",
+    "whyItMatters": "它用一个数字来设置情绪和白平衡。",
+    "symptoms": [
+      "图像看起来太蓝",
+      "橙色室内灯",
+      "舒适的感觉",
+      "医院气氛冰冷",
+      "皮肤看起来很奇怪"
+    ],
+    "vaguePrompt": "让画面感觉更温暖。"
+  },
+  "vignette": {
+    "subCategory": "画面质感",
+    "shortDef": "边缘和角落逐渐变暗，将视线吸引到中心。",
+    "whyItMatters": "它以可调节的强度谨慎地引导注意力。",
+    "symptoms": [
+      "黑暗的角落",
+      "目光游移到边缘",
+      "聚焦于中心",
+      "老镜头外观",
+      "照片感觉平淡"
+    ],
+    "vaguePrompt": "让人看向中间。"
+  },
+  "film-grain": {
+    "subCategory": "画面质感",
+    "shortDef": "像胶片一样精细、移动的随机纹理，打破了过于干净的数字外观。",
+    "whyItMatters": "它要求纹理改变每个帧，并具有选定的尺寸。",
+    "symptoms": [
+      "看起来太数字化",
+      "AI视频太流畅",
+      "复古电影外观",
+      "模拟纹理",
+      "塑料皮"
+    ],
+    "vaguePrompt": "让它看起来不那么数字化。"
+  },
+  "halation": {
+    "subCategory": "画面质感",
+    "shortDef": "胶片上非常明亮的区域周围会出现微红的光芒，这是由光通过各层反射回来造成的。",
+    "whyItMatters": "它被命名为温暖的边缘发光，与一般的花朵不同。",
+    "symptoms": [
+      "灯光周围发出红光",
+      "霓虹灯出血",
+      "梦幻亮点",
+      "CineStill 看看",
+      "灯感觉平坦"
+    ],
+    "vaguePrompt": "让灯发出漂亮的光。"
+  },
+  "chromatic-aberration": {
+    "subCategory": "画面质感",
+    "shortDef": "彩色条纹，通常是红色和蓝色，沿着高对比度边缘，就像不完美的镜片。",
+    "whyItMatters": "它故意增加或消除镜头缺陷。",
+    "symptoms": [
+      "红蓝边",
+      "故障外观",
+      "侧面有彩色边饰",
+      "复古镜头",
+      "录像带风格"
+    ],
+    "vaguePrompt": "添加故障颜色效果。"
+  },
+  "first-last-frame-prompting": {
+    "subCategory": "AI 视频提示词",
+    "shortDef": "为视频模型提供开始和结束图像，以便它生成它们之间的运动。",
+    "whyItMatters": "它控制着镜头的结束位置，而仅靠文字很少能做到这一点。",
+    "symptoms": [
+      "AI视频随机结束",
+      "两个图像之间的变形",
+      "控制最终姿势",
+      "循环生成的剪辑",
+      "两个镜头之间的过渡"
+    ],
+    "vaguePrompt": "从这张图片到那张图片进行动画处理。"
+  },
+  "motion-transfer": {
+    "subCategory": "AI 视频提示词",
+    "shortDef": "将参考视频中的动作和表情应用到另一个角色或图像。",
+    "whyItMatters": "它将性能（视频）与外观（图像）分开。",
+    "symptoms": [
+      "让我的角色模仿我的舞蹈",
+      "用我的脸制作一个吉祥物动画",
+      "对另一个人做同样的手势",
+      "AI演戏",
+      "网络摄像头中的木偶"
+    ],
+    "vaguePrompt": "让角色像我一样移动。"
+  },
+  "timestamp-prompting": {
+    "subCategory": "AI 视频提示词",
+    "shortDef": "将视频提示编写为定时片段，每个片段描述两个时刻之间发生的事情。",
+    "whyItMatters": "它在一代内命令多项操作。",
+    "symptoms": [
+      "AI混淆了顺序",
+      "一切都同时发生",
+      "一个剪辑中的多个镜头",
+      "控制时间",
+      "Veo 连拍"
+    ],
+    "vaguePrompt": "首先他们进来，然后坐下，让一切顺利进行。"
+  },
+  "storyboard": {
+    "subCategory": "前期制作",
+    "shortDef": "在拍摄或生成之前规划每个镜头的一系列绘制或生成的帧。",
+    "whyItMatters": "它要求在花费在视频上之前验证视觉计划。",
+    "symptoms": [
+      "首先规划视频",
+      "列出镜头",
+      "避免浪费几代人",
+      "以图像形式向我展示这个想法",
+      "漫画风格的计划"
+    ],
+    "vaguePrompt": "制作有关我的应用程序的视频。"
+  },
+  "animatic": {
+    "subCategory": "前期制作",
+    "shortDef": "故事板框架按照时间顺序和粗略的声音播放，以在制作前测试节奏。",
+    "whyItMatters": "它检查时间成本低廉。",
+    "symptoms": [
+      "计时有用吗",
+      "视频的粗略预览",
+      "用画外音进行测试",
+      "动画之前的草稿",
+      "便宜的第一个版本"
+    ],
+    "vaguePrompt": "大致告诉我它会是什么样子。"
+  },
+  "title-safe-action-safe": {
+    "subCategory": "字幕与叠加元素",
+    "shortDef": "框架的内边距：重要操作保持在大约 93% 范围内，文本保持在大约 90% 范围内，因此不会裁剪任何内容。",
+    "whyItMatters": "它可以保护文本免受屏幕边缘和应用程序按钮的影响。",
+    "symptoms": [
+      "电视上的文字被切断",
+      "字幕被 TikTok 按钮隐藏",
+      "徽标太靠近边缘",
+      "字幕被裁剪",
+      "卷轴安全区"
+    ],
+    "vaguePrompt": "不要让文字被剪切。"
+  },
+  "split-screen": {
+    "subCategory": "字幕与叠加元素",
+    "shortDef": "画面被分成两个或多个区域，同时显示不同的图像。",
+    "whyItMatters": "它要求同时比较而不是交替拍摄。",
+    "symptoms": [
+      "比较之前和之后",
+      "同时显示两者",
+      "反应视频布局",
+      "给双方打电话",
+      "二重唱形式"
+    ],
+    "vaguePrompt": "展示一下旧的和新的。"
+  },
+  "picture-in-picture": {
+    "subCategory": "字幕与叠加元素",
+    "shortDef": "主图像上方有一个小视频窗口，通常是屏幕录像上方角落里的一张脸。",
+    "whyItMatters": "它指出哪个视频是主要视频、插图的位置及其大小。",
+    "symptoms": [
+      "角落里的脸部摄像头",
+      "使用我的网络摄像头进行教程",
+      "小视频胜过大视频",
+      "游戏摄像头",
+      "保持扬声器可见"
+    ],
+    "vaguePrompt": "将我的脸放在屏幕录制上。"
+  },
+  "freeze-frame": {
+    "subCategory": "节奏",
+    "shortDef": "视频暂停时，有一帧保持静止，通常是为了介绍某人或强调某个时刻。",
+    "whyItMatters": "它要求有意识地停下来，并有精确的时刻和长度。",
+    "symptoms": [
+      "停在脸上",
+      "记录刮擦时刻",
+      "介绍人物",
+      "停止并添加文本",
+      "突出失败"
+    ],
+    "vaguePrompt": "在有趣的时刻停止视频。"
+  },
+  "time-lapse": {
+    "subCategory": "节奏",
+    "shortDef": "帧间隔很长，播放正常，所以时间一分一秒地过去了。",
+    "whyItMatters": "它指定了固定的视点以及压缩的时间。",
+    "symptoms": [
+      "云快速移动",
+      "几秒后日落",
+      "施工进度",
+      "城市交通超速行驶",
+      "长流程变短"
+    ],
+    "vaguePrompt": "加速日落。"
+  },
+  "hyperlapse": {
+    "subCategory": "运镜",
+    "shortDef": "摄影机也行进很长一段距离，一步步拍摄的延时摄影。",
+    "whyItMatters": "它将压缩的时间与穿越空间的真实路径结合起来。",
+    "symptoms": [
+      "快速飞过城市",
+      "几秒钟内步行游览",
+      "移动延时摄影",
+      "前往纪念碑",
+      "平稳的速度行走"
+    ],
+    "vaguePrompt": "快速步行至纪念碑。"
+  },
+  "slow-motion-high-frame-rate": {
+    "subCategory": "节奏",
+    "shortDef": "以高帧率拍摄并以正常速度播放的素材，因此动作缓慢但仍然流畅。",
+    "whyItMatters": "它要求真实的帧而不是断断续续的减速。",
+    "symptoms": [
+      "慢动作断断续续",
+      "水溅细节",
+      "史诗般的运动时刻",
+      "头发慢慢翻转",
+      "强调影响"
+    ],
+    "vaguePrompt": "放慢飞溅速度。"
+  },
+  "180-degree-rule": {
+    "subCategory": "连续性",
+    "shortDef": "将相机保持在两个拍摄对象之间的假想线的一侧，以便它们位于屏幕的同一侧。",
+    "whyItMatters": "它使每个镜头的屏幕方向保持一致。",
+    "symptoms": [
+      "角色交换双方",
+      "令人困惑的谈话",
+      "汽车似乎在回头",
+      "左右翻转",
+      "AI拍摄不连接"
+    ],
+    "vaguePrompt": "让对话易于理解。"
+  },
+  "eyeline-match": {
+    "subCategory": "连续性",
+    "shortDef": "角色看着屏幕外，然后下一个镜头显示他们从匹配的角度和高度看到的东西。",
+    "whyItMatters": "它通过凝视将两个镜头联系起来。",
+    "symptoms": [
+      "他们在看什么",
+      "目光指向错误的方向",
+      "连接外观和对象",
+      "反应感觉脱节",
+      "通过他们的眼睛揭示"
+    ],
+    "vaguePrompt": "展示他们正在看什么。"
+  },
+  "shot-reverse-shot": {
+    "subCategory": "连续性",
+    "shortDef": "在面对面的两个人之间轮流进行，通常每个发言者一个镜头。",
+    "whyItMatters": "它给出了对话的标准语法。",
+    "symptoms": [
+      "编辑对话",
+      "在扬声器之间切换",
+      "来回面试",
+      "两个角色争论",
+      "对话看起来静态"
+    ],
+    "vaguePrompt": "拍摄他们两人的谈话。"
+  },
+  "pacing-rhythm": {
+    "subCategory": "节奏",
+    "shortDef": "镜头和信息相互关联的速度有多快，以及该速度如何变化。",
+    "whyItMatters": "它将“无聊”变成可以调整的镜头长度。",
+    "symptoms": [
+      "视频拖拽",
+      "人们滚动离开",
+      "太匆忙",
+      "没有喘息的空间",
+      "能量在中间下降"
+    ],
+    "vaguePrompt": "让视频不再那么无聊。"
+  },
+  "hook-first-3-seconds": {
+    "subCategory": "节奏",
+    "shortDef": "让观看者停止滚动的开场图像和线条。",
+    "whyItMatters": "它将承诺放在任何标志或问候语之前。",
+    "symptoms": [
+      "人们立即离开",
+      "弱介绍",
+      "低保留率",
+      "停止滚动",
+      "视频开始太慢"
+    ],
+    "vaguePrompt": "做一个好的介绍。"
+  },
+  "callout-highlight-overlay": {
+    "subCategory": "字幕与叠加元素",
+    "shortDef": "添加在视频顶部以指向一个元素的箭头、圆圈、框或标签。",
+    "whyItMatters": "它准确地告诉观众观看地点和观看时间。",
+    "symptoms": [
+      "观众错过按钮",
+      "圈出重要部分",
+      "教程很难理解",
+      "指向菜单",
+      "屏幕上的小细节"
+    ],
+    "vaguePrompt": "显示点击位置。"
+  },
+  "push-in-slow-dolly-in": {
+    "subCategory": "运镜",
+    "shortDef": "镜头慢慢移向拍摄对象，引起注意力和紧张感。",
+    "whyItMatters": "它要求视频模型进行物理移动，而不是数字缩放。",
+    "symptoms": [
+      "射击感觉静态",
+      "慢慢靠近",
+      "在脸上建立紧张感",
+      "强调这句话"
+    ],
+    "vaguePrompt": "慢慢地放大它们。"
+  },
+  "pull-out-reveal": {
+    "subCategory": "运镜",
+    "shortDef": "镜头向后移动以揭示周围环境并改变镜头的意义。",
+    "whyItMatters": "它命名了揭示顺序：细节第一，上下文第二。",
+    "symptoms": [
+      "揭示他们在哪里",
+      "结束于大局",
+      "开始关闭然后显示全部",
+      "对设置感到惊讶"
+    ],
+    "vaguePrompt": "最后展示整个地方。"
+  },
+  "orbit-arc-shot": {
+    "subCategory": "运镜",
+    "shortDef": "相机围绕拍摄对象旋转，同时保持其居中。",
+    "whyItMatters": "它给人一种英雄或产品展示的感觉，生成器可以在命名时执行。",
+    "symptoms": [
+      "扭转产品",
+      "英雄时刻",
+      "显示所有面",
+      "摄像机绕着他们转"
+    ],
+    "vaguePrompt": "让相机绕着物体旋转。"
+  },
+  "pedestal-up-down": {
+    "subCategory": "运镜",
+    "shortDef": "整个相机垂直向上或向下移动，不会倾斜。",
+    "whyItMatters": "它避免了将垂直移动与仅旋转的倾斜相混淆。",
+    "symptoms": [
+      "相机升到桌子上方",
+      "向上移动而不是向上看",
+      "从桌子下面揭示",
+      "站着跟着他们"
+    ],
+    "vaguePrompt": "将相机向上移动。"
+  },
+  "tilt-up-down": {
+    "subCategory": "运镜",
+    "shortDef": "固定摄像机向上或向下旋转，就像点头一样。",
+    "whyItMatters": "它可以在不移动相机位置的情况下按顺序显示高度或细节。",
+    "symptoms": [
+      "抬头看看大楼",
+      "从鞋子到脸都显露出来",
+      "显示它有多高",
+      "扫描文档"
+    ],
+    "vaguePrompt": "抬头看看塔。"
+  },
+  "pan-left-right": {
+    "subCategory": "运镜",
+    "shortDef": "固定摄像机横向旋转以跟踪动作或扫过场景。",
+    "whyItMatters": "它指出了方向和速度，视频模型否则会猜测这些方向和速度。",
+    "symptoms": [
+      "扫过风景",
+      "跟着他们走过",
+      "显示整行",
+      "转向门"
+    ],
+    "vaguePrompt": "显示整个房间。"
+  },
+  "handheld-shaky-cam": {
+    "subCategory": "运镜",
+    "shortDef": "手持相机，轻微的自然抖动让人感觉即时而真实。",
+    "whyItMatters": "它要求纪录片的现实主义和一定程度的震动。",
+    "symptoms": [
+      "看起来太完美了",
+      "找到了镜头的感觉",
+      "当下的混乱",
+      "纪实现实主义"
+    ],
+    "vaguePrompt": "让它感觉真实。"
+  },
+  "gimbal-steadicam": {
+    "subCategory": "运镜",
+    "shortDef": "固定在稳定器上的移动相机可以毫无颠簸地滑动。",
+    "whyItMatters": "它可以防止运动发生器经常添加到步行镜头中。",
+    "symptoms": [
+      "视频很紧张",
+      "滑过走廊",
+      "顺利地产之旅",
+      "跟随无颠簸"
+    ],
+    "vaguePrompt": "使相机移动流畅。"
+  },
+  "drone-aerial-reveal": {
+    "subCategory": "运镜",
+    "shortDef": "飞行相机升起或越过障碍物，展现广阔的风景。",
+    "whyItMatters": "它列出了海拔高度、路径以及未发现的内容。",
+    "symptoms": [
+      "视频的史诗般的开头",
+      "从空中展示这座城市",
+      "露出山后面",
+      "旅游视频博客简介"
+    ],
+    "vaguePrompt": "从上方展示城市。"
+  },
+  "birds-eye-top-down": {
+    "subCategory": "构图与画幅",
+    "shortDef": "从正上方观看的视图，将场景像地图一样扁平化。",
+    "whyItMatters": "这是桌面教程、食谱和布局最清晰的角度。",
+    "symptoms": [
+      "从上面拍摄",
+      "菜谱视频角度",
+      "显示办公桌布局",
+      "人群的上帝视角"
+    ],
+    "vaguePrompt": "从上面拍摄。"
+  },
+  "worms-eye-low-angle": {
+    "subCategory": "构图与画幅",
+    "shortDef": "从地面向上看的景色，使拍摄对象看起来巨大。",
+    "whyItMatters": "它通过单个框架指令传达力量或规模。",
+    "symptoms": [
+      "让他们看起来强大",
+      "从地板上看",
+      "高耸的摩天大楼",
+      "英雄入口"
+    ],
+    "vaguePrompt": "让角色看起来很大。"
+  },
+  "high-angle-shot": {
+    "subCategory": "构图与画幅",
+    "shortDef": "相机俯视拍摄对象，使他们看起来更小或更脆弱。",
+    "whyItMatters": "它设置了中性角所不显示的功率关系。",
+    "symptoms": [
+      "角色感到失败",
+      "看不起他们",
+      "表现出孤独",
+      "让问题感觉很严重"
+    ],
+    "vaguePrompt": "使人显得渺小。"
+  },
+  "medium-close-up-mcu": {
+    "subCategory": "构图与画幅",
+    "shortDef": "从胸部中部到头部正上方的取景，标准的头部说话镜头。",
+    "whyItMatters": "它提供了与镜头交谈的正确距离，近距离但不具有侵入性。",
+    "symptoms": [
+      "会说话的头部取景",
+      "屏幕上的脸太小",
+      "采访镜头",
+      "主持人太远了"
+    ],
+    "vaguePrompt": "拍下我说话的样子，距离不太远。"
+  },
+  "cowboy-shot": {
+    "subCategory": "构图与画幅",
+    "shortDef": "从大腿中部向上取景，最初是为了让牛仔的皮套清晰可见。",
+    "whyItMatters": "它显示姿势和手部动作，同时面部保持可读性。",
+    "symptoms": [
+      "展示双手和姿势",
+      "介于全和中之间",
+      "对峙框架",
+      "着装和态度"
+    ],
+    "vaguePrompt": "从腿部向上展示它们。"
+  },
+  "wide-master-shot": {
+    "subCategory": "构图与画幅",
+    "shortDef": "展示整个场景和其中每个人的镜头，为以后的近距离镜头提供参考。",
+    "whyItMatters": "它告诉特工在靠近之前先确定地理位置。",
+    "symptoms": [
+      "观众迷失在太空中",
+      "仅拍摄近景",
+      "一起给大家展示",
+      "每个人在哪里"
+    ],
+    "vaguePrompt": "先展示整个场景。"
+  },
+  "insert-detail-shot": {
+    "subCategory": "构图与画幅",
+    "shortDef": "携带信息的物体或手势的特写镜头。",
+    "whyItMatters": "它使重要线索可见，同时隐藏编辑。",
+    "symptoms": [
+      "观众错过了手机上的消息",
+      "显示密钥",
+      "隐藏跳切",
+      "突出显示按钮"
+    ],
+    "vaguePrompt": "出示手机上的东西。"
+  },
+  "reaction-shot": {
+    "subCategory": "剪辑语言",
+    "shortDef": "某人对刚才所说或所显示的内容做出反应的镜头。",
+    "whyItMatters": "它无需添加任何对白就能告诉观众如何感受。",
+    "symptoms": [
+      "笑话平淡无奇",
+      "新闻发布后露面",
+      "面试感觉一边倒",
+      "添加情感节拍"
+    ],
+    "vaguePrompt": "展示他们的反应。"
+  },
+  "reverse-angle": {
+    "subCategory": "连续性",
+    "shortDef": "从对面拍摄的照片，显示前一个镜头所面对的对象或人物。",
+    "whyItMatters": "它要求在两个生成的镜头中保持位置和光线一致。",
+    "symptoms": [
+      "展示他们正在看什么",
+      "两个人之间的对话",
+      "房间的另一边",
+      "角色错误地交换了位置"
+    ],
+    "vaguePrompt": "现在向另一个人展示。"
+  },
+  "match-on-action": {
+    "subCategory": "连续性",
+    "shortDef": "在一个动作中间切入，以便在下一个镜头中继续。",
+    "whyItMatters": "它隐藏了切口，因为眼睛会跟随运动。",
+    "symptoms": [
+      "感觉明显有切口",
+      "两个角度之间的门开口",
+      "手势重复两次",
+      "使编辑变得无缝"
+    ],
+    "vaguePrompt": "当他们坐下时，让切口更平滑。"
+  },
+  "invisible-cut": {
+    "subCategory": "剪辑语言",
+    "shortDef": "隐藏在黑暗后面的剪辑、一个经过的物体或假冒长镜头的快速动作。",
+    "whyItMatters": "它可以让你将简短的 AI 剪辑链接成一个镜头。",
+    "symptoms": [
+      "假一拍",
+      "连接两个 AI 剪辑",
+      "隐藏过渡",
+      "连拍感觉"
+    ],
+    "vaguePrompt": "不看就加入这两个视频。"
+  },
+  "whip-zoom": {
+    "subCategory": "运镜",
+    "shortDef": "非常快速地靠近或远离某个主题，以获得喜剧或戏剧性的效果。",
+    "whyItMatters": "它会根据单词的出拳时间而不是轻轻地缩放。",
+    "symptoms": [
+      "打出有趣的词",
+      "突然变焦反应",
+      "YouTube 能源",
+      "七十年代功夫风格"
+    ],
+    "vaguePrompt": "当我说的时候，变焦速度很快。"
+  },
+  "morph-cut": {
+    "subCategory": "转场",
+    "shortDef": "通过将一张脸扭曲到另一张脸来混合两个相似的谈话镜头的过渡。",
+    "whyItMatters": "它消除了犹豫而没有明显的跳跃。",
+    "symptoms": [
+      "删除 ums 后跳切",
+      "采访编辑看起来很紧张",
+      "隐藏修剪过的停顿",
+      "头部在切口之间折断"
+    ],
+    "vaguePrompt": "把我犹豫的地方藏起来。"
+  },
+  "iris-wipe": {
+    "subCategory": "转场",
+    "shortDef": "围绕一个点闭合或打开的圆圈，复古卡通过渡。",
+    "whyItMatters": "它以针对某个细节的复古眨眼结束一个笑话或一个章节。",
+    "symptoms": [
+      "卡通风格的结局",
+      "圆圈闭合在脸上",
+      "无声电影的感觉",
+      "好玩的章节变化"
+    ],
+    "vaguePrompt": "以一个圆圈结束。"
+  },
+  "luma-fade": {
+    "subCategory": "转场",
+    "shortDef": "下一个图像首先通过最亮或最暗区域出现的过渡。",
+    "whyItMatters": "它提供了跟随图片的有机溶解而不是平面混合。",
+    "symptoms": [
+      "光的梦幻过渡",
+      "溶解看起来很平坦",
+      "天空渗入下一个镜头",
+      "记忆转变"
+    ],
+    "vaguePrompt": "做一个更好的淡入淡出。"
+  },
+  "dip-to-black": {
+    "subCategory": "转场",
+    "shortDef": "图像淡入黑色，然后下一张图像从黑色淡入。",
+    "whyItMatters": "它标志着时间或主题的真正突破，比溶解更强烈。",
+    "symptoms": [
+      "纪录片新篇章",
+      "时间已经过去",
+      "让这一刻沉入其中",
+      "话题转变突然"
+    ],
+    "vaguePrompt": "将两部分分开。"
+  },
+  "flash-frame-white-flash": {
+    "subCategory": "转场",
+    "shortDef": "两个镜头之间出现一些白色的帧，就像相机闪光灯一样。",
+    "whyItMatters": "它在节拍或记忆触发器上添加重音。",
+    "symptoms": [
+      "照片瞬间过渡",
+      "用力敲击节拍",
+      "闪回触发",
+      "充满活力的蒙太奇"
+    ],
+    "vaguePrompt": "在拍摄之间添加闪光灯。"
+  },
+  "strobe-cut": {
+    "subCategory": "节奏",
+    "shortDef": "一阵非常短的交替图像，表现出混乱或能量。",
+    "whyItMatters": "它命名了效果并提醒您限制闪烁以确保观看者的安全。",
+    "symptoms": [
+      "惊恐发作的感觉",
+      "音乐掉落视觉效果",
+      "图像快速闪烁",
+      "超载蒙太奇"
+    ],
+    "vaguePrompt": "快速制作图像。"
+  },
+  "split-edit": {
+    "subCategory": "剪辑语言",
+    "shortDef": "图像和声音在不同时刻发生变化的编辑。",
+    "whyItMatters": "它是 J 剪辑和 L 剪辑背后的家族名称，对于要求自然对话很有用。",
+    "symptoms": [
+      "对话编辑感觉很机械",
+      "每一次剪辑都会有声音",
+      "谈话进行得很糟糕",
+      "音频和视频偏移"
+    ],
+    "vaguePrompt": "使对话编辑自然。"
+  },
+  "audio-bridge": {
+    "subCategory": "剪辑语言",
+    "shortDef": "贯穿剪辑并连接两个地点或时刻的声音。",
+    "whyItMatters": "它用声音而不是效果来平滑时间或地点的跳跃。",
+    "symptoms": [
+      "场景切换感觉很刺耳",
+      "连接过去和现在",
+      "声音在下一个位置继续",
+      "无效果过渡"
+    ],
+    "vaguePrompt": "连接这两个场景。"
+  },
+  "pre-lap-post-lap": {
+    "subCategory": "剪辑语言",
+    "shortDef": "预圈：下一个场景的对话提前开始。后一圈：前一行溢出到下一张图片上。",
+    "whyItMatters": "它指定声音穿过剪辑的哪一侧。",
+    "symptoms": [
+      "尽早挂钩下一个场景",
+      "未见先闻的答案",
+      "线条在新图像上继续",
+      "脚本说prelap"
+    ],
+    "vaguePrompt": "提前一点开始下一个声音。"
+  },
+  "pattern-interrupt": {
+    "subCategory": "节奏",
+    "shortDef": "图像、声音或节奏的突然变化唤醒了飘忽不定的观看者。",
+    "whyItMatters": "它要求有计划的惊喜，而保留率通常会下降。",
+    "symptoms": [
+      "观看者在视频中途离开",
+      "同一个镜头时间太长",
+      "保留图下降",
+      "单调说话的头"
+    ],
+    "vaguePrompt": "让我的视频不那么无聊。"
+  },
+  "visual-open-loop": {
+    "subCategory": "节奏",
+    "shortDef": "展示一些未解决的问题，观众必须继续观看才能理解。",
+    "whyItMatters": "它提前提出问题并安排答案。",
+    "symptoms": [
+      "观众不会坚持到最后",
+      "戏弄最终结果",
+      "模糊的物体稍后显示",
+      "让他们想知道"
+    ],
+    "vaguePrompt": "让人们坚持到最后。"
+  },
+  "retention-hook-visual": {
+    "subCategory": "节奏",
+    "shortDef": "最初几秒内的引人注目的图像使视频的承诺显而易见。",
+    "whyItMatters": "它要求展示利害关系，而不是宣布它们。",
+    "symptoms": [
+      "人们滑开",
+      "简介只是一个标志",
+      "缩略图承诺未显示",
+      "第一帧较弱"
+    ],
+    "vaguePrompt": "让开头引人入胜。"
+  },
+  "b-roll-overlay": {
+    "subCategory": "剪辑语言",
+    "shortDef": "当声音继续时，说明性镜头放置在语音轨道上。",
+    "whyItMatters": "它说明哪个句子获得哪个图像以及持续多长时间。",
+    "symptoms": [
+      "几分钟内只有我的脸",
+      "隐藏我演讲中的削减",
+      "说明我所解释的内容",
+      "通过语音添加素材"
+    ],
+    "vaguePrompt": "把图像放在我的谈话之上。"
+  },
+  "kinetic-text-callout": {
+    "subCategory": "字幕与叠加元素",
+    "shortDef": "通过动作弹出到屏幕上以强调的单词或数字。",
+    "whyItMatters": "它选择一个关键事实来制作动画，而不是为所有内容添加字幕。",
+    "symptoms": [
+      "观众忘记了号码",
+      "强调价格",
+      "关掉声音观看",
+      "关键词应该流行"
+    ],
+    "vaguePrompt": "将数字放在屏幕上。"
+  },
+  "kinetic-word-by-word-subtitles": {
+    "subCategory": "字幕与叠加元素",
+    "shortDef": "与语音同步出现或突出显示一次一个单词的字幕。",
+    "whyItMatters": "它需要字级时间戳，这对于短垂直视频至关重要。",
+    "symptoms": [
+      "没有字幕的卷轴",
+      "抖音风格字幕",
+      "突出显示当前单词",
+      "长文本块不可读"
+    ],
+    "vaguePrompt": "添加很酷的字幕。"
+  },
+  "map-zoom-route-animation": {
+    "subCategory": "动态图形设计",
+    "shortDef": "随着故事的进展，动画地图会缩放到某个地点或绘制一条路径。",
+    "whyItMatters": "它在没有素材的纪录片中提供地理知识。",
+    "symptoms": [
+      "观众不知道它在哪里",
+      "展示旅程",
+      "贸易路线说明",
+      "全球到城市变焦"
+    ],
+    "vaguePrompt": "在地图上显示发生这种情况的位置。"
+  },
+  "ken-burns-parallax": {
+    "subCategory": "静态图像动效",
+    "shortDef": "缓慢平移和缩放存档照片，其中前景和背景以不同的速度移动。",
+    "whyItMatters": "它让老照片在平面变焦之外变得栩栩如生。",
+    "symptoms": [
+      "存档照片感觉死了",
+      "只有剧照的纪录片",
+      "变焦看起来很便宜",
+      "让历史活起来"
+    ],
+    "vaguePrompt": "将这张老照片制作成动画。"
+  },
+  "two-and-half-d-photo-parallax": {
+    "subCategory": "静态图像动效",
+    "shortDef": "静态图像被分割成深度层，由虚拟相机移动到假 3D。",
+    "whyItMatters": "它要求单独的图层和修补间隙，而不是单个缩放。",
+    "symptoms": [
+      "看起来仍然平坦",
+      "一张照片的 3D 效果",
+      "层以不同的速度滑动",
+      "移动时边缘撕裂"
+    ],
+    "vaguePrompt": "让我的照片看起来有 3D 效果。"
+  },
+  "mask-reveal-transition": {
+    "subCategory": "转场",
+    "shortDef": "移动的形状或物体边缘会揭示其中的下一个镜头。",
+    "whyItMatters": "它将过渡与屏幕上的某些内容联系起来，因此感觉是故意的。",
+    "symptoms": [
+      "门擦拭到下一个场景",
+      "文本窗口插入视频",
+      "自定义形状过渡",
+      "普通湿巾看起来很便宜"
+    ],
+    "vaguePrompt": "与经过的汽车进行一个很酷的过渡。"
+  },
+  "green-screen-chroma-key": {
+    "subCategory": "画面质感",
+    "shortDef": "删除统一的彩色背景以用另一图像替换。",
+    "whyItMatters": "它涵盖了导致大多数假结果的关键颜色、溢出和灯光匹配。",
+    "symptoms": [
+      "我头发周围的绿色边缘",
+      "替换我的背景",
+      "钥匙看起来是假的",
+      "皮肤上的绿色反光"
+    ],
+    "vaguePrompt": "改变我身后的背景。"
+  },
+  "rotoscoping": {
+    "subCategory": "画面质感",
+    "shortDef": "逐帧剪切拍摄对象，不使用绿屏。",
+    "whyItMatters": "它可以让文本或图形从人身后通过。",
+    "symptoms": [
+      "人后面的头衔",
+      "没有可用的绿屏",
+      "隔离舞者",
+      "只为一个主题上色"
+    ],
+    "vaguePrompt": "把文字放在我身后。"
+  },
+  "motion-tracking-callout-pin": {
+    "subCategory": "动态图形设计",
+    "shortDef": "跟随素材中移动点的标签或效果。",
+    "whyItMatters": "它将注释粘在对象上而不是浮动。",
+    "symptoms": [
+      "箭头偏离物体",
+      "为行驶中的汽车贴上标签",
+      "模糊移动的脸",
+      "将文本固定在场景中"
+    ],
+    "vaguePrompt": "让箭头跟随它。"
+  },
+  "warp-stabilizer": {
+    "subCategory": "画面质感",
+    "shortDef": "软件校正可通过重新定位和稍微裁剪每一帧来平滑抖动的镜头。",
+    "whyItMatters": "它设置运行的平滑程度并警告果冻变形效果。",
+    "symptoms": [
+      "镜头太摇晃",
+      "手机视频抖动",
+      "边缘像果冻一样扭曲",
+      "手持式变得可用"
+    ],
+    "vaguePrompt": "修复我不稳定的视频。"
+  },
+  "frame-rate-24-30-60": {
+    "subCategory": "画面质感",
+    "shortDef": "每秒图像数量：24 个看起来像电影的图像，30 个标准视频，60 个非常流畅的图像。",
+    "whyItMatters": "它避免了导出后出现卡顿的混合节奏。",
+    "symptoms": [
+      "视频看起来像肥皂剧",
+      "动作卡顿",
+      "要导出哪个 fps",
+      "游戏捕捉不流畅"
+    ],
+    "vaguePrompt": "让它看起来更像一部电影。"
+  },
+  "shutter-angle-180-rule": {
+    "subCategory": "画面质感",
+    "shortDef": "将快门速度设置为帧速率的两倍左右以获得自然的运动模糊。",
+    "whyItMatters": "它解释了与 180 度轴规则不同的波动或模糊运动。",
+    "symptoms": [
+      "运动看起来断断续续且尖锐",
+      "一切都是污点",
+      "快速动作感觉不自然",
+      "哪个快门速度"
+    ],
+    "vaguePrompt": "让动作看起来自然。"
+  },
+  "log-vs-rec709": {
+    "subCategory": "色彩",
+    "shortDef": "Log 是平面捕捉配置文件，保留高光和阴影细节； Rec.709 是正常的显示外观。",
+    "whyItMatters": "它告诉智能体在分级之前转换素材。",
+    "symptoms": [
+      "镜头看起来是灰色的并且褪色了",
+      "应用相机LUT",
+      "相机颜色暗淡",
+      "混合电话和电影剪辑"
+    ],
+    "vaguePrompt": "我的视频看起来是灰色的，请修复它。"
+  },
+  "teal-and-orange-split-toning": {
+    "subCategory": "色彩",
+    "shortDef": "将阴影冷却为青色，将高光和皮肤加热为橙色。",
+    "whyItMatters": "它准确地命名了重磅调色板，并且具有您可以限制的强度。",
+    "symptoms": [
+      "好莱坞色彩外观",
+      "皮肤不突出",
+      "电影般的蓝色阴影",
+      "颜色感觉随机"
+    ],
+    "vaguePrompt": "赋予它电影色彩。"
+  },
+  "s-curve-contrast": {
+    "subCategory": "色彩",
+    "shortDef": "色调曲线使阴影变暗、高光变亮，同时保护极端。",
+    "whyItMatters": "它以受控的方式增加冲击力，而不是推动对比度滑块。",
+    "symptoms": [
+      "图像看起来很平坦",
+      "增加深度而不压碎",
+      "乳黑色",
+      "对比度滑块看起来很刺眼"
+    ],
+    "vaguePrompt": "添加更多对比度。"
+  },
+  "lift-gamma-gain": {
+    "subCategory": "色彩",
+    "shortDef": "三个分级控件主要作用于阴影（提升）、中间色调（伽玛）和高光（增益）。",
+    "whyItMatters": "它针对一个色调区域而不是改变整个画面。",
+    "symptoms": [
+      "阴影太蓝",
+      "脸太黑但天空很好",
+      "仅修复亮点",
+      "色轮解析"
+    ],
+    "vaguePrompt": "脸色太黑了。"
+  },
+  "cold-open": {
+    "subCategory": "叙事结构",
+    "shortDef": "视频直接在场景内开始，在任何标题或介绍之前。",
+    "whyItMatters": "它要求放下问候并开始行动。",
+    "symptoms": [
+      "慢介绍",
+      "观众提早离开",
+      "长问候",
+      "首先是标题卡"
+    ],
+    "vaguePrompt": "让开始变得更加精彩。"
+  },
+  "teaser-montage": {
+    "subCategory": "叙事结构",
+    "shortDef": "快速预览即将到来的最强时刻，置于开头。",
+    "whyItMatters": "它承诺回报而不放弃。",
+    "symptoms": [
+      "观众不确定会发生什么",
+      "保留率提前下降",
+      "最美好的时刻被隐藏得很晚",
+      "简介缺乏承诺"
+    ],
+    "vaguePrompt": "在开始时显示预览。"
+  },
+  "chapter-bumper": {
+    "subCategory": "叙事结构",
+    "shortDef": "标志着新部分开始的简短品牌卡片或动画。",
+    "whyItMatters": "它给观众带来了呼吸和视频的地图。",
+    "symptoms": [
+      "长视频感觉没完没了",
+      "部分模糊在一起",
+      "观众迷路",
+      "没有喘息的空间"
+    ],
+    "vaguePrompt": "将我的视频的各个部分分开。"
+  },
+  "visual-metaphor-cut": {
+    "subCategory": "剪辑",
+    "shortDef": "切出代表想法的图像，而不是字面地展示它。",
+    "whyItMatters": "它使抽象的叙述变得具体可看。",
+    "symptoms": [
+      "抽象主题",
+      "影视素材是通用的",
+      "叙述没有形象",
+      "无聊的解释"
+    ],
+    "vaguePrompt": "展示一些符合这个想法的东西。"
+  },
+  "talking-head-framing": {
+    "subCategory": "取景与构图",
+    "shortDef": "一个人对着镜头说话的构成：头部空间、眼睛高度和周围的空间。",
+    "whyItMatters": "小的帧错误会让视频看起来很业余。",
+    "symptoms": [
+      "天花板太多",
+      "脸太低",
+      "看起来像视频通话",
+      "头被砍掉"
+    ],
+    "vaguePrompt": "正确地框定我。"
+  },
+  "eye-level-camera": {
+    "subCategory": "取景与构图",
+    "shortDef": "镜头位于拍摄对象眼睛的高度，创造出一种中立、平等的关系。",
+    "whyItMatters": "它可以防止从角度出现不必要的优势或弱点。",
+    "symptoms": [
+      "笔记本电脑的摄像头看着我的鼻子",
+      "主持人显得很遥远",
+      "角度感觉怪怪的",
+      "需要信任"
+    ],
+    "vaguePrompt": "将相机放置在正常高度。"
+  },
+  "two-camera-angle-switch": {
+    "subCategory": "剪辑",
+    "shortDef": "在同一演讲的前视图和侧视图之间切换。",
+    "whyItMatters": "它隐藏已删除的句子并刷新注意力。",
+    "symptoms": [
+      "随处跳切",
+      "单一角度变得无聊",
+      "需要隐藏编辑",
+      "面试感觉静态"
+    ],
+    "vaguePrompt": "让我的谈话视频不再那么无聊。"
+  },
+  "punch-in-110-crop": {
+    "subCategory": "剪辑",
+    "shortDef": "即时数字放大约 10%，以强调线条或隐藏切口。",
+    "whyItMatters": "它从一台摄像机创建第二个角度。",
+    "symptoms": [
+      "只有一台相机",
+      "跳切可见",
+      "关键句缺乏重点",
+      "静态取景"
+    ],
+    "vaguePrompt": "稍微放大重要部分。"
+  },
+  "j-cut-breath-trim": {
+    "subCategory": "剪辑",
+    "shortDef": "在图片之前开始下一个声音，同时修剪关节处的大声呼吸。",
+    "whyItMatters": "它使语音收紧，但听起来却不会断断续续。",
+    "symptoms": [
+      "切口之间的喘息",
+      "句子前的死气沉沉",
+      "起搏拖累",
+      "切割声音断断续续"
+    ],
+    "vaguePrompt": "消除停顿但保持自然。"
+  },
+  "ripple-edit": {
+    "subCategory": "剪辑工具",
+    "shortDef": "修剪剪辑并移动其后的所有内容，这样就不会留下间隙。",
+    "whyItMatters": "它是快速消除沉默的正确工具。",
+    "symptoms": [
+      "删除后的空白",
+      "手动移动剪辑",
+      "时间线充满漏洞",
+      "清理需要永远"
+    ],
+    "vaguePrompt": "删除它并缩小差距。"
+  },
+  "roll-edit": {
+    "subCategory": "剪辑工具",
+    "shortDef": "移动两个剪辑之间的剪切点而不改变总长度。",
+    "whyItMatters": "它修复了时间，而不推动其余的时间线。",
+    "symptoms": [
+      "削减发生得太早",
+      "音乐同步必须保持",
+      "一个剪辑太长，另一个剪辑太短",
+      "按帧计时"
+    ],
+    "vaguePrompt": "稍后再移动此切口。"
+  },
+  "slip-and-slide-edit": {
+    "subCategory": "剪辑工具",
+    "shortDef": "Slip 改变源的哪一部分显示在同一个槽位内；滑动可移动剪辑并调整其相邻剪辑。",
+    "whyItMatters": "命名正确的名称可以避免破坏同步。",
+    "symptoms": [
+      "正确的持续时间错误的时刻",
+      "无间隙移动射击",
+      "动作在插槽中较晚开始",
+      "时间线必须保持长度"
+    ],
+    "vaguePrompt": "使用此剪辑的更好时刻。"
+  },
+  "nested-sequence-pre-comp": {
+    "subCategory": "剪辑工具",
+    "shortDef": "将多个图层分组为一个剪辑，可以将其作为一个单元进行编辑和效果。",
+    "whyItMatters": "它使复杂的时间线保持可读性并保持效果的一致性。",
+    "symptoms": [
+      "层数太多",
+      "将一种效果应用于一组",
+      "重用动画",
+      "凌乱的时间线"
+    ],
+    "vaguePrompt": "将这些层组合在一起。"
+  },
+  "adjustment-layer": {
+    "subCategory": "剪辑工具",
+    "shortDef": "一个空层，其效果适用于其下方的所有内容。",
+    "whyItMatters": "一项更改会更新整个部分。",
+    "symptoms": [
+      "许多剪辑的等级相同",
+      "永久复制效果",
+      "全局外观变化",
+      "很难禁用效果"
+    ],
+    "vaguePrompt": "对所有剪辑应用相同的外观。"
+  },
+  "keyframe-ease-graph": {
+    "subCategory": "动画",
+    "shortDef": "显示属性如何在关键帧之间加速和减慢的曲线。",
+    "whyItMatters": "编辑曲线会消除机器人运动。",
+    "symptoms": [
+      "运动感觉机械",
+      "最后硬停下来",
+      "文本线性滑动",
+      "没有重量"
+    ],
+    "vaguePrompt": "让动画更加流畅。"
+  },
+  "speed-graph-vs-value-graph": {
+    "subCategory": "动画",
+    "shortDef": "价值图描绘了财产本身随时间的变化；速度图描绘了它的变化速度。",
+    "whyItMatters": "选择正确的视图可以使缓动修复变得可预测。",
+    "symptoms": [
+      "曲线编辑器令人困惑",
+      "难以创造的超调",
+      "运动达到奇怪的峰值",
+      "无法读取图表"
+    ],
+    "vaguePrompt": "修复奇怪的运动曲线。"
+  },
+  "motion-path-bezier": {
+    "subCategory": "动画",
+    "shortDef": "元素在框架上遵循的可编辑曲线路线。",
+    "whyItMatters": "它需要弧线而不是直线机器人线。",
+    "symptoms": [
+      "物体沿直线运动",
+      "角很尖",
+      "路径看起来不自然",
+      "图标应该是弧形的"
+    ],
+    "vaguePrompt": "以更好的方式移动它。"
+  },
+  "alpha-matte-track-matte": {
+    "subCategory": "合成",
+    "shortDef": "一个图层的透明度定义了另一图层的可见位置。",
+    "whyItMatters": "它可以让视频出现在形状或字母内。",
+    "symptoms": [
+      "文字内有视频",
+      "定制形状的窗户",
+      "层流到外面",
+      "剪出一个形状"
+    ],
+    "vaguePrompt": "将视频放在字母内。"
+  },
+  "luma-matte-reveal": {
+    "subCategory": "合成",
+    "shortDef": "黑白图像控制可见性：白色显示，黑色隐藏，因此显示效果遵循其形状。",
+    "whyItMatters": "它创造了有机的过渡，例如墨水或烟雾。",
+    "symptoms": [
+      "擦拭看起来很便宜",
+      "想要墨水显示",
+      "需要有机转型",
+      "硬边"
+    ],
+    "vaguePrompt": "像泼墨一样显现图像。"
+  },
+  "blend-mode-screen-multiply-overlay": {
+    "subCategory": "合成",
+    "shortDef": "将图层与以下规则混合的规则：屏幕变亮、乘法变暗、叠加增强对比度。",
+    "whyItMatters": "它无需抠像即可删除黑色或白色背景。",
+    "symptoms": [
+      "黑色背景效果",
+      "纹理太不透明",
+      "需要纸张纹理",
+      "光效看起来像是粘贴的"
+    ],
+    "vaguePrompt": "将这种效果融入到我的视频中。"
+  },
+  "glow-halation-pass": {
+    "subCategory": "轻量视觉特效",
+    "shortDef": "添加的图层可以模糊明亮区域并对其边缘进行着色，就像胶片中的渗光一样。",
+    "whyItMatters": "它以受控的方式柔化锐利的数字外观。",
+    "symptoms": [
+      "镜头看起来太数字化",
+      "霓虹灯感觉平淡",
+      "突出严酷",
+      "想要梦幻电影的感觉"
+    ],
+    "vaguePrompt": "为灯光添加辉光。"
+  },
+  "film-burn-overlay": {
+    "subCategory": "轻量视觉特效",
+    "shortDef": "橙色或白色的烧录胶片剪辑覆盖在镜头上，通常在转场处。",
+    "whyItMatters": "它在各部分之间提供了档案、模拟的休息。",
+    "symptoms": [
+      "存档感觉需要",
+      "时代之间的平切",
+      "想要模拟能量",
+      "纪录片过渡"
+    ],
+    "vaguePrompt": "添加旧电影过渡。"
+  },
+  "light-leak-transition": {
+    "subCategory": "轻量视觉特效",
+    "shortDef": "柔和的彩色光斑扫过框架以隐藏切口。",
+    "whyItMatters": "它要求没有强烈闪光的温暖过渡。",
+    "symptoms": [
+      "割伤感觉很刺耳",
+      "想要夏日记忆心情",
+      "过渡过于技术化",
+      "柔和的场景变化"
+    ],
+    "vaguePrompt": "使过渡变得温暖而柔和。"
+  },
+  "paper-rip-collage-cutout": {
+    "subCategory": "动态图形设计",
+    "shortDef": "照片和文本被视为板上撕碎或切割的纸层。",
+    "whyItMatters": "它用几句话定义了整个纪录片的图形风格。",
+    "symptoms": [
+      "剧照感觉毫无生气",
+      "幻灯片外观",
+      "需要手工风格",
+      "纯色背景上的肖像"
+    ],
+    "vaguePrompt": "让我的照片看起来更有创意。"
+  },
+  "kinetic-map-pin": {
+    "subCategory": "动态图形设计",
+    "shortDef": "一个动画标记，掉落到带有标签的位置上。",
+    "whyItMatters": "它可以在几秒钟内定位观众的地理位置。",
+    "symptoms": [
+      "这是在哪里发生的",
+      "地图是静态的",
+      "已命名但未显示的位置",
+      "地方迷路了"
+    ],
+    "vaguePrompt": "在地图上显示该城市。"
+  },
+  "data-chart-animation": {
+    "subCategory": "动态图形设计",
+    "shortDef": "其条形或线条随着叙述逐渐构建的图表。",
+    "whyItMatters": "它一次引导眼睛看一个数字。",
+    "symptoms": [
+      "图表同时出现",
+      "数字压倒性的",
+      "观众没有抓住重点",
+      "静态截图"
+    ],
+    "vaguePrompt": "为该图表制作动画。"
+  },
+  "timeline-scrubber-graphic": {
+    "subCategory": "动态图形设计",
+    "shortDef": "屏幕上的时间线带有在日期之间移动的光标。",
+    "whyItMatters": "它使时间跳跃的故事保持清晰的时间顺序。",
+    "symptoms": [
+      "日期变得混乱",
+      "故事来回跳跃",
+      "观众失去订单",
+      "需要回顾一下历史"
+    ],
+    "vaguePrompt": "显示这种情况何时发生。"
+  },
+  "picture-frame-border": {
+    "subCategory": "取景与构图",
+    "shortDef": "素材周围的可见边框将其与背景区分开来。",
+    "whyItMatters": "它使混合或低质量的档案材料看起来是故意的。",
+    "symptoms": [
+      "老片子太小了",
+      "格式不匹配",
+      "全屏存档看起来模糊",
+      "来源需要标记"
+    ],
+    "vaguePrompt": "在这个剪辑周围放置一个漂亮的框架。"
+  },
+  "split-tone-shadows-highlights": {
+    "subCategory": "色彩",
+    "shortDef": "用一种颜色给阴影着色，用另一种颜色给高光着色。",
+    "whyItMatters": "它营造一种情绪，同时保持中间色调可信。",
+    "symptoms": [
+      "颜色给人中性和沉闷的感觉",
+      "想要电影般的氛围",
+      "没有温度对比",
+      "系列需要签名"
+    ],
+    "vaguePrompt": "赋予它电影色彩。"
+  },
+  "skin-tone-line-vectorscope": {
+    "subCategory": "色彩",
+    "shortDef": "矢量示波器上自然肤色聚集的参考对角线。",
+    "whyItMatters": "无论显示器是什么，它都会客观地检查面孔。",
+    "symptoms": [
+      "脸看起来绿色",
+      "皮肤太橙",
+      "监视器不可信",
+      "两个相机不同"
+    ],
+    "vaguePrompt": "修复肤色。"
+  },
+  "waveform-monitor-exposure": {
+    "subCategory": "色彩",
+    "shortDef": "整个框架的亮度图表，从底部的黑色到顶部的白色。",
+    "whyItMatters": "它揭示了眼睛错过的压碎的黑色和剪裁的白色。",
+    "symptoms": [
+      "不同镜头的曝光有所不同",
+      "在手机上看起来很暗",
+      "出口被淘汰",
+      "无法判断亮度"
+    ],
+    "vaguePrompt": "使曝光一致。"
+  },
+  "false-color-exposure": {
+    "subCategory": "色彩",
+    "shortDef": "将每个亮度范围绘制为不同颜色的监控视图。",
+    "whyItMatters": "脸部曝光是否良好一目了然。",
+    "symptoms": [
+      "曝光猜测",
+      "拍摄后脸太黑",
+      "明亮的房间欺骗了眼睛",
+      "需要快速检查"
+    ],
+    "vaguePrompt": "帮我正确曝光我的脸。"
+  },
+  "zebra-stripes-clipping": {
+    "subCategory": "色彩",
+    "shortDef": "拍摄时，比所选级别更亮的区域会出现条纹警告。",
+    "whyItMatters": "它可以在烧焦的亮点无法恢复之前捕获它们。",
+    "symptoms": [
+      "窗户是纯白色的",
+      "额头闪闪发亮",
+      "天空失去细节",
+      "没有时间检查范围"
+    ],
+    "vaguePrompt": "避免曝光过度的斑点。"
+  },
+  "bitrate-cbr-vs-vbr": {
+    "subCategory": "导出",
+    "shortDef": "每秒数据量：恒定比特率保持固定，可变比特率在复杂场景上花费更多。",
+    "whyItMatters": "它控制质量和文件大小之间的平衡。",
+    "symptoms": [
+      "块状黑暗场景",
+      "文件太大",
+      "上传需要几个小时",
+      "导出预设"
+    ],
+    "vaguePrompt": "出口质量好但不太重。"
+  },
+  "codec-h264-h265-prores": {
+    "subCategory": "导出",
+    "shortDef": "压缩方法：H.264到处播放，H.265较小，ProRes较大但易于编辑。",
+    "whyItMatters": "每个阶段都需要不同的编解码器。",
+    "symptoms": [
+      "文件将无法播放",
+      "时间线断断续续",
+      "工具之间的质量损失",
+      "交付哪种格式"
+    ],
+    "vaguePrompt": "我应该使用哪种视频格式？"
+  },
+  "keyframe-interval-gop": {
+    "subCategory": "导出",
+    "shortDef": "完整图片的存储频率；仅存储更改之间的帧。",
+    "whyItMatters": "它会影响搜索、流媒体和文件大小。",
+    "symptoms": [
+      "擦洗很慢",
+      "寻找时出现故障",
+      "流拒绝文件",
+      "剪切不准确"
+    ],
+    "vaguePrompt": "当我跳来跳去时，我的视频会出现滞后。"
+  },
+  "proxy-workflow": {
+    "subCategory": "导出",
+    "shortDef": "使用大量文件的轻量副本进行编辑，然后从原始文件导出。",
+    "whyItMatters": "它可以恢复流畅的播放，而不会损失最终的质量。",
+    "symptoms": [
+      "4K播放卡顿",
+      "笔记本电脑过热",
+      "时间线冻结",
+      "无法审阅编辑内容"
+    ],
+    "vaguePrompt": "我的编辑软件太慢了。"
+  },
+  "render-cache": {
+    "subCategory": "导出",
+    "shortDef": "预先计算重部分的副本，以便实时播放效果。",
+    "whyItMatters": "它可以让你判断特效镜头的时机。",
+    "symptoms": [
+      "预览效果卡顿",
+      "颜色等级滞后",
+      "感觉不到时机",
+      "磁盘已满"
+    ],
+    "vaguePrompt": "预览效果断断续续。"
+  },
+  "vertical-reframe-9-16": {
+    "subCategory": "竖屏视频",
+    "shortDef": "重新构图高框架的水平镜头，同时将主题保留在应用程序允许的区域内。",
+    "whyItMatters": "单独的中心裁剪通常会剪切面孔和文本。",
+    "symptoms": [
+      "短裤中脸被切掉",
+      "按钮覆盖内容",
+      "文本在框架之外",
+      "黑条"
+    ],
+    "vaguePrompt": "将此视频设为垂直。"
+  },
+  "caption-safe-margin": {
+    "subCategory": "竖屏视频",
+    "shortDef": "空间保留在标题周围，因此应用程序界面和作物永远不会隐藏它们。",
+    "whyItMatters": "它将文本放置在每部手机上都可读的位置。",
+    "symptoms": [
+      "标题被描述隐藏",
+      "喜欢按钮下的文字",
+      "在某些手机上被裁剪",
+      "无法阅读的字幕"
+    ],
+    "vaguePrompt": "将标题放在我们可以看到的地方。"
+  },
+  "thumbnail-frame-freeze": {
+    "subCategory": "视频包装",
+    "shortDef": "选择或按住一个富有表现力的帧用作缩略图基础。",
+    "whyItMatters": "它在编辑期间而不是之后规划缩略图。",
+    "symptoms": [
+      "没有好的缩略图",
+      "抓取的模糊帧",
+      "表情平淡",
+      "缩略图与视频不同"
+    ],
+    "vaguePrompt": "找一张合适的缩略图。"
+  },
+  "visual-hook-first-frame": {
+    "subCategory": "视频包装",
+    "shortDef": "第一帧已经展示了一些有趣的东西，无需声音即可阅读。",
+    "whyItMatters": "它在第一个单词之前停止滚动。",
+    "symptoms": [
+      "开始时黑色渐变",
+      "标志介绍",
+      "观众立即滑动",
+      "第一帧为空"
+    ],
+    "vaguePrompt": "让人们停止滚动。"
+  },
+  "negative-prompt-video-ai": {
+    "subCategory": "AI 视频",
+    "shortDef": "在提供该领域的工具中，视频模型应避免的事情列表。",
+    "whyItMatters": "它针对重复出现的缺陷，但不会扰乱主要提示。",
+    "symptoms": [
+      "额外的手指",
+      "出现随机文本",
+      "相机无意识抖动",
+      "面孔变形"
+    ],
+    "vaguePrompt": "停止我的人工智能视频中的奇怪内容。"
+  },
+  "camera-motion-control-prompt": {
+    "subCategory": "AI 视频",
+    "shortDef": "指定相机移动、方向、速度以及保持静止的指令。",
+    "whyItMatters": "没有它，视频模型就会发明自己的动作。",
+    "symptoms": [
+      "相机随机漂移",
+      "太多的运动",
+      "拍摄对象和相机都移动",
+      "拍摄不可重复"
+    ],
+    "vaguePrompt": "让相机移动起来很酷。"
+  },
+  "seed-consistency-video-ai": {
+    "subCategory": "AI 视频",
+    "shortDef": "重复使用相同的随机种子（如果提供），可以在改变一件事的同时保持世代更接近。",
+    "whyItMatters": "它使测试具有可比性；它不保证相同的字符。",
+    "symptoms": [
+      "每次跑步看起来都不一样",
+      "无法比较即时更改",
+      "失去了好成绩",
+      "风格漂移"
+    ],
+    "vaguePrompt": "当我重生时保持同样的外观。"
+  }
+}
