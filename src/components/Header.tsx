@@ -1,6 +1,7 @@
 import type React from 'react'
-import { LOCALES, type Strings, type Theme } from '../i18n'
+import type { Strings, Theme } from '../i18n'
 import type { Locale } from '../types/dictionary'
+import { LangMenu } from './LangMenu'
 
 type Props = {
   t: Strings
@@ -45,8 +46,7 @@ export function Header({ t, locale, theme, onLocale, onTheme, onConnect }: Props
           <button type="button" className="btn btn-connect" onClick={onConnect}>
             <span className="connect-full">{t.connect}</span><span className="connect-short">MCP</span>
           </button>
-          <Segmented label={t.langLabel} value={locale} onChange={onLocale}
-            options={LOCALES.map(id => [id, id.toUpperCase()])} />
+          <LangMenu t={t} locale={locale} onLocale={onLocale} />
           <Segmented label={t.themeLabel} value={theme} onChange={onTheme}
             options={[['night', t.theme.night], ['paper', t.theme.paper]]} icons />
         </div>

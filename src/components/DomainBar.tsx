@@ -70,7 +70,7 @@ export function DomainBar({ t, locale, domains, active, counts, onSelect }: Prop
         {current && (
           <div className="domain-info">
             <p>{current.tagline[locale]}</p>
-            <a className="btn btn-small btn-ghost" href={`/skills/${current.id}.SKILL.md`} download>
+            <a className="btn btn-small btn-ghost" href={`${import.meta.env.BASE_URL}skills/${current.id}.SKILL.md`} download>
               ↓ {t.downloadSkill}
             </a>
           </div>
