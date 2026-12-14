@@ -1,0 +1,1875 @@
+{
+  "parse-dont-validate": {
+    "subCategory": "类型与数据建模",
+    "shortDef": "在边界处将原始输入转换为精确类型一次，而不是一次又一次地检查它。然后代码的其余部分可以信任该数据。",
+    "whyItMatters": "它要求智能体对类型中的保证进行编码，因此无效状态无法通过应用程序传输。",
+    "symptoms": [
+      "如果到处检查",
+      "未定义在代码深处崩溃",
+      "重复相同的验证",
+      "类型边界",
+      "任何类型"
+    ],
+    "vaguePrompt": "添加更多检查，以便应用程序停止因错误数据而崩溃。"
+  },
+  "idempotency": {
+    "subCategory": "可靠性",
+    "localTerm": "幂等性",
+    "shortDef": "同一个操作执行两次，与只执行一次产生的效果相同，就是幂等。",
+    "whyItMatters": "请求重试时可以避免重复扣款和重复写入记录。",
+    "symptoms": [
+      "被扣款两次",
+      "双击生成了两笔订单",
+      "邮件重复发送",
+      "可以安全重试",
+      "付款按钮"
+    ],
+    "vaguePrompt": "用户再点一次付款按钮时，不要重复扣款。"
+  },
+  "rate-limiting": {
+    "subCategory": "可靠性",
+    "localTerm": "限流",
+    "shortDef": "一个客户端在给定时间窗口内可以发送的请求数量的上限。额外的请求会被拒绝，通常使用 HTTP 429。",
+    "whyItMatters": "它可以保护服务器和您的 API 账单免受滥用和失控循环的影响。",
+    "symptoms": [
+      "机器人向表单发送垃圾邮件",
+      "API账单爆炸",
+      "请求太多",
+      "暴力登录",
+      "服务器超载"
+    ],
+    "vaguePrompt": "阻止人们向我的 API 发送垃圾邮件。"
+  },
+  "feature-flags": {
+    "subCategory": "交付",
+    "localTerm": "功能开关",
+    "shortDef": "配置中的开关可打开或关闭功能，而无需重新部署代码。",
+    "whyItMatters": "它可以让您安全地交付未完成或有风险的工作，并在几秒钟内将其关闭。",
+    "symptoms": [
+      "首先发布给少数用户",
+      "隐藏未完成的功能",
+      "关闭它而不部署",
+      "某些帐户的测试版",
+      "逐步推出"
+    ],
+    "vaguePrompt": "让我只向某些人展示新页面。"
+  },
+  "test-oracle": {
+    "subCategory": "测试",
+    "localTerm": "测试判定准则",
+    "shortDef": "表明测试结果是否正确的可信来源：规范、参考实现或已知答案。",
+    "whyItMatters": "它阻止智能体编写仅确认代码已执行操作的测试。",
+    "symptoms": [
+      "测试通过但应用程序错误",
+      "我怎么知道答案是正确的",
+      "AI 用自己的代码编写测试",
+      "与参考比较",
+      "预期结果"
+    ],
+    "vaguePrompt": "编写测试来检查我的价格计算是否有效。"
+  },
+  "preemptive-pluralization": {
+    "subCategory": "类型与数据建模",
+    "shortDef": "当某个东西很可能变成多个时，从一开始就将其建模为列表，例如地址而不是地址。",
+    "whyItMatters": "它避免了以后痛苦的数据、API 和屏幕迁移。",
+    "symptoms": [
+      "现在用户需要两个电子邮件",
+      "一个字段不够",
+      "为多个重写所有内容",
+      "每个用户有多个团队",
+      "面向未来的模式"
+    ],
+    "vaguePrompt": "为用户添加电话号码字段。"
+  },
+  "webhook": {
+    "subCategory": "API",
+    "shortDef": "当发生某些情况（例如付款成功）时，其他服务向您的服务器发送的 HTTP 调用。",
+    "whyItMatters": "它用适时的推送取代了持续的轮询。",
+    "symptoms": [
+      "Stripe 告诉我的应用程序",
+      "付款后收到通知",
+      "每隔几秒检查一次",
+      "来自另一个服务的事件",
+      "回调地址"
+    ],
+    "vaguePrompt": "我的应用程序应该知道有人在 Stripe 上付款。"
+  },
+  "websocket": {
+    "subCategory": "实时通信",
+    "shortDef": "保持打开状态的连接，以便服务器和浏览器可以随时向彼此发送消息。",
+    "whyItMatters": "它是聊天或多人游戏等双向实时功能的正确工具。",
+    "symptoms": [
+      "实时聊天",
+      "消息不刷新",
+      "多人游戏光标",
+      "看看谁在打字",
+      "实时更新"
+    ],
+    "vaguePrompt": "无需刷新页面即可进行聊天更新。"
+  },
+  "server-sent-events": {
+    "subCategory": "实时通信",
+    "localTerm": "服务器发送事件（SSE）",
+    "shortDef": "通过纯 HTTP 的单向流，服务器不断向浏览器推送更新。",
+    "whyItMatters": "当只有服务器需要对话时，它比 WebSockets 更简单，就像 AI 令牌流一样。",
+    "symptoms": [
+      "文字逐字出现",
+      "ChatGPT风格流",
+      "实时进度条",
+      "来自服务器的通知",
+      "流式传输答案"
+    ],
+    "vaguePrompt": "让AI答案一点一点出现。"
+  },
+  "optimistic-locking": {
+    "subCategory": "数据与数据库",
+    "localTerm": "乐观锁",
+    "shortDef": "每行都带有一个版本号，如果其他人在您读取该行后更改了该行，则保存将被拒绝。",
+    "whyItMatters": "它可以阻止一个人默默地删除另一个人的编辑。",
+    "symptoms": [
+      "两个人编辑同一条记录",
+      "我的更改被覆盖",
+      "最后一次保存获胜",
+      "股价为负",
+      "并发编辑"
+    ],
+    "vaguePrompt": "阻止两个用户互相覆盖。"
+  },
+  "cache-invalidation": {
+    "subCategory": "性能",
+    "localTerm": "缓存失效",
+    "shortDef": "决定何时必须丢弃或刷新存储的数据副本，因为原始数据已更改。",
+    "whyItMatters": "它解释了为什么用户仍然看到旧数据并强制执行明确的刷新规则。",
+    "symptoms": [
+      "旧数据仍然显示",
+      "需要硬刷新",
+      "价格未更新",
+      "陈旧页面",
+      "清除缓存"
+    ],
+    "vaguePrompt": "我更新了价格，但网站上仍然显示旧价格。"
+  },
+  "cdn-edge-caching": {
+    "subCategory": "性能",
+    "localTerm": "CDN 边缘缓存",
+    "shortDef": "世界各地的服务器网络，可将您的文件副本保存在访问者附近。",
+    "whyItMatters": "它可以缩短远离服务器的加载时间并吸收流量峰值。",
+    "symptoms": [
+      "来自其他国家的慢",
+      "图片加载缓慢",
+      "病毒传播时网站崩溃",
+      "更近地提供文件",
+      "Cloudflare"
+    ],
+    "vaguePrompt": "让我的网站在任何地方都能快速加载。"
+  },
+  "serverless-functions": {
+    "subCategory": "基础设施",
+    "localTerm": "无服务器函数",
+    "shortDef": "主机仅在调用时运行的小段服务器代码，然后关闭。您不管理任何服务器。",
+    "whyItMatters": "它适合偶尔的后端任务和按使用计费，但对持续时间和状态有限制。",
+    "symptoms": [
+      "没有服务器的后端",
+      "联系表格需要后端",
+      "仅在使用时付费",
+      "Vercel 功能",
+      "拉姆达"
+    ],
+    "vaguePrompt": "我的联系表单需要一个小后端。"
+  },
+  "cold-start": {
+    "subCategory": "性能",
+    "localTerm": "冷启动",
+    "shortDef": "当无服务器功能或容器必须启动时，第一个请求的额外延迟。",
+    "whyItMatters": "它解释了应用程序仅在一段安静时间后才缓慢的原因。",
+    "symptoms": [
+      "第一次加载很慢",
+      "不活动后缓慢",
+      "第二次点击是即时的",
+      "API有时需要5秒",
+      "应用程序休眠"
+    ],
+    "vaguePrompt": "我的应用程序第一次运行速度非常慢。"
+  },
+  "circuit-breaker": {
+    "subCategory": "可靠性",
+    "localTerm": "熔断器",
+    "shortDef": "在服务反复失败后，您的代码会停止调用它一段时间，然后再次测试它。",
+    "whyItMatters": "它可以防止某个损坏的依赖关系拖累整个应用程序。",
+    "symptoms": [
+      "外部 API 关闭导致我的网站冻结",
+      "请求堆积",
+      "停止调用死服务",
+      "到处都有超时",
+      "后备"
+    ],
+    "vaguePrompt": "当其他 API 关闭时，我的整个应用程序就会挂起。"
+  },
+  "dead-letter-queue": {
+    "subCategory": "可靠性",
+    "localTerm": "死信队列",
+    "shortDef": "一个侧队列，用于收集不断失败的作业，以便可以检查和重播它们。",
+    "whyItMatters": "它可以防止失败的工作消失或永远循环。",
+    "symptoms": [
+      "工作悄无声息地失败",
+      "电子邮件从未发送过",
+      "永远重试",
+      "丢失订单",
+      "队列被卡住"
+    ],
+    "vaguePrompt": "有些后台任务失败后就会消失。"
+  },
+  "cursor-vs-offset-pagination": {
+    "subCategory": "数据与数据库",
+    "shortDef": "偏移量会跳过多行。游标在看到最后一项后恢复，随着数据变化保持快速和稳定。",
+    "whyItMatters": "它决定无限滚动是否显示重复项并在深层页面上减慢速度。",
+    "symptoms": [
+      "滚动时重复项目",
+      "500页速度很慢",
+      "无限滚动",
+      "加载更多按钮",
+      "数千名单"
+    ],
+    "vaguePrompt": "当我滚动时，一点一点地加载帖子。"
+  },
+  "rbac": {
+    "subCategory": "安全",
+    "localTerm": "基于角色的访问控制（RBAC）",
+    "shortDef": "权限附加到管理员或成员等角色，每个用户都会收到一个角色。",
+    "whyItMatters": "它规定了谁可以做什么，由服务器强制执行，而不仅仅是通过隐藏按钮。",
+    "symptoms": [
+      "仅限管理页面",
+      "会员可以删除所有内容",
+      "不同的权限",
+      "隐藏一些按钮",
+      "团队角色"
+    ],
+    "vaguePrompt": "只有管​​理员才能删除内容。"
+  },
+  "cors": {
+    "subCategory": "安全",
+    "localTerm": "跨源资源共享（CORS）",
+    "shortDef": "一种浏览器规则，阻止网页读取另一个域的响应，除非该服务器允许。",
+    "whyItMatters": "它将修复指向服务器的标头，而不是前端代码。",
+    "symptoms": [
+      "被 CORS 政策阻止",
+      "在 Postman 中工作，而不是在浏览器中工作",
+      "控制台红色错误",
+      "前端无法调用API",
+      "访问控制允许来源"
+    ],
+    "vaguePrompt": "当我的网站调用我的 API 时，我收到一个奇怪的红色错误。"
+  },
+  "jwt-session-cookies": {
+    "subCategory": "身份验证",
+    "shortDef": "记住登录用户的两种方法：携带数据的签名令牌，或在服务器上查找的 cookie 中的随机 ID。",
+    "whyItMatters": "它决定了如何处理注销、过期和令牌盗窃。",
+    "symptoms": [
+      "刷新时注销",
+      "保持登录状态",
+      "localStorage中的令牌",
+      "到处注销",
+      "会话过期"
+    ],
+    "vaguePrompt": "当人们回来时保持登录状态。"
+  },
+  "oauth-social-login": {
+    "subCategory": "身份验证",
+    "shortDef": "用户通过 Google、GitHub 或其他提供商登录，这会在不共享密码的情况下确认他们的身份。",
+    "whyItMatters": "它消除了您这边注册和密码存储时的密码摩擦。",
+    "symptoms": [
+      "使用 Google 登录",
+      "没有新密码",
+      "GitHub 登录",
+      "注册时间太长",
+      "重定向 URI 不匹配"
+    ],
+    "vaguePrompt": "添加一个按钮以使用 Google 登录。"
+  },
+  "ssr-csr-ssg": {
+    "subCategory": "渲染",
+    "shortDef": "HTML 的构建位置：每个请求在服务器上、浏览器中或构建时一次。",
+    "whyItMatters": "它推动 SEO、首次加载速度和托管成本。",
+    "symptoms": [
+      "Google 看不到我的内容",
+      "一开始是白屏",
+      "博客需要SEO",
+      "预渲染页面",
+      "Next.js渲染模式"
+    ],
+    "vaguePrompt": "让我的博客出现在 Google 上。"
+  },
+  "hydration": {
+    "subCategory": "渲染",
+    "localTerm": "水合",
+    "shortDef": "浏览器将 JavaScript 附加到服务器渲染的 HTML，以便页面变得交互式。",
+    "whyItMatters": "它命名了页面看起来已准备就绪但单击不起作用或服务器和客户端不一致的错误。",
+    "symptoms": [
+      "水合作用不匹配错误",
+      "按钮一开始不可点击",
+      "内容闪烁",
+      "加载后文本发生变化",
+      "React警告"
+    ],
+    "vaguePrompt": "我收到有关服务器和客户端不匹配的 React 错误。"
+  },
+  "n-plus-one-query": {
+    "subCategory": "数据与数据库",
+    "localTerm": "N+1 查询问题",
+    "shortDef": "一个查询获取一个列表，然后对其中的每一项运行另一个查询。",
+    "whyItMatters": "它解释了一个页面，10 行就可以了，1000 行就可以爬行。",
+    "symptoms": [
+      "慢速列表页面",
+      "数百个数据库查询",
+      "随着数据增长而变慢",
+      "循环内查询",
+      "ORM 太慢"
+    ],
+    "vaguePrompt": "我的列表页面变得越来越慢。"
+  },
+  "database-indexing": {
+    "subCategory": "数据与数据库",
+    "shortDef": "一种排序的查找结构，使数据库可以在不读取整个表的情况下查找行。",
+    "whyItMatters": "它通常是解决缓慢查询的最便宜的方法。",
+    "symptoms": [
+      "搜索需要几秒钟",
+      "大表查询速度慢",
+      "全表扫描",
+      "过滤速度慢",
+      "数据库CPU高"
+    ],
+    "vaguePrompt": "现在我有很多用户，搜索速度太慢了。"
+  },
+  "schema-migration": {
+    "subCategory": "数据与数据库",
+    "localTerm": "数据库模式迁移",
+    "shortDef": "以可重复的方式更改数据库结构的版本化脚本。",
+    "whyItMatters": "它使每个环境保持相同，并在更改期间保护现有数据。",
+    "symptoms": [
+      "在生产中添加一列",
+      "数据库与我的笔记本电脑不同",
+      "更改后丢失数据",
+      "重命名字段",
+      "棱镜迁移"
+    ],
+    "vaguePrompt": "更改数据库以添加新字段。"
+  },
+  "transaction-acid": {
+    "subCategory": "数据与数据库",
+    "shortDef": "一组全部成功或全部失败的数据库操作。 ACID 将保证命名为：原子性、一致性、隔离性、持久性。",
+    "whyItMatters": "它可以防止半完成的写入，例如拿走了钱但没有创建订单。",
+    "symptoms": [
+      "未付款而创建的订单",
+      "已保存一半数据",
+      "平衡错误",
+      "中间崩溃",
+      "全有或全无"
+    ],
+    "vaguePrompt": "有时订单已保存，但库存未更新。"
+  },
+  "soft-delete": {
+    "subCategory": "数据与数据库",
+    "localTerm": "软删除",
+    "shortDef": "记录被标记为已删除和隐藏，但保留在数据库中。",
+    "whyItMatters": "只要查询将其过滤掉，它就可以逆转错误并保留历史记录。",
+    "symptoms": [
+      "撤消删除",
+      "垃圾文件夹",
+      "用户被误删除",
+      "恢复项目",
+      "保留历史"
+    ],
+    "vaguePrompt": "让用户找回他们删除的东西。"
+  },
+  "environment-variables-secrets": {
+    "subCategory": "安全",
+    "shortDef": "从代码外部提供给应用程序的设置和密钥，因此密码永远不会写入存储库中。",
+    "whyItMatters": "它可以防止 API 密钥泄露，这是初学者最容易犯的错误之一。",
+    "symptoms": [
+      "代码中的 API 密钥",
+      "密钥泄露于 GitHub",
+      ".env 文件",
+      "产品的不同密钥",
+      "浏览器中可见的秘密"
+    ],
+    "vaguePrompt": "我应该将 API 密钥放在哪里才能发挥作用？"
+  },
+  "sql-injection-xss": {
+    "subCategory": "安全",
+    "shortDef": "用户输入作为代码运行的攻击：作为数据库命令，或作为其他访问者浏览器中的脚本。",
+    "whyItMatters": "他们可能会泄露您的数据库或劫持帐户，因此必须通过设计来阻止它们。",
+    "symptoms": [
+      "用户在查询中输入",
+      "评论中的脚本标签",
+      "网站被黑了",
+      "字符串连接SQL",
+      "innerHTML"
+    ],
+    "vaguePrompt": "确保我的表格安全。"
+  },
+  "csrf-protection": {
+    "subCategory": "安全",
+    "shortDef": "防御恶意网站让已登录的浏览器向您的应用程序发送请求。",
+    "whyItMatters": "它会在用户不知情的情况下停止以用户名义执行的操作。",
+    "symptoms": [
+      "伪造表单提交",
+      "无需点击即可完成操作",
+      "cookie 身份验证安全",
+      "SameSite",
+      "CSRF 令牌缺失"
+    ],
+    "vaguePrompt": "阻止其他网站对我的用户帐户进行操作。"
+  },
+  "content-security-policy": {
+    "subCategory": "安全",
+    "shortDef": "一个 HTTP 标头，列出浏览器可以加载的脚本、样式和图像的来源。",
+    "whyItMatters": "如果恶意脚本进入页面，它可以限制损害。",
+    "symptoms": [
+      "安全扫描投诉",
+      "阻止未知脚本",
+      "安全标头",
+      "拒绝加载脚本",
+      "强化网站"
+    ],
+    "vaguePrompt": "阻止奇怪的脚本在我的网站上运行。"
+  },
+  "input-sanitization": {
+    "subCategory": "安全",
+    "shortDef": "在使用用户输入之前删除或消除危险或不需要的内容。",
+    "whyItMatters": "它补充了验证：验证拒绝，清理清理您接受的内容。",
+    "symptoms": [
+      "用户粘贴奇怪的 HTML",
+      "评论中的布局已损坏",
+      "奇怪的人物",
+      "文件上传风险",
+      "清理文本"
+    ],
+    "vaguePrompt": "在保存之前清理用户输入的内容。"
+  },
+  "graceful-degradation": {
+    "subCategory": "可靠性",
+    "shortDef": "当某个部件出现故障时，应用程序会继续使用较少的功能，而不是完全损坏。",
+    "whyItMatters": "它告诉智能体计划用户在故障期间会看到什么。",
+    "symptoms": [
+      "一个小部件的整个页面崩溃",
+      "白屏错误",
+      "无需该服务即可工作",
+      "后备内容",
+      "线下行为"
+    ],
+    "vaguePrompt": "一个损坏的小部件不应该杀死页面。"
+  },
+  "retry-exponential-backoff": {
+    "subCategory": "可靠性",
+    "shortDef": "每次等待时间都会增加（例如 1、2、4 秒）后，会再次尝试失败的调用，并具有一定的随机性。",
+    "whyItMatters": "它可以吸收短暂的中断，而不会影响陷入困境的服务。",
+    "symptoms": [
+      "随机网络错误",
+      "自动重试",
+      "429 来自 API",
+      "不稳定的请求",
+      "锤击服务器"
+    ],
+    "vaguePrompt": "如果请求失败，只需重试。"
+  },
+  "structured-logging": {
+    "subCategory": "运维",
+    "shortDef": "将日志写为字段（通常为 JSON），而不是自由句子，以便可以搜索和过滤它们。",
+    "whyItMatters": "它将生产中的调试变成查询而不是猜测。",
+    "symptoms": [
+      "找不到错误",
+      "console.log到处",
+      "该用户发生了什么事",
+      "日志不可读",
+      "生产调试"
+    ],
+    "vaguePrompt": "添加日志以便我知道发生了什么。"
+  },
+  "observability-tracing": {
+    "subCategory": "运维",
+    "shortDef": "能够从日志、指标和跟踪中了解正在运行的系统。跟踪跟踪每项服务的一个请求。",
+    "whyItMatters": "它无需猜测即可显示时间在哪里丢失以及在哪里损坏。",
+    "symptoms": [
+      "哪里慢了",
+      "错误我无法重现",
+      "监控仪表板",
+      "损坏时发出警报",
+      "OpenTelemetry"
+    ],
+    "vaguePrompt": "我想知道为什么应用程序很慢。"
+  },
+  "health-check-endpoint": {
+    "subCategory": "运维",
+    "shortDef": "报告服务及其依赖项是否正常工作的 URL（例如 /health）。",
+    "whyItMatters": "它可以让主机和监控自动重新启动或发出警报。",
+    "symptoms": [
+      "网站关闭了，没人知道",
+      "服务器还活着吗",
+      "正常运行时间监视器",
+      "自动重启",
+      "负载均衡器检查"
+    ],
+    "vaguePrompt": "当我的服务器宕机时告诉我。"
+  },
+  "staging-vs-production": {
+    "subCategory": "交付",
+    "shortDef": "舞台是应用程序的排练副本。生产出来的才是用户看到的真实的。",
+    "whyItMatters": "在真实数据和真实资金面临风险之前，它提供了一个安全的测试场所。",
+    "symptoms": [
+      "在真实用户身上进行测试",
+      "破坏了现场直播",
+      "测试环境",
+      "首先是虚假付款",
+      "发布前预览"
+    ],
+    "vaguePrompt": "我想在不破坏真实网站的情况下尝试更改。"
+  },
+  "blue-green-deployment": {
+    "subCategory": "交付",
+    "shortDef": "存在两个相同的环境。新版本转到空闲版本，然后流量立即切换。",
+    "whyItMatters": "它提供无停机且立即恢复的发布。",
+    "symptoms": [
+      "更新期间网站关闭",
+      "无需停机即可部署",
+      "快速切换回来",
+      "两个版本并行",
+      "有风险的发布"
+    ],
+    "vaguePrompt": "无需停机即可更新应用程序。"
+  },
+  "rollback": {
+    "subCategory": "交付",
+    "shortDef": "在错误发布后返回到上一个工作版本。",
+    "whyItMatters": "应该在需要之前对其进行计划和测试。",
+    "symptoms": [
+      "上次更新破坏了一切",
+      "回到昨天",
+      "撤消部署",
+      "生产中的新错误",
+      "恢复"
+    ],
+    "vaguePrompt": "新版本坏了，把旧版本装回去。"
+  },
+  "monolith-vs-modular": {
+    "subCategory": "架构",
+    "shortDef": "单体应用是一个已部署的应用程序。模块化意味着具有明确边界的清晰内部部件，可以存在于整体内部。",
+    "whyItMatters": "它引导智能体远离过早的微服务和意大利面条式代码。",
+    "symptoms": [
+      "一切都很纠结",
+      "改变一件事会破坏另一件事",
+      "我应该使用微服务吗",
+      "巨型文件",
+      "组织代码"
+    ],
+    "vaguePrompt": "我的代码很乱，把它分开。"
+  },
+  "api-versioning": {
+    "subCategory": "API",
+    "shortDef": "在新版本下发布更改，以便现有客户继续工作。",
+    "whyItMatters": "当您无法更新的应用程序（例如旧的移动版本）仍然调用您的 API 时，这一点很重要。",
+    "symptoms": [
+      "旧应用程序版本崩溃",
+      "重命名了一个字段并破坏了客户",
+      "v1 v2",
+      "重大改变",
+      "公共API"
+    ],
+    "vaguePrompt": "更改 API 而不破坏旧应用程序。"
+  },
+  "rest-graphql-trpc": {
+    "subCategory": "API",
+    "shortDef": "三种 API 风格：REST 公开资源的 URL，GraphQL 让客户端选择字段，tRPC 端到端共享 TypeScript 类型。",
+    "whyItMatters": "它决定了输入、缓存以及谁可以使用您的 API。",
+    "symptoms": [
+      "我应该使用哪个 API",
+      "获取太多数据",
+      "类型不同步",
+      "第三方将使用它",
+      "全栈 TypeScript"
+    ],
+    "vaguePrompt": "将我的前端连接到我的后端。"
+  },
+  "schema-validation-zod": {
+    "subCategory": "类型与数据建模",
+    "shortDef": "描述一次数据的预期形状，然后在运行时检查实际输入。",
+    "whyItMatters": "TypeScript 类型在运行时消失，因此外部数据需要真正的检查。",
+    "symptoms": [
+      "API 返回意外数据",
+      "表格错误",
+      "类型在运行时存在",
+      "验证身体",
+      "佐德"
+    ],
+    "vaguePrompt": "检查表单数据是否正确。"
+  },
+  "unit-integration-e2e-test": {
+    "subCategory": "测试",
+    "shortDef": "单元测试检查一个功能，集成测试检查各个部分，端到端测试像用户一样驱动真正的应用程序。",
+    "whyItMatters": "它要求正确级别的证明，而不仅仅是更多的测试。",
+    "symptoms": [
+      "测试通过但应用程序损坏",
+      "我应该测试什么",
+      "自动点击",
+      "剧作家",
+      "缓慢的测试套件"
+    ],
+    "vaguePrompt": "测试我的应用程序。"
+  },
+  "regression-test": {
+    "subCategory": "测试",
+    "shortDef": "为确保修复的错误永远不会出现而编写的测试。",
+    "whyItMatters": "它证明了修复并防止未来发生变化。",
+    "symptoms": [
+      "同样的错误又回来了",
+      "上周修好了",
+      "新功能打破旧功能",
+      "防止它返回",
+      "重构前"
+    ],
+    "vaguePrompt": "再次修复这个bug，又回来了。"
+  },
+  "mocking-stubbing": {
+    "subCategory": "测试",
+    "shortDef": "在测试中用假依赖替换真实依赖。存根返回预设的答案，模拟还会检查它的调用方式。",
+    "whyItMatters": "它使测试快速且免费，无需发送真实的电子邮件或付款。",
+    "symptoms": [
+      "测试发送真实的电子邮件",
+      "测试需要互联网",
+      "模拟 API 错误",
+      "测试中的虚假付款",
+      "由于外部服务而不稳定"
+    ],
+    "vaguePrompt": "测试支付，无需真正支付。"
+  },
+  "race-condition": {
+    "subCategory": "并发",
+    "shortDef": "该错误的结果取决于两个操作中哪一个首先完成。",
+    "whyItMatters": "它命名了单个手动测试永远不会显示的间歇性错误。",
+    "symptoms": [
+      "有时有效",
+      "出现旧的搜索结果",
+      "双重预订",
+      "仅在速度快时发生",
+      "随机错误"
+    ],
+    "vaguePrompt": "有时，当我快速打字时会出现错误的结果。"
+  },
+  "debounce-throttle": {
+    "subCategory": "性能",
+    "shortDef": "Debounce 在运行之前会等待暂停。每个时间间隔最多运行一次油门。",
+    "whyItMatters": "它可以减少打字、滚动或调整大小时不必要的调用。",
+    "symptoms": [
+      "每次击键都会调用 API",
+      "滚动缓慢",
+      "打字时请求过多",
+      "等到他们停下来",
+      "调整大小冻结"
+    ],
+    "vaguePrompt": "不要搜索每个字母。"
+  },
+  "memory-leak": {
+    "subCategory": "性能",
+    "shortDef": "不再需要但从未释放的内存，因此使用量不断增长。",
+    "whyItMatters": "它解释了长时间会话后应用程序速度变慢或崩溃的原因。",
+    "symptoms": [
+      "随着时间的推移变慢",
+      "选项卡使用千兆字节",
+      "几小时后崩溃",
+      "需要每天重新启动",
+      "听众堆积起来"
+    ],
+    "vaguePrompt": "我的应用程序保持打开状态的时间越长，速度就越慢。"
+  },
+  "lazy-loading-code-splitting": {
+    "subCategory": "性能",
+    "shortDef": "通过将应用程序切成更小的块，仅在需要时加载代码和图像。",
+    "whyItMatters": "它加快了第一个屏幕的速度，尤其是在移动设备上。",
+    "symptoms": [
+      "第一次负载太重",
+      "巨大的捆绑",
+      "打电话慢",
+      "可见时加载图像",
+      "灯塔评分低"
+    ],
+    "vaguePrompt": "我的网站需要很长时间才能打开。"
+  },
+  "tree-shaking": {
+    "subCategory": "性能",
+    "shortDef": "构建工具会删除没有导入任何内容的导出代码。",
+    "whyItMatters": "它可以避免运送整个库的一小部分导入。",
+    "symptoms": [
+      "捆绑包中的整个库",
+      "只导入一个函数",
+      "捆绑太大",
+      "已发送未使用的代码",
+      "束分析器"
+    ],
+    "vaguePrompt": "从我的应用程序中删除无用的代码。"
+  },
+  "ota-update-mobile": {
+    "subCategory": "移动端",
+    "shortDef": "将新的 JavaScript 和资产发送到已安装的应用程序，而无需发布新的商店版本。本机代码更改仍然需要构建。",
+    "whyItMatters": "它会在几分钟内按照商店规则提供紧急修复。",
+    "symptoms": [
+      "无需 App Store 审核即可修复错误",
+      "世博更新",
+      "旧版本用户",
+      "紧急移动修复",
+      "将更新推送到手机"
+    ],
+    "vaguePrompt": "修复我的应用程序中的错误，无需等待 Apple。"
+  },
+  "testflight-app-review": {
+    "subCategory": "移动端",
+    "shortDef": "TestFlight 分发 iOS 应用程序的 beta 版本。应用程序审核是Apple在到达应用程序商店之前进行的检查。",
+    "whyItMatters": "对两者进行规划可以避免发布因拒绝而受阻。",
+    "symptoms": [
+      "Beta 测试人员 iPhone",
+      "应用被 Apple 拒绝",
+      "发布到应用商店",
+      "违反准则",
+      "发送测试版本"
+    ],
+    "vaguePrompt": "将我的应用程序放在 iPhone 上，以便人们可以尝试。"
+  },
+  "single-source-of-truth": {
+    "subCategory": "架构",
+    "shortDef": "每条信息都位于一个地方，其他所有信息都从那里读取或派生。",
+    "whyItMatters": "它告诉智能体停止复制状态，这就是屏幕最终相互矛盾的原因。",
+    "symptoms": [
+      "两个屏幕显示不同的数字",
+      "状态复制到很多地方",
+      "价格在这里更新，但那里没有",
+      "同步错误"
+    ],
+    "vaguePrompt": "某些页面的购物车计数错误，请修复。"
+  },
+  "separation-of-concerns": {
+    "subCategory": "架构",
+    "shortDef": "拆分代码，以便每个部分处理一项工作，例如显示、业务规则或数据访问。",
+    "whyItMatters": "它为智能体提供了清晰的地图，因此设计更改不会破坏支付逻辑。",
+    "symptoms": [
+      "一个巨大的组件",
+      "单击按钮内的 SQL",
+      "更改 UI 会破坏逻辑",
+      "无法测试"
+    ],
+    "vaguePrompt": "这个文件很乱，清理一下。"
+  },
+  "dependency-injection": {
+    "subCategory": "架构",
+    "shortDef": "一段代码从外部接收它所需的工具，而不是自己创建它们。",
+    "whyItMatters": "它允许智能体在测试中将真实的电子邮件或支付服务替换为虚假的电子邮件或支付服务。",
+    "symptoms": [
+      "测试发送真实的电子邮件",
+      "无法更换提供商",
+      "无处不在的硬编码客户端",
+      "嘲笑是痛苦的"
+    ],
+    "vaguePrompt": "我想测试一下，而不需要真正拨打Stripe。"
+  },
+  "explicit-state-machine": {
+    "subCategory": "架构",
+    "shortDef": "屏幕或记录可以处于的状态列表，以及它们之间仅允许的转换。",
+    "whyItMatters": "它消除了不可能的组合，例如立即加载和错误，或未付款订单的退款。",
+    "symptoms": [
+      "微调器和错误一起显示",
+      "布尔标志太多",
+      "订单付款前发货",
+      "屏幕之间出现奇怪的现象"
+    ],
+    "vaguePrompt": "表单有时会卡在加载状态。"
+  },
+  "event-driven-architecture": {
+    "subCategory": "架构",
+    "shortDef": "系统的某些部分宣布发生了什么，其他部分做出反应，而不直接相互调用。",
+    "whyItMatters": "它允许智能体添加反应，例如欢迎电子邮件，而无需编辑注册代码。",
+    "symptoms": [
+      "注册可以做十件事",
+      "慢一步挡住一切",
+      "添加步骤会中断结账",
+      "紧密耦合的模块"
+    ],
+    "vaguePrompt": "注册后我还想做很多事情。"
+  },
+  "pub-sub-pattern": {
+    "subCategory": "架构",
+    "shortDef": "发布者向主题发送消息，该主题的每个订阅者都会收到一份副本。",
+    "whyItMatters": "这是您向许多听众广播一项更改而发送者不知情的方式。",
+    "symptoms": [
+      "一次通知多个服务",
+      "许多用户的实时更新",
+      "聊天室广播",
+      "发件人知道的太多"
+    ],
+    "vaguePrompt": "当消息到达时，每个人都应该看到它。"
+  },
+  "message-queue": {
+    "subCategory": "基础设施",
+    "shortDef": "等待作业的队列：应用程序添加一个任务，工作人员接受它并稍后处理它。",
+    "whyItMatters": "它可以保持快速请求并防止在服务中断时丢失工作。",
+    "symptoms": [
+      "上传请求超时",
+      "流量高峰使应用程序崩溃",
+      "重启后工作岗位丢失",
+      "用户等待电子邮件"
+    ],
+    "vaguePrompt": "视频处理导致页面挂起。"
+  },
+  "background-worker-cron": {
+    "subCategory": "基础设施",
+    "shortDef": "工作线程运行用户请求之外的任务，而 cron 作业则按固定的时间表运行它们。",
+    "whyItMatters": "它涵盖提醒、清理和报告，任何人都不应手动触发。",
+    "symptoms": [
+      "每天早上发送提醒",
+      "每周手动脚本",
+      "过期数据堆积",
+      "仅在页面打开时有效"
+    ],
+    "vaguePrompt": "前一天向人们发送提醒。"
+  },
+  "distributed-lock": {
+    "subCategory": "可靠性",
+    "shortDef": "一种共享锁，一次只允许一台服务器运行给定的工作。",
+    "whyItMatters": "它会阻止两个实例向同一客户计费或运行同一作业。",
+    "symptoms": [
+      "cron 运行两次",
+      "两台服务器处理一份订单",
+      "缩放后重复发票",
+      "单独工作，两个实例中断"
+    ],
+    "vaguePrompt": "由于我们添加了第二台服务器，作业运行两次。"
+  },
+  "sharding-vs-partitioning": {
+    "subCategory": "数据与数据库",
+    "shortDef": "分区将一个数据库内的一张大表分开。分片将数据分布在多个数据库服务器上。",
+    "whyItMatters": "当分区或索引可以时，它可以防止智能体过早分片。",
+    "symptoms": [
+      "具有数百万行的表",
+      "数据库磁盘几乎已满",
+      "旧日志会减慢一切",
+      "一台服务器无法跟上"
+    ],
+    "vaguePrompt": "我的事件表很大，将其拆分。"
+  },
+  "read-replica": {
+    "subCategory": "数据与数据库",
+    "shortDef": "数据库的副本，用于接收主数据库的更改并提供读取查询服务。",
+    "whyItMatters": "它减轻了繁重的报告负担，但副本可能会延迟几秒钟，这是代码必须接受的。",
+    "symptoms": [
+      "仪表板减慢了整个应用程序的速度",
+      "数据库 CPU 位于 100%",
+      "读取次数远多于写入次数",
+      "分析查询阻止用户"
+    ],
+    "vaguePrompt": "报告使每个人的网站速度都变慢。"
+  },
+  "connection-pooling": {
+    "subCategory": "数据与数据库",
+    "shortDef": "一组打开的数据库连接，请求借用和归还，而不是打开新的连接。",
+    "whyItMatters": "这是无服务器托管耗尽数据库连接限制时的常见修复方法。",
+    "symptoms": [
+      "连接错误太多",
+      "在交通拥堵下发生车祸",
+      "无服务器和 Postgres",
+      "第一次查询速度慢"
+    ],
+    "vaguePrompt": "数据库显示客户端过多。"
+  },
+  "prepared-statement": {
+    "subCategory": "安全",
+    "shortDef": "使用占位符发送的 SQL 查询，值单独传递，因此它们永远不会作为代码读取。",
+    "whyItMatters": "这是通过将字符串粘合在一起来告诉智能体停止构建 SQL 的直接方法。",
+    "symptoms": [
+      "使用字符串连接构建的 SQL",
+      "名字中的撇号会崩溃",
+      "安全扫描标志注入",
+      "带有用户输入的原始查询"
+    ],
+    "vaguePrompt": "确保搜索免受黑客攻击。"
+  },
+  "upsert": {
+    "subCategory": "数据与数据库",
+    "shortDef": "插入一行或更新该行（如果该行已存在）的操作。",
+    "whyItMatters": "它避免了检查行是否存在和创建行之间的竞争。",
+    "symptoms": [
+      "重复密钥错误",
+      "检查然后插入代码",
+      "同步导入重复行",
+      "一个用户有两个配置文件"
+    ],
+    "vaguePrompt": "保存设置，无论它们是否存在。"
+  },
+  "atomic-counter": {
+    "subCategory": "数据与数据库",
+    "shortDef": "一个数字在数据库中以不可分割的一步直接递增。",
+    "whyItMatters": "当许多用户同时点赞、购买或投票时，它可以防止更新丢失。",
+    "symptoms": [
+      "就像计数漂移一样",
+      "股价为负数",
+      "读然后写加一",
+      "投票在负载下消失"
+    ],
+    "vaguePrompt": "库存盘点有时是错误的。"
+  },
+  "full-text-search-index": {
+    "subCategory": "数据与数据库",
+    "shortDef": "文本中单词的索引，可快速查找匹配项并按相关性对它们进行排名。",
+    "whyItMatters": "它取代了缓慢的 LIKE 查询并处理复数等单词变体。",
+    "symptoms": [
+      "搜索速度很慢",
+      "结果随机排列",
+      "未找到复数",
+      "LIKE 带百分号"
+    ],
+    "vaguePrompt": "让文章搜索更好。"
+  },
+  "trigram-fuzzy-search": {
+    "subCategory": "数据与数据库",
+    "shortDef": "搜索会比较三个字母的组以查找结果，尽管有拼写错误。",
+    "whyItMatters": "这是无需单独的搜索引擎即可获得名称拼写错误容忍度的廉价方法。",
+    "symptoms": [
+      "一个拼写错误什么也不返回",
+      "名字拼写不同",
+      "自动完成太严格",
+      "用户找不到产品"
+    ],
+    "vaguePrompt": "即使人们拼写错误，搜索也应该有效。"
+  },
+  "composite-index": {
+    "subCategory": "数据与数据库",
+    "shortDef": "按设定顺序覆盖多个列的索引，与查询的过滤和排序方式相匹配。",
+    "whyItMatters": "列顺序很重要，命名它可以使智能体检查真实的查询。",
+    "symptoms": [
+      "过滤加排序很慢",
+      "忽略单列索引",
+      "每个用户的慢列表",
+      "EXPLAIN 中的顺序扫描"
+    ],
+    "vaguePrompt": "加载我的订单页面需要很长时间。"
+  },
+  "foreign-key-cascade": {
+    "subCategory": "数据与数据库",
+    "shortDef": "一条数据库规则，规定当删除或更改链接行的父行时，链接行会发生什么情况。",
+    "whyItMatters": "它强制做出决定：删除子项、阻止删除或将链接设置为空。",
+    "symptoms": [
+      "仍保留孤行",
+      "无法删除用户",
+      "删除项目已擦除发票",
+      "损坏的参考文献"
+    ],
+    "vaguePrompt": "删除帐户应该可以正常工作。"
+  },
+  "denormalization": {
+    "subCategory": "数据与数据库",
+    "shortDef": "故意存储副本或预先计算的值以使读取速度更快。",
+    "whyItMatters": "这是一种交易：页面速度更快，但副本必须保持最新，因此请询问如何进行。",
+    "symptoms": [
+      "跨五个表的联接",
+      "依赖于每个页面的加载",
+      "feed 构建缓慢",
+      "重新计算相同的金额"
+    ],
+    "vaguePrompt": "显示评论数很慢。"
+  },
+  "write-ahead-log": {
+    "subCategory": "数据与数据库",
+    "shortDef": "数据库在应用每个更改之前将其写入日志，以便在崩溃后可以恢复。",
+    "whyItMatters": "它支持时间点恢复和复制，并且 SQLite WAL 模式简化了锁定。",
+    "symptoms": [
+      "数据库被锁定错误",
+      "需要恢复到10分钟前",
+      "停电后腐败",
+      "SQLite 阻止读者"
+    ],
+    "vaguePrompt": "SQLite 一直说数据库已锁定。"
+  },
+  "eventual-consistency": {
+    "subCategory": "数据与数据库",
+    "shortDef": "数据副本可能会短暂不同，然后收敛到相同的值。",
+    "whyItMatters": "它解释了缓存和副本中的过时屏幕，并让您决定在哪里可以接受。",
+    "symptoms": [
+      "几秒钟后出现变化",
+      "刷新显示旧值",
+      "搜索尚未更新",
+      "数字稍后赶上"
+    ],
+    "vaguePrompt": "我保存了我的个人资料，但旧名称仍然显示。"
+  },
+  "strong-consistency": {
+    "subCategory": "数据与数据库",
+    "shortDef": "每次读取都会返回任何服务器上最新确认的写入。",
+    "whyItMatters": "对于金钱、股票和权限来说，陈旧的价值会带来真正的伤害。",
+    "symptoms": [
+      "余额显示旧金额",
+      "被撤销的用户仍然具有访问权限",
+      "同一个座位被卖了两次",
+      "用于支付的缓存"
+    ],
+    "vaguePrompt": "钱包余额必须始终正确。"
+  },
+  "cap-theorem-practical": {
+    "subCategory": "架构",
+    "shortDef": "当服务器失去联系时，分布式系统必须在拒绝请求和提供可能陈旧的数据之间做出选择。",
+    "whyItMatters": "它将始终正确且始终的模糊愿望转变为每个功能的明确选择。",
+    "symptoms": [
+      "多区域数据库",
+      "服务器之间的网络分裂",
+      "离线编辑冲突",
+      "绝不能下降"
+    ],
+    "vaguePrompt": "让应用程序随处可用且始终准确。"
+  },
+  "reverse-proxy": {
+    "subCategory": "基础设施",
+    "shortDef": "应用程序前面的服务器，用于接收请求并将其转发到正确的服务。",
+    "whyItMatters": "它在一处处理 HTTPS、域和路由，因此应用程序无需这样做。",
+    "symptoms": [
+      "应用程序在端口 3000 上暴露",
+      "我的 VPS 上没有 HTTPS",
+      "一台服务器上的两个应用程序",
+      "API 和前端在同一域上"
+    ],
+    "vaguePrompt": "使用挂锁将我的应用程序放在我的域上。"
+  },
+  "load-balancer": {
+    "subCategory": "基础设施",
+    "shortDef": "一个将传入请求分布到应用程序的多个副本的组件。",
+    "whyItMatters": "它可以让您增加容量并在一个实例死亡时幸存下来，前提是该应用程序不保留本地状态。",
+    "symptoms": [
+      "一台服务器超载",
+      "重新启动时站点关闭",
+      "用户随机注销",
+      "需要两个实例"
+    ],
+    "vaguePrompt": "我的服务器无法处理流量，无法扩展流量。"
+  },
+  "liveness-vs-readiness-probe": {
+    "subCategory": "可靠性",
+    "shortDef": "Liveness 询问是否必须重新启动该进程。 Readiness 询问它现在是否可以接收流量。",
+    "whyItMatters": "当只有数据库速度较慢时，将它们混合在一起会导致重新启动循环。",
+    "symptoms": [
+      "容器不断重启",
+      "部署后立即出现错误",
+      "发送到启动应用程序的流量",
+      "数据库关闭会杀死所有 pod"
+    ],
+    "vaguePrompt": "服务器不断自行重启。"
+  },
+  "graceful-shutdown": {
+    "subCategory": "可靠性",
+    "shortDef": "当被要求停止时，应用程序拒绝新的工作，完成正在运行的内容，关闭连接，然后退出。",
+    "whyItMatters": "它可以防止每次部署时削减请求和半途而废的工作。",
+    "symptoms": [
+      "每次部署期间的错误",
+      "中间削减了工作岗位",
+      "连接保持打开状态",
+      "进程突然终止"
+    ],
+    "vaguePrompt": "部署会使一些用户遇到错误。"
+  },
+  "zero-downtime-migration": {
+    "subCategory": "交付",
+    "shortDef": "在应用程序保持运行的同时更改数据库，新旧代码在切换期间都可以工作。",
+    "whyItMatters": "它可以阻止智能体一步重命名列并破坏实时版本。",
+    "symptoms": [
+      "迁移期间站点关闭",
+      "桌子被锁了几分钟",
+      "旧版本重命名后崩溃",
+      "需要维护页面"
+    ],
+    "vaguePrompt": "在生产中重命名此列。"
+  },
+  "expand-and-contract": {
+    "subCategory": "交付",
+    "shortDef": "添加新结构，写入两者，移动数据和读取器，然后删除旧结构。",
+    "whyItMatters": "它命名了对数据库或 API 进行重大更改的确切安全序列。",
+    "symptoms": [
+      "将名称字段一分为二",
+      "更改 API 字段类型",
+      "迁移后无法回滚",
+      "大爆炸重构"
+    ],
+    "vaguePrompt": "将 full_name 更改为名字和姓氏。"
+  },
+  "canary-release": {
+    "subCategory": "交付",
+    "shortDef": "首先向一小部分用户发布新版本，如果用户数量保持健康，则再扩大范围。",
+    "whyItMatters": "糟糕的发布会伤害5%人而不是所有人。",
+    "symptoms": [
+      "每个错误都会影响所有用户",
+      "害怕周五部署",
+      "结账的危险重写",
+      "想要测试真实流量"
+    ],
+    "vaguePrompt": "仔细部署新的结帐功能。"
+  },
+  "shadow-traffic": {
+    "subCategory": "交付",
+    "shortDef": "将真实请求复制到新版本并比较其答案，而不向用户显示它们。",
+    "whyItMatters": "只要禁用写入和电子邮件，它就会测试对真实数据的重写，没有明显的风险。",
+    "symptoms": [
+      "重写定价引擎",
+      "测试遗漏了真实案例",
+      "新模型或搜索排名",
+      "无法承受错误的结果"
+    ],
+    "vaguePrompt": "检查新定价是否给出相同的结果。"
+  },
+  "feature-kill-switch": {
+    "subCategory": "运维",
+    "shortDef": "一种在生产中立即关闭一项功能而无需重新部署的设置。",
+    "whyItMatters": "当人工智能功能烧钱或页面行为不当时，您可以在几秒钟内停止它。",
+    "symptoms": [
+      "人工智能成本一夜之间爆炸",
+      "现在需要禁用它",
+      "部署需要 15 分钟",
+      "第三方服务行为不当"
+    ],
+    "vaguePrompt": "我希望能够快速关闭人工智能聊天。"
+  },
+  "secret-rotation": {
+    "subCategory": "安全",
+    "shortDef": "定期更换密钥和密码，或者在泄露后立即更换，而不会破坏应用程序。",
+    "whyItMatters": "泄露的密钥在被撤销之前一直很危险；从代码中删除它是不够的。",
+    "symptoms": [
+      "API密钥已推送至GitHub",
+      "前承包商仍然有权访问",
+      "多年使用同一把钥匙",
+      "账单上的奇怪用法"
+    ],
+    "vaguePrompt": "我错误地犯了我的钥匙，将其删除。"
+  },
+  "least-privilege-iam": {
+    "subCategory": "安全",
+    "shortDef": "每个用户、服务和密钥仅获得其所需的权限，仅此而已。",
+    "whyItMatters": "它限制了密钥泄露或智能体运行错误命令时造成的损害。",
+    "symptoms": [
+      "管理密钥随处使用",
+      "智能体可以减少生产",
+      "一个令牌可以解决所有问题",
+      "公共桶"
+    ],
+    "vaguePrompt": "授予应用程序访问存储的权限。"
+  },
+  "sliding-window-rate-limit": {
+    "subCategory": "安全",
+    "shortDef": "请求限制在过去 N 秒内每时每刻进行计数，不会在时钟分钟重置。",
+    "whyItMatters": "固定窗口允许在复位周围进行双突发；滑动的则不然。",
+    "symptoms": [
+      "瞬间爆发",
+      "通过计时绕过限制",
+      "暴力仍然可以通过",
+      "计数器重置得太干净"
+    ],
+    "vaguePrompt": "人们仍然绕过我的请求限制。"
+  },
+  "ip-allowlist": {
+    "subCategory": "安全",
+    "shortDef": "仅接受来自批准的网络地址的请求。",
+    "whyItMatters": "它是管理面板和数据库上的廉价额外锁，而不是登录的替代品。",
+    "symptoms": [
+      "任何人都可以访问管理页面",
+      "数据库向互联网开放",
+      "来自未知来源的网络钩子",
+      "机器人探测服务器"
+    ],
+    "vaguePrompt": "只有我才能打开管理员。"
+  },
+  "presigned-upload-url": {
+    "subCategory": "安全",
+    "shortDef": "由您的服务器签名的临时链接，允许某人直接从存储上传或下载一个文件。",
+    "whyItMatters": "大文件会跳过您的服务器，而私人文件则保持私密。",
+    "symptoms": [
+      "大文件上传失败",
+      "私人文件有公共链接",
+      "服务器带宽账单",
+      "请求正文太大"
+    ],
+    "vaguePrompt": "让用户上传大文件。"
+  },
+  "multipart-file-upload": {
+    "subCategory": "性能",
+    "shortDef": "文件以片段形式发送，因此可以重试失败的片段，而无需重新启动所有内容。",
+    "whyItMatters": "它使视频和备份上传能够在弱连接下生存并允许显示进度条。",
+    "symptoms": [
+      "上传从零开始",
+      "90%失败",
+      "没有显示任何进展",
+      "移动数据上的大视频"
+    ],
+    "vaguePrompt": "视频上传总是失败。"
+  },
+  "image-optimization-webp-avif": {
+    "subCategory": "性能",
+    "shortDef": "以现代压缩格式和实际显示的尺寸提供图像。",
+    "whyItMatters": "过大的图像通常是页面缓慢的第一个原因。",
+    "symptoms": [
+      "手机上页面需要很长时间",
+      "几兆字节的图像",
+      "灯塔评分不佳",
+      "图像加载时布局跳转"
+    ],
+    "vaguePrompt": "我的网站速度很慢，请压缩图像。"
+  },
+  "service-worker-offline-cache": {
+    "subCategory": "性能",
+    "shortDef": "浏览器中的后台脚本可以应答来自本地缓存的请求，甚至可以离线。",
+    "whyItMatters": "如果您决定如何更新，它可以使网络应用程序无需网络即可安装和使用。",
+    "symptoms": [
+      "应用没有网络时是空白的",
+      "用户停留在旧版本上",
+      "可安装的网络应用程序",
+      "现场连接不稳定"
+    ],
+    "vaguePrompt": "使应用程序无需互联网即可运行。"
+  },
+  "push-notification-token": {
+    "subCategory": "移动端",
+    "shortDef": "为一台设备上的一个应用程序提供的唯一地址，用于向其发送通知。",
+    "whyItMatters": "令牌会更改并过期，因此命名它们可以使智能体正确存储、刷新和删除它们。",
+    "symptoms": [
+      "通知停止到达",
+      "错误的用户收到它们",
+      "只有一台设备收到警报",
+      "已卸载应用程序的错误"
+    ],
+    "vaguePrompt": "将通知添加到我的应用程序。"
+  },
+  "deep-linking-universal-links": {
+    "subCategory": "移动端",
+    "shortDef": "打开应用程序内精确屏幕的链接，如果未安装应用程序，则打开网站。",
+    "whyItMatters": "然后电子邮件和共享会出现在正确的内容上，而不是主屏幕上。",
+    "symptoms": [
+      "电子邮件链接将打开浏览器",
+      "共享链接登陆主页",
+      "密码重置离开应用程序",
+      "没有指向产品屏幕的链接"
+    ],
+    "vaguePrompt": "链接应在应用程序中打开。"
+  },
+  "app-store-metadata": {
+    "subCategory": "移动端",
+    "shortDef": "在商店中展示您的应用程序的名称、副标题、描述、关键字和屏幕截图。",
+    "whyItMatters": "他们决定安装，如果不准确，提交可能会被拒绝。",
+    "symptoms": [
+      "应用程序在搜索中不可见",
+      "每次观看的安装次数很少",
+      "拒绝截图",
+      "空白商店页面"
+    ],
+    "vaguePrompt": "为商店准备我的应用程序。"
+  },
+  "crash-reporting-sentry": {
+    "subCategory": "运维",
+    "shortDef": "一种记录每个错误及其堆栈跟踪、版本和上下文并对重复项进行分组的工具。",
+    "whyItMatters": "您可以在用户编写之前了解错误，并且可以将真实的跟踪粘贴到智能体。",
+    "symptoms": [
+      "用户说它刚刚崩溃了",
+      "无法重现",
+      "最小化的不可读错误",
+      "几天后发现错误"
+    ],
+    "vaguePrompt": "有人说应用程序崩溃了。"
+  },
+  "error-budget-slo": {
+    "subCategory": "运维",
+    "shortDef": "SLO 是可靠性目标。错误预算是在打破它之前允许的失败。",
+    "whyItMatters": "它告诉您何时发布功能以及何时停止并修复稳定性。",
+    "symptoms": [
+      "追求 100% 的正常运行时间",
+      "不知道它是否足够可靠",
+      "一切警报",
+      "功能与错误之争"
+    ],
+    "vaguePrompt": "该应用程序基本上应该永远不会失败。"
+  },
+  "synthetic-monitoring": {
+    "subCategory": "运维",
+    "shortDef": "一个机器人，可以定期在您的实时站点上运行关键旅程，并在出现故障时发出警报。",
+    "whyItMatters": "它在 3 处捕获到一个损坏的注册 a.m。在真正的访客之前。",
+    "symptoms": [
+      "客户首先报告停电",
+      "登录无声无息地中断",
+      "网站已上线，但结帐已损坏",
+      "没有夜间覆盖"
+    ],
+    "vaguePrompt": "如果网站损坏请警告我。"
+  },
+  "bundle-analyzer": {
+    "subCategory": "性能",
+    "shortDef": "一张可视化地图，显示您所运送的所有物品 JavaScript 以及每个部件的重量。",
+    "whyItMatters": "它用关于哪个库使页面膨胀的证据取代了猜测。",
+    "symptoms": [
+      "几兆字节的捆绑",
+      "一库一函数",
+      "构建警告块太大",
+      "首次加载缓慢"
+    ],
+    "vaguePrompt": "该应用程序很重，让它变得更轻。"
+  },
+  "critical-rendering-path": {
+    "subCategory": "性能",
+    "shortDef": "浏览器在绘制第一个有用内容之前所需的文件和步骤。",
+    "whyItMatters": "它针对白屏后面的阻塞 CSS、字体和脚本。",
+    "symptoms": [
+      "白屏几秒",
+      "渲染阻塞资源警告",
+      "在字体加载之前文本不可见",
+      "一切等待一个脚本"
+    ],
+    "vaguePrompt": "页面保持白色的时间太长。"
+  },
+  "core-web-vitals": {
+    "subCategory": "性能",
+    "shortDef": "用户体验的三个衡量标准：主要内容负载（LCP）、输入响应（INP）和布局稳定性（CLS）。",
+    "whyItMatters": "他们为智能体提供精确的目标，而不是模糊的要求以加快速度。",
+    "symptoms": [
+      "当我点击时按钮会移动",
+      "对点击反应缓慢",
+      "英雄出现迟到",
+      "Search Console 中的红色分数"
+    ],
+    "vaguePrompt": "提高我的 Google 速度得分。"
+  },
+  "edge-middleware": {
+    "subCategory": "渲染",
+    "shortDef": "在请求到达页面之前，在访问者附近的服务器上运行的小代码。",
+    "whyItMatters": "重定向、语言选择和访问检查无需完整的往返。",
+    "symptoms": [
+      "页面闪烁然后重定向",
+      "首次加载时语言错误",
+      "私人页面短暂可见",
+      "国外重定向速度慢"
+    ],
+    "vaguePrompt": "将用户重定向到他们的语言。"
+  },
+  "incremental-static-regeneration": {
+    "subCategory": "渲染",
+    "shortDef": "延迟或内容更改后在后台逐一重建的预构建页面。",
+    "whyItMatters": "您可以保持静态速度，而无需为一次编辑重建整个站点。",
+    "symptoms": [
+      "完全重建需要永远",
+      "价格仍然过时",
+      "每次访问都会访问数据库",
+      "编辑需要重新部署"
+    ],
+    "vaguePrompt": "我的产品页面没有更新。"
+  },
+  "streaming-ssr-suspense": {
+    "subCategory": "渲染",
+    "shortDef": "当每个部分准备就绪时，分块发送 HTML，并使用慢速部分的占位符。",
+    "whyItMatters": "一个缓慢的查询不再阻塞整个页面。",
+    "symptoms": [
+      "黑屏几秒钟",
+      "最慢的小部件延迟所有",
+      "整页加载指示器",
+      "第一次油漆很差"
+    ],
+    "vaguePrompt": "仪表板加载缓慢。"
+  },
+  "partial-prerendering": {
+    "subCategory": "渲染",
+    "shortDef": "预先构建静态外壳并根据请求填充动态漏洞的页面。",
+    "whyItMatters": "它将缓存速度与个人内容混合在一起；首先检查框架支持。",
+    "symptoms": [
+      "一个用户名的整个页面动态",
+      "购物车图标强制不缓存",
+      "落地页缓慢",
+      "静态的或个人的，但不能两者兼而有之"
+    ],
+    "vaguePrompt": "使主页快速但个性化。"
+  },
+  "optimistic-mutation": {
+    "subCategory": "数据与同步",
+    "shortDef": "在服务器确认之前更新屏幕，如果失败则恢复。",
+    "whyItMatters": "行动感觉是即时的，而错误则保持诚实。",
+    "symptoms": [
+      "喜欢按钮感觉迟钝",
+      "每次点击时都会出现微调",
+      "用户双击",
+      "变化悄无声息地消失"
+    ],
+    "vaguePrompt": "让点赞按钮更快。"
+  },
+  "stale-while-revalidate": {
+    "subCategory": "性能",
+    "shortDef": "立即显示缓存的值，然后在后台获取新的值。",
+    "whyItMatters": "重复视图感觉很即时，无需永远保留旧数据。",
+    "symptoms": [
+      "每次返回时都有加载指示器",
+      "重新获取相同的数据",
+      "刷新时屏幕清空",
+      "慢回导航"
+    ],
+    "vaguePrompt": "停止每次重新加载列表。"
+  },
+  "request-deduplication": {
+    "subCategory": "性能",
+    "shortDef": "在所有请求相同数据的呼叫者之间共享一个正在进行的请求。",
+    "whyItMatters": "它减少了重复负载，而不缓存过时的结果。",
+    "symptoms": [
+      "在网络选项卡中同一呼叫五次",
+      "每个组件获取用户",
+      "服务器在页面加载时出现峰值",
+      "提早达到速率限制"
+    ],
+    "vaguePrompt": "为什么有这么多要求？"
+  },
+  "prefetch-on-hover": {
+    "subCategory": "性能",
+    "shortDef": "当指针接近链接时加载下一页或其数据。",
+    "whyItMatters": "等待发生在点击之前。",
+    "symptoms": [
+      "导航感觉很慢",
+      "每次点击后加载",
+      "详情页打开速度慢",
+      "所有预取的内容都会浪费数据"
+    ],
+    "vaguePrompt": "让导航变得即时。"
+  },
+  "web-workers": {
+    "subCategory": "性能",
+    "shortDef": "在单独的线程中运行繁重的任务 JavaScript，以便界面保持响应。",
+    "whyItMatters": "解析或过滤大数据会停止冻结点击和动画。",
+    "symptoms": [
+      "导入时页面冻结",
+      "打字滞后",
+      "动画卡顿",
+      "浏览器显示页面无响应"
+    ],
+    "vaguePrompt": "CSV 导入会冻结应用程序。"
+  },
+  "indexeddb-storage": {
+    "subCategory": "数据与同步",
+    "shortDef": "浏览器中内置的数据库，用于存储大型结构化数据。",
+    "whyItMatters": "localStorage太小，挡住页面； IndexedDB两者都没有。",
+    "symptoms": [
+      "超出配额错误",
+      "重新加载时草稿丢失",
+      "较大的 JSON 会减慢页面速度",
+      "无离线数据"
+    ],
+    "vaguePrompt": "将数据保存在浏览器中。"
+  },
+  "local-first-architecture": {
+    "subCategory": "数据与同步",
+    "shortDef": "设备保存主工作副本并在可能时与服务器同步。",
+    "whyItMatters": "该应用程序离线工作并立即答复，但代价是同步冲突。",
+    "symptoms": [
+      "应用没有网络就没用",
+      "在火车上丢失的工作",
+      "每次击键都等待",
+      "用户想要拥有数据"
+    ],
+    "vaguePrompt": "它应该可以离线工作。"
+  },
+  "crdt-sync": {
+    "subCategory": "数据与同步",
+    "shortDef": "其副本可以单独编辑并始终合并为相同结果的数据类型。",
+    "whyItMatters": "它可以实现实时协作，而无需一个人覆盖另一个人。",
+    "symptoms": [
+      "最后一次保存获胜",
+      "同事的文字消失了",
+      "离线编辑冲突",
+      "文档被一位用户锁定"
+    ],
+    "vaguePrompt": "让两个人一起编辑。"
+  },
+  "webrtc-peer-to-peer": {
+    "subCategory": "数据与同步",
+    "shortDef": "一种在设备之间直接发送音频、视频或数据的浏览器技术。",
+    "whyItMatters": "它降低了延迟，但仍然需要信令服务器，并且通常需要中继。",
+    "symptoms": [
+      "办公室wifi通话失败",
+      "通过服务器播放视频的成本很高",
+      "高延迟",
+      "仅适用于同一网络"
+    ],
+    "vaguePrompt": "添加视频通话。"
+  },
+  "chunked-file-streaming": {
+    "subCategory": "数据与同步",
+    "shortDef": "读取并发送小块文件，而不是将其完全加载到内存中。",
+    "whyItMatters": "大文件可以防止服务器和浏览器崩溃。",
+    "symptoms": [
+      "上传时服务器内存不足",
+      "大量导出超时",
+      "没有进度条",
+      "移动选项卡崩溃"
+    ],
+    "vaguePrompt": "大文件使我的应用程序崩溃。"
+  },
+  "resumable-upload-tus": {
+    "subCategory": "数据与同步",
+    "shortDef": "中断后从最后接收到的字节继续上传； TUS 是它的开放协议。",
+    "whyItMatters": "连接弱不再意味着重新开始视频上传。",
+    "symptoms": [
+      "上传到 90% 时失败",
+      "移动用户放弃",
+      "从零开始",
+      "没有暂停按钮"
+    ],
+    "vaguePrompt": "视频上传总是失败。"
+  },
+  "webhook-hmac-verification": {
+    "subCategory": "安全",
+    "shortDef": "检查基于秘密的签名以确认 Webhook 确实来自发件人并且未被更改。",
+    "whyItMatters": "如果没有它，任何找到该 URL 的人都可以伪造付款。",
+    "symptoms": [
+      "虚假订单标记为已付款",
+      "端点接受任何内容",
+      "签名永远不匹配",
+      "旧事重演"
+    ],
+    "vaguePrompt": "保护我的付款 Webhook 的安全。"
+  },
+  "idempotency-key-header": {
+    "subCategory": "API",
+    "shortDef": "随请求发送的唯一值，因此重试会返回第一个结果，而不是执行两次。",
+    "whyItMatters": "它使付款和订单创建可以安全地重试。",
+    "symptoms": [
+      "客户被收取两次费用",
+      "超时后重复订单",
+      "双击创建两行",
+      "重试是危险的"
+    ],
+    "vaguePrompt": "停止重复付款。"
+  },
+  "api-key-scopes": {
+    "subCategory": "API",
+    "shortDef": "附加到密钥的限制，表明它可以使用哪些操作和资源。",
+    "whyItMatters": "泄漏的读取密钥不应删除数据。",
+    "symptoms": [
+      "一键搞定一切",
+      "无法撤销一项集成",
+      "泄漏意味着完全访问",
+      "不知道是谁打来的"
+    ],
+    "vaguePrompt": "将 API 密钥添加到我的应用程序。"
+  },
+  "magic-link-auth": {
+    "subCategory": "身份验证",
+    "shortDef": "通过单击通过电子邮件发送的一次性链接登录，而不是输入密码。",
+    "whyItMatters": "无需存储密码，但链接必须是短暂的并且不会受到扫描仪的攻击。",
+    "symptoms": [
+      "用户忘记密码",
+      "链接已使用错误",
+      "链接永远有效",
+      "垃圾邮件中的登录电子邮件"
+    ],
+    "vaguePrompt": "添加无需密码的电子邮件登录。"
+  },
+  "passkeys-webauthn": {
+    "subCategory": "身份验证",
+    "shortDef": "使用通过指纹、面部或设备 PIN 码解锁的加密密钥登录。",
+    "whyItMatters": "它可以抵御网络钓鱼，因为密钥仅在真实站点上有效。",
+    "symptoms": [
+      "钓鱼帐户",
+      "密码重置洪水支持",
+      "弱重用密码",
+      "手机登录速度慢"
+    ],
+    "vaguePrompt": "添加指纹登录。"
+  },
+  "mfa-totp": {
+    "subCategory": "身份验证",
+    "shortDef": "登录时的第二个证明； TOTP 是一个六位数代码，在应用程序中每 30 秒更改一次。",
+    "whyItMatters": "仅仅被盗的密码已经不够了。",
+    "symptoms": [
+      "帐户密码泄露",
+      "管理员仅受密码保护",
+      "代码被拒绝",
+      "手机丢失后被锁定"
+    ],
+    "vaguePrompt": "让登录更安全。"
+  },
+  "session-rotation": {
+    "subCategory": "身份验证",
+    "shortDef": "在登录或权限更改后定期替换会话标识符。",
+    "whyItMatters": "它限制了被盗或植入的标识符的有用时间。",
+    "symptoms": [
+      "登录前后相同的cookie",
+      "注销并不结束会话",
+      "密码更改保留旧会话",
+      "会话永不过期"
+    ],
+    "vaguePrompt": "检查我的会话是否安全。"
+  },
+  "row-level-security": {
+    "subCategory": "安全",
+    "shortDef": "决定每个用户可以读取或更改哪些行的数据库规则。",
+    "whyItMatters": "代码中被遗忘的过滤器不再暴露其他人的数据。",
+    "symptoms": [
+      "用户看到另一个人的发票",
+      "公钥读取整个表",
+      "过滤器随处重复",
+      "更改 id 会泄露数据"
+    ],
+    "vaguePrompt": "确保用户只能看到他们的数据。"
+  },
+  "multi-tenant-isolation": {
+    "subCategory": "安全",
+    "shortDef": "将每个客户组织的数据、文件、缓存和作业单独保存在共享系统中。",
+    "whyItMatters": "一次跨客户泄密就可能导致 B2B 产品的终结。",
+    "symptoms": [
+      "客户看到另一个标志",
+      "跨公司共享缓存",
+      "出口包括其他租户",
+      "从浏览器获取的租户 ID"
+    ],
+    "vaguePrompt": "添加公司帐户。"
+  },
+  "immutable-audit-log": {
+    "subCategory": "安全",
+    "shortDef": "仅附加记录，记录谁做了什么、何时做了，普通帐户无法编辑或删除。",
+    "whyItMatters": "事件发生后，您可以重建到底发生了什么。",
+    "symptoms": [
+      "无法分辨是谁删除的",
+      "管理员操作不可见",
+      "日志可以编辑",
+      "客户询问历史记录"
+    ],
+    "vaguePrompt": "记录管理员所做的事情。"
+  },
+  "gdpr-export-delete": {
+    "subCategory": "安全",
+    "shortDef": "向某人提供其数据副本并根据要求在法律限制内将其删除的功能。",
+    "whyItMatters": "这些都是合法权利；查看官方指南以了解您必须保留的内容。",
+    "symptoms": [
+      "手动删除",
+      "数据留在第三方",
+      "发票被错误删除",
+      "没有可用的导出"
+    ],
+    "vaguePrompt": "使应用程序符合 GDPR 要求。"
+  },
+  "token-bucket-rate-limit": {
+    "subCategory": "API",
+    "shortDef": "令牌稳定补充且每个请求花费一个的限制，允许短时间爆发。",
+    "whyItMatters": "它可以保护服务器，同时对正常突发保持友好。",
+    "symptoms": [
+      "一个客户端淹没了 API",
+      "合法的爆发被阻止",
+      "限制一次全部重置",
+      "成本一夜之间飙升"
+    ],
+    "vaguePrompt": "限制请求。"
+  },
+  "bot-protection-turnstile": {
+    "subCategory": "安全",
+    "shortDef": "过滤表单上的自动化流量的挑战，通常是看不见的；十字转门就是这样一种服务。",
+    "whyItMatters": "它可以阻止虚假注册和垃圾邮件，而无需图片拼图。",
+    "symptoms": [
+      "数百个虚假注册",
+      "联系表格垃圾邮件",
+      "电子邮件配额耗尽",
+      "卡测试攻击"
+    ],
+    "vaguePrompt": "停止垃圾邮件。"
+  },
+  "ddos-edge-shield": {
+    "subCategory": "安全",
+    "shortDef": "站点前面的网络，可在大量流量到达您的服务器之前吸收它们。",
+    "whyItMatters": "单个小型服务器无法单独承受攻击。",
+    "symptoms": [
+      "网站因流量巨大而宕机",
+      "源IP暴露",
+      "相同网址已被锤击",
+      "带宽账单跳跃"
+    ],
+    "vaguePrompt": "保护我的网站免受攻击。"
+  },
+  "percentage-rollout": {
+    "subCategory": "运维",
+    "shortDef": "为越来越多的用户启用一项功能，每个用户始终保持在或不在。",
+    "whyItMatters": "一个 bug 影响的人很少，并且可以很快被关闭。",
+    "symptoms": [
+      "新功能让所有人都崩溃了",
+      "它在新旧之间闪烁",
+      "全部或全部释放",
+      "没有办法比较"
+    ],
+    "vaguePrompt": "慢慢地释放它。"
+  },
+  "dark-launch": {
+    "subCategory": "运维",
+    "shortDef": "在生产中部署和运行新代码，而用户还看不到它。",
+    "whyItMatters": "您可以在发布之前了解实际负载。",
+    "symptoms": [
+      "发射日崩溃",
+      "舞台太小无法判断",
+      "未知的查询成本",
+      "大爆炸释放"
+    ],
+    "vaguePrompt": "在生产中安全地进行测试。"
+  },
+  "trunk-based-development": {
+    "subCategory": "开发工作流",
+    "shortDef": "经常将小的变化合并到主分支中，并使用短暂的分支和标志。",
+    "whyItMatters": "小型合并避免了对存在数周的分支进行痛苦的整合。",
+    "symptoms": [
+      "合并无处不在的冲突",
+      "分支可存活数周",
+      "巨大的拉取请求",
+      "智能体人与主要智能体人不同"
+    ],
+    "vaguePrompt": "我的树枝乱七八糟。"
+  },
+  "preview-deployment": {
+    "subCategory": "开发工作流",
+    "shortDef": "为每个拉取请求构建的应用程序的临时实时副本。",
+    "whyItMatters": "任何人都可以在合并之前在手机上测试更改。",
+    "symptoms": [
+      "在我的机器上工作",
+      "仅通过阅读代码进行审查",
+      "合并后发现的bug",
+      "客户想先看看"
+    ],
+    "vaguePrompt": "在发布之前让我看看更改。"
+  },
+  "ci-cd-pipeline-gate": {
+    "subCategory": "开发工作流",
+    "shortDef": "在合并或部署代码之前必须通过自动检查。",
+    "whyItMatters": "该规则同样适用于个人和智能体人，即使是在匆忙的情况下。",
+    "symptoms": [
+      "损坏的代码到达生产环境",
+      "在压力下跳过测试",
+      "手动部署步骤",
+      "主枝常呈红色"
+    ],
+    "vaguePrompt": "不要让损坏的代码通过。"
+  },
+  "pre-commit-checks": {
+    "subCategory": "开发工作流",
+    "shortDef": "在创建提交之前检查已更改文件的样式和类型的挂钩。",
+    "whyItMatters": "简单的错误可以在几秒钟内被发现，而不是在几分钟后在线发现。",
+    "symptoms": [
+      "CI 格式化失败",
+      "犯错字",
+      "嘈杂的风格差异",
+      "钩子太慢以至于被跳过"
+    ],
+    "vaguePrompt": "提交前检查代码。"
+  },
+  "dependency-lockfile": {
+    "subCategory": "开发工作流",
+    "shortDef": "记录每个已安装软件包（包括间接软件包）的确切版本的文件。",
+    "whyItMatters": "今天和明年的两次安装给出了相同的代码。",
+    "symptoms": [
+      "在本地工作，在服务器上失败",
+      "没有任何改变就打破了",
+      "删除锁定文件以解决冲突",
+      "两个包管理器混合"
+    ],
+    "vaguePrompt": "构建自行损坏。"
+  },
+  "semantic-versioning": {
+    "subCategory": "开发工作流",
+    "shortDef": "版本号为 major.minor.patch：重大更改、新功能、错误修复。",
+    "whyItMatters": "用户从数字中知道更新是否有风险。",
+    "symptoms": [
+      "小更新会破坏应用程序",
+      "随机选择的版本",
+      "用户害怕升级",
+      "没有发布标签"
+    ],
+    "vaguePrompt": "给我的版本编号。"
+  },
+  "changelog-automation": {
+    "subCategory": "开发工作流",
+    "shortDef": "从提交消息或更改文件构建发行说明。",
+    "whyItMatters": "笔记保持完整，无需最后一刻的记忆练习。",
+    "symptoms": [
+      "没有人知道发生了什么变化",
+      "发行说明被遗忘",
+      "模糊的修复内容提交",
+      "凭记忆写的"
+    ],
+    "vaguePrompt": "编写发行说明。"
+  },
+  "rollback-runbook": {
+    "subCategory": "运维",
+    "shortDef": "返回到以前的工作版本的书面、测试步骤。",
+    "whyItMatters": "2 点 a.m。你遵循一个清单而不是即兴发挥。",
+    "symptoms": [
+      "停电期间的恐慌",
+      "代码已恢复但数据库未恢复",
+      "只有一个人知道如何",
+      "从未排练过"
+    ],
+    "vaguePrompt": "如果部署失败怎么办？"
+  },
+  "blameless-postmortem": {
+    "subCategory": "运维",
+    "shortDef": "对事件的书面审查重点关注系统中的原因，而不是谁犯了错误。",
+    "whyItMatters": "人们分享事实，因此真正的弱点得到解决。",
+    "symptoms": [
+      "同样的停电再次发生",
+      "人为错误是唯一原因",
+      "隐藏的事实",
+      "没有后续行动"
+    ],
+    "vaguePrompt": "解释一下出了什么问题。"
+  },
+  "structured-error-codes": {
+    "subCategory": "API",
+    "shortDef": "附加到错误的稳定的机器可读代码，与人类消息分开。",
+    "whyItMatters": "即使措辞发生变化或被翻译，客户也可以对代码做出反应。",
+    "symptoms": [
+      "应用程序检查消息文本",
+      "一切都表明出了问题",
+      "支持人员找不到案例",
+      "翻译破坏逻辑"
+    ],
+    "vaguePrompt": "改进错误消息。"
+  },
+  "problem-details-rfc-9457": {
+    "subCategory": "API",
+    "shortDef": "标准 JSON 错误格式，包含类型、标题、状态、详细信息和实例字段。",
+    "whyItMatters": "客户端在每条路线上都以相同的方式处理错误。",
+    "symptoms": [
+      "每条路线都有自己的错误形状",
+      "返回错误，状态为 200",
+      "客户写特殊情况",
+      "来自 API 的 HTML 错误页面"
+    ],
+    "vaguePrompt": "使错误保持一致。"
+  },
+  "openapi-spec": {
+    "subCategory": "API",
+    "shortDef": "HTTP API 的机器可读描述：路由、输入、输出和身份验证。",
+    "whyItMatters": "它生成文档和客户，并为代理商提供准确的合同。",
+    "symptoms": [
+      "文档已过时",
+      "伙伴问怎么称呼",
+      "猜测的字段名称",
+      "正面和背面不一致"
+    ],
+    "vaguePrompt": "记录我的 API。"
+  },
+  "contract-testing": {
+    "subCategory": "测试",
+    "shortDef": "测试检查提供者是否仍然返回其消费者期望的内容。",
+    "whyItMatters": "无需运行整个系统即可捕获重命名的字段。",
+    "symptoms": [
+      "API 更改破坏了移动设备",
+      "嘲笑谎言",
+      "集成仅在生产中失败",
+      "团队分开部署"
+    ],
+    "vaguePrompt": "一起测试正面和背面。"
+  },
+  "chaos-testing": {
+    "subCategory": "测试",
+    "shortDef": "以受控方式故意破坏系统的某些部分以检查其恢复情况。",
+    "whyItMatters": "只有在尝试失败后，重试和回退才是真正的。",
+    "symptoms": [
+      "一个依赖项停止所有",
+      "后备从未运行过",
+      "缺少超时",
+      "停电期间的意外"
+    ],
+    "vaguePrompt": "如果服务出现故障会发生什么？"
+  }
+}

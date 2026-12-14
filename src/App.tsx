@@ -6,7 +6,7 @@ import { Hero } from './components/Hero'
 import { Signature } from './components/Signature'
 import { TermCard } from './components/TermCard'
 import { loadCatalog, loadManifest, searchTerms } from './data/client'
-import { initialLocale, initialTheme, loadStrings, LOCALE_NAMES, save, STRINGS, type Theme } from './i18n'
+import { initialLocale, initialTheme, languageTag, loadStrings, partialCoverage, LOCALE_NAMES, save, STRINGS, type Theme } from './i18n'
 import type { DomainId, Locale, LocaleCatalog, Manifest } from './types/dictionary'
 
 const PAGE_SIZE = 24
@@ -28,6 +28,10 @@ export default function App() {
   const locale: Locale = catalog?.locale ?? target ?? (preferred === 'fr' ? 'fr' : 'en')
   const t = STRINGS[locale] ?? STRINGS.en
   const deferredQuery = useDeferredValue(query)
+  const localizedTerms = catalog?.localizedTerms ?? manifest?.localeCoverage?.[locale]
+  const coverage = catalog && localizedTerms !== undefined
+    ? partialCoverage(locale, localizedTerms, catalog.totalTerms)
+    : undefined
 
   useEffect(() => {
     let stale = false
@@ -51,7 +55,7 @@ export default function App() {
   }, [target, attempt])
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = languageTag(locale)
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
     document.title = `Vibe Dictionary · ${t.subtitle}`
   }, [locale, t])
@@ -93,6 +97,9 @@ export default function App() {
       <main id="top">
         <Hero t={t} query={query} onQuery={onQuery}
           totals={catalog && { terms: catalog.totalTerms, domains: catalog.domains.length }} />
+        {coverage && <div className="shell">
+          <p className="locale-coverage" role="status">{coverage}</p>
+        </div>}
         {catalog && <DomainBar t={t} domains={catalog.domains} active={domain} counts={counts} onSelect={onDomain} />}
 
         <section id="results" className="results shell" aria-live="polite"

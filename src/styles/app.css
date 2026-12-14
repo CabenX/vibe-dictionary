@@ -209,6 +209,7 @@ code, kbd, pre { font-family: var(--font-mono) }
 
 /* Results */
 .results { padding-top: 24px; padding-bottom: 96px; scroll-margin-top: calc(var(--header-h) + 8px) }
+.locale-coverage { color: var(--text-2); font-size: 0.875rem; margin-block-end: 1.25rem; overflow-wrap: anywhere }
 .results-count { font-family: var(--font-mono); font-size: 13px; color: var(--text-2); margin-bottom: 20px; overflow-wrap: anywhere }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
 @media (min-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px } }

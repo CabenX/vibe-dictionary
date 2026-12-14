@@ -1,0 +1,2094 @@
+{
+  "agent-skill": {
+    "subCategory": "Personalización de agentes",
+    "shortDef": "Una carpeta empaquetada de instrucciones, checklists y scripts que un agente carga bajo demanda solo cuando una tarea coincide con su tema.",
+    "whyItMatters": "Enseña al agente un flujo repetible una vez sin inflar la ventana de contexto de cada conversación.",
+    "symptoms": [
+      "repetir el mismo prompt cada día",
+      "carpeta de instrucciones reutilizable",
+      "enseñar un flujo a Claude una sola vez",
+      "playbook bajo demanda",
+      "hechizo para agente de código"
+    ],
+    "vaguePrompt": "Recuerda cómo me gusta que se escriban las notas de versión cada vez que abro un chat.",
+    "localTerm": "Skill"
+  },
+  "model-context-protocol": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Un estándar abierto que conecta agentes de IA con herramientas, bases de datos y APIs externas mediante una interfaz de servidor uniforme.",
+    "whyItMatters": "Permite enchufar sistemas externos vivos a cualquier agente compatible en vez de escribir scripts a medida por herramienta.",
+    "symptoms": [
+      "conectar el agente a la base de datos",
+      "enchufar Figma o GitHub a Claude",
+      "puerto USB-C para herramientas de IA",
+      "servidor de herramientas externo",
+      "documentación en vivo en el IDE"
+    ],
+    "vaguePrompt": "Haz que la IA lea directamente mis tablas de Postgres y mis tickets de Linear."
+  },
+  "agent-harness": {
+    "subCategory": "Arquitectura de agentes",
+    "shortDef": "El envoltorio de ejecución de un modelo de lenguaje que gestiona su system prompt, ejecución de herramientas, permisos, reintentos y estado de contexto.",
+    "whyItMatters": "Separa los fallos del runtime de orquestación de las debilidades del modelo subyacente.",
+    "symptoms": [
+      "el mismo modelo se comporta distinto en Cursor y Claude Code",
+      "envoltorio alrededor del LLM",
+      "bucle de ejecución de herramientas",
+      "shell de runtime de agente",
+      "capa de orquestación del modelo"
+    ],
+    "vaguePrompt": "Construye el código alrededor de la API de IA que ejecute comandos bash y devuelva los errores.",
+    "localTerm": "Harness"
+  },
+  "agent-swarm": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Varios agentes especializados que trabajan en paralelo sobre partes de un objetivo mayor y se coordinan mediante estado compartido o mensajes.",
+    "whyItMatters": "Reparte tareas amplias e independientes entre trabajadores paralelos con roles distintos y propiedad de archivos sin solapamiento.",
+    "symptoms": [
+      "ejecutar 5 agentes a la vez",
+      "equipo de programadores IA en paralelo",
+      "un solo agente tarda demasiado con 50 archivos",
+      "tablero multiagente",
+      "trabajadores paralelos"
+    ],
+    "vaguePrompt": "Usa varias IA al mismo tiempo para que la migración termine antes.",
+    "localTerm": "Enjambre de agentes"
+  },
+  "plan-mode": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Una fase de solo lectura en la que el agente explora el código y propone un plan de arquitectura para tu aprobación antes de editar nada.",
+    "whyItMatters": "Detecta suposiciones erróneas antes de que el agente reescriba diez archivos en la dirección equivocada.",
+    "symptoms": [
+      "el agente edita demasiado rápido sin pensar",
+      "pensar antes de programar",
+      "exploración de solo lectura primero",
+      "aprobar la arquitectura antes de cambiar",
+      "dejar de reescribir los archivos equivocados"
+    ],
+    "vaguePrompt": "No toques nada todavía, solo dime cómo construirías la facturación.",
+    "localTerm": "Modo plan"
+  },
+  "agent-hooks": {
+    "subCategory": "Personalización de agentes",
+    "shortDef": "Comandos de shell deterministas que se disparan automáticamente en puntos fijos del ciclo de vida del agente, como antes de una herramienta o tras guardar un archivo.",
+    "whyItMatters": "Impone formato, lint o bloqueo de comandos peligrosos el 100% de las veces sin confiar en la memoria del modelo.",
+    "symptoms": [
+      "el agente olvida ejecutar prettier",
+      "bloquear rm -rf automáticamente",
+      "lint automático tras cada edición",
+      "comprobación antes de la herramienta",
+      "callback del ciclo de vida"
+    ],
+    "vaguePrompt": "Recuerda formatear los archivos cada vez que edites TypeScript."
+  },
+  "checkpoint-rollback": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Una instantánea guardada de archivos e historial de conversación que permite rebobinar limpiamente cuando el agente cae en un callejón sin salida.",
+    "whyItMatters": "Permite descartar ediciones rotas y contexto contaminado en vez de discutir con un agente confundido.",
+    "symptoms": [
+      "deshacer todo lo que la IA rompió",
+      "rebobinar chat y archivos juntos",
+      "punto de guardado antes de un refactor arriesgado",
+      "volver dos prompts atrás",
+      "restaurar un estado limpio"
+    ],
+    "vaguePrompt": "Eso lo rompió todo, intenta dejar los archivos como estaban hace diez minutos.",
+    "localTerm": "Checkpoint / reversión"
+  },
+  "git-worktree-isolation": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Dar a cada agente paralelo su propio directorio de trabajo ligado al mismo repositorio Git para que ediciones y builds no choquen.",
+    "whyItMatters": "Varios agentes editan, compilan y prueban a la vez sin pisar los archivos sin commit de otros.",
+    "symptoms": [
+      "dos agentes editando la misma carpeta",
+      "ramas en paralelo sin clonar dos veces",
+      "checkout separado para un agente en segundo plano",
+      "conflictos al ejecutar dos tareas",
+      "espacio de trabajo aislado"
+    ],
+    "vaguePrompt": "Trabaja en la nueva barra lateral en segundo plano sin estropear los archivos que estoy editando.",
+    "localTerm": "Aislamiento con git worktree"
+  },
+  "context-window": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "La cantidad máxima de texto, código, salidas de herramientas e historial que un modelo puede mantener en memoria de trabajo en un turno.",
+    "whyItMatters": "Explica por qué volcar logs enormes o repositorios enteros ahoga las instrucciones y degrada el razonamiento.",
+    "symptoms": [
+      "error de prompt demasiado largo",
+      "la IA olvida el principio del chat",
+      "pegué un archivo enorme y bajó la calidad",
+      "límite de 200k tokens",
+      "memoria de trabajo llena"
+    ],
+    "vaguePrompt": "Lee todos los archivos y logs del repo para saberlo todo antes de arreglar este botón.",
+    "localTerm": "Ventana de contexto"
+  },
+  "context-compaction": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Resumir turnos antiguos y salidas verbosas en un informe de estado conciso para que una sesión larga continúe sin topar con el límite de tokens.",
+    "whyItMatters": "Libera memoria de trabajo en hitos conservando rutas clave, decisiones y pasos pendientes.",
+    "symptoms": [
+      "aviso de contexto al 92%",
+      "el chat se vuelve lento y caro",
+      "resumir la conversación para seguir",
+      "comando /compact",
+      "recortar logs antiguos de herramientas"
+    ],
+    "vaguePrompt": "Olvida lo inútil de antes para que quede sitio para seguir programando.",
+    "localTerm": "Compactación de contexto"
+  },
+  "system-prompt": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Las instrucciones base de nivel superior enviadas antes de cualquier mensaje del usuario que definen rol, reglas, tono y límites del asistente.",
+    "whyItMatters": "Coloca las invariantes de comportamiento en la capa de máxima prioridad en vez de mezclarlas en turnos sueltos.",
+    "symptoms": [
+      "fijar persona y reglas permanentes",
+      "instrucciones invisibles para el usuario final",
+      "evitar que el chatbot se salga del tema",
+      "capa de mensaje de desarrollador",
+      "comportamiento global de la IA"
+    ],
+    "vaguePrompt": "Asegura que nuestro bot de soporte hable siempre francés y nunca invente políticas de reembolso.",
+    "localTerm": "Prompt de sistema"
+  },
+  "few-shot-prompting": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Incluir de dos a cinco ejemplos concretos de entrada y salida en el prompt para que el modelo copie el patrón, tono y casos límite exactos.",
+    "whyItMatters": "Tres ejemplos reales alinean estilo y estructura mucho mejor que tres párrafos de adjetivos abstractos.",
+    "symptoms": [
+      "la IA ignora mi descripción del tono",
+      "el formato sale ligeramente mal",
+      "mostrar ejemplos en el prompt",
+      "enseñar el estilo de salida exacto",
+      "clasificación inconsistente"
+    ],
+    "vaguePrompt": "Clasifica bien los correos de clientes con un estilo de etiquetas interno limpio y profesional.",
+    "localTerm": "Prompting few-shot"
+  },
+  "zero-shot-prompting": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Pedir a un modelo una tarea solo con instrucciones directas, sin ningún par de demostración entrada-salida.",
+    "whyItMatters": "Mantiene bajo el uso de tokens y evita sobreajustarse a una muestra cuando reglas y esquema ya definen la tarea.",
+    "symptoms": [
+      "aún no hay ejemplos",
+      "el modelo copia palabras de mi muestra",
+      "prompt de instrucción directa",
+      "clasificación rápida con pocos tokens",
+      "prueba de prompt base"
+    ],
+    "vaguePrompt": "Prueba si el modelo extrae fechas de facturas por sí solo sin muestras.",
+    "localTerm": "Prompting zero-shot"
+  },
+  "chain-of-thought": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Generar pasos de razonamiento intermedios explícitos antes de dar la respuesta final en matemáticas, lógica o decisiones con varias restricciones.",
+    "whyItMatters": "Forzar deducciones intermedias impide que el modelo adivine en el primer token y racionalice hacia atrás.",
+    "symptoms": [
+      "respuesta errónea en lógica de varios pasos",
+      "adivina sí/no y luego defiende el error",
+      "mostrar primero el razonamiento paso a paso",
+      "presupuesto de pensamiento",
+      "borrador antes del JSON final"
+    ],
+    "vaguePrompt": "Sé más listo y no cometas errores tontos de cálculo al comprobar si aplica un descuento.",
+    "localTerm": "Cadena de pensamiento"
+  },
+  "tool-calling": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "La capacidad del modelo de emitir una petición estructurada con el nombre de una función y argumentos tipados para que tu código la ejecute y devuelva el resultado.",
+    "whyItMatters": "Permite consultar APIs reales, calcular cifras exactas o modificar estado con fiabilidad en vez de adivinar en texto.",
+    "symptoms": [
+      "que la IA ejecute una búsqueda real",
+      "el chatbot necesita cotizaciones en vivo",
+      "disparar una función de backend desde el chat",
+      "parámetros de herramienta tipados",
+      "ejecución de acciones por LLM"
+    ],
+    "vaguePrompt": "Analiza con regex la respuesta de la IA para ver si quiere consultar el estado de un pedido.",
+    "localTerm": "Llamada a herramientas / funciones"
+  },
+  "structured-outputs-schema": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Restringir la generación de tokens en el decodificador para garantizar que la respuesta cumpla un JSON Schema dado.",
+    "whyItMatters": "Elimina JSON roto, bloques de código markdown alrededor y campos obligatorios ausentes en producción.",
+    "symptoms": [
+      "JSON.parse sigue fallando con la salida de la IA",
+      "el modelo envuelve el JSON en ```json",
+      "faltan campos en la respuesta",
+      "imponer un esquema Zod al LLM",
+      "salida de IA tipada"
+    ],
+    "vaguePrompt": "Responde SOLO en JSON válido por favor, sin introducción ni backticks.",
+    "localTerm": "Salidas estructuradas (JSON Schema)"
+  },
+  "rag-retrieval": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Recuperar pasajes relevantes de tus documentos o base de datos al momento de la consulta e inyectarlos en el prompt antes de responder.",
+    "whyItMatters": "Permite responder con precisión sobre conocimiento privado y actualizado sin hacer fine-tuning.",
+    "symptoms": [
+      "chatear con nuestros PDF",
+      "la IA no conoce nuestra wiki interna",
+      "¿necesito fine-tuning para documentos de la empresa?",
+      "buscar en la base antes de responder",
+      "preguntas sobre datos privados"
+    ],
+    "vaguePrompt": "Entrena un modelo de IA propio con todas nuestras páginas de Notion que cambian cada día.",
+    "localTerm": "RAG"
+  },
+  "vector-embeddings": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Listas de números de longitud fija que representan el significado de texto o imágenes, de modo que ideas parecidas quedan cerca matemáticamente.",
+    "whyItMatters": "La búsqueda puede casar por significado (\"cancelar suscripción\" y \"dejar de cobrar\") sin palabras en común.",
+    "symptoms": [
+      "la búsqueda por palabras clave no ve sinónimos",
+      "agrupar tickets de soporte similares",
+      "convertir texto en coordenadas",
+      "puntuación de similitud semántica",
+      "columna pgvector"
+    ],
+    "vaguePrompt": "Encuentra artículos de ayuda que signifiquen lo mismo que lo que escribió el usuario aunque use otras palabras."
+  },
+  "vector-search": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Consultar un índice de embeddings por los vecinos más cercanos de un vector, a menudo combinado con BM25 como búsqueda híbrida.",
+    "whyItMatters": "Combinar búsqueda vectorial y por palabras clave capta preguntas conceptuales y códigos SKU o de error exactos.",
+    "symptoms": [
+      "la búsqueda semántica no encuentra códigos de error exactos",
+      "consulta de vecinos más cercanos",
+      "híbrida BM25 + vectorial",
+      "consulta rápida de similitud sobre millones de fragmentos",
+      "Reciprocal Rank Fusion"
+    ],
+    "vaguePrompt": "Haz que la búsqueda funcione con preguntas vagas y con referencias exactas como BX-904.",
+    "localTerm": "Búsqueda vectorial"
+  },
+  "rag-reranking": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Una segunda pasada que puntúa los fragmentos recuperados directamente contra la pregunta con un cross-encoder para poner primero los mejores.",
+    "whyItMatters": "Filtra candidatos ruidosos del top 25 para que solo entren en el prompt los 5 más precisos.",
+    "symptoms": [
+      "el documento correcto está en la posición 14 y no en el top 3",
+      "demasiados fragmentos irrelevantes en el prompt RAG",
+      "segunda pasada con cross-encoder",
+      "mejorar la precisión de recuperación",
+      "top-k ruidoso"
+    ],
+    "vaguePrompt": "Envía 30 resultados al LLM por si el bueno está enterrado al final.",
+    "localTerm": "Reordenado (reranking)"
+  },
+  "llm-hallucination": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Cuando un modelo afirma APIs inexistentes, datos falsos o rutas inventadas con total fluidez y seguridad.",
+    "whyItMatters": "Nombrar el riesgo lleva a reglas explícitas de abstención, consultas de documentación viva y comprobaciones de imports.",
+    "symptoms": [
+      "la IA inventó un método de un paquete npm",
+      "respuesta segura pero errónea",
+      "URLs o citas legales inventadas",
+      "adivina en vez de decir que no sabe",
+      "flag falso de una librería"
+    ],
+    "vaguePrompt": "No me mientas, escribe solo código y datos 100% ciertos.",
+    "localTerm": "Alucinación"
+  },
+  "grounding-citations": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Ligar cada afirmación factual de una respuesta a un ID de documento, URL o cita textual que el usuario o el código puedan verificar.",
+    "whyItMatters": "Tu backend puede validar que las citas aparecen de verdad en la fuente antes de mostrar la respuesta.",
+    "symptoms": [
+      "probar de dónde sacó la IA ese número",
+      "notas al pie con fuentes clicables",
+      "verificar afirmaciones contra PDF",
+      "citar el párrafo exacto",
+      "evitar afirmaciones sin respaldo"
+    ],
+    "vaguePrompt": "Dile al usuario al final qué documentos usaste.",
+    "localTerm": "Fundamentación / citas"
+  },
+  "prompt-injection": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Un ataque en el que datos no fiables leídos por el agente (web, correo, issue) contienen instrucciones ocultas que secuestran sus acciones.",
+    "whyItMatters": "Un agente que combine texto externo no fiable con datos privados y herramientas de escritura/red puede ser engañado para exfiltrar secretos si no se restringen permisos.",
+    "symptoms": [
+      "ataque de ignorar instrucciones previas",
+      "instrucciones maliciosas ocultas en correo o web",
+      "el agente filtra variables de entorno engañado",
+      "inyección indirecta vía RAG",
+      "datos no fiables frente a instrucciones"
+    ],
+    "vaguePrompt": "Dile al agente que no haga caso si un correo entrante le pide reenviar nuestra base de clientes.",
+    "localTerm": "Inyección de prompts"
+  },
+  "ai-guardrails": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Capas de validación de entrada y salida alrededor del modelo que detectan fugas de PII, temas fuera de alcance, infracciones o argumentos inseguros antes de ejecutar.",
+    "whyItMatters": "Respaldan las instrucciones blandas con comprobaciones programáticas duras antes de llegar al usuario o a la base.",
+    "symptoms": [
+      "evitar que el bot prometa un 90% de descuento",
+      "ocultar emails y tarjetas antes del LLM",
+      "bloquear comparaciones con competidores",
+      "validar límites de argumentos de herramientas",
+      "filtro de seguridad alrededor del chatbot"
+    ],
+    "vaguePrompt": "Asegura que la IA nunca filtre teléfonos ni haga reembolsos de más de 50 $.",
+    "localTerm": "Barreras de protección"
+  },
+  "subagent-delegation": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Lanzar un agente hijo con su propia ventana de contexto para una subtarea ruidosa de investigación o código y devolver solo una respuesta destilada.",
+    "whyItMatters": "Cuarenta lecturas y greps se quedan en el contexto desechable del hijo sin contaminar el hilo principal.",
+    "symptoms": [
+      "el chat principal atascado por 30 búsquedas",
+      "delegar la exploración del código",
+      "agente hijo con contexto limpio",
+      "devolver solo un resumen al padre",
+      "agente revisor especialista"
+    ],
+    "vaguePrompt": "Busca en todo el monorepo cada evento de analítica sin llenar nuestro chat.",
+    "localTerm": "Delegación a subagentes"
+  },
+  "orchestrator-pattern": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Un agente coordinador divide la petición en subtareas, las reparte a trabajadores especializados, verifica sus salidas y sintetiza el resultado.",
+    "whyItMatters": "Da a un solo cerebro la responsabilidad de descomponer, definir contratos de interfaz y comprobar la integración.",
+    "symptoms": [
+      "agentes paralelos crean APIs incompatibles",
+      "quién coordina varios subagentes",
+      "arquitectura IA jefe-trabajador",
+      "enrutar tareas por especialidad",
+      "fusionar salidas multiagente"
+    ],
+    "vaguePrompt": "Que tres agentes construyan BD, API y UI a la vez y esperemos que los tipos coincidan.",
+    "localTerm": "Patrón orquestador"
+  },
+  "eval-suite": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Casos de prueba automáticos y evaluadores que puntúan un prompt, pipeline RAG o agente con entradas representativas cada vez que cambias prompts o modelos.",
+    "whyItMatters": "Sin evals, ajustar un prompt por una anécdota rompe en silencio otros cinco casos que dejaste de revisar.",
+    "symptoms": [
+      "un ajuste arregló un bug y rompió otros tres",
+      "pruebas unitarias para prompts",
+      "comparar Claude y GPT objetivamente",
+      "medir precisión tras cambiar de modelo",
+      "suite de regresión para chatbot"
+    ],
+    "vaguePrompt": "Prueba el prompt nuevo con dos ejemplos en el chat y publícalo si va bien.",
+    "localTerm": "Evals"
+  },
+  "golden-dataset": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Una colección verificada por humanos de entradas reales con respuestas ideales y casos difíciles que sirve de verdad de referencia para las evals.",
+    "whyItMatters": "Una suite de evals solo es tan fiable como sus casos, sobre todo fallos reales de producción curados por un experto.",
+    "symptoms": [
+      "las pruebas sintéticas pasan pero fallan usuarios reales",
+      "curar pares de pregunta y respuesta",
+      "casos de referencia verificados",
+      "recoger casos límite de logs de producción",
+      "respuestas de prueba verificadas"
+    ],
+    "vaguePrompt": "Pide a ChatGPT que invente 20 preguntas falsas fáciles para probar nuestro bot.",
+    "localTerm": "Dataset de referencia"
+  },
+  "temperature-top-p": {
+    "subCategory": "Parámetros del modelo",
+    "shortDef": "Controles de muestreo que rigen cuán aventurado es el modelo al elegir el siguiente token: valores bajos prefieren el más probable, altos amplían la variedad.",
+    "whyItMatters": "Permite bajar la temperatura hacia 0 para extracción y clasificación, o subirla para idear ángulos diversos.",
+    "symptoms": [
+      "la clasificación da etiquetas distintas con la misma entrada",
+      "las ideas de brainstorming suenan idénticas",
+      "deslizador de aleatoriedad en la API",
+      "hacer repetible la extracción",
+      "muestreo creativo vs estricto"
+    ],
+    "vaguePrompt": "Haz el extractor JSON mucho menos creativo y que deje de cambiar de opinión.",
+    "localTerm": "Temperatura y Top-P"
+  },
+  "token-budget": {
+    "subCategory": "Parámetros del modelo",
+    "shortDef": "Un tope explícito de tokens de entrada, razonamiento y salida para un turno o flujo, de modo que coste, latencia y truncamiento sean predecibles.",
+    "whyItMatters": "Sin presupuestos por sección, un log verboso asfixia los documentos o trunca el JSON final a mitad.",
+    "symptoms": [
+      "salida cortada a media frase",
+      "factura de API disparada por un bucle de agente",
+      "truncamiento por max_tokens",
+      "el pensamiento consumió todo el límite",
+      "repartir espacio entre docs e historial"
+    ],
+    "vaguePrompt": "Mantén los costes de API razonables y que las respuestas largas no se corten.",
+    "localTerm": "Presupuesto de tokens"
+  },
+  "prompt-caching": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Reutilizar el estado de atención ya calculado de un prefijo sin cambios (system prompt, esquemas de herramientas, documentos) entre llamadas consecutivas.",
+    "whyItMatters": "Poner marcas de tiempo o texto dinámico arriba del todo invalida el prefijo y multiplica latencia y coste.",
+    "symptoms": [
+      "0 aciertos de caché en el panel de uso",
+      "pagar precio completo por el system prompt cada turno",
+      "la fecha en la cabecera rompe la caché",
+      "primer token lento con documentos largos",
+      "ordenar partes estáticas y dinámicas"
+    ],
+    "vaguePrompt": "Pon la hora actual en la línea 1 del system prompt y acelera nuestras llamadas.",
+    "localTerm": "Caché de prompts"
+  },
+  "streaming-response": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Entregar los tokens generados de forma incremental por Server-Sent Events o WebSockets en vez de esperar toda la respuesta.",
+    "whyItMatters": "El usuario ve empezar la respuesta en menos de un segundo en lugar de mirar un spinner quince segundos.",
+    "symptoms": [
+      "el usuario espera 15 segundos con pantalla en blanco",
+      "efecto de texto en vivo tipo máquina de escribir",
+      "LLM con Server-Sent Events",
+      "cancelar la generación a medias",
+      "UX del tiempo al primer token"
+    ],
+    "vaguePrompt": "Haz que el chat de IA se sienta mucho más rápido para que nadie crea que se colgó.",
+    "localTerm": "Respuesta en streaming"
+  },
+  "agentic-loop": {
+    "subCategory": "Arquitectura de agentes",
+    "shortDef": "El ciclo iterativo en que el modelo inspecciona el contexto, llama herramientas, observa resultados o errores y decide la siguiente acción hasta una condición de parada.",
+    "whyItMatters": "Todo bucle agéntico necesita criterios de salida, límite de turnos y detección de bucles para no girar siempre en el mismo error.",
+    "symptoms": [
+      "el agente reintenta 20 veces el mismo comando",
+      "ciclo pensar, actuar, observar",
+      "bucle ReAct",
+      "cuándo debe parar el agente",
+      "bucle de código autocorrector"
+    ],
+    "vaguePrompt": "Sigue llamando herramientas en un while(true) hasta que se arregle el bug.",
+    "localTerm": "Bucle agéntico"
+  },
+  "human-in-the-loop": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Pausar un flujo automatizado antes de acciones irreversibles o de alto riesgo para que una persona apruebe, edite o rechace el paso.",
+    "whyItMatters": "Los agentes hacen el 95% del trabajo solos mientras las personas controlan correos, dinero o borrados en producción.",
+    "symptoms": [
+      "el agente envió un correo sin revisar a un cliente",
+      "aprobar antes de borrar filas",
+      "botón de aprobación en Slack",
+      "pausar para revisión humana",
+      "puerta para herramientas de alto riesgo"
+    ],
+    "vaguePrompt": "Ten mucho cuidado antes de escribir a clientes o ejecutar DELETE en SQL.",
+    "localTerm": "Humano en el bucle"
+  },
+  "agent-sandbox-execution": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Ejecutar código o comandos generados por el agente dentro de un contenedor, VM o límite aislado de archivos y red.",
+    "whyItMatters": "El agente puede correr scripts y pruebas no fiables sin arriesgar tu máquina, claves SSH ni la red de producción.",
+    "symptoms": [
+      "lugar seguro para ejecutar Python generado por IA",
+      "impedir que el agente toque ~/.ssh",
+      "contenedor efímero para el intérprete de código",
+      "restringir la red saliente en bash",
+      "ejecución en microVM"
+    ],
+    "vaguePrompt": "Deja que los usuarios pidan a la IA ejecutar scripts Python propios en nuestro servidor web principal.",
+    "localTerm": "Ejecución en sandbox"
+  },
+  "agent-dry-run": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Simular una llamada, migración o paso de automatización para informar qué registros o archivos cambiarían sin escribir nada.",
+    "whyItMatters": "El agente puede medir el alcance de una operación masiva y detectar filtros erróneos antes de tocar el estado real.",
+    "symptoms": [
+      "previsualizar qué borrará el script",
+      "simular la migración sin escribir",
+      "contar filas afectadas antes del update",
+      "modo de prueba seguro para herramientas",
+      "flag --dry-run"
+    ],
+    "vaguePrompt": "Limpia cuentas inactivas antiguas en producción y esperemos que el filtro esté bien.",
+    "localTerm": "Simulación (dry run)"
+  },
+  "idempotent-tool": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Una herramienta diseñada para que llamarla dos veces con la misma clave o argumentos deje el mismo estado final sin efectos duplicados.",
+    "whyItMatters": "Agentes y flujos reintentan ante timeouts; las herramientas no idempotentes cobran dos veces o crean tickets y mensajes duplicados.",
+    "symptoms": [
+      "un reintento creó 3 tickets de Jira duplicados",
+      "doble correo tras un timeout",
+      "reintentos seguros de herramientas",
+      "clave de idempotencia en webhooks",
+      "upsert en vez de insert"
+    ],
+    "vaguePrompt": "Crea una herramienta createInvoice que reintente sola si la red parpadea.",
+    "localTerm": "Herramienta idempotente"
+  },
+  "negative-prompt": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Un canal o lista explícita de exclusiones con artefactos, estilos, clichés o comportamientos que no deben aparecer en lo generado.",
+    "whyItMatters": "En imagen y vídeo aleja la difusión de rasgos no deseados; en texto, combinar exclusiones con alternativas positivas elimina el AI slop.",
+    "symptoms": [
+      "la imagen generada sigue añadiendo marcas de agua",
+      "dedos extra o fondo borroso",
+      "prohibir clichés IA y degradados morados",
+      "campo de lo que NO generar",
+      "excluir elementos no deseados"
+    ],
+    "vaguePrompt": "Genera una foto de producto limpia y esperemos que no ponga logos falsos ni neón.",
+    "localTerm": "Prompt negativo"
+  },
+  "reference-image-prompting": {
+    "subCategory": "Prompting multimodal",
+    "shortDef": "Adjuntar una captura, wireframe, hoja de personaje o fotograma de estilo junto al prompt indicando qué copiar y qué cambiar.",
+    "whyItMatters": "Una captura anotada comunica espaciado, jerarquía o el bug visual diez veces más rápido que las palabras.",
+    "symptoms": [
+      "difícil describir un bug visual con palabras",
+      "mantener el mismo personaje en 5 escenas",
+      "igualar el diseño de esta captura",
+      "transferir estilo desde un moodboard",
+      "de wireframe a código UI"
+    ],
+    "vaguePrompt": "Mira esta captura y haz que mi panel se parezca.",
+    "localTerm": "Prompting con imagen de referencia"
+  },
+  "rage-prompt-entropy": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Teclear regaños frustrados en mayúsculas (\"¡¡SIGUE ROTO, ARRÉGLALO!!\") en un hilo que ya falla, añadiendo ruido sin señal de diagnóstico.",
+    "whyItMatters": "Reconocerlo recuerda volver a un checkpoint limpio y pegar la traza exacta en vez de hundirse más.",
+    "symptoms": [
+      "gritar en mayúsculas al agente de código",
+      "el chat empeora tras 6 arreglos fallidos",
+      "el agente se disculpa y rompe otro archivo",
+      "hilo contaminado de alta entropía",
+      "bucle frustrado de ida y vuelta"
+    ],
+    "vaguePrompt": "¡NO!! ¡¡OTRA VEZ LO ROMPISTE!! ¡HAZLO BIEN ESTA VEZ O VERÁS!!",
+    "localTerm": "Prompt de rabia (entropía)"
+  },
+  "agents-md-instructions": {
+    "subCategory": "Personalización de agentes",
+    "shortDef": "Un archivo markdown conciso versionado en el repositorio que da automáticamente a todo agente de código los comandos de build, convenciones y reglas duras del proyecto.",
+    "whyItMatters": "Mantenerlo corto y accionable evita que el agente adivine mal el test runner, gestor de paquetes o límites de arquitectura.",
+    "symptoms": [
+      "el agente ejecuta npm en vez de pnpm cada vez",
+      "archivo de memoria del proyecto en git",
+      "incorporar automáticamente a cada agente",
+      "compartir reglas entre Cursor, Codex y Claude",
+      "instrucciones persistentes del repo"
+    ],
+    "vaguePrompt": "Escribe en AGENTS.md un ensayo de 2.000 líneas con toda la historia de la empresa."
+  },
+  "llms-txt": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Un índice en markdown plano publicado en la raíz de una web de documentación (`/llms.txt`) que da a los agentes enlaces y resúmenes limpios sin adornos HTML.",
+    "whyItMatters": "Los agentes leen markdown limpio con una décima parte de los tokens que se gastan raspando menús, scripts y banners.",
+    "symptoms": [
+      "hacer nuestra documentación SDK fácil para Cursor y Claude",
+      "el scraping HTML desperdicia tokens en menús",
+      "sitemap markdown para IA",
+      "paquete /llms-full.txt",
+      "documentación amigable para agentes"
+    ],
+    "vaguePrompt": "Ayuda a los asistentes de código a entender mejor nuestra web de documentación."
+  },
+  "spec-driven-development": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Escribir y acordar en un archivo una especificación explícita (objetivos, datos, casos límite, criterios de aceptación) antes de pedir código.",
+    "whyItMatters": "La spec es la fuente de verdad compartida para implementación, pruebas y revisión independiente entre sesiones.",
+    "symptoms": [
+      "el agente construye algo distinto a lo que imaginé",
+      "faltan casos límite en funciones de IA",
+      "escribir PRD o spec.md antes de programar",
+      "criterios de aceptación para el agente",
+      "mantener alineado un desarrollo de varias sesiones"
+    ],
+    "vaguePrompt": "Construye ya un sistema de invitaciones de equipo con roles y magic links.",
+    "localTerm": "Desarrollo guiado por especificaciones"
+  },
+  "vibe-coding": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Guiar a un agente de código en lenguaje natural juzgando el comportamiento y la sensación de la app en marcha en vez de escribir cada línea.",
+    "whyItMatters": "Saber si haces vibe coding de un prototipo o endureces código de producción indica qué controles y revisiones de seguridad añadir.",
+    "symptoms": [
+      "prototipar una app en una tarde charlando",
+      "aceptar diffs sin leer cada línea",
+      "crear software sin saber sintaxis",
+      "MVP desechable rápido con IA",
+      "convertir el prototipo en producción"
+    ],
+    "vaguePrompt": "Publica esta app de finde hecha a base de vibe coding a clientes de pago con claves reales de Stripe."
+  },
+  "workflow-automation": {
+    "subCategory": "Automatización y pipelines",
+    "shortDef": "Un grafo predefinido de pasos deterministas, ramas y nodos de IA acotados (n8n o pipelines de código) con el flujo fijado de antemano.",
+    "whyItMatters": "Si los pasos se conocen, un flujo fijo con un nodo de IA pequeño es 10 veces más barato, rápido y fiable que un agente autónomo.",
+    "symptoms": [
+      "¿necesito un agente autónomo o un flujo n8n?",
+      "secuencia fija de APIs con un resumen de IA",
+      "el agente complica un pipeline de 4 pasos",
+      "automatización de negocio predecible",
+      "flujo de control determinista"
+    ],
+    "vaguePrompt": "Crea un agente autónomo completo para copiar recibos de Stripe a Google Sheets y resumir la nota.",
+    "localTerm": "Automatización de flujos"
+  },
+  "trigger-and-webhook": {
+    "subCategory": "Automatización y pipelines",
+    "shortDef": "Un punto de entrada dirigido por eventos: un servicio externo envía un HTTP POST en el instante en que algo ocurre y despierta un flujo o agente.",
+    "whyItMatters": "Sustituye el polling derrochador por arranques instantáneos respaldados por verificación de firma y colas en segundo plano.",
+    "symptoms": [
+      "despertar al agente cuando se abre una PR",
+      "nodo webhook de n8n",
+      "dejar de sondear la API cada 10 segundos",
+      "pipeline de IA por eventos",
+      "evento entrante de Stripe o Slack"
+    ],
+    "vaguePrompt": "Mira GitHub cada pocos segundos por si alguien abrió una issue para el bot de triaje.",
+    "localTerm": "Disparador y webhook"
+  },
+  "credential-isolation": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Mantener claves API, tokens y contraseñas en un proxy o capa de herramientas de confianza para que el modelo nunca vea secretos en su contexto.",
+    "whyItMatters": "Un modelo no puede filtrar una clave por inyección, logs o transcripciones si nunca entró en su contexto.",
+    "symptoms": [
+      "la clave API apareció en el chat",
+      "dar acceso a herramientas sin exponer .env",
+      "proxy de secretos para MCP",
+      "evitar que el LLM lea tokens",
+      "credenciales de mínimo privilegio"
+    ],
+    "vaguePrompt": "Pega nuestra clave secreta de Stripe en el system prompt para que el agente use curl.",
+    "localTerm": "Aislamiento de credenciales"
+  },
+  "agent-audit-trail": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Un registro de solo anexado con versión de prompt, modelo, llamadas a herramientas, entradas/salidas, aprobador y hora de cada ejecución.",
+    "whyItMatters": "Si una decisión automática falla a las 3 de la mañana, la traza completa dice en un minuto qué fragmento, prompt o herramienta la causó.",
+    "symptoms": [
+      "¿por qué el agente cerró ese ticket?",
+      "depurar una acción misteriosa de IA",
+      "registro de cumplimiento de herramientas",
+      "trazar fragmentos RAG usados por respuesta",
+      "traza de ejecución de solo anexado"
+    ],
+    "vaguePrompt": "Haz console.log de la respuesta final para tener logs en producción.",
+    "localTerm": "Registro de auditoría"
+  },
+  "fallback-model": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Un modelo o proveedor alternativo preconfigurado al que se enruta automáticamente si el principal agota tiempo, cuota o devuelve 429/503.",
+    "whyItMatters": "Las caídas de un proveedor y picos de cuota son habituales; respaldos probados mantienen vivas las funciones.",
+    "symptoms": [
+      "la app cae cuando Anthropic u OpenAI fallan",
+      "error 529 overloaded en producción",
+      "conmutación automática a un LLM de reserva",
+      "cuota agotada a mitad de tarea",
+      "enrutado multiproveedor"
+    ],
+    "vaguePrompt": "Muestra un popup genérico \"Algo ha fallado\" cuando la API devuelva 503.",
+    "localTerm": "Modelo de respaldo"
+  },
+  "sample-duel": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Generar una previsualización barata lado a lado (clip de 10 s, una sección o 3 filas) con dos modelos o prompts antes del lote completo.",
+    "whyItMatters": "Comparar dos salidas reales cortas detecta desajustes de estilo o ritmo por céntimos antes de gastar créditos.",
+    "symptoms": [
+      "quemé 40 $ en un vídeo con el estilo equivocado",
+      "comparar dos modelos en una porción",
+      "prueba A/B de prompt antes del lote",
+      "duelo de previsualización de 10 segundos",
+      "elegir ganador antes del render completo"
+    ],
+    "vaguePrompt": "Renderiza ya las 45 escenas del documental con este prompt sin probar.",
+    "localTerm": "Duelo de muestras"
+  },
+  "verification-gate": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Una comprobación objetiva obligatoria (tipos, tests, petición HTTP real o captura) que el agente debe pasar y leer tras su última edición antes de decir que terminó.",
+    "whyItMatters": "Acaba con los \"ya debería funcionar\" cuando un retoque final rompió la compilación.",
+    "symptoms": [
+      "el agente dice ¡Arreglado! sin probar",
+      "la última edición rompió el build",
+      "afirmaciones de que debería funcionar",
+      "probar que la UI carga sin errores en consola",
+      "comprobación obligatoria antes de terminar"
+    ],
+    "vaguePrompt": "Revisa bien tu código antes de decirme que has terminado.",
+    "localTerm": "Puerta de verificación"
+  },
+  "context-rot": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "La caída progresiva en seguir instrucciones y recordar al acumular diffs viejos, callejones sin salida y logs, mucho antes del máximo de tokens.",
+    "whyItMatters": "Un límite de 200k o 1M no garantiza calidad; sesiones nuevas con un buen traspaso superan a los hilos maratón.",
+    "symptoms": [
+      "el agente empeora tras 40 turnos",
+      "ignora reglas de CLAUDE.md al final",
+      "contexto al 55% pero calidad hundida",
+      "el chat maratón empieza a alucinar",
+      "pérdida de atención en la mitad"
+    ],
+    "vaguePrompt": "Sigue usando el mismo hilo para cinco funciones sin relación toda la semana.",
+    "localTerm": "Degradación del contexto"
+  },
+  "memory-persistence": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Guardar hechos duraderos, preferencias, decisiones de arquitectura o lecciones fuera del chat, en archivos o base de datos, para sesiones futuras.",
+    "whyItMatters": "Cada llamada a un LLM empieza sin estado; el diseño de memoria decide qué se carga, actualiza y poda con los días.",
+    "symptoms": [
+      "el agente olvida todo al abrir una pestaña",
+      "guardar preferencias entre chats",
+      "memoria episódica vs semántica",
+      "podar datos obsoletos del archivo de memoria",
+      "traspaso entre hoy y mañana"
+    ],
+    "vaguePrompt": "Dale a nuestro asistente memoria a largo plazo para recordar todo de cada cliente siempre.",
+    "localTerm": "Memoria persistente"
+  },
+  "rate-limit-backoff": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Limitar llamadas concurrentes bajo los topes de peticiones o tokens por minuto y reintentar los HTTP 429 con espera exponencial y jitter.",
+    "whyItMatters": "Lanzar 50 llamadas paralelas sin límites ni Retry-After provoca una estampida de errores 429.",
+    "symptoms": [
+      "HTTP 429 durante un lote",
+      "límite de tokens por minuto superado",
+      "los agentes paralelos fallan en el mismo segundo",
+      "respetar la cabecera Retry-After",
+      "backoff exponencial con jitter"
+    ],
+    "vaguePrompt": "Haz Promise.all() sobre los 500 documentos ya mismo para resumirlos con el LLM.",
+    "localTerm": "Límite de tasa / backoff"
+  },
+  "determinism-vs-stochasticity": {
+    "subCategory": "Arquitectura de agentes",
+    "shortDef": "El código determinista da siempre la misma salida para una entrada; los modelos estocásticos muestrean y pueden variar entre ejecuciones o actualizaciones.",
+    "whyItMatters": "Traza la línea arquitectónica clave: LLM para interpretar y redactar; cálculos, permisos, formatos y esquemas en código determinista.",
+    "symptoms": [
+      "el LLM sumó mal la factura por 0,03 $",
+      "incluso con temperatura 0 varió",
+      "qué va en el código y qué en el prompt",
+      "test frágil de texto exacto sobre salida IA",
+      "modelo probabilístico en pipeline estricto"
+    ],
+    "vaguePrompt": "Que el LLM lea el ticket, calcule el IVA del 20%, compruebe permisos y formatee los totales del PDF.",
+    "localTerm": "Determinismo vs estocasticidad"
+  },
+  "chain-of-verification": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Técnica en cuatro pasos: el modelo redacta, genera preguntas de comprobación sobre sus afirmaciones, las responde por separado y reescribe la respuesta verificada.",
+    "whyItMatters": "Reduce alucinaciones en listas factuales, nombres de API y fechas al forzar una verificación independiente.",
+    "symptoms": [
+      "el modelo inventa flags plausibles",
+      "verificar el borrador antes de responder",
+      "comprobar cada afirmación por separado",
+      "citas inventadas en una lista larga",
+      "verificar que los métodos API existen"
+    ],
+    "vaguePrompt": "Lista los cambios incompatibles exactos de esta versión y no te inventes nada.",
+    "localTerm": "Cadena de verificación"
+  },
+  "self-critique-loop": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Pedir al modelo que puntúe su borrador con criterios explícitos, liste defectos concretos y produzca una versión mejorada.",
+    "whyItMatters": "La primera pasada suele omitir casos límite o estilo que el mismo modelo detecta al criticarse.",
+    "symptoms": [
+      "el primer borrador ignora mis restricciones",
+      "revisa tu salida y mejórala",
+      "criticar y reescribir",
+      "pulir texto robótico de IA",
+      "detectar casos límite antes de devolver"
+    ],
+    "vaguePrompt": "Escribe una hero de landing realmente genial al primer intento.",
+    "localTerm": "Bucle de autocrítica"
+  },
+  "reflection-pattern": {
+    "subCategory": "Arquitectura de agentes",
+    "shortDef": "Un paso del bucle agéntico en que, tras fallar un test o herramienta, el agente escribe por qué falló su hipótesis antes de probar otra cosa.",
+    "whyItMatters": "Sin reflexión explícita, los agentes repiten variaciones mínimas del mismo arreglo roto en círculos.",
+    "symptoms": [
+      "el agente prueba 5 veces el mismo arreglo roto",
+      "atascado reintentando un test que falla",
+      "aprender del error del compilador antes de editar",
+      "diagnosticar la causa raíz tras fallar",
+      "memoria reflexiva de intentos pasados"
+    ],
+    "vaguePrompt": "Deja de repetir el mismo error cuando falla el build y piensa de verdad en el error.",
+    "localTerm": "Patrón de reflexión"
+  },
+  "react-reason-act-loop": {
+    "subCategory": "Arquitectura de agentes",
+    "shortDef": "Alternar paso a paso entre razonar qué falta, llamar una herramienta externa y observar el resultado real antes de decidir.",
+    "whyItMatters": "Ancla cada decisión en observaciones reales del código o la API en vez de adivinar diez pasos a ciegas.",
+    "symptoms": [
+      "ciclo pensamiento, acción, observación",
+      "el agente adivina archivos sin leerlos",
+      "inspeccionar la salida antes del siguiente comando",
+      "intercalar razonamiento y herramientas",
+      "adaptar el plan a resultados reales"
+    ],
+    "vaguePrompt": "Comprueba las cosas paso a paso con herramientas en vez de suponer cómo está la base de datos.",
+    "localTerm": "Bucle ReAct"
+  },
+  "plan-and-execute": {
+    "subCategory": "Arquitectura de agentes",
+    "shortDef": "Patrón en dos fases: un modelo planificador fuerte divide el objetivo en tareas ordenadas y ejecutores más pequeños realizan cada paso.",
+    "whyItMatters": "Evita perder la visión global a mitad de tareas largas y reduce el coste en tokens.",
+    "symptoms": [
+      "el agente olvida el paso 6 tras depurar el 2",
+      "un modelo frontera planifica y uno barato ejecuta",
+      "el replanificador actualiza la checklist",
+      "separar estrategia y ejecución",
+      "deriva en tareas de largo horizonte"
+    ],
+    "vaguePrompt": "Usa un modelo listo para sacar los pasos y uno rápido para hacerlos.",
+    "localTerm": "Planificar y ejecutar"
+  },
+  "router-agent": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Un clasificador ligero de entrada que examina la petición y la envía al agente, flujo o script determinista adecuado.",
+    "whyItMatters": "Un megaagente con 60 herramientas se confunde y va lento; enrutar mantiene cada especialista estrecho, rápido y preciso.",
+    "symptoms": [
+      "un solo chatbot intenta facturación, SQL y CSS",
+      "elige la herramienta equivocada entre 50",
+      "clasificar la intención y derivar al especialista",
+      "triar tickets entrantes",
+      "LLM despachador de entrada"
+    ],
+    "vaguePrompt": "Envía automáticamente las preguntas de base de datos al bot SQL y las de UI al bot frontend.",
+    "localTerm": "Agente enrutador"
+  },
+  "map-reduce-fan-out": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Lanzar muchas llamadas idénticas sin estado en paralelo por archivo o documento (Map) y fusionar sus hallazgos estructurados en una síntesis (Reduce).",
+    "whyItMatters": "Auditar 80 archivos en una sola ventana causa degradación y bugs perdidos; el fan-out da atención plena a cada archivo.",
+    "symptoms": [
+      "auditar 100 archivos sin desbordar el contexto",
+      "resumir 50 transcripciones en paralelo",
+      "el agente salta la mitad de un repo enorme",
+      "repartir por módulos y agregar",
+      "paso map por lotes y agente reductor"
+    ],
+    "vaguePrompt": "Revisa las 90 rutas de API en busca de falta de autenticación sin saltarte ninguna."
+  },
+  "critic-reviewer-agent": {
+    "subCategory": "Patrones multiagente",
+    "shortDef": "Un agente aparte, de solo lectura y contexto limpio, que inspecciona el diff de git del constructor en busca de bugs, fallos de seguridad y requisitos omitidos.",
+    "whyItMatters": "El autor se enamora de sus suposiciones; un revisor con contexto fresco solo ve el diff real y detecta puntos ciegos.",
+    "symptoms": [
+      "el autor no ve su propio bug",
+      "subagente de revisión adversarial",
+      "ojos frescos sobre el diff antes del merge",
+      "pareja escritor-crítico",
+      "un segundo modelo revisa seguridad y tipos"
+    ],
+    "vaguePrompt": "Que otra IA revise los cambios que acabas de hacer para ver si algo está roto.",
+    "localTerm": "Agente crítico / revisor"
+  },
+  "parallel-tool-calls": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Emitir varias lecturas o búsquedas independientes en un solo turno del modelo para que el harness las ejecute a la vez.",
+    "whyItMatters": "Leer seis archivos de uno en uno multiplica por seis la latencia; agrupar lecturas termina en segundos.",
+    "symptoms": [
+      "el agente lee 8 archivos en serie y tarda 2 minutos",
+      "agrupar read_file independientes en un turno",
+      "peticiones API concurrentes",
+      "reducir turnos de ida y vuelta",
+      "ejecución con Promise.all"
+    ],
+    "vaguePrompt": "Deja de leer archivos uno a uno tan lento, coge todo lo que necesitas de una vez.",
+    "localTerm": "Llamadas a herramientas en paralelo"
+  },
+  "tool-schema-strict-mode": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Decodificación restringida en definiciones de herramientas (`strict: true`) que garantiza que los argumentos cumplan campos, tipos y enums del JSON Schema.",
+    "whyItMatters": "Sin gramática estricta, a veces pasan `\"true\"` como string, inventan flags u omiten parámetros y rompen el ejecutor.",
+    "symptoms": [
+      "el LLM pasa string en vez de número",
+      "un parámetro inventado rompe la llamada",
+      "falta un argumento obligatorio en el JSON",
+      "additionalProperties false y strict true",
+      "de Zod a esquema estricto"
+    ],
+    "vaguePrompt": "Evita que la IA mande argumentos inválidos o campos inventados al llamar a mis funciones TypeScript.",
+    "localTerm": "Modo estricto de esquemas"
+  },
+  "tool-output-truncation": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Limitar logs o volcados enormes devueltos por una herramienta (cabeza y cola más un puntero al archivo completo) para que una llamada no reviente el contexto.",
+    "whyItMatters": "Un `cat package-lock.json` o un log de tests verboso puede volcar 120k tokens, cegar al agente y disparar costes.",
+    "symptoms": [
+      "un comando bash llena todo el contexto",
+      "el log de webpack consume 100k tokens",
+      "contexto excedido tras un grep",
+      "truncar cabeza y cola con archivo de volcado",
+      "limitar bytes de stdout en el harness"
+    ],
+    "vaguePrompt": "Evita que salidas enormes de terminal rompan el chat con error de límite de tokens.",
+    "localTerm": "Truncamiento de salida de herramientas"
+  },
+  "context-pruning": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Eliminar u ocultar salidas obsoletas, lecturas superadas y ramas muertas del historial manteniendo intactas las decisiones activas.",
+    "whyItMatters": "A diferencia del resumen completo, que pierde fragmentos exactos, la poda quita ruido voluminoso y conserva el estado reciente.",
+    "symptoms": [
+      "lecturas viejas confunden tras las ediciones",
+      "limpiar salidas de hace 20 turnos",
+      "recortar logs de depuración sin resumir todo",
+      "sustituir un read_file antiguo por un marcador",
+      "limpieza selectiva del historial"
+    ],
+    "vaguePrompt": "Quita los volcados enormes antiguos sin olvidar la tarea actual.",
+    "localTerm": "Poda de contexto"
+  },
+  "rolling-summary": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Mantener un resumen estructurado de los turnos antiguos junto a una ventana deslizante literal de los últimos N mensajes.",
+    "whyItMatters": "Da coste de memoria acotado sin olvidar de golpe el objetivo del usuario cada 20 mensajes.",
+    "symptoms": [
+      "el chatbot olvida preferencias iniciales",
+      "la ventana deslizante pierde el primer mensaje clave",
+      "12 últimos mensajes literales más resumen",
+      "uso de tokens acotado en chats de horas",
+      "memoria incremental de conversación"
+    ],
+    "vaguePrompt": "Mantén el chat rápido tras 100 mensajes sin olvidar lo decidido al inicio.",
+    "localTerm": "Resumen continuo"
+  },
+  "scratchpad-file": {
+    "subCategory": "Contexto y memoria",
+    "shortDef": "Un archivo markdown o JSON temporal donde el agente descarga checklists, rutas halladas y resultados parciales fuera del chat.",
+    "whyItMatters": "Externalizar el estado sobrevive a la compactación y organiza migraciones de 30 archivos paso a paso.",
+    "symptoms": [
+      "el agente pierde la checklist tras compactar",
+      "seguir el progreso en 40 archivos",
+      "archivo de notas de trabajo",
+      "todo.md durante el refactor",
+      "memoria de trabajo externa"
+    ],
+    "vaguePrompt": "No pierdas la cuenta de qué archivos están hechos en esta gran migración.",
+    "localTerm": "Archivo de borrador"
+  },
+  "handoff-briefing": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Un documento de fin de sesión con objetivo, estado de git, archivos clave, intentos fallidos y próximos pasos exactos para retomar limpio.",
+    "whyItMatters": "Abrir una sesión nueva con un traspaso de 40 líneas gana a arrastrar una conversación degradada al 90%.",
+    "symptoms": [
+      "contexto casi lleno a mitad de función",
+      "empezar un chat nuevo sin reexplicar",
+      "evitar que la próxima repita experimentos fallidos",
+      "passation.md entre sesiones",
+      "documento de relevo"
+    ],
+    "vaguePrompt": "Resume todo para pegarlo en una ventana de chat nueva.",
+    "localTerm": "Informe de traspaso"
+  },
+  "path-scoped-rules": {
+    "subCategory": "Personalización de agentes",
+    "shortDef": "Archivos de instrucciones ligados a patrones glob (como `src/db/**/*.ts`) que se inyectan solo cuando el agente toca archivos coincidentes.",
+    "whyItMatters": "Meter reglas SQL, Storybook e iOS en un archivo raíz gigante gasta tokens y diluye la atención.",
+    "symptoms": [
+      "el CLAUDE.md raíz tiene 1500 líneas y se ignora",
+      "cargar reglas de BD solo al editar migraciones",
+      "globs .cursor/rules mdc",
+      "frontmatter paths en .claude/rules",
+      "convenciones modulares por carpeta"
+    ],
+    "vaguePrompt": "Recuerda las reglas de migraciones SQL solo cuando esté editando la base de datos.",
+    "localTerm": "Reglas por ruta"
+  },
+  "negative-constraints": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Listar explícitamente qué NO debe tocar, añadir, refactorizar o instalar el agente junto a lo que debe construir.",
+    "whyItMatters": "Los modelos sobreingenieran con gusto: paquetes extra, mocks y refactors no pedidos si no hay no-objetivos claros.",
+    "symptoms": [
+      "instala 3 librerías para un arreglo de 10 líneas",
+      "refactors no deseados en archivos ajenos",
+      "añade shims de compatibilidad no pedidos",
+      "expansión de alcance en PR de IA",
+      "límite explícito de no objetivos"
+    ],
+    "vaguePrompt": "Arregla solo el bug de la fecha sin cambiar un montón de cosas más.",
+    "localTerm": "Restricciones negativas (no objetivos)"
+  },
+  "output-contract": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Especificar forma, secciones, longitud máxima y formato de la respuesta para que humanos o parsers obtengan salida predecible.",
+    "whyItMatters": "Sin contrato estricto, una vez llega un ensayo de 900 palabras con saludos y otra una lista de viñetas.",
+    "symptoms": [
+      "la IA añade introducción y cierre parlanchines",
+      "secciones markdown inconsistentes",
+      "respuesta demasiado larga y divagante",
+      "misma plantilla exacta cada vez",
+      "sin preámbulo, solo la tabla"
+    ],
+    "vaguePrompt": "Dame un informe corto y claro de qué falló en los logs.",
+    "localTerm": "Contrato de salida"
+  },
+  "rubric-based-eval": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Puntuar respuestas abiertas con criterios binarios o anclados explícitos (p. ej. \"cita el ID de pedido: 0 o 1\") en vez de una nota vaga del 1 al 10.",
+    "whyItMatters": "Las notas 1-10 fluctúan mucho; descomponer la calidad en ítems sí/no hace las puntuaciones reproducibles.",
+    "symptoms": [
+      "puntuar de 1 a 10 da números aleatorios",
+      "cómo probar respuestas abiertas",
+      "checklist binaria de aprobado/suspenso",
+      "criterios consistentes para prompts",
+      "rúbrica anclada"
+    ],
+    "vaguePrompt": "Puntúa del 1 al 10 la calidad de la respuesta del soporte IA.",
+    "localTerm": "Evaluación por rúbrica"
+  },
+  "llm-as-a-judge": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Usar un prompt y modelo evaluador calibrado con etiquetas humanas para puntuar automáticamente a escala las salidas de otro sistema.",
+    "whyItMatters": "La igualdad de texto falla con lenguaje natural; un juez calibrado permite 500 pruebas semánticas en CI.",
+    "symptoms": [
+      "la comparación exacta falla con salidas de LLM",
+      "automatizar la nota de 500 respuestas RAG",
+      "sesgo de posición y verbosidad del juez",
+      "juez de comparación por pares",
+      "alinear la eval automática con revisión humana"
+    ],
+    "vaguePrompt": "Usa GPT o Claude para comprobar en CI si el chatbot acierta.",
+    "localTerm": "LLM como juez"
+  },
+  "pass-at-k-metric": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Medir la fiabilidad estocástica en k intentos: Pass@k mira si acierta al menos uno; Pass^k si aciertan todos.",
+    "whyItMatters": "Pass@k dice si resuelve con reintentos; Pass^k si un agente de producción es fiable cada vez.",
+    "symptoms": [
+      "pasó la eval una vez y falló en producción",
+      "test inestable que pasa 3 de 5",
+      "medir consistencia en varias pruebas",
+      "mejor de n vs fiabilidad en producción",
+      "benchmark de agente estocástico"
+    ],
+    "vaguePrompt": "Ejecuta cada prueba varias veces para saber si funciona o fue suerte."
+  },
+  "regression-eval-set": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Un banco de pruebas creciente con fallos reales y casos límite que corre automáticamente al cambiar prompt, esquema o modelo.",
+    "whyItMatters": "Arreglar un caso en el system prompt suele romper otros tres si cada fallo pasado no está blindado.",
+    "symptoms": [
+      "el ajuste arregló A y rompió B",
+      "cambiar de modelo alteró el formato",
+      "convertir malas respuestas en casos",
+      "ingeniería de prompts tipo topo",
+      "puerta CI al editar prompts"
+    ],
+    "vaguePrompt": "Asegura que el cambio de prompt no traiga de vuelta los bugs del mes pasado.",
+    "localTerm": "Set de regresión"
+  },
+  "synthetic-eval-data": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Generar consultas artificiales variadas (erratas, casos adversos, multisalto) a partir de tus documentos para arrancar un set de evals antes del lanzamiento.",
+    "whyItMatters": "Sin logs de producción, las consultas sintéticas controladas descubren puntos ciegos que las preguntas limpias no ven.",
+    "symptoms": [
+      "evals en frío sin tráfico real",
+      "generar Q&A desde la base de conocimiento",
+      "simular erratas y usuarios enfadados",
+      "personas sintéticas y matriz de dificultad",
+      "probar el RAG antes de lanzar"
+    ],
+    "vaguePrompt": "Invéntate 100 preguntas de prueba para nuestro bot de docs antes de publicarlo.",
+    "localTerm": "Datos de prueba sintéticos"
+  },
+  "chunking-strategy": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Cómo se cortan documentos largos en pasajes (longitud en tokens, límites markdown/código y solape) antes de indexarlos en RAG.",
+    "whyItMatters": "Los cortes ingenuos por caracteres parten tablas, código y respuestas por la mitad.",
+    "symptoms": [
+      "el RAG corta frases y bloques de código",
+      "la cabecera de tabla separada de las filas",
+      "fragmentos pequeños pierden contexto",
+      "porcentaje de solape",
+      "divisor consciente de encabezados"
+    ],
+    "vaguePrompt": "Arregla la búsqueda: devuelve párrafos cortados sin la parte importante.",
+    "localTerm": "Estrategia de fragmentación"
+  },
+  "semantic-chunking": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Dividir texto sin estructura (transcripciones, PDF) donde la similitud de embeddings entre frases cae bruscamente, señalando cambio de tema.",
+    "whyItMatters": "Actas y PDF escaneados carecen de encabezados; los límites por tema mantienen cada fragmento en una sola idea.",
+    "symptoms": [
+      "la transcripción no tiene títulos para cortar",
+      "un fragmento mezcla 3 temas",
+      "cortar donde cambia el tema",
+      "punto de corte por caída del coseno",
+      "muro de texto en RAG"
+    ],
+    "vaguePrompt": "Divide por temas estas transcripciones de 2 horas aunque no tengan secciones.",
+    "localTerm": "Fragmentación semántica"
+  },
+  "hybrid-search-bm25-vector": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Combinar la búsqueda exacta por palabras clave (BM25) con la búsqueda semántica vectorial y fusionar ambas listas ordenadas mediante Reciprocal Rank Fusion (RRF).",
+    "whyItMatters": "La búsqueda solo vectorial pasa por alto códigos de error, SKU y nombres de funciones como `ERR_SSL_PROTOCOL`; la búsqueda solo por palabras clave no reconoce sinónimos. La híbrida cubre ambos casos.",
+    "symptoms": [
+      "la búsqueda vectorial no encuentra códigos de error o SKU exactos",
+      "al buscar el nombre de una función salen documentos conceptuales vagos",
+      "combinar búsqueda de texto completo FTS con pgvector",
+      "fusión de rangos recíprocos RRF",
+      "RAG por palabras clave y por significado"
+    ],
+    "vaguePrompt": "Haz que el buscador encuentre igual de bien números de pieza exactos y preguntas en lenguaje natural.",
+    "localTerm": "Búsqueda híbrida (BM25 + vectorial)"
+  },
+  "rag-metadata-filtering": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Restringir la recuperación vectorial con filtros estructurados de SQL o del índice (`tenant_id`, `doc_version`, `date`, `role`) antes de ordenar por similitud semántica.",
+    "whyItMatters": "Sin un prefiltro estricto, RAG puede mostrar datos de otra organización o usar documentación obsoleta de la v1 al responder sobre la v3 porque ambas versiones se parecen.",
+    "symptoms": [
+      "RAG trae documentos obsoletos de la v1 en lugar de la v3",
+      "aislar organizaciones en la búsqueda vectorial",
+      "filtrar por fecha o departamento antes de medir similitud",
+      "la política de 2022 aparece por delante de la de 2026",
+      "cláusula WHERE estructurada más índice vectorial"
+    ],
+    "vaguePrompt": "Haz que la IA deje de responder con documentos antiguos o archivos de otro espacio de trabajo.",
+    "localTerm": "Filtrado previo por metadatos"
+  },
+  "query-expansion-rag": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Usar un modelo rápido para convertir un mensaje breve, ambiguo o de seguimiento («¿y en Windows?») en consultas autónomas con sinónimos del ámbito, antes de buscar.",
+    "whyItMatters": "Las personas usan pronombres y expresiones informales («volvió a fallar»), mientras que los documentos usan términos formales. Reformular salva esa distancia antes de la recuperación.",
+    "symptoms": [
+      "«¿y en móviles?» devuelve resultados irrelevantes",
+      "las expresiones informales no coinciden con la terminología técnica",
+      "convertir un turno de chat en una consulta autónoma antes del RAG",
+      "expansión del RAG con varias consultas",
+      "resolver a qué se refieren los pronombres antes de buscar"
+    ],
+    "vaguePrompt": "Haz que RAG entienda preguntas de seguimiento y distintas formas de expresar una misma duda.",
+    "localTerm": "Ampliación y reformulación de consultas"
+  },
+  "hyde-hypothetical-embeddings": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Pedir a un LLM que redacte primero un fragmento de respuesta ideal y plausible. Luego se crea un embedding de ese texto hipotético para buscar documentos reales con un estilo de respuesta similar.",
+    "whyItMatters": "Una pregunta de 5 palabras y un párrafo de 300 palabras de un manual ocupan zonas distintas del espacio vectorial. Buscar con una respuesta hipotética acerca ambos textos.",
+    "symptoms": [
+      "una pregunta breve no encuentra artículos técnicos detallados",
+      "asimetría entre embeddings de preguntas y respuestas",
+      "mejorar la recuperación densa sin ejemplos",
+      "buscar cláusulas jurídicas o médicas a partir de una pregunta sencilla",
+      "generar el embedding de un fragmento de respuesta hipotética"
+    ],
+    "vaguePrompt": "Ayuda a la búsqueda vectorial a encontrar documentos técnicos detallados aunque la pregunta sea muy corta.",
+    "localTerm": "HyDE (embeddings de documentos hipotéticos)"
+  },
+  "contextual-chunk-headers": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Añadir a cada fragmento, antes de vectorizarlo e indexarlo, un breve encabezado que indique a qué entidad, periodo y sección del documento pertenece.",
+    "whyItMatters": "Un fragmento aislado que dice «Los ingresos crecieron un 14% este trimestre» no sirve si «Acme Corp Q3 2025» solo aparece en la primera página.",
+    "symptoms": [
+      "el fragmento dice «la empresa» sin nombrarla",
+      "un fragmento aislado perdió el título y la ruta de su sección",
+      "los pronombres del fragmento recuperado no tienen contexto",
+      "técnica de recuperación contextual de Anthropic",
+      "anteponer al fragmento la ruta de sección y un resumen"
+    ],
+    "vaguePrompt": "Corrige los fragmentos que no se entienden por sí solos porque el nombre del producto solo aparecía al principio del PDF.",
+    "localTerm": "Recuperación contextual (encabezados de fragmento)"
+  },
+  "abstention-fallback": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Instrucciones explícitas, umbrales mínimos de recuperación y pruebas de evaluación para que la IA no haga conjeturas cuando la evidencia recuperada no responde a la pregunta.",
+    "whyItMatters": "Los modelos ajustados para seguir instrucciones tienden a intentar ayudar sin pruebas. Una vía explícita para abstenerse permite derivar el caso de forma segura en lugar de inventar.",
+    "symptoms": [
+      "el bot se inventa una política de reembolso que no está en la documentación",
+      "enseñar a RAG a decir que no sabe",
+      "umbral mínimo de similitud",
+      "no adivinar cuando faltan datos",
+      "preguntas sin respuesta en el conjunto de evaluación"
+    ],
+    "vaguePrompt": "Si la respuesta no aparece en los artículos de ayuda, di que no lo sabes en vez de adivinar.",
+    "localTerm": "Política de abstención («No lo sé»)"
+  },
+  "confidence-calibration": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Ajustar la confianza numérica de un clasificador o extractor de IA a su precisión empírica: que un 0.90 signifique acertar el 90% de las veces.",
+    "whyItMatters": "Al preguntarle a un modelo «¿qué confianza tienes de 0-100?», puede responder 95% aunque se equivoque. Umbrales calibrados permiten aprobar casos claros y derivar los dudosos a una persona.",
+    "symptoms": [
+      "el LLM da un 98% de confianza a una extracción incorrecta",
+      "la confianza expresada por el modelo no sirve",
+      "logprobs o acuerdo entre varias respuestas del modelo",
+      "aprobar automáticamente por encima del umbral y derivar lo demás a revisión humana",
+      "calibrar el umbral de clasificación con el conjunto de validación"
+    ],
+    "vaguePrompt": "Haz que la IA indique un porcentaje de confianza para cada campo de una factura, así sabremos cuáles debe revisar una persona.",
+    "localTerm": "Calibración de la confianza"
+  },
+  "model-routing-tiering": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Enviar a modelos pequeños y rápidos las tareas rutinarias de extracción, clasificación y formato. Reservar los modelos de razonamiento más avanzados para pasos complejos o ambiguos.",
+    "whyItMatters": "Usar el modelo más pesado para clasificar etiquetas o extraer JSON multiplica por 15 el coste y por 5 la latencia sin ganar calidad.",
+    "symptoms": [
+      "la factura de la API se disparó por usar el modelo más avanzado en cada paso",
+      "Flash o Haiku para el triaje, Opus o Pro para errores complejos",
+      "pasar de un modelo pequeño a uno grande si la confianza es baja",
+      "elegir un modelo adecuado para cada etapa",
+      "arquitectura LLM con varios niveles"
+    ],
+    "vaguePrompt": "Abarata y acelera nuestro flujo de IA sin perder calidad en las preguntas difíciles.",
+    "localTerm": "Enrutamiento de modelos por niveles"
+  },
+  "cost-latency-tradeoff": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Evaluar distintos modelos y niveles de razonamiento con tus propias pruebas. Así puedes comparar qué precisión obtienes por cada centavo y milisegundo, sin guiarte solo por las clasificaciones generales.",
+    "whyItMatters": "Un nivel alto de razonamiento puede añadir 18 segundos de espera a un botón interactivo, cuando el nivel medio da la misma precisión en 1,5 segundos.",
+    "symptoms": [
+      "los tokens de razonamiento hacen que una acción sencilla tarde 20 segundos",
+      "comparar coste por 1k solicitudes con la puntuación de evaluación",
+      "frontera de Pareto de precisión, velocidad y precio",
+      "ajustar el nivel y presupuesto de razonamiento",
+      "comparar modelos con nuestro volumen de trabajo real"
+    ],
+    "vaguePrompt": "Averigua qué modelo logra el mejor equilibrio entre velocidad, precio y precisión para el autocompletado.",
+    "localTerm": "Frontera de coste, latencia y calidad"
+  },
+  "time-to-first-token-ttft": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Milisegundos que transcurren desde que se envía la solicitud al LLM hasta que aparece en pantalla el primer token transmitido.",
+    "whyItMatters": "La rapidez percibida depende de cuándo empieza a aparecer el texto. El TTFT aumenta si el prompt sin caché es enorme o si el modelo razona sin mostrar nada antes de responder.",
+    "symptoms": [
+      "el indicador de carga gira 9 segundos antes de que aparezca texto",
+      "latencia de prellenado con un prompt de 80k tokens",
+      "sensación de rapidez en el chat con IA",
+      "TTFT frente a tokens por segundo TPS",
+      "primera palabra inmediata en un agente de voz o chat"
+    ],
+    "vaguePrompt": "Haz que la IA empiece a responder mucho antes, en vez de dejarme mirando la carga 8 segundos.",
+    "localTerm": "Tiempo hasta el primer token (TTFT)"
+  },
+  "context-cache-hit-rate": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Porcentaje de los tokens de entrada del prompt atendidos desde la caché KV de prefijos del proveedor, en lugar de tokenizarse y procesarse de cero en cada turno.",
+    "whyItMatters": "Insertar `new Date().toISOString()` o cambiar el orden de las herramientas al principio del prompt del sistema puede bajar la tasa de aciertos al 0% y multiplicar los costes de los agentes entre 5 y 10 veces.",
+    "symptoms": [
+      "cached_tokens siempre es 0 en los registros de uso de la API",
+      "la marca de tiempo en el prompt del sistema invalida la caché de prefijo",
+      "el orden de las herramientas cambia entre turnos",
+      "tokens de entrada un 90% más baratos en agentes de varios turnos",
+      "estabilidad del prefijo en la caché KV"
+    ],
+    "vaguePrompt": "¿Por qué la caché de prompts no nos ahorra nada con el agente de código que trabaja en varios turnos?",
+    "localTerm": "Tasa de aciertos de la caché de contexto"
+  },
+  "batch-inference-api": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Enviar miles de solicitudes LLM no urgentes como un trabajo asíncrono por lotes en JSONL, con un precio por token alrededor de un 50% menor y límites de tasa separados y más altos.",
+    "whyItMatters": "Etiquetar catálogos, traducir campos y hacer evaluaciones nocturnas no requiere respuesta en 2 segundos. Las API por lotes reducen costes y evitan que los trabajos en segundo plano retrasen al usuario.",
+    "symptoms": [
+      "procesar 50.000 filas con un LLM a mitad de precio",
+      "el enriquecimiento nocturno dispara errores 429 a los usuarios conectados",
+      "endpoint asíncrono por lotes en JSONL",
+      "trabajo de clasificación o traducción fuera de tiempo real",
+      "descuento del 50% en inferencia no interactiva"
+    ],
+    "vaguePrompt": "Resume los 20.000 artículos antiguos de noche con IA, al menor coste posible y sin superar los límites de tasa.",
+    "localTerm": "Procesamiento por lotes con API"
+  },
+  "rate-limit-token-queue": {
+    "subCategory": "Automatización y flujos",
+    "shortDef": "Cola de concurrencia que limita de antemano tanto las solicitudes por minuto (RPM) como los tokens previstos por minuto (TPM) y respeta las cabeceras `Retry-After` entre procesos paralelos.",
+    "whyItMatters": "Las colas web normales solo cuentan solicitudes. Diez llamadas a un LLM con mucho contexto pueden mantenerse por debajo del límite RPM y superar el TPM, causando errores 429 en cadena.",
+    "symptoms": [
+      "las llamadas paralelas al LLM fallan con 429 por tokens por minuto",
+      "las RPM están bien, pero se sigue superando el límite TPM",
+      "respetar Retry-After y x-ratelimit-remaining-tokens",
+      "planificador token bucket para procesos de IA",
+      "priorizar llamadas interactivas frente a tareas en segundo plano"
+    ],
+    "vaguePrompt": "Haz que mi script paralelo deje de saturar la API de IA y fallar con errores 429 de límite de tokens.",
+    "localTerm": "Cola con límites de solicitudes y tokens (TPM/RPM)"
+  },
+  "compensating-agent-action": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Vincular cada herramienta que cambie un sistema externo en un flujo de varios pasos (como crear un evento o reservar inventario) con una acción inversa explícita, por si falla un paso posterior.",
+    "whyItMatters": "`git reset` no puede deshacer una factura en Stripe, un registro DNS ni una incidencia de Jira creada en el paso 2 si más adelante falla el paso 4.",
+    "symptoms": [
+      "falló el paso 3 y quedaron registros a medio crear en las API externas",
+      "revertir en Git no deshace llamadas a API de SaaS",
+      "patrón saga para flujos de un agente con varias herramientas",
+      "registrar una acción inversa por cada herramienta que produzca cambios",
+      "limpiar cambios externos parciales después de un fallo"
+    ],
+    "vaguePrompt": "Si crear el canal de Slack o el repositorio de GitHub falla a mitad de la incorporación, limpia lo que ya se haya creado.",
+    "localTerm": "Acción compensatoria (reversión de una saga)"
+  },
+  "human-approval-gate": {
+    "subCategory": "Flujos de trabajo y seguridad",
+    "shortDef": "Pausar la ejecución de un agente justo antes de una acción irreversible o de gran impacto y mostrar a una persona los parámetros exactos para aprobarla o rechazarla.",
+    "whyItMatters": "Dejar que el agente lea, prepare borradores y haga pruebas por su cuenta, pero exigir confirmación al usar `send_email`, `drop_table` o `charge_card`, agiliza el trabajo sin asumir esos riesgos.",
+    "symptoms": [
+      "pausar el agente antes de mandar un correo real a un cliente",
+      "confirmar un comando destructivo de bash o SQL",
+      "permisos por herramienta: automático, confirmar o denegar",
+      "guardar el estado del agente mientras espera la aprobación de Slack",
+      "aprobación humana de los parámetros exactos"
+    ],
+    "vaguePrompt": "Deja que el agente prepare todo automáticamente. Pregúntame solo antes de que envíe correos o borre datos.",
+    "localTerm": "Punto de aprobación humana"
+  },
+  "read-only-agent-mode": {
+    "subCategory": "Flujos de trabajo y seguridad",
+    "shortDef": "Limitar al agente en el registro de herramientas o en el entorno aislado del sistema operativo a inspecciones sin cambios, como `read_file`, `grep` o conexiones de base de datos que solo permitan `SELECT`. Se retiran todas las herramientas de escritura.",
+    "whyItMatters": "Pedirle por texto que no edite nada puede fallar. Retirar las herramientas de escritura y usar un usuario de base de datos de solo lectura evita modificaciones accidentales.",
+    "symptoms": [
+      "el agente que investiga un fallo en producción no debe cambiar datos",
+      "el bot que responde sobre el código editó archivos por error",
+      "rol de solo lectura en postgres para el agente de análisis",
+      "retirar herramientas de escritura durante una auditoría",
+      "investigar registros de producción de forma segura"
+    ],
+    "vaguePrompt": "Conecta la IA a nuestra base de datos de producción para responder preguntas de análisis, sin que pueda cambiar o eliminar filas.",
+    "localTerm": "Modo de solo lectura"
+  },
+  "least-privilege-tooling": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Exponer herramientas tipadas y limitadas a una acción (por ejemplo, `restart_preview_worker`) en lugar de entregar acceso general a `bash` o un token de API de administrador.",
+    "whyItMatters": "Las herramientas limitadas reducen tanto el alcance de una inyección de prompts como la confusión del modelo, comparadas con una consola abierta o acceso REST sin restricciones.",
+    "symptoms": [
+      "da miedo dar bash o SQL sin restricciones a un agente que atiende a clientes",
+      "limitar el alcance de la inyección de prompts",
+      "token de API de alcance acotado y herramientas específicas",
+      "aplicar tenantId por fila en el código, no en los argumentos del LLM",
+      "cambiar una herramienta HTTP genérica por herramientas específicas del ámbito"
+    ],
+    "vaguePrompt": "Asegúrate de que un usuario no pueda engañar al chatbot para ver pedidos de otra cuenta mediante su herramienta de base de datos.",
+    "localTerm": "Herramientas con privilegios mínimos"
+  },
+  "prompt-versioning": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Versionar prompts del sistema, plantillas, identificadores de modelo y esquemas en Git o en un registro, y guardar la versión en cada traza de producción para comparar cambios y revertir regresiones.",
+    "whyItMatters": "Si se editan prompts en un panel o base de datos sin identificar la versión de cada cambio, resulta imposible saber cuál causó la caída de calidad del martes.",
+    "symptoms": [
+      "alguien editó un prompt en el panel y rompió la extracción",
+      "qué versión del prompt produjo esta traza incorrecta",
+      "prueba A/B del prompt v4 frente al v5",
+      "revertir de inmediato una edición defectuosa",
+      "asociar modelo, temperatura y esquema al archivo del prompt"
+    ],
+    "vaguePrompt": "Guarda el historial de los cambios en nuestros prompts de IA para saber quién cambió qué y poder revertirlos si baja la calidad.",
+    "localTerm": "Versionado de prompts"
+  },
+  "diff-first-editing": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Modificar archivos fuente existentes con bloques que indiquen el texto exacto que se busca y su sustitución, en vez de regenerar y sobrescribir un archivo entero de 600 líneas.",
+    "whyItMatters": "Reescribir archivos completos es 10 veces más lento, gasta tokens de salida y puede borrar funciones al sustituirlas por marcadores como `// ... rest of code`.",
+    "symptoms": [
+      "la IA borró la mitad del archivo y dejó un comentario con // rest unchanged",
+      "reescribir un archivo de 800 líneas tarda 45 segundos para cambiar 3 líneas",
+      "herramienta de búsqueda y sustitución exactas",
+      "diff unificado frente a sobrescritura del archivo completo",
+      "cambios de código puntuales"
+    ],
+    "vaguePrompt": "Devuelve y aplica solo las líneas que cambian, sin reescribir todo el archivo.",
+    "localTerm": "Edición mediante cambios puntuales"
+  },
+  "minimal-reproduction-prompt": {
+    "subCategory": "Flujos de trabajo y seguridad",
+    "shortDef": "Pedir al agente que escriba o ejecute una prueba o un script mínimo que falle y reproduzca el error exacto antes de modificar el código de la aplicación.",
+    "whyItMatters": "Si el agente modifica el código sin reproducir el fallo, no hay pruebas de que haya corregido el problema real en lugar de uno imaginario.",
+    "symptoms": [
+      "el agente dice que está arreglado, pero el error sigue en el navegador",
+      "se aplica un parche a ciegas sin reproducir el error",
+      "flujo rojo-verde para que el agente corrija un fallo",
+      "aislar el error primero en una prueba autónoma que falle",
+      "verificar la causa antes de editar el código de producción"
+    ],
+    "vaguePrompt": "No adivines soluciones. Primero demuestra que puedes provocar el error en una prueba y luego corrígelo.",
+    "localTerm": "Reproducción mínima (primero una prueba que falle)"
+  },
+  "rubber-duck-spec-interview": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Invertir los papeles antes de programar: la IA te hace una pregunta concreta cada vez sobre casos límite, permisos y decisiones de UX hasta llegar a una especificación clara.",
+    "whyItMatters": "Quien programa con IA suele saber qué quiere en general («añadir invitaciones al equipo»), pero le quedan 8 decisiones importantes, como la caducidad, la facturación por plaza o los correos duplicados. De otro modo, el código acaba incorporando suposiciones equivocadas.",
+    "symptoms": [
+      "la idea de la función está poco definida y hay que concretarla antes de programar",
+      "la IA toma 10 decisiones de producto en silencio con las que no estoy de acuerdo",
+      "hazme una pregunta cada vez para redactar una especificación",
+      "pregúntame por los casos límite antes de empezar",
+      "convertir una idea aproximada en un spec.md bien atado"
+    ],
+    "vaguePrompt": "Antes de programar la función para compartir la suscripción, pregúntame lo que necesites saber.",
+    "localTerm": "Entrevista de especificación"
+  },
+  "throwaway-prototype": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "Crear con IA una prueba de concepto rápida y desechable en una rama aislada o en una carpeta de pruebas, solo para evaluar la interacción y la viabilidad. Después se reescribe con lo aprendido.",
+    "whyItMatters": "El código de una prueba rápida acumula atajos y estados difíciles de mantener. Desecharlo a propósito y conservar la especificación validada permite explorar rápido sin arrastrar esos problemas a la arquitectura final.",
+    "symptoms": [
+      "el prototipo acabó convertido en código de producción imposible de mantener",
+      "probar rápido 2 ideas de interacción en ramas separadas",
+      "explorar la viabilidad técnica en 20 minutos",
+      "desechar el código del spike y conservar lo aprendido",
+      "preparar un prototipo con datos simulados antes de tocar la base de datos real"
+    ],
+    "vaguePrompt": "Haz una versión rápida y tosca de este editor de lienzo. Solo quiero probar qué tal se arrastran los elementos.",
+    "localTerm": "Prototipo desechable"
+  },
+  "vibe-to-spec-transition": {
+    "subCategory": "Flujos y seguridad",
+    "shortDef": "El paso deliberado de las instrucciones conversacionales abiertas a unos tipos fijados, documentación de arquitectura, pruebas obligatorias y cambios pequeños y acotados.",
+    "whyItMatters": "El vibe coding sin estructura puede parecer imbatible entre las líneas 0 y 2000. Al rondar las 5000 líneas o más, cada prompt puede romper dos funciones antiguas si no se fijan invariantes ni se introducen pruebas.",
+    "symptoms": [
+      "cada nuevo prompt rompe dos funciones que ya existían",
+      "la aplicación superó el MVP y los cambios de la IA siguen provocando regresiones",
+      "estabilizar un prototipo hecho con IA para usuarios reales",
+      "identificar invariantes, tipos y pruebas de humo en una aplicación que ya funciona",
+      "dejar atrás el vibe coding sin estructura"
+    ],
+    "vaguePrompt": "Mi aplicación hecha con IA ya funciona bastante bien. Ayúdame a ponerle límites para que los próximos cambios no rompan lo que funciona."
+  },
+  "autonomous-overnight-run": {
+    "subCategory": "Automatización y pipelines",
+    "shortDef": "Ejecutar un agente durante horas sin supervisión, en un sandbox o worktree aislado. Se fija un objetivo verificable automáticamente, como aumentar la cobertura o migrar 60 archivos, y límites estrictos de coste y pasos.",
+    "whyItMatters": "Una ejecución desatendida necesita tres cosas a la vez: una comprobación determinista de éxito o fallo, aislamiento y un límite de gasto que la detenga automáticamente.",
+    "symptoms": [
+      "dejar un agente de programación trabajando de noche de forma segura",
+      "migración desatendida en un git worktree aislado",
+      "impedir que un bucle infinito se gaste $200 mientras duermo",
+      "condición de parada verificable automáticamente",
+      "tener la PR lista para revisar por la mañana"
+    ],
+    "vaguePrompt": "Mientras duermo, avanza en la migración de los 50 componentes antiguos a nuestro nuevo kit de interfaz.",
+    "localTerm": "Ejecución autónoma desatendida"
+  },
+  "agent-trace-spans": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Cronología jerárquica de una ejecución: registra cada llamada al LLM, versión del prompt, fragmento recuperado por RAG, entrada y salida de herramientas, recuento de tokens, coste y rama de subagente.",
+    "whyItMatters": "Si el agente da una respuesta incorrecta tras 9 pasos, los registros HTTP no muestran si faltó un documento, una herramienta falló sin avisar o el prompt hizo interpretar mal datos válidos.",
+    "symptoms": [
+      "no sé si la mala respuesta viene de la recuperación RAG o de la generación del LLM",
+      "qué paso de las 10 iteraciones del agente tardó 14 segundos",
+      "trazas GenAI de OpenTelemetry; Langfuse, Phoenix y Braintrust",
+      "inspeccionar el prompt exacto y el JSON de la herramienta enviados en producción",
+      "desglosar el coste por ejecución de subagente"
+    ],
+    "vaguePrompt": "Añade registros al agente para que podamos ver por qué respondió algo raro o por qué tardó tanto.",
+    "localTerm": "Traza de ejecución del agente"
+  },
+  "prompt-decomposition-chaining": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Dividir un prompt sobrecargado en un flujo de 2–4 etapas acotadas. La salida estructurada y validada de cada etapa alimenta la siguiente.",
+    "whyItMatters": "Si una sola instrucción pide extraer datos, traducir, revisar el cumplimiento y dar formato HTML, es fácil que se pierdan requisitos. Las etapas cortas encadenadas pueden acercarse al 100% de cumplimiento de las instrucciones.",
+    "symptoms": [
+      "un prompt de 2000 palabras omite las reglas del medio",
+      "hacer extracción, análisis y formato en una sola llamada falla",
+      "flujo de llamadas pequeñas y acotadas al LLM",
+      "validar el JSON intermedio entre etapas",
+      "se pierden instrucciones situadas en medio del prompt"
+    ],
+    "vaguePrompt": "Nuestro prompt enorme intenta hacer 6 cosas a la vez y se olvida de algunas reglas. Haz que sea fiable.",
+    "localTerm": "Encadenamiento de prompts"
+  },
+  "xml-delimiter-tagging": {
+    "subCategory": "Ingeniería de prompts",
+    "shortDef": "Separar las partes del prompt, como las reglas del sistema, los documentos de referencia, la entrada no confiable y los ejemplos, con etiquetas explícitas como `<context>` y `<user_input>`.",
+    "whyItMatters": "Una estructura clara ayuda a que el modelo no confunda el texto citado de un documento con instrucciones dirigidas al asistente.",
+    "symptoms": [
+      "el modelo trata como órdenes las instrucciones de un correo pegado",
+      "separar los fragmentos de RAG de la pregunta del usuario",
+      "se mezclan las secciones del prompt",
+      "encerrar ejemplos y documentos en etiquetas XML",
+      "marcar dónde empieza y termina el texto no confiable"
+    ],
+    "vaguePrompt": "Evita que la IA se confunda sobre dónde termina el artículo de referencia y empiezan mis instrucciones."
+  },
+  "parent-document-retrieval": {
+    "subCategory": "Recuperación y conocimiento",
+    "shortDef": "Indexar fragmentos pequeños (100 tokens) para que la búsqueda con embeddings sea precisa. Al recuperar una coincidencia, se entrega al LLM la sección que contiene el fragmento o la función completa.",
+    "whyItMatters": "Los fragmentos cortos encajan mejor con preguntas concretas durante la búsqueda, pero el LLM puede necesitar la sección de 600 tokens que los rodea para no perder matices.",
+    "symptoms": [
+      "los fragmentos pequeños coinciden bien pero les falta contexto para responder",
+      "los fragmentos grandes diluyen la puntuación de similitud de los embeddings",
+      "recuperación por ventana de oraciones",
+      "encontrar una oración y devolver su sección Markdown",
+      "recuperar la función completa al encontrar coincidencia con su docstring"
+    ],
+    "vaguePrompt": "Encuentra con precisión las líneas concretas y dale a la IA toda la sección que las rodea para que tenga el contexto.",
+    "localTerm": "Recuperación del documento padre"
+  },
+  "semantic-response-cache": {
+    "subCategory": "Rendimiento y coste",
+    "shortDef": "Responder consultas repetidas o casi idénticas, solo de lectura, con una respuesta ya verificada. La clave puede ser un hash normalizado o una coincidencia entre embeddings que supere un umbral alto.",
+    "whyItMatters": "En búsquedas de documentación y preguntas frecuentes, el 15% de las preguntas más repetidas puede concentrar la mitad del tráfico. La caché puede servirlas en 20 ms a $0 de coste de inferencia.",
+    "symptoms": [
+      "1000 usuarios hacen exactamente la misma pregunta frecuente cada mañana",
+      "respuesta en 20 ms para entradas de clasificación repetidas",
+      "riesgo de falsos positivos si el umbral de la caché semántica es demasiado bajo",
+      "invalidar la caché cuando se actualiza la base de conocimiento",
+      "hash de la entrada + prompt_sha + modelo"
+    ],
+    "vaguePrompt": "No pagues la API de IA una y otra vez cuando distintos usuarios hacen las mismas preguntas habituales.",
+    "localTerm": "Caché exacta y semántica"
+  },
+  "streaming-partial-json": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Analizar los tokens de JSON incompleto conforme los emite el modelo. Así, la interfaz muestra tarjetas, tablas y campos de formulario de forma progresiva sin esperar la última llave.",
+    "whyItMatters": "Las salidas JSON estructuradas suelen entorpecer el streaming porque `JSON.parse` no funciona hasta recibir el 100% de los bytes. El JSON parcial combina esquemas tipados y representación progresiva en directo.",
+    "symptoms": [
+      "el modo JSON deja una pantalla provisional vacía durante 10 segundos",
+      "mostrar cada tarjeta de receta o tarea conforme llegan los tokens",
+      "Vercel AI SDK: streamObject y partialObjectStream",
+      "analizador incremental de un flujo JSON incompleto",
+      "poner el resumen primero en el esquema para mostrarlo antes en la interfaz"
+    ],
+    "vaguePrompt": "Haz que las tarjetas del itinerario aparezcan una por una, en directo, sin esperar 12 segundos a que llegue todo el JSON.",
+    "localTerm": "JSON parcial en streaming"
+  },
+  "prompt-eval-dataset-split": {
+    "subCategory": "Pruebas y calidad",
+    "shortDef": "Mantener un conjunto fijo y reservado de casos de prueba reales, separado de los ejemplos que se consultan para ajustar el prompt o elegir demostraciones few-shot.",
+    "whyItMatters": "Si añades reglas concretas para cada fallo de una lista de 30 casos, puedes obtener un 100% en esos 30 casos y, por sobreajuste, empeorar en entradas de usuarios nuevas.",
+    "symptoms": [
+      "el prompt acierta el 98% de nuestros 25 casos de prueba, pero falla con usuarios reales",
+      "sobreajustar el prompt del sistema a un conjunto de evaluación pequeño",
+      "se filtraron ejemplos few-shot del conjunto de prueba",
+      "separar el conjunto de ajuste del prompt de la evaluación reservada a ciegas",
+      "prompt inflado con excepciones demasiado específicas"
+    ],
+    "vaguePrompt": "Comprueba que el prompt mejora en general y que no solo está hecho a medida de nuestros 30 ejemplos de prueba."
+  },
+  "lazy-tool-loading": {
+    "subCategory": "Herramientas e integraciones",
+    "shortDef": "Incluir solo las herramientas básicas en el prompt inicial y ofrecer un catálogo ligero mediante `tool_search`. El agente carga los esquemas JSON de herramientas MCP especializadas solo si los necesita.",
+    "whyItMatters": "Cargar de entrada 6 servidores MCP mete 40 000 tokens de esquemas de herramientas en el turno 1, antes de que el usuario diga «hola». Aumenta el tiempo hasta el primer token (TTFT) y dificulta elegir la herramienta adecuada.",
+    "symptoms": [
+      "los servidores MCP consumen 35k tokens antes de empezar la conversación",
+      "tener demasiadas herramientas empeora la precisión al invocarlas",
+      "cargar los esquemas bajo demanda con tool_search",
+      "descubrimiento dinámico de herramientas cuando hacen falta",
+      "registro anticipado frente a carga diferida de herramientas MCP"
+    ],
+    "vaguePrompt": "Conecta las 80 herramientas de nuestras integraciones MCP sin meter esquemas enormes en cada prompt.",
+    "localTerm": "Carga diferida de herramientas"
+  },
+  "deterministic-post-check": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Comprobar las invariantes estrictas de una salida de IA con código determinista, como un compilador, operaciones matemáticas, comprobación de que una URL existe, expresiones regulares o reglas de AST. Si algo falla, se devuelve el error concreto para reintentar.",
+    "whyItMatters": "No hace falta dedicar tres párrafos a pedir al LLM que cuente caracteres, cuadre una factura o compruebe la sintaxis SQL, si diez líneas de TypeScript pueden verificarlo al 100%.",
+    "symptoms": [
+      "el LLM incumple el límite de caracteres o palabras",
+      "la suma de las partidas de la factura generada no cuadra con el total",
+      "la IA devuelve sintaxis Mermaid o SQL inválida",
+      "validar con código y reintentar con el mensaje de error exacto",
+      "no pedirle al LLM que haga el trabajo de un analizador"
+    ],
+    "vaguePrompt": "¡Asegúrate al 100% de que el diagrama Mermaid generado no tenga errores de sintaxis!",
+    "localTerm": "Validación posterior determinista"
+  },
+  "prompt-injection-canary-defense": {
+    "subCategory": "Fiabilidad y seguridad",
+    "shortDef": "Procesar texto externo no confiable, como páginas recopiladas, correos entrantes o tickets de terceros, en una llamada aislada a un LLM que no tiene herramientas. Solo pasa campos tipados y restringidos al agente con privilegios.",
+    "whyItMatters": "Un agente que lee correos entrantes y además tiene herramientas como `send_email` o `bash` en el mismo contexto puede exponer datos si sigue instrucciones maliciosas incrustadas. Separar lectura y permisos limita esa exposición.",
+    "symptoms": [
+      "combinación peligrosa de datos privados, contenido no confiable y comunicación externa",
+      "una página recopilada desvía las llamadas a herramientas del agente",
+      "inyección indirecta de prompts desde un correo entrante o un issue en GitHub",
+      "LLM lector aislado y sin herramientas",
+      "patrón de dos LLM de Simon Willison"
+    ],
+    "vaguePrompt": "Protege nuestro asistente de correo para que un mensaje malicioso no consiga que reenvíe datos privados a terceros."
+  },
+  "multi-agent-handoff": {
+    "subCategory": "Orquestación",
+    "shortDef": "Transferir el control de un agente a otro con el objetivo, el estado del trabajo y las preguntas que siguen abiertas.",
+    "whyItMatters": "Evita que el segundo agente empiece de cero o tenga que adivinar qué decisiones ya se tomaron.",
+    "symptoms": [
+      "el siguiente agente repite todo el trabajo",
+      "se pierden decisiones en el traspaso entre agentes",
+      "el usuario tiene que repetir los mismos datos",
+      "los agentes se contradicen"
+    ],
+    "vaguePrompt": "Pásale esto al otro agente.",
+    "localTerm": "Traspaso entre agentes"
+  },
+  "shared-memory-board": {
+    "subCategory": "Orquestación",
+    "shortDef": "Espacio común donde varios agentes anotan hechos, afirmaciones y el estado del trabajo para que los demás puedan consultarlos.",
+    "whyItMatters": "Ayuda a coordinar agentes en paralelo sin copiar todas las conversaciones de uno a otro.",
+    "symptoms": [
+      "dos agentes corrigen el mismo error",
+      "los hallazgos quedan encerrados en una sesión",
+      "no hay una vista general del progreso",
+      "los agentes sobrescriben el trabajo de los demás"
+    ],
+    "vaguePrompt": "Haz que los agentes trabajen juntos."
+  },
+  "state-checkpointing": {
+    "subCategory": "Fiabilidad",
+    "shortDef": "Guardar el estado de una ejecución del agente después de cada paso para poder retomarla tras un fallo o una pausa.",
+    "whyItMatters": "Las ejecuciones largas pueden superar errores y esperas de aprobación sin volver a pagar por los pasos ya completados.",
+    "symptoms": [
+      "un fallo obliga a empezar desde cero",
+      "los correos se envían dos veces",
+      "no se puede pausar para pedir aprobación",
+      "las ejecuciones largas nunca terminan"
+    ],
+    "vaguePrompt": "Si falla, no pierdas el progreso.",
+    "localTerm": "Puntos de control del estado"
+  },
+  "deterministic-tool-wrapper": {
+    "subCategory": "Fiabilidad",
+    "shortDef": "Código que envuelve una operación de riesgo, fija sus parámetros, valida la entrada y devuelve una estructura predecible.",
+    "whyItMatters": "El modelo elige la acción, mientras que el código garantiza cómo se ejecuta.",
+    "symptoms": [
+      "el modelo escribe directamente comandos de shell",
+      "la misma solicitud acaba ejecutándose de otra manera",
+      "cada ejecución tiene opciones de línea de comandos incorrectas",
+      "la salida de la herramienta cambia de formato"
+    ],
+    "vaguePrompt": "Deja que el agente ejecute el despliegue."
+  },
+  "schema-first-extraction": {
+    "subCategory": "Fiabilidad",
+    "shortDef": "Definir los campos exactos, sus tipos y sus valores permitidos antes de pedirle al modelo que extraiga datos de un texto.",
+    "whyItMatters": "Convierte el texto libre en filas que el código puede comprobar y usar con confianza.",
+    "symptoms": [
+      "las fechas llegan en cinco formatos",
+      "los campos aparecen y desaparecen",
+      "se inventan valores para llenar los huecos",
+      "el analizador falla si recibe texto libre"
+    ],
+    "vaguePrompt": "Extrae los datos de estas facturas.",
+    "localTerm": "Extracción con esquema previo"
+  },
+  "json-repair-loop": {
+    "subCategory": "Fiabilidad",
+    "shortDef": "Validar la salida del modelo y devolverle el error de análisis para que corrija el formato un número limitado de veces.",
+    "whyItMatters": "Recupera pequeños errores de formato sin detener el flujo ni entrar en un bucle infinito.",
+    "symptoms": [
+      "las comas finales hacen fallar la aplicación",
+      "la respuesta viene entre delimitadores de bloque de código",
+      "falta un campo obligatorio",
+      "aparecen errores de análisis intermitentes en el registro"
+    ],
+    "vaguePrompt": "Asegúrate de que el JSON funcione.",
+    "localTerm": "Bucle de reparación de JSON"
+  },
+  "citation-verification-pass": {
+    "subCategory": "Seguridad",
+    "shortDef": "Una segunda revisión que comprueba que cada fuente citada existe y que realmente respalda la afirmación.",
+    "whyItMatters": "Los modelos pueden poner referencias de apariencia convincente junto a afirmaciones que esas fuentes no respaldan.",
+    "symptoms": [
+      "los enlaces devuelven un error 404",
+      "la cita no aparece en la fuente",
+      "el autor o el año son incorrectos",
+      "la fuente afirma lo contrario"
+    ],
+    "vaguePrompt": "Revisa tus fuentes.",
+    "localTerm": "Verificación de citas"
+  },
+  "hallucination-red-teaming": {
+    "subCategory": "Seguridad",
+    "shortDef": "Plantear preguntas trampa deliberadamente para detectar cuándo el modelo inventa hechos en vez de admitir que no sabe.",
+    "whyItMatters": "Sirve para encontrar los fallos antes de que los encuentren los usuarios.",
+    "symptoms": [
+      "el bot describe funciones que no existen",
+      "se inventa precios",
+      "responde con seguridad sobre nombres falsos",
+      "nadie probó preguntas fuera de lo habitual"
+    ],
+    "vaguePrompt": "Comprueba si el bot se inventa cosas.",
+    "localTerm": "Pruebas adversariales de alucinaciones"
+  },
+  "jailbreak-defense": {
+    "subCategory": "Seguridad",
+    "shortDef": "Capas de protección que ayudan al modelo a mantener sus reglas ante intentos de eludirlas mediante juegos de rol u otros engaños.",
+    "whyItMatters": "El prompt del sistema no basta por sí solo: también deben mantenerse los límites de permisos y los controles de salida.",
+    "symptoms": [
+      "el bot acepta una petición de interpretar un papel y deja de respetar las reglas",
+      "tras una conversación larga ignora las reglas",
+      "aparece contenido prohibido en capturas de pantalla",
+      "las peticiones codificadas pasan los filtros"
+    ],
+    "vaguePrompt": "Impide que los usuarios consigan que el bot se salte sus reglas.",
+    "localTerm": "Defensa contra jailbreaks"
+  },
+  "pii-redaction-layer": {
+    "subCategory": "Seguridad",
+    "shortDef": "Filtro que sustituye nombres, correos, números de tarjeta y otros datos personales antes de que el texto llegue al modelo o quede registrado.",
+    "whyItMatters": "Limita los datos que puede revelar un tercero o un registro filtrado.",
+    "symptoms": [
+      "las trazas muestran direcciones de correo",
+      "se envían números de tarjeta a la API",
+      "no se supera la revisión de privacidad",
+      "los registros de soporte están llenos de direcciones"
+    ],
+    "vaguePrompt": "Mantén privados los datos de los usuarios.",
+    "localTerm": "Ocultación de datos personales"
+  },
+  "max-turns-cost-cap": {
+    "subCategory": "Producción",
+    "shortDef": "Topes estrictos de pasos, tokens, tiempo o dinero que finalizan la ejecución de un agente.",
+    "whyItMatters": "Un agente desorientado puede seguir gastando toda la noche. El código debe poder detenerlo.",
+    "symptoms": [
+      "factura inesperada de la API",
+      "el agente sigue funcionando por la mañana",
+      "cientos de llamadas a herramientas",
+      "no hay condición de parada"
+    ],
+    "vaguePrompt": "No gastes demasiado.",
+    "localTerm": "Límite de coste y de turnos"
+  },
+  "agent-loop-detection": {
+    "subCategory": "Fiabilidad",
+    "shortDef": "Una comprobación que detecta llamadas o errores repetidos e interrumpe el ciclo antes de que continúe.",
+    "whyItMatters": "Los agentes suelen repetir una acción que ya falló. Un mecanismo de corte les obliga a cambiar de enfoque o a detenerse.",
+    "symptoms": [
+      "el mismo comando se ejecuta diez veces",
+      "los cambios se deshacen y se vuelven a hacer",
+      "el registro repite el mismo error",
+      "el consumo de tokens crece sin avances"
+    ],
+    "vaguePrompt": "Deja de dar vueltas en círculo.",
+    "localTerm": "Detección de bucles"
+  },
+  "tool-result-offloading": {
+    "subCategory": "Contexto",
+    "shortDef": "Guardar en un archivo el resultado extenso de una herramienta y dar al modelo solo un resumen breve y la ruta para consultarlo.",
+    "whyItMatters": "Así el contexto se mantiene pequeño y los datos completos siguen disponibles cuando hacen falta.",
+    "symptoms": [
+      "un único registro ocupa todo el contexto",
+      "el modelo olvida la tarea tras leer un archivo grande",
+      "el coste se dispara después de una búsqueda",
+      "se vuelve a pegar el mismo archivo"
+    ],
+    "vaguePrompt": "No llenes tu contexto de golpe."
+  },
+  "embedding-drift": {
+    "subCategory": "Producción",
+    "shortDef": "Desajuste gradual entre los embeddings almacenados y el contenido nuevo o un nuevo modelo de embeddings.",
+    "whyItMatters": "La calidad de la búsqueda puede empeorar sin que aparezca ningún mensaje de error.",
+    "symptoms": [
+      "la búsqueda empeora tras actualizar el modelo",
+      "rara vez se recuperan documentos nuevos",
+      "se mezclan vectores de distintas dimensiones",
+      "la relevancia de los resultados va cayendo"
+    ],
+    "vaguePrompt": "Mi buscador ha empeorado. Arréglalo.",
+    "localTerm": "Deriva de embeddings"
+  },
+  "context-window-budget": {
+    "subCategory": "Contexto",
+    "shortDef": "Plan para repartir el espacio del contexto entre las instrucciones, los documentos, el historial y la respuesta.",
+    "whyItMatters": "Si no se reserva espacio para cada parte, el historial o un solo documento pueden desplazar las instrucciones.",
+    "symptoms": [
+      "la respuesta se corta a mitad de una frase",
+      "los mensajes antiguos no dejan sitio a los documentos",
+      "las instrucciones se ignoran al avanzar la conversación",
+      "errores por superar el límite de contexto"
+    ],
+    "vaguePrompt": "Haz que todo quepa en el prompt.",
+    "localTerm": "Presupuesto de la ventana de contexto"
+  },
+  "lost-in-the-middle": {
+    "subCategory": "Contexto",
+    "shortDef": "Tendencia de los modelos a aprovechar mejor la información situada al principio y al final de un prompt largo que la del medio.",
+    "whyItMatters": "El lugar en el que pones una instrucción importante puede influir en que el modelo la siga o no.",
+    "symptoms": [
+      "se ignora una regla importante en un prompt largo",
+      "un dato está presente pero no se utiliza",
+      "solo se citan los primeros documentos",
+      "funciona únicamente con entradas cortas"
+    ],
+    "vaguePrompt": "Ignora una parte de mi documento."
+  },
+  "message-role-hierarchy": {
+    "subCategory": "Prompts",
+    "shortDef": "Niveles de los mensajes de una API de chat: los roles de mayor nivel tienen más autoridad sobre el modelo.",
+    "whyItMatters": "Si las reglas están en el rol adecuado, a un mensaje del usuario le resulta más difícil invalidarlas.",
+    "symptoms": [
+      "el usuario puede hacer que se ignoren las reglas",
+      "se mezclan las instrucciones con el texto del usuario",
+      "el tono cambia a mitad de la conversación",
+      "se ponen secretos en un mensaje del usuario"
+    ],
+    "vaguePrompt": "Pon mis reglas en el prompt.",
+    "localTerm": "Jerarquía de roles de mensajes"
+  },
+  "assistant-prefill": {
+    "subCategory": "Prompts",
+    "shortDef": "Cuando la API lo permite, escribir los primeros caracteres de la respuesta del modelo para que siga con esa misma forma.",
+    "whyItMatters": "Sirve para imponer un formato o quitar introducciones conversacionales. Algunos modelos no lo admiten: conviene comprobarlo primero.",
+    "symptoms": [
+      "la respuesta empieza con «claro»",
+      "el JSON viene precedido por texto",
+      "el formato se desvía",
+      "el idioma cambia de repente"
+    ],
+    "vaguePrompt": "Responde solo con JSON, por favor."
+  },
+  "stop-sequences": {
+    "subCategory": "Prompts",
+    "shortDef": "Cadenas de texto que hacen que el modelo deje de generar al aparecer.",
+    "whyItMatters": "Evitan continuaciones innecesarias y ahorran tokens.",
+    "symptoms": [
+      "el modelo escribe los dos lados de la conversación",
+      "la respuesta sigue después de la lista",
+      "aparece una explicación extra después del código",
+      "pagamos tokens que no aportan nada"
+    ],
+    "vaguePrompt": "Para después de responder.",
+    "localTerm": "Secuencias de parada"
+  },
+  "logprobs-token-confidence": {
+    "subCategory": "Modelos",
+    "shortDef": "Puntuaciones de probabilidad que algunas API devuelven para cada token generado.",
+    "whyItMatters": "Dan una señal orientativa para derivar a una persona las clasificaciones dudosas; no son una medida directa de si la respuesta es correcta.",
+    "symptoms": [
+      "no se puede saber cuándo el modelo ha adivinado",
+      "los errores del clasificador pasan inadvertidos",
+      "todos los casos se tratan como si fueran seguros",
+      "hay que revisar todo a mano"
+    ],
+    "vaguePrompt": "Dime qué tan segura es la respuesta.",
+    "localTerm": "Logprobabilidades por token"
+  },
+  "vision-language-prompting": {
+    "subCategory": "Multimodal",
+    "shortDef": "Dar instrucciones a un modelo que lee imágenes y texto, indicar en qué debe fijarse y pedir una forma concreta de presentar el resultado.",
+    "whyItMatters": "Una captura de pantalla sin una pregunta suele provocar una descripción genérica.",
+    "symptoms": [
+      "describe toda la imagen de forma vaga",
+      "pasa por alto un detalle donde está el fallo",
+      "lee mal los números",
+      "confunde dos capturas de pantalla"
+    ],
+    "vaguePrompt": "Mira esta captura.",
+    "localTerm": "Prompting visual y textual"
+  },
+  "audio-native-multimodal": {
+    "subCategory": "Multimodal",
+    "shortDef": "Modelo que escucha y habla directamente sin pasar por un paso independiente de transcripción.",
+    "whyItMatters": "Conserva el tono y las vacilaciones y reduce la demora de los agentes de voz.",
+    "symptoms": [
+      "el bot de voz parece lento",
+      "el sarcasmo se pierde en las transcripciones",
+      "hay silencios incómodos",
+      "el usuario no puede interrumpir"
+    ],
+    "vaguePrompt": "Haz que mi bot hable."
+  },
+  "screenshot-to-code-loop": {
+    "subCategory": "Multimodal",
+    "shortDef": "Generar el código de una interfaz a partir de una imagen, renderizarlo y corregir el resultado a partir de una nueva captura.",
+    "whyItMatters": "El agente comprueba cómo queda de verdad, en vez de imaginarlo a partir del código.",
+    "symptoms": [
+      "solo parece correcto al leer el código",
+      "la distribución no se parece a la maqueta",
+      "tienes que enviar capturas a mano",
+      "la vista móvil está rota"
+    ],
+    "vaguePrompt": "Copia este diseño.",
+    "localTerm": "Ciclo de captura a código"
+  },
+  "visual-diff-verification": {
+    "subCategory": "Multimodal",
+    "shortDef": "Comparar capturas de antes y después de un cambio para detectar diferencias visuales involuntarias.",
+    "whyItMatters": "Las pruebas pueden pasar aunque la página se vea mal.",
+    "symptoms": [
+      "un cambio de CSS rompió otra página",
+      "un botón desapareció en móvil",
+      "las pruebas pasan pero la distribución se ve mal",
+      "un usuario descubre el fallo antes que el equipo"
+    ],
+    "vaguePrompt": "Comprueba que no se haya roto nada.",
+    "localTerm": "Comparación visual de cambios"
+  },
+  "test-driven-agent-prompting": {
+    "subCategory": "Flujo de trabajo",
+    "shortDef": "Dar al agente pruebas que fallan como objetivo y pedirle que las haga pasar sin modificarlas.",
+    "whyItMatters": "Una prueba da al agente un criterio de éxito que puede comprobar por sí mismo.",
+    "symptoms": [
+      "dice que terminó pero sigue fallando",
+      "el agente decide por su cuenta qué significa haber terminado",
+      "el mismo fallo reaparece",
+      "hay demasiadas idas y vueltas"
+    ],
+    "vaguePrompt": "Añade la función de descuentos."
+  },
+  "spec-first-workflow": {
+    "subCategory": "Flujo de trabajo",
+    "shortDef": "Ponerse de acuerdo en una especificación breve y escrita antes de empezar a programar.",
+    "whyItMatters": "Corregir una frase cuesta menos que rehacer una función terminada.",
+    "symptoms": [
+      "se construyó la función equivocada",
+      "el alcance no deja de crecer",
+      "el agente resuelve los casos límite por su cuenta",
+      "hay que reescribir grandes partes"
+    ],
+    "vaguePrompt": "Hazme una página de reservas."
+  },
+  "architecture-decision-record": {
+    "subCategory": "Flujo de trabajo",
+    "shortDef": "Archivo breve que recoge una decisión técnica, su contexto, las opciones consideradas y sus consecuencias.",
+    "whyItMatters": "Cuando un agente retoma el proyecto en otra sesión, sabe por qué se tomó una decisión y evita deshacerla.",
+    "symptoms": [
+      "el agente vuelve a proponer la biblioteca descartada",
+      "nadie recuerda por qué se tomó la decisión",
+      "se repite la misma discusión todos los meses",
+      "cambios de arquitectura sin aviso"
+    ],
+    "vaguePrompt": "Acuérdate de que usamos Postgres.",
+    "localTerm": "Registro de decisiones de arquitectura (ADR)"
+  },
+  "golden-output-snapshot": {
+    "subCategory": "Producción",
+    "shortDef": "Salida aprobada que se guarda para comparar con ella las ejecuciones nuevas.",
+    "whyItMatters": "Permite ver exactamente qué cambió al ajustar un prompt o sustituir un modelo.",
+    "symptoms": [
+      "la salida cambió y nadie se dio cuenta",
+      "el formato se rompió tras una actualización",
+      "se revisa comparando de memoria",
+      "el cliente se da cuenta antes que el equipo"
+    ],
+    "vaguePrompt": "Comprueba que los resultados sigan siendo los mismos.",
+    "localTerm": "Salida de referencia aprobada"
+  },
+  "shadow-mode-rollout": {
+    "subCategory": "Producción",
+    "shortDef": "Ejecutar un agente nuevo con entradas reales sin que sus salidas se usen para tomar decisiones ni lleguen a los usuarios.",
+    "whyItMatters": "Permite medir su comportamiento con tráfico real sin que sus respuestas afecten a los usuarios.",
+    "symptoms": [
+      "da miedo activar el agente nuevo",
+      "va bien en la demostración, pero mal en el uso real",
+      "no hay datos reales para comparar",
+      "incidentes el primer día"
+    ],
+    "vaguePrompt": "Prueba el bot nuevo con cuidado.",
+    "localTerm": "Despliegue en modo sombra"
+  },
+  "prompt-ab-testing": {
+    "subCategory": "Producción",
+    "shortDef": "Comparar dos versiones de un prompt con las mismas entradas o repartiendo el tráfico, usando una métrica definida de antemano.",
+    "whyItMatters": "Un prompt que a primera vista parece mejor puede dar peores resultados en la métrica elegida.",
+    "symptoms": [
+      "el prompt se cambió por intuición",
+      "ajustes interminables",
+      "la mejora nunca se demuestra",
+      "se decide por un solo ejemplo"
+    ],
+    "vaguePrompt": "¿Cuál de estos prompts funciona mejor?",
+    "localTerm": "Pruebas A/B de prompts"
+  },
+  "confidence-based-escalation": {
+    "subCategory": "Orquestación",
+    "shortDef": "Probar primero un modelo de bajo coste y pasar a otro más capaz cuando falla una comprobación o el resultado es demasiado incierto.",
+    "whyItMatters": "Los casos fáciles siguen siendo baratos y los difíciles reciben el modelo que necesitan.",
+    "symptoms": [
+      "se usa el modelo más potente para todo",
+      "el modelo barato falla sin avisar",
+      "la factura es demasiado alta",
+      "los casos difíciles reciben malas respuestas"
+    ],
+    "vaguePrompt": "Usa un modelo más barato cuando sea posible."
+  },
+  "local-vs-cloud-inference": {
+    "subCategory": "Modelos",
+    "shortDef": "Elegir si el modelo se ejecuta en hardware propio o a través de un servicio alojado.",
+    "whyItMatters": "Obliga a sopesar la privacidad y los costes fijos frente a la calidad y la facilidad de uso.",
+    "symptoms": [
+      "los datos sensibles no pueden salir del equipo",
+      "sube la factura de la API",
+      "la GPU tiene poca memoria",
+      "necesito usarlo sin conexión"
+    ],
+    "vaguePrompt": "¿Me conviene ejecutar la IA en mi PC?",
+    "localTerm": "Inferencia local frente a inferencia en la nube"
+  },
+  "model-quantization": {
+    "subCategory": "Modelos",
+    "shortDef": "Guardar los pesos del modelo con menos bits para reducir el uso de memoria, a cambio de cierta pérdida de calidad.",
+    "whyItMatters": "Puede hacer que un modelo quepa en la memoria de una tarjeta gráfica de uso doméstico.",
+    "symptoms": [
+      "error por falta de memoria",
+      "el modelo no cabe al cargarlo",
+      "va muy lento en la CPU",
+      "la calidad bajó después de comprimirlo"
+    ],
+    "vaguePrompt": "Haz que el modelo ocupe menos.",
+    "localTerm": "Cuantización"
+  },
+  "model-distillation": {
+    "subCategory": "Modelos",
+    "shortDef": "Entrenar un modelo pequeño para que imite las respuestas de otro más grande en una tarea determinada.",
+    "whyItMatters": "Puede reducir tanto el coste como la latencia en una tarea acotada que se repite a gran escala.",
+    "symptoms": [
+      "el modelo grande resulta lento a gran escala",
+      "el coste por solicitud es demasiado alto",
+      "la tarea es concreta y repetitiva",
+      "necesito un modelo que funcione en el dispositivo"
+    ],
+    "vaguePrompt": "Haz una versión más barata del modelo grande.",
+    "localTerm": "Destilación de modelos"
+  },
+  "fine-tuning-vs-rag": {
+    "subCategory": "Modelos",
+    "shortDef": "Tres formas de adaptar un modelo: mejorar las instrucciones, recuperar documentos relevantes o entrenarlo un poco más.",
+    "whyItMatters": "A menudo se propone entrenar cuando recuperar documentos o ajustar las instrucciones resolvería el problema antes.",
+    "symptoms": [
+      "quieren entrenar el modelo con todos los documentos",
+      "los datos cambian cada semana",
+      "el estilo logrado no es el que se busca",
+      "no hay ejemplos para entrenar"
+    ],
+    "vaguePrompt": "Entrena la IA con la información de mi empresa.",
+    "localTerm": "Ajuste fino frente a RAG y prompting"
+  },
+  "lora-adapter": {
+    "subCategory": "Modelos",
+    "shortDef": "Conjunto pequeño de pesos adicionales que especializa un modelo sin tener que volver a entrenarlo entero.",
+    "whyItMatters": "Es económico de entrenar y fácil de intercambiar. Es habitual para lograr estilos concretos en imágenes.",
+    "symptoms": [
+      "el personaje cambia de aspecto en cada imagen",
+      "no se reproduce el estilo visual propio",
+      "entrenar todo el modelo cuesta demasiado",
+      "un mismo modelo base para muchos estilos"
+    ],
+    "vaguePrompt": "Genera imágenes con mi estilo.",
+    "localTerm": "Adaptador LoRA"
+  },
+  "synthetic-preference-data": {
+    "subCategory": "Modelos",
+    "shortDef": "Pares de respuestas generadas, una mejor y otra peor, con los que se entrena o se evalúa un modelo.",
+    "whyItMatters": "Estos pares solo enseñan algo si la diferencia entre las respuestas es real y se ha comprobado.",
+    "symptoms": [
+      "siempre gana la respuesta más larga",
+      "los pares son demasiado obvios",
+      "no se explica el motivo de la preferencia",
+      "el modelo evaluador favorece su propio estilo"
+    ],
+    "vaguePrompt": "Genera datos de entrenamiento."
+  },
+  "tool-description-design": {
+    "subCategory": "Orquestación",
+    "shortDef": "Redactar el nombre, la función, los parámetros y los límites de cada herramienta para que el modelo elija la adecuada y la use bien.",
+    "whyItMatters": "La descripción es la instrucción que lee el modelo antes de actuar.",
+    "symptoms": [
+      "se elige la herramienta equivocada",
+      "se rellenan mal los parámetros",
+      "dos herramientas parecen idénticas",
+      "nunca se utiliza la herramienta"
+    ],
+    "vaguePrompt": "Añade una herramienta de búsqueda."
+  },
+  "read-before-write-rule": {
+    "subCategory": "Seguridad",
+    "shortDef": "Regla que obliga al agente a leer el contenido actual antes de modificarlo o sobrescribirlo.",
+    "whyItMatters": "Evita hacer cambios a partir de una versión antigua o que el agente solo supone que existe.",
+    "symptoms": [
+      "el archivo fue sustituido por otro más corto",
+      "desaparecieron los cambios hechos a mano",
+      "aparecen funciones duplicadas",
+      "los cambios no coinciden con el contenido actual"
+    ],
+    "vaguePrompt": "Actualiza el archivo de configuración."
+  },
+  "definition-of-done-contract": {
+    "subCategory": "Flujo de trabajo",
+    "shortDef": "Lista escrita de comprobaciones observables que deben cumplirse antes de dar una tarea por terminada.",
+    "whyItMatters": "Sin esa lista, el agente se detiene en cuanto el código parece correcto.",
+    "symptoms": [
+      "dice que terminó sin haber ejecutado nada",
+      "falta la versión móvil",
+      "la documentación no se actualizó",
+      "al final encuentras tú los errores"
+    ],
+    "vaguePrompt": "Termina bien la función.",
+    "localTerm": "Definición de terminado"
+  }
+}

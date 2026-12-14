@@ -1,0 +1,1866 @@
+{
+  "kerning": {
+    "subCategory": "间距",
+    "localTerm": "字偶距调整",
+    "shortDef": "单独调整 A 和 V 等特定字符对之间的间距，让字距看起来均匀。",
+    "whyItMatters": "可以修正某些字符组合的间距，同时保留整词的字距设置。",
+    "symptoms": [
+      "A 和 V 之间有空隙",
+      "字距看起来不均匀",
+      "标志里的字距不对",
+      "标题里有空洞",
+      "有些字母挤在一起"
+    ],
+    "vaguePrompt": "我的标题字母排起来怪怪的。"
+  },
+  "tracking": {
+    "subCategory": "间距",
+    "localTerm": "整体字距",
+    "shortDef": "在文本的所有字母之间添加或删除的统一间距。",
+    "whyItMatters": "大标题通常需要更严格的跟踪，而小文本则需要更多。",
+    "symptoms": [
+      "标题看起来松散",
+      "字母相距太远",
+      "小文字很局促",
+      "收紧标题",
+      "字母间距"
+    ],
+    "vaguePrompt": "让标题看起来更紧凑。"
+  },
+  "leading": {
+    "subCategory": "间距",
+    "localTerm": "行距",
+    "shortDef": "文本行之间的垂直距离。",
+    "whyItMatters": "这是修复感觉密集的段落的最快方法。",
+    "symptoms": [
+      "线太近",
+      "文字墙",
+      "标题行间距太远",
+      "难以阅读的段落",
+      "行高"
+    ],
+    "vaguePrompt": "该段落很难读。"
+  },
+  "measure-line-length": {
+    "subCategory": "可读性",
+    "localTerm": "行长",
+    "shortDef": "每行的字符数。大约45到75阅读舒适。",
+    "whyItMatters": "它限制文本宽度，这样眼睛就不会在宽屏幕上迷失方向。",
+    "symptoms": [
+      "线条在屏幕上延伸",
+      "失去我的线路",
+      "文章太宽",
+      "桌面文字累了",
+      "想要窄柱"
+    ],
+    "vaguePrompt": "文字太宽。"
+  },
+  "baseline-grid": {
+    "subCategory": "节奏",
+    "localTerm": "基线网格",
+    "shortDef": "所有文本都位于不可见的均匀间隔的水平线上。",
+    "whyItMatters": "它将相邻列中的文本对齐。",
+    "symptoms": [
+      "列未对齐",
+      "文本以随机高度浮动",
+      "杂志对齐",
+      "8的倍数",
+      "垂直间距混乱"
+    ],
+    "vaguePrompt": "对齐列之间的文本。"
+  },
+  "optical-alignment": {
+    "subCategory": "细节调整",
+    "localTerm": "光学对齐",
+    "shortDef": "轻推元素，使它们看起来与眼睛对齐，即使数学上并非如此。",
+    "whyItMatters": "当数学对齐时，圆形字母、引号和图标通常看起来是缩进的。",
+    "symptoms": [
+      "看起来偏离中心",
+      "图标未居中于按钮",
+      "大标题看起来是缩进的",
+      "玩三角似乎左边",
+      "对齐但感觉不对"
+    ],
+    "vaguePrompt": "它居中，但看起来不对。"
+  },
+  "tabular-numerals": {
+    "subCategory": "数字",
+    "localTerm": "等宽数字",
+    "shortDef": "所有数字都具有相同的宽度，因此数字按列排列。",
+    "whyItMatters": "它可以阻止计数器和价格波动。",
+    "symptoms": [
+      "计时器跳来跳去",
+      "价格不一致",
+      "更新时数字会移动",
+      "凌乱的表格数字",
+      "计数器摆动"
+    ],
+    "vaguePrompt": "数字不断变化。"
+  },
+  "variable-font": {
+    "subCategory": "字体技术",
+    "localTerm": "可变字体",
+    "shortDef": "一个字体文件包含一系列连续的样式，例如从 100 到 900 的每种粗细。",
+    "whyItMatters": "它用一种字体文件替换许多字体文件，并允许介于两者之间的值。",
+    "symptoms": [
+      "字体文件太多",
+      "需要体重550",
+      "动画字体粗细",
+      "字体加载缓慢",
+      "假粗体"
+    ],
+    "vaguePrompt": "加载更少的字体文件。"
+  },
+  "display-vs-body": {
+    "subCategory": "字体选择",
+    "shortDef": "显示字体具有大尺寸的个性。正文字体在长而小的文本中保持可读性。",
+    "whyItMatters": "它阻止在段落中使用装饰字体。",
+    "symptoms": [
+      "花哨的字体看不懂",
+      "标题缺乏个性",
+      "奇怪字体的段落",
+      "标题字体",
+      "装饰无处不在"
+    ],
+    "vaguePrompt": "使用很酷的字体。"
+  },
+  "serif-vs-sans": {
+    "subCategory": "字体选择",
+    "localTerm": "衬线体与无衬线体",
+    "shortDef": "衬线字体的字母末端有小笔画。无衬线字体则不然。",
+    "whyItMatters": "它用一个词来设定整体的声音、编辑或界面。",
+    "symptoms": [
+      "字母上的小脚",
+      "看起来像报纸",
+      "更现代的字体",
+      "时代新罗马外观",
+      "干净的字体"
+    ],
+    "vaguePrompt": "让字体更加严肃。"
+  },
+  "monospace": {
+    "subCategory": "字体选择",
+    "localTerm": "等宽字体",
+    "shortDef": "一种每个字符都具有相同宽度的字体，就像打字机或代码中的那样。",
+    "whyItMatters": "它使代码和标识符保持一致并且易于区分。",
+    "symptoms": [
+      "代码字体",
+      "打字机外观",
+      "终端风格",
+      "代码列未对齐",
+      "混淆 O 和 0"
+    ],
+    "vaguePrompt": "让它看起来像代码。"
+  },
+  "fluid-typography": {
+    "subCategory": "响应式排版",
+    "shortDef": "字体大小随屏幕平滑增长，介于最小和最大之间。",
+    "whyItMatters": "一根clamp()行替换了几个断点。",
+    "symptoms": [
+      "手机上的标题很大",
+      "大屏幕上的文字很小",
+      "大小在断点处跳跃",
+      "夹子",
+      "手机上的标题换行很糟糕"
+    ],
+    "vaguePrompt": "调整标题大小。"
+  },
+  "widows-orphans": {
+    "subCategory": "换行",
+    "localTerm": "孤行与寡行",
+    "shortDef": "一个孤独的单词或一行滞留在段落的末尾，或者单独分割在一列或一页上。",
+    "whyItMatters": "它命名了确切的缺陷，以便智能体可以修复中断而无需重写文本。",
+    "symptoms": [
+      "最后一行只有一个词",
+      "下一页单行",
+      "标题以一个词结尾",
+      "丑陋的段落结尾",
+      "悬空词"
+    ],
+    "vaguePrompt": "避免末尾有一个单词。"
+  },
+  "drop-cap": {
+    "subCategory": "编辑排版细节",
+    "localTerm": "首字下沉",
+    "shortDef": "第一个字母很大，分成开头段落的几行。",
+    "whyItMatters": "它要求真正的杂志开头，而不仅仅是一封更大的信。",
+    "symptoms": [
+      "第一个字母大",
+      "本书章节开头",
+      "杂志文章风格",
+      "花哨的首字母",
+      "中世纪的信件"
+    ],
+    "vaguePrompt": "让文章开头更漂亮。"
+  },
+  "small-caps": {
+    "subCategory": "OpenType 特性",
+    "localTerm": "小型大写字母",
+    "shortDef": "大写字母的高度大约与小写字母相同。",
+    "whyItMatters": "它无需大喊大叫就能显示首字母缩略词和标签。",
+    "symptoms": [
+      "缩写词在文本中大喊",
+      "小首都",
+      "优雅的标签",
+      "大写太大声",
+      "书籍样式标题"
+    ],
+    "vaguePrompt": "让首都不那么咄咄逼人。"
+  },
+  "ligatures": {
+    "subCategory": "OpenType 特性",
+    "localTerm": "连字",
+    "shortDef": "两个或多个字符合并为一个形状，例如 fi 或 fl。",
+    "whyItMatters": "它允许您在散文中启用它们，并在字符必须保持独立的地方禁用它们。",
+    "symptoms": [
+      "f 和 i 碰撞",
+      "字母合并在一起",
+      "代码中出现箭头",
+      "fi 看起来很奇怪",
+      "连接的字母"
+    ],
+    "vaguePrompt": "f 和 i 以一种奇怪的方式接触。"
+  },
+  "x-height": {
+    "subCategory": "字形结构",
+    "localTerm": "x 字高",
+    "shortDef": "x 等小写字母的高度与字体大小的比较。",
+    "whyItMatters": "高 x 高度在小尺寸下可读性更好，即使在相同的字体大小下也是如此。",
+    "symptoms": [
+      "16px 的字体看起来很小",
+      "两种相同大小的字体看起来不同",
+      "难以阅读的小标签",
+      "选择清晰易读的字体",
+      "小写"
+    ],
+    "vaguePrompt": "这个字体看起来太小了。"
+  },
+  "ascender-descender": {
+    "subCategory": "字形结构",
+    "shortDef": "上升部分高于 x 高度 (b, h)。下降下降到基线 (g, p) 以下。",
+    "whyItMatters": "它解释了当行高或溢出太紧时被剪裁的字母。",
+    "symptoms": [
+      "g 的底部被切割",
+      "夹在按钮中的字母",
+      "线条碰撞",
+      "下划线交叉字母",
+      "下降部裁剪"
+    ],
+    "vaguePrompt": "有些字母的底部被切掉了。"
+  },
+  "font-weight-axis": {
+    "subCategory": "字体样式",
+    "localTerm": "字重轴",
+    "shortDef": "笔划粗细的比例，从 100（细）到 900（黑色）。",
+    "whyItMatters": "它要求精确的重量而不是“更大胆”。",
+    "symptoms": [
+      "标题不够大胆",
+      "文字较薄无法阅读",
+      "一切都是大胆的",
+      "半粗体",
+      "浅色字体太淡"
+    ],
+    "vaguePrompt": "将标题加粗。"
+  },
+  "width-axis": {
+    "subCategory": "字体样式",
+    "shortDef": "字母宽度的变化，从窄缩到宽扩展。",
+    "whyItMatters": "它要求真正的窄或宽切割，而不是拉伸字母。",
+    "symptoms": [
+      "标题不合适",
+      "高窄运动字体",
+      "广泛的科技标题",
+      "压扁的文字",
+      "凝结的样子"
+    ],
+    "vaguePrompt": "挤压标题使其适合。"
+  },
+  "font-pairing": {
+    "subCategory": "字体选择",
+    "shortDef": "组合两种对比鲜明且比例相似的字体。",
+    "whyItMatters": "它为每种字体分配一个角色并限制其数量。",
+    "symptoms": [
+      "哪些字体可以搭配使用",
+      "字体太多",
+      "无聊的单一字体",
+      "标题和正文组合",
+      "字体冲突"
+    ],
+    "vaguePrompt": "选择搭配良好的字体。"
+  },
+  "typographic-scale": {
+    "subCategory": "层级",
+    "shortDef": "整个产品中使用的字体大小的简短固定列表。",
+    "whyItMatters": "它可以阻止 13、15、17 和 19px 堆积。",
+    "symptoms": [
+      "随机字体大小",
+      "标题稍微大一点",
+      "标题不一致",
+      "h2 应该有多大",
+      "尺寸太多"
+    ],
+    "vaguePrompt": "修复文本大小。"
+  },
+  "modular-scale": {
+    "subCategory": "层级",
+    "shortDef": "一种字体比例，其中每个尺寸都是前一个尺寸乘以固定比率，例如 1.25。",
+    "whyItMatters": "一种基本尺寸和一种比率生成整个层次结构。",
+    "symptoms": [
+      "黄金比例尺寸",
+      "和谐的尺寸",
+      "大三度",
+      "计算标题大小",
+      "尺寸感觉随意"
+    ],
+    "vaguePrompt": "让尺寸感觉和谐。"
+  },
+  "text-hierarchy": {
+    "subCategory": "层级",
+    "shortDef": "标题、副标题、正文和注释等文本层次清晰，一目了然。",
+    "whyItMatters": "它要求级别之间的对比，而不仅仅是更大的标题。",
+    "symptoms": [
+      "所有文本看起来都一样",
+      "无法扫描页面",
+      "标题丢失",
+      "从哪里开始阅读",
+      "平面文本"
+    ],
+    "vaguePrompt": "使文本更易于扫描。"
+  },
+  "ragged-vs-justified": {
+    "subCategory": "对齐",
+    "shortDef": "右叶线末端参差不齐。对齐的文本会拉伸空格，使两个边缘都是直的。",
+    "whyItMatters": "它避免了在窄屏幕上产生的不规则间隙。",
+    "symptoms": [
+      "单词之间存在巨大差距",
+      "白色的河流",
+      "右边缘不平整",
+      "块文本外观",
+      "证明合理"
+    ],
+    "vaguePrompt": "单词之间有奇怪的间隙。"
+  },
+  "hanging-punctuation": {
+    "subCategory": "细节调整",
+    "localTerm": "标点悬挂",
+    "shortDef": "引号和项目符号稍微位于文本边缘之外，以便字母保持对齐。",
+    "whyItMatters": "它在引言和推荐上保持干净的左边缘。",
+    "symptoms": [
+      "引号使文本缩进",
+      "参差不齐的报价边缘",
+      "推荐看起来不太好",
+      "项目符号超出边距",
+      "干净的左边缘"
+    ],
+    "vaguePrompt": "引用看起来是缩进的。"
+  },
+  "hyphenation": {
+    "subCategory": "换行",
+    "localTerm": "断词连字符",
+    "shortDef": "在行尾用连字符分割长单词。",
+    "whyItMatters": "它消除了窄列中长单词造成的间隙和溢出。",
+    "symptoms": [
+      "长字溢出",
+      "长词之前的大差距",
+      "正确地断词",
+      "德语单词太长",
+      "这个词突出了"
+    ],
+    "vaguePrompt": "长话打破了我的布局。"
+  },
+  "subpixel-antialiasing": {
+    "subCategory": "渲染",
+    "shortDef": "一种使用每个像素的红色、绿色和蓝色部分来锐化文本的平滑方法。",
+    "whyItMatters": "它解释了为什么文本从一个系统到另一个系统看起来更重或更模糊。",
+    "symptoms": [
+      "文字看起来模糊",
+      "Mac 上更大胆",
+      "字母上的彩色条纹",
+      "动画后模糊",
+      "字体平滑"
+    ],
+    "vaguePrompt": "文字看起来很模糊。"
+  },
+  "font-display-swap": {
+    "subCategory": "字体加载",
+    "shortDef": "文本立即以后备字体显示，然后在加载后切换到网络字体。",
+    "whyItMatters": "它可以防止在慢速连接上出现不可见的文本。",
+    "symptoms": [
+      "加载时文本不可见",
+      "字体闪烁",
+      "网络速度慢时出现空白标题",
+      "FOIT 或 FOUT",
+      "一秒后字体改变"
+    ],
+    "vaguePrompt": "文本需要很长时间才能显示。"
+  },
+  "fallback-font-stack": {
+    "subCategory": "字体加载",
+    "shortDef": "浏览器会尝试的字体的有序列表，直到有可用的字体为止。",
+    "whyItMatters": "它控制所选字体丢失时显示的内容。",
+    "symptoms": [
+      "出现 Times New Roman",
+      "Android上有不同的字体",
+      "系统字体",
+      "找不到字体",
+      "表情符号看起来不对"
+    ],
+    "vaguePrompt": "有时字体会变得很难看。"
+  },
+  "italic-vs-oblique": {
+    "subCategory": "字体样式",
+    "shortDef": "真正的斜体重新绘制了流畅的字体。斜体是倾斜的直立字体。",
+    "whyItMatters": "它要求加载斜体文件，而不是让浏览器伪造它。",
+    "symptoms": [
+      "斜体看起来扭曲",
+      "倾斜的文字很难看",
+      "假斜体",
+      "草书强调",
+      "斜体文件丢失"
+    ],
+    "vaguePrompt": "斜体看起来很奇怪。"
+  },
+  "cap-height": {
+    "subCategory": "字形结构",
+    "shortDef": "扁平大写字母（例如 H）距基线的高度。",
+    "whyItMatters": "它是将文本与图标居中的正确参考。",
+    "symptoms": [
+      "文本未在按钮中居中",
+      "图标高于文字",
+      "字母上方有多余空格",
+      "将图标与标签对齐",
+      "文本框修剪"
+    ],
+    "vaguePrompt": "文本未与图标居中。"
+  },
+  "stroke-contrast": {
+    "subCategory": "字形结构",
+    "shortDef": "字母内部粗笔画和细笔画的区别。",
+    "whyItMatters": "高对比度在大尺寸时看起来很优雅，但在小尺寸时会褪色。",
+    "symptoms": [
+      "时尚杂志字体",
+      "细线消失",
+      "粗笔画和细笔画",
+      "迪多风格",
+      "脆弱的小衬线"
+    ],
+    "vaguePrompt": "我想要一个时尚杂志字体。"
+  },
+  "humanist-vs-geometric": {
+    "subCategory": "字体家族",
+    "shortDef": "Humanist sans 遵循手写形状并热情地阅读。几何sans是由圆形和直线构成的。",
+    "whyItMatters": "它对情绪的引导远比“现代”更精确。",
+    "symptoms": [
+      "完美的圆形o",
+      "未来风格",
+      "友好可读的字体",
+      "字体太冷",
+      "启动外观"
+    ],
+    "vaguePrompt": "使用现代友好的字体。"
+  },
+  "editorial-serif": {
+    "subCategory": "字体家族",
+    "shortDef": "一种富有表现力的衬线，用于大标题，让人想起杂志和报纸。",
+    "whyItMatters": "它命名了一种脱离通用 AI 无衬线页面的精确情绪。",
+    "symptoms": [
+      "杂志标题",
+      "纽约客的感觉",
+      "优雅的大标题",
+      "看起来很普通的技术",
+      "讲故事页面"
+    ],
+    "vaguePrompt": "让网站感觉像一本杂志。"
+  },
+  "grotesque": {
+    "subCategory": "字体家族",
+    "shortDef": "早期的无衬线字体略有怪异，以及中性、统一的后继者，例如 Helvetica。",
+    "whyItMatters": "它故意要求中性的瑞士语气或更原始的性格。",
+    "symptoms": [
+      "Helvetica 外观",
+      "瑞士设计",
+      "中性字体",
+      "原始海报类型",
+      "残酷的标题"
+    ],
+    "vaguePrompt": "我想要瑞士风格的字体。"
+  },
+  "micro-typography": {
+    "subCategory": "细节调整",
+    "shortDef": "细节：正确的引号、撇号、不间断空格和正确的破折号。",
+    "whyItMatters": "这些细节将精美的副本与原始草稿区分开来。",
+    "symptoms": [
+      "直引号",
+      "价格与货币的分割",
+      "问号单独在一行上",
+      "打字机撇号",
+      "润色文字"
+    ],
+    "vaguePrompt": "润色标点符号。"
+  },
+  "pull-quote": {
+    "subCategory": "编辑排版细节",
+    "shortDef": "文章中引人注目的一句话以大字体重复出现以吸引眼球。",
+    "whyItMatters": "它打破了长文本并且与常规引用块不同。",
+    "symptoms": [
+      "突出显示一个句子",
+      "文章中的大引用",
+      "打破文字的墙",
+      "杂志标注",
+      "特色短语"
+    ],
+    "vaguePrompt": "突出显示这句话。"
+  },
+  "kicker-eyebrow": {
+    "subCategory": "编辑排版细节",
+    "shortDef": "标题上方的一条短线，用于命名主题或类别。",
+    "whyItMatters": "它提供了上下文而不延长标题。",
+    "symptoms": [
+      "标题上方的小标签",
+      "类别高于标题",
+      "小彩色帽子",
+      "标题上方有新内容",
+      "部分标签"
+    ],
+    "vaguePrompt": "在标题上方添加一个小文字。"
+  },
+  "lead-paragraph": {
+    "subCategory": "层级",
+    "shortDef": "一个稍大的开头段落总结了这篇文章。",
+    "whyItMatters": "它连接了标题和正文并吸引了读者。",
+    "symptoms": [
+      "简介比其他的要大",
+      "标题下的摘要",
+      "立场第一",
+      "从标题跳到正文太突然",
+      "勾段"
+    ],
+    "vaguePrompt": "让简介脱颖而出。"
+  },
+  "caption-styling": {
+    "subCategory": "编辑排版细节",
+    "shortDef": "描述图像、图表或表格的更小、更安静的文本。",
+    "whyItMatters": "它使标题与正文不同，同时保持可读性。",
+    "symptoms": [
+      "图像下方的文字",
+      "标题与正文混合",
+      "照片来源",
+      "图表说明",
+      "传说太小"
+    ],
+    "vaguePrompt": "修复图像下方的文本。"
+  },
+  "all-caps-tracking": {
+    "subCategory": "间距",
+    "shortDef": "完全用大写字母书写的文本中添加了额外的字母间距。",
+    "whyItMatters": "设置为正常间距的大写字母看起来很拥挤并且阅读速度很慢。",
+    "symptoms": [
+      "大写看起来很局促",
+      "大写按钮不可读",
+      "菜单大写太紧",
+      "标签样式",
+      "喊叫块"
+    ],
+    "vaguePrompt": "大写字母看起来很挤压。"
+  },
+  "text-wrap-balance": {
+    "subCategory": "换行",
+    "shortDef": "浏览器会均衡标题等短块中的行长度。",
+    "whyItMatters": "一行 CSS 代码取代了标题中的手动换行符。",
+    "symptoms": [
+      "最后一行很短的标题",
+      "不平衡的标题",
+      "标题中的手动 br",
+      "标题行不均匀",
+      "居中标题看起来很奇怪"
+    ],
+    "vaguePrompt": "让标题很好地打破。"
+  },
+  "text-wrap-pretty": {
+    "subCategory": "换行",
+    "shortDef": "一个在换行上花费更多精力的 CSS 选项，主要是为了避免出现单独的最后一个单词。",
+    "whyItMatters": "它适用于不适合平衡的段落。",
+    "symptoms": [
+      "段落中单独的最后一个词",
+      "更好的换行符",
+      "卡牌描述结局很糟糕",
+      "参差不齐的段落",
+      "印刷抛光"
+    ],
+    "vaguePrompt": "改进段落的换行方式。"
+  },
+  "vertical-rhythm": {
+    "subCategory": "节奏",
+    "shortDef": "标题、段落和块之间的垂直间距保持一致、重复。",
+    "whyItMatters": "它要求一种间距逻辑，而不是一一设置的边距。",
+    "symptoms": [
+      "部分之间的随机间隙",
+      "标题在段落之间浮动",
+      "页面感觉不稳定",
+      "边缘不均匀",
+      "间距系统"
+    ],
+    "vaguePrompt": "间距感觉是随机的。"
+  },
+  "optical-size-axis": {
+    "subCategory": "可变字体轴",
+    "shortDef": "可变字体轴 (opsz)，根据读取的大小重新绘制字母。",
+    "whyItMatters": "它可以从一个文件中提供坚固的小文本和精美的大标题。",
+    "symptoms": [
+      "小文字看起来很细长",
+      "大标题看起来很笨拙",
+      "相同的字体在两种尺寸下都不好",
+      "奥普斯"
+    ],
+    "vaguePrompt": "字体在小尺寸下看起来很弱。"
+  },
+  "slant-axis": {
+    "subCategory": "可变字体轴",
+    "shortDef": "可变轴 (slnt)，可逐渐倾斜字母，而无需重新绘制其形状。",
+    "whyItMatters": "它提供了一个受控的角度，不同于具有自己字母形式的真正斜体。",
+    "symptoms": [
+      "稍微倾斜文字",
+      "倾斜而不是斜体",
+      "动画角度",
+      "假斜体看起来很糟糕"
+    ],
+    "vaguePrompt": "稍微倾斜文本。"
+  },
+  "grade-axis": {
+    "subCategory": "可变字体轴",
+    "shortDef": "可变轴 (GRAD)，可在不改变文本宽度的情况下加粗笔画。",
+    "whyItMatters": "它可以调整黑暗模式或悬停权重，而无需回流任何一行。",
+    "symptoms": [
+      "悬停时加粗会移动文本",
+      "深色模式看起来太厚重",
+      "梯度轴",
+      "无布局偏移的重量"
+    ],
+    "vaguePrompt": "文本变粗时会跳转。"
+  },
+  "superfamily": {
+    "subCategory": "字体家族",
+    "shortDef": "一组相关的家族，例如衬线体、无衬线体和单声道，被吸引一起工作。",
+    "whyItMatters": "它确保了和谐的配对，无需猜测。",
+    "symptoms": [
+      "字体不匹配",
+      "想要适合的衬线和无衬线",
+      "IBM Plex 风格",
+      "一品牌三声音"
+    ],
+    "vaguePrompt": "寻找搭配的字体。"
+  },
+  "monolinear-vs-contrast": {
+    "subCategory": "字体家族",
+    "shortDef": "单线字母保持一笔画粗细；高对比度的笔画混合了粗细的笔触和细线笔触。",
+    "whyItMatters": "它营造出一种氛围：技术性强且坚固，或者小尺寸时优雅而脆弱。",
+    "symptoms": [
+      "粗线和细线",
+      "时尚杂志信件",
+      "所有笔划宽度相同",
+      "薄的部分在屏幕上消失"
+    ],
+    "vaguePrompt": "我想要优雅或简单的字母。"
+  },
+  "slab-serif": {
+    "subCategory": "字体家族",
+    "shortDef": "带有粗块状衬线的字体，坚实而自信。",
+    "whyItMatters": "它要求海报、科技品牌或大量的人发出强有力的声音。",
+    "symptoms": [
+      "字母上的方形厚脚",
+      "打字机或西方氛围",
+      "洛氏外观",
+      "大胆的复古标题"
+    ],
+    "vaguePrompt": "让标题给人一种扎实的感觉。"
+  },
+  "transitional-serif": {
+    "subCategory": "字体家族",
+    "shortDef": "18世纪风格的衬线，衬线清晰，对比度适中，古老与现代之间。",
+    "whyItMatters": "它给人一种严肃、可读的社论语气，没有戏剧效果。",
+    "symptoms": [
+      "时代或巴斯克维尔的感觉",
+      "经典报纸文字",
+      "严肃但可读",
+      "学术面貌"
+    ],
+    "vaguePrompt": "赋予它经典严肃的基调。"
+  },
+  "didone-modern-serif": {
+    "subCategory": "字体家族",
+    "shortDef": "具有极端对比度、垂直压力和细线扁平衬线的衬线，例如 Didot 或 Bodoni。",
+    "whyItMatters": "它唤起了奢华和时尚的感觉，但只适合大尺寸。",
+    "symptoms": [
+      "时尚风格标题",
+      "奢侈品牌字母",
+      "非常细的衬线",
+      "别致的标题"
+    ],
+    "vaguePrompt": "让它看起来很奢华。"
+  },
+  "humanist-sans": {
+    "subCategory": "字体家族",
+    "shortDef": "基于手写比例的无衬线字体，具有开放的形状和不同的宽度。",
+    "whyItMatters": "它有利于易读性和温暖性，非常适合界面和长文本。",
+    "symptoms": [
+      "友好可读的sans",
+      "字母 c 和 e 太闭合",
+      "Frutiger 或 Verdana 感觉",
+      "文字小难以阅读"
+    ],
+    "vaguePrompt": "选择友好可读的字体。"
+  },
+  "square-grotesque": {
+    "subCategory": "字体家族",
+    "shortDef": "一种无衬线字体，其圆形字母呈方形，如 Eurostile。",
+    "whyItMatters": "它标志着科技、太空或工业产品。",
+    "symptoms": [
+      "o 和 c 的平方",
+      "科幻仪表板字体",
+      "汽车品牌刻字",
+      "欧洲风格风格"
+    ],
+    "vaguePrompt": "让字母看起来很有科技感。"
+  },
+  "display-condensed": {
+    "subCategory": "字体家族",
+    "shortDef": "窄而高的字母专为大标题而设计，但必须在小宽度中容纳很多内容。",
+    "whyItMatters": "它使长标题变大，但又不会跨行。",
+    "symptoms": [
+      "海报高字母",
+      "标题不合适",
+      "运动风格类型",
+      "影响但更好"
+    ],
+    "vaguePrompt": "标题要大，但不要太宽。"
+  },
+  "monospace-ligatures": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "将 != 或 => 等对绘制为一个组合符号的代码字体。",
+    "whyItMatters": "它要求有意启用或禁用它们，因为它们可能会让学习者感到困惑。",
+    "symptoms": [
+      "代码中的箭头符号",
+      "Fira 代码查看",
+      "不等于变成一个符号",
+      "代码显示奇怪的字符"
+    ],
+    "vaguePrompt": "我的代码中的箭头看起来很奇怪。"
+  },
+  "oldstyle-vs-lining-figures": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "旧式数字像小写字母一样升降；衬里数字均共享大写高度。",
+    "whyItMatters": "它将数字混合到散文中或在界面中对齐它们。",
+    "symptoms": [
+      "数字低于该线",
+      "数字看起来不均匀",
+      "年份在段落中脱颖而出",
+      "乔治亚州号码"
+    ],
+    "vaguePrompt": "这些数字看起来很不稳定。"
+  },
+  "proportional-figures": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "每个数字都有自己的宽度，因此 1 比 8 窄。",
+    "whyItMatters": "它避免了标题和正文中 1 周围的漏洞。",
+    "symptoms": [
+      "数字 1 周围的间隙",
+      "大价格看起来有差距",
+      "标题中数字不均匀",
+      "标题上留下的表格设置"
+    ],
+    "vaguePrompt": "这个大数字看起来间隔很差。"
+  },
+  "fractions-and-superscript": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "分数、序数和指数的真正小数字，以匹配的重量绘制。",
+    "whyItMatters": "它胜过缩小的正常数字，后者看起来又薄又错位。",
+    "symptoms": [
+      "1/2 看起来很丑",
+      "配方分数",
+      "m2 指数",
+      "上标打破行距"
+    ],
+    "vaguePrompt": "让分数看起来不错。"
+  },
+  "stylistic-alternates": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "字体中包含的某些字母的可选版本，例如单层 a。",
+    "whyItMatters": "它在不改变通用字体的情况下对其进行个性化。",
+    "symptoms": [
+      "不同形状的a",
+      "国际米兰看起来很普通",
+      "ss01设置",
+      "定制外观字母"
+    ],
+    "vaguePrompt": "更改一些字母的外观。"
+  },
+  "swash": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "带有长装饰性花体的字母，通常是大写字母或最后的笔划。",
+    "whyItMatters": "它为一个首字母或徽标增添了魅力，而不是为整个段落增添了魅力。",
+    "symptoms": [
+      "带尾巴的花式资本",
+      "婚礼邀请函",
+      "在标志上蓬勃发展",
+      "装饰性首字母"
+    ],
+    "vaguePrompt": "让第一个字母变得华丽。"
+  },
+  "glyph": {
+    "subCategory": "OpenType 特性",
+    "shortDef": "字体内的一种绘制形状：字符、变体、连字或符号。",
+    "whyItMatters": "它解释了显示为空框的缺失字符并指导字体选择。",
+    "symptoms": [
+      "方块而不是字符",
+      "口音缺失",
+      "符号回退为另一种字体",
+      "豆腐盒"
+    ],
+    "vaguePrompt": "有些字母显示为正方形。"
+  },
+  "baseline-shift": {
+    "subCategory": "间距与节奏",
+    "shortDef": "从文本所在的行向上或向下移动几个字符。",
+    "whyItMatters": "它修复了在文字旁边看起来不那么明显的货币符号、图标或标记。",
+    "symptoms": [
+      "欧元符号位置太低",
+      "图标与文本不对齐",
+      "升起小符号",
+      "商标布局"
+    ],
+    "vaguePrompt": "货币符号看起来不一样。"
+  },
+  "em-vs-rem-units": {
+    "subCategory": "单位与字号",
+    "shortDef": "em 是相对于当前字体大小； rem 是相对于根字体大小的。",
+    "whyItMatters": "它尊重用户缩放设置并避免嵌套时尺寸倍增。",
+    "symptoms": [
+      "嵌套时文本会变大",
+      "忽略用户字体设置",
+      "像素无处不在",
+      "间距应遵循文本"
+    ],
+    "vaguePrompt": "使文字大小一致。"
+  },
+  "ch-unit": {
+    "subCategory": "单位与字号",
+    "shortDef": "CSS 单位等于当前字体中字符零的宽度。",
+    "whyItMatters": "无论字体大小如何，它都会按字符限制行长度。",
+    "symptoms": [
+      "宽屏幕上的线条太长",
+      "限制段落宽度",
+      "65 个字符",
+      "代码的输入宽度"
+    ],
+    "vaguePrompt": "段落太宽。"
+  },
+  "viewport-clamp-formula": {
+    "subCategory": "单位与字号",
+    "shortDef": "Clip() 内部的计算混合了 rem 和 vw，因此尺寸在两个屏幕宽度之间增长。",
+    "whyItMatters": "它用一根可预测的、适合缩放的线取代了多个断点。",
+    "symptoms": [
+      "手机上的标题太大",
+      "许多媒体查询字体大小",
+      "vw 文本无法缩放",
+      "计算流体尺寸"
+    ],
+    "vaguePrompt": "使标题与屏幕成比例。"
+  },
+  "line-height-ratio": {
+    "subCategory": "间距与节奏",
+    "shortDef": "行间距写为字体大小的无单位倍数。",
+    "whyItMatters": "它在儿童中正确缩放，正文宽松，标题紧凑。",
+    "symptoms": [
+      "大标题上的线条重叠",
+      "行高（以 px 为单位）",
+      "段落感觉很密集",
+      "标题行间距太远"
+    ],
+    "vaguePrompt": "感觉行距不对。"
+  },
+  "paragraph-spacing": {
+    "subCategory": "间距与节奏",
+    "shortDef": "分隔两个段落的空间，通常根据文本大小设置。",
+    "whyItMatters": "它可以对想法进行分组，而无需手动输入空行。",
+    "symptoms": [
+      "文字墙",
+      "双击输入以添加空格",
+      "段落粘在一起",
+      "文章中的间隙不均匀"
+    ],
+    "vaguePrompt": "这篇文章是一面文字墙。"
+  },
+  "indent-vs-block-gap": {
+    "subCategory": "间距与节奏",
+    "shortDef": "标记新段落的两种方法：缩进第一行或在其前面留一个空格。",
+    "whyItMatters": "只选择一个可以避免双重、犹豫的布局。",
+    "symptoms": [
+      "书籍风格缩进",
+      "缩进和空格",
+      "第一行选项卡",
+      "网络文本与小说"
+    ],
+    "vaguePrompt": "正确设置段落格式。"
+  },
+  "running-header": {
+    "subCategory": "编辑版式",
+    "shortDef": "页面顶部的一条小重复线给出了书、章或节。",
+    "whyItMatters": "它让读者能够在长文档和 PDF 中保持专注。",
+    "symptoms": [
+      "每页上的章节名称",
+      "电子书导出标题",
+      "读者迷失在长文档中",
+      "页面顶部标题"
+    ],
+    "vaguePrompt": "在页面顶部显示该章节。"
+  },
+  "folio-page-number": {
+    "subCategory": "编辑版式",
+    "shortDef": "页码及其在打印或分页文档中的位置。",
+    "whyItMatters": "它指定位置、格式和不带编号的页码。",
+    "symptoms": [
+      "添加页码",
+      "PDF没有数字",
+      "封面上的编号",
+      "第 x 页（共 y 页）"
+    ],
+    "vaguePrompt": "向页面添加编号。"
+  },
+  "pull-out-box": {
+    "subCategory": "编辑版式",
+    "shortDef": "一个盒装的侧块，包含除正文之外的额外信息。",
+    "whyItMatters": "它增加了深度而不破坏阅读流程。",
+    "symptoms": [
+      "文章中的侧边栏框",
+      "你知道块吗",
+      "文本中的细节太多",
+      "放在一边"
+    ],
+    "vaguePrompt": "把额外的信息放在一边。"
+  },
+  "callout-hierarchy": {
+    "subCategory": "编辑版式",
+    "shortDef": "使注释、提示或警告分层可读的尺寸、重量和颜色的顺序。",
+    "whyItMatters": "它使标签和关键句子流行起来，而不需要大声喊叫。",
+    "symptoms": [
+      "警告框全部粗体",
+      "尖端和主体看起来相同",
+      "笔记中的颜色过多",
+      "文档标注"
+    ],
+    "vaguePrompt": "让警告框更清晰。"
+  },
+  "lead-in-bold": {
+    "subCategory": "编辑版式",
+    "shortDef": "段落或项目符号的第一个单词以粗体设置为小标题。",
+    "whyItMatters": "它使列表无需添加标题即可浏览。",
+    "symptoms": [
+      "子弹很难浏览",
+      "每个点的粗体开头",
+      "功能列表阅读",
+      "LinkedIn 款式列表"
+    ],
+    "vaguePrompt": "让列表更容易浏览。"
+  },
+  "small-caps-acronym": {
+    "subCategory": "编辑版式",
+    "shortDef": "首字母缩略词采用小写字母，这样他们就不会在句子中大喊大叫。",
+    "whyItMatters": "它使充满缩写（例如 API 或 SEO）的文本平静下来。",
+    "symptoms": [
+      "缩写词太大声",
+      "美国宇航局脱颖而出",
+      "文字全部大写",
+      "缩写样式"
+    ],
+    "vaguePrompt": "缩写词在喊叫。"
+  },
+  "initials-and-monograms": {
+    "subCategory": "品牌视觉效果",
+    "shortDef": "一到三个字母组成或互锁成一个紧凑的标记。",
+    "whyItMatters": "当全名不合适时，它会提供头像或图标标识。",
+    "symptoms": [
+      "带有我姓名缩写的徽标",
+      "网站图标太详细",
+      "字母交织在一起",
+      "默认头像字母"
+    ],
+    "vaguePrompt": "用我的名字缩写制作一个标志。"
+  },
+  "letterpress-deboss": {
+    "subCategory": "品牌视觉效果",
+    "shortDef": "微妙的高光和阴影使文本看起来压入表面。",
+    "whyItMatters": "它需要一种谨慎的触觉效果，而不是沉重的阴影。",
+    "symptoms": [
+      "文本压入纸张",
+      "雕刻外观",
+      "内嵌刻字",
+      "复古印花感觉"
+    ],
+    "vaguePrompt": "让文字看起来像是雕刻的。"
+  },
+  "text-stroke-outline": {
+    "subCategory": "品牌视觉效果",
+    "shortDef": "用轮廓绘制的字母，内部填充或不填充。",
+    "whyItMatters": "它创造了海报口音，同时保持了坚实的后备。",
+    "symptoms": [
+      "空心字母",
+      "文字周围的轮廓",
+      "空标题效果",
+      "贴纸文字"
+    ],
+    "vaguePrompt": "列出标题。"
+  },
+  "gradient-text-fill": {
+    "subCategory": "品牌视觉效果",
+    "shortDef": "剪裁到字母形状的颜色渐变。",
+    "whyItMatters": "它应该停留在几个大词上，并在两端检查对比。",
+    "symptoms": [
+      "彩虹标题",
+      "字母内的颜色",
+      "AI 落地页标题",
+      "渐变词"
+    ],
+    "vaguePrompt": "在标题中添加颜色。"
+  },
+  "balance-vs-pretty": {
+    "subCategory": "换行与文字系统",
+    "shortDef": "两个智能换行值：平衡使行长度均匀，仅使段落结尾整齐。",
+    "whyItMatters": "它将每个元素放在正确的元素上，因为平衡仅限于短块。",
+    "symptoms": [
+      "使用哪种文字换行",
+      "标题行不均匀",
+      "段落中单独的最后一个词",
+      "平衡对长文本没有任何作用"
+    ],
+    "vaguePrompt": "修复各处的换行符。"
+  },
+  "word-break-overflow-wrap": {
+    "subCategory": "换行与文字系统",
+    "shortDef": "CSS 规则决定了对于其框来说太长的单词可以在哪里分割。",
+    "whyItMatters": "它可以阻止 URL 和哈希破坏手机上的布局。",
+    "symptoms": [
+      "长网址溢出卡片",
+      "钱包地址太宽",
+      "移动设备上的水平滚动",
+      "任何地方切字"
+    ],
+    "vaguePrompt": "长链接会破坏页面。"
+  },
+  "cjk-line-breaking": {
+    "subCategory": "换行与文字系统",
+    "shortDef": "中文、日文和韩文文本换行规则，使用很少或不使用空格。",
+    "whyItMatters": "它使标点符号脱离行首，并使韩语单词保持完整。",
+    "symptoms": [
+      "日本标题严重损坏",
+      "韩语单词分割",
+      "标点符号开始一行",
+      "翻译后的网站看起来有误"
+    ],
+    "vaguePrompt": "亚洲翻译的换行很糟糕。"
+  },
+  "rtl-bidirectional-typography": {
+    "subCategory": "换行与文字系统",
+    "shortDef": "从右到左排列阿拉伯语或希伯来语，并混合从左到右的数字和名称。",
+    "whyItMatters": "它反映了布局并避免了混乱的标点符号。",
+    "symptoms": [
+      "阿拉伯文字对齐错误",
+      "标点符号写反了",
+      "镜像布局",
+      "混合语言乱序"
+    ],
+    "vaguePrompt": "正确支持阿拉伯语。"
+  },
+  "system-font-stack": {
+    "subCategory": "字体加载",
+    "shortDef": "使用每个设备上已安装的字体的字体列表。",
+    "whyItMatters": "它提供即时文本，无需下载，具有原生的感觉。",
+    "symptoms": [
+      "字体加载缓慢",
+      "本机应用程序外观",
+      "不需要网络字体",
+      "系统用户界面"
+    ],
+    "vaguePrompt": "使文本立即加载。"
+  },
+  "font-subsetting": {
+    "subCategory": "字体加载",
+    "shortDef": "从字体文件中删除未使用的字符以使其更轻。",
+    "whyItMatters": "它减少了加载时间，同时保留了您实际使用的每种语言。",
+    "symptoms": [
+      "字体文件太重",
+      "为英文网站加载西里尔字母",
+      "灯塔字体警告",
+      "500KB字体"
+    ],
+    "vaguePrompt": "字体文件太大。"
+  },
+  "woff2-compression": {
+    "subCategory": "字体加载",
+    "shortDef": "当前浏览器支持的压缩最强的网页字体格式。",
+    "whyItMatters": "它要求提供 WOFF2 而不是 TTF 或 OTF 文件。",
+    "symptoms": [
+      "网站上的TTF",
+      "重型 OTF 文件",
+      "转换网页字体",
+      "慢速自定义字体"
+    ],
+    "vaguePrompt": "优化字体文件。"
+  },
+  "preload-critical-font": {
+    "subCategory": "字体加载",
+    "shortDef": "要求浏览器在 CSS 中发现最重要的字体之前获取它。",
+    "whyItMatters": "如果仅限于一个或两个文件，它会缩短第一个屏幕上的闪存。",
+    "symptoms": [
+      "标题字体迟到",
+      "页面加载时闪烁",
+      "预加载链接标签",
+      "一秒钟后文字发生变化"
+    ],
+    "vaguePrompt": "标题字体出现较晚。"
+  },
+  "fout-vs-foit": {
+    "subCategory": "字体加载",
+    "shortDef": "FOUT 显示后备字体然后交换； FOIT 会隐藏文本，直到 Web 字体到达。",
+    "whyItMatters": "它命名加载症状，以便选择正确的字体显示值。",
+    "symptoms": [
+      "空白文本一秒钟",
+      "字体在我眼前变化",
+      "隐形标题",
+      "闪烁的无样式文本"
+    ],
+    "vaguePrompt": "加载时文本不可见。"
+  },
+  "size-adjust-fallback": {
+    "subCategory": "字体加载",
+    "shortDef": "通过大小调整和公制覆盖重新缩放本地字体以匹配网络字体。",
+    "whyItMatters": "当真正的字体落地时，它会阻止布局跳跃。",
+    "symptoms": [
+      "字体加载时页面跳转",
+      "布局偏移 CLS",
+      "后备宽度比字体宽",
+      "next/font adjustFontFallback"
+    ],
+    "vaguePrompt": "字体加载时页面会跳转。"
+  },
+  "variable-weight-hover": {
+    "subCategory": "可变字体轴",
+    "shortDef": "通过可变字体，悬停时字体粗细的平滑变化成为可能。",
+    "whyItMatters": "它在保留宽度的同时强调了重点，这样邻居就可以保持静止。",
+    "symptoms": [
+      "悬停动画上加粗",
+      "悬停时菜单会发生变化",
+      "字母顺利变粗",
+      "动态导航"
+    ],
+    "vaguePrompt": "使链接在悬停时变厚。"
+  },
+  "editorial-grid-columns": {
+    "subCategory": "编辑版式",
+    "shortDef": "文本、图像和注释像杂志一样对齐的列网格。",
+    "whyItMatters": "它允许在狭窄的阅读栏周围放置宽图像和页边注释。",
+    "symptoms": [
+      "杂志版式",
+      "一切都集中而沉闷",
+      "图片比文字宽",
+      "边注"
+    ],
+    "vaguePrompt": "让文章看起来像一本杂志。"
+  },
+  "drop-shadow-legibility": {
+    "subCategory": "屏幕可读性",
+    "shortDef": "文本后面有柔和的阴影或稀松布，以便在照片或视频上保持可读性。",
+    "whyItMatters": "它可以修复更改图像的对比度，而无需对文本进行装箱。",
+    "symptoms": [
+      "照片上的白色文字丢失",
+      "英雄标题看不懂",
+      "视频上的字幕",
+      "添加深色渐变"
+    ],
+    "vaguePrompt": "文本在图像上丢失。"
+  },
+  "dark-mode-font-smoothing": {
+    "subCategory": "屏幕可读性",
+    "shortDef": "调整粗细和抗锯齿，因为深色的浅色文本看起来更大胆。",
+    "whyItMatters": "它使两个主题在视觉上保持相同。",
+    "symptoms": [
+      "文本在深色模式下看起来粗体",
+      "发光的模糊字母",
+      "Mac渲染太重",
+      "白色文字光环"
+    ],
+    "vaguePrompt": "深色模式下的文字看起来很重。"
+  },
+  "micro-label-all-caps": {
+    "subCategory": "屏幕可读性",
+    "shortDef": "带有开放间距的非常小的大写标签，用于命名字段或区域。",
+    "whyItMatters": "它可以构建密集的屏幕，只要它保持可读且简短。",
+    "symptoms": [
+      "小灰色大写标题",
+      "仪表板部分标签",
+      "首都狭窄",
+      "无法读取 9px 标签"
+    ],
+    "vaguePrompt": "在块上方添加小标签。"
+  },
+  "swiss-grid-typography": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "不对称的模块化布局搭配左齐平的新怪诞类型、尖锐的尺度跳跃和清晰的发际线分隔。",
+    "whyItMatters": "它用严格的架构对齐和明确无误的层次结构取代了以通用为中心的 SaaS 英雄。",
+    "symptoms": [
+      "国际印刷风格",
+      "约瑟夫·穆勒-布罗克曼海报造型",
+      "一切以中心为中心看起来平淡无奇",
+      "带有细线的不对称柱"
+    ],
+    "vaguePrompt": "使页面具有干净的瑞士设计外观。"
+  },
+  "editorial-masthead": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "签名出版物标题结合了铭牌显示类型、日期或问题元数据以及框架水平规则。",
+    "whyItMatters": "乍一看，它赋予博客、时事通讯和研究中心以成熟期刊的权威。",
+    "symptoms": [
+      "报纸顶部横幅",
+      "博客标题感觉就像通用导航栏",
+      "通讯刊号栏",
+      "期刊铭牌"
+    ],
+    "vaguePrompt": "让博客标题看起来像真正的出版物。"
+  },
+  "deck-standfirst": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "在标题和署名之间设置两到三行的摘要块，以说明为什么该文章值得阅读。",
+    "whyItMatters": "与较大的第一正文段落不同，甲板位于文章标题中，具有自己的中间比例和柔和的语气。",
+    "symptoms": [
+      "文章标题下的副标题摘要",
+      "从巨大的H1直接跳到微小的身体感觉很突然",
+      "杂志简介",
+      "立场第一造型"
+    ],
+    "vaguePrompt": "在文章标题下方添加简短摘要。"
+  },
+  "byline-and-dateline": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "元数据行注明作者、角色、发布日期、更新时间戳和阅读时间。",
+    "whyItMatters": "使用语义将作者权重与静音时间戳分开`<time datetime>`可以防止元数据混乱。",
+    "symptoms": [
+      "标题下的作者和日期看起来很乱",
+      "更新日期与发布日期",
+      "读取时间分隔点",
+      "文章元数据行"
+    ],
+    "vaguePrompt": "很好地设计作者姓名和日期。"
+  },
+  "numerals-in-ui-tables": {
+    "subCategory": "数字与数据",
+    "shortDef": "在数字表格单元格中组合排列表格数字、右对齐、固定小数精度和静音单位后缀。",
+    "whyItMatters": "如果列标题左对齐或行小数在 `12` 到 `12.485` 之间变化，则单独的表格数字会失败。",
+    "symptoms": [
+      "无法在列中进行比较的数字",
+      "标题向左，数字向右",
+      "混合小数精度 4 与 4.50",
+      "ms 和 % 单位使数字混乱"
+    ],
+    "vaguePrompt": "使表格中的数字更清晰以便扫描。"
+  },
+  "monospace-code-inline": {
+    "subCategory": "界面微排版",
+    "shortDef": "在 ~0.88em 处对散文内的内联 `<code>` 标记进行样式化，并使用微妙的色调和填充，以便它们较大的 x 高度与周围的单词相匹配。",
+    "whyItMatters": "在 `1em` 中，大多数等宽字体在比例正文字体旁边看起来明显过大且笨重。",
+    "symptoms": [
+      "内联代码在段落中看起来很大",
+      "变量名与周围的单词发生冲突",
+      "文档中的反引号跨度样式",
+      "长内联路径溢出移动线路"
+    ],
+    "vaguePrompt": "在段落内很好地设置内联代码字的样式。"
+  },
+  "kbd-keycap-styling": {
+    "subCategory": "界面微排版",
+    "shortDef": "将 `<kbd>` 元素内的键盘快捷键渲染为具有光学基线对齐和底部斜角的清晰物理键帽。",
+    "whyItMatters": "像“Press Cmd+Shift+P”这样的纯文本会混合成散文，而每次按键扫描会立即产生单独的 `<kbd>` 大写。",
+    "symptoms": [
+      "快捷方式文本在文档中看起来很简单",
+      "K 旁边的 ⌘ 符号未对齐",
+      "键帽徽章CSS",
+      "一个大盒子里的加号"
+    ],
+    "vaguePrompt": "像真正的按键一样设计键盘快捷键。"
+  },
+  "badge-pill-typography": {
+    "subCategory": "界面微排版",
+    "shortDef": "严格的垂直尺寸（`line-height: 1`，中等重量，平衡的水平垫），因此小胶囊内的文本永远不会偏离中心。",
+    "whyItMatters": "继承的身体 `line-height: 1.6` 将 11px 徽章标签向下推或使药丸看起来臃肿且不均匀。",
+    "symptoms": [
+      "药丸内的文字看起来垂直偏离中心",
+      "徽章感觉又粗又不均匀",
+      "12px 标签文本看起来模糊",
+      "芯片中的图标和标签未对齐"
+    ],
+    "vaguePrompt": "修复小药丸徽章内的文本对齐方式。"
+  },
+  "overline-category-tag": {
+    "subCategory": "界面微排版",
+    "shortDef": "一个小的、被广泛跟踪的大写标签，位于卡片或部分标题上方的 4 到 8px 处，用于对其主题进行分类。",
+    "whyItMatters": "保持上划线紧凑并与下面的标题紧密结合，可以防止它在两张卡片之间浮动。",
+    "symptoms": [
+      "卡片标题上方的类别标签",
+      "案例研究标签随机浮动",
+      "大写的小眉毛看起来很局促",
+      "按主题直观地对卡片进行分组"
+    ],
+    "vaguePrompt": "在每个卡片标题上方放置一个小类别标签。"
+  },
+  "headline-tight-tracking": {
+    "subCategory": "比例与层级",
+    "shortDef": "当显示字体大小爬过 36px 时，应用负字母间距（`-0.02em` 到 `-0.045em`），以便单词以形状的形式组合在一起。",
+    "whyItMatters": "大多数网络字体的间距是为了 16px 阅读；在没有负面跟踪的情况下放大到64px，头条新闻看起来空洞且业余。",
+    "symptoms": [
+      "64px英雄标题看起来松散且间隙很大",
+      "Stripe 或 Apple 清晰紧凑的标题",
+      "默认间距在大尺寸下看起来很弱",
+      "H1 中的字母逐渐分开"
+    ],
+    "vaguePrompt": "让大英雄称号看起来更加犀利、更有冲击力。"
+  },
+  "body-optimal-measure": {
+    "subCategory": "可读性",
+    "shortDef": "将长篇散文容器限制为每行 60-75 个字符（移动设备上为 40-50 字），以便轻松进行视线回扫。",
+    "whyItMatters": "全角 1200px 段落强制使用 160 个字符的行，读者会重读同一行两次或放弃。",
+    "symptoms": [
+      "文档在 27 英寸显示器上从边到边延伸",
+      "读者在字里行间失去了位置",
+      "散文容器 max-w-prose",
+      "带有小文字的宽容器"
+    ],
+    "vaguePrompt": "让长篇文章在大显示器上阅读起来更加舒适。"
+  },
+  "long-form-reading-rhythm": {
+    "subCategory": "可读性",
+    "shortDef": "副标题、段落长度、列表和图表的垂直节奏使 2,000 字的论文保持吸引力。",
+    "whyItMatters": "标题上方和下方的对称边距会破坏分组；不对称 top/bottom 边距将每个标题锚定到其部分。",
+    "symptoms": [
+      "标题浮动在各部分之间的中间",
+      "3000字的作文感觉很累",
+      "子堆栈或Stripe按节奏",
+      "列表崩溃到下一段"
+    ],
+    "vaguePrompt": "改善我们博客文章的间距节奏。"
+  },
+  "footnote-sidenote-layout": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "将编号的引文放置在锚定句子旁边的宽桌面边距中，并在移动设备上将它们整齐地内嵌或下方折叠。",
+    "whyItMatters": "Tufte 风格的旁注消除了跳到长文章底部并失去阅读位置的情况。",
+    "symptoms": [
+      "Tufte 或 Gwern 边注",
+      "点击脚注会疯狂地上下跳跃",
+      "网络学术引用",
+      "从底部脚注返回箭头 ↩"
+    ],
+    "vaguePrompt": "将脚注放在桌面的右边距中。"
+  },
+  "blockquote-left-rule-accent": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "使用 2 到 3px 垂直左边框、慷慨的缩进和微妙的语音转换（而不是巨大的引用图标）来区分引用的段落。",
+    "whyItMatters": "超大装饰SVG引号尖叫模板；干净的垂直规则和正确的 `<cite>` 归属轻松阅读。",
+    "symptoms": [
+      "blockquote 上巨大的丑陋报价图标",
+      "引用的文本融入常规段落",
+      "样式 Markdown > 引号",
+      "归因破折号和源格式"
+    ],
+    "vaguePrompt": "干净地设计块引用样式，没有俗气的引用图标。"
+  },
+  "pull-quote-oversized-scale": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "从文章中摘录并设置为 1.6x 到 2.2x 正文比例，作为视觉锚延伸到比散文栏更宽。",
+    "whyItMatters": "与引用的块引用不同，拉引引用会为浏览者重复关键句子，并在纯粹装饰时隐藏屏幕阅读器的重复内容。",
+    "symptoms": [
+      "杂志大引言冲出专栏",
+      "拉引看起来与常规块引用相同",
+      "长采访需要视觉挂钩",
+      "负水平边际突破"
+    ],
+    "vaguePrompt": "让突出显示的文章引用像杂志一样大而引人注目。"
+  },
+  "list-marker-alignment": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "调整 `::marker` 颜色、表格编号和外部装订线填充，使包裹的列表行在第一个单词下整齐地对齐。",
+    "whyItMatters": "`list-style-position: inside` 将第 2 行笨拙地包裹在项目符号下，并且两位数字 (`10.`) 在没有表格数字的情况下未对齐。",
+    "symptoms": [
+      "第二行项目符号包裹在点下方",
+      "10. 将文本推到比 9 更靠右的位置。",
+      "子弹看起来太黑太重",
+      "自定义::标记样式"
+    ],
+    "vaguePrompt": "清理项目符号和编号列表对齐方式。"
+  },
+  "hanging-indents": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "保持条目的第一行向左对齐，同时缩进下面所有换行的连续行（`padding-left` + 负数`text-indent`）。",
+    "whyItMatters": "当作者姓名或标签清晰地突出在左侧时，可以轻松浏览参考书目、变更日志、术语表和法律条款。",
+    "symptoms": [
+      "APA 参考书目格式化 CSS",
+      "术语表条目延续缩进",
+      "变更日志标签向左突出",
+      "第一行左侧缩进"
+    ],
+    "vaguePrompt": "缩进参考文献中除第一行之外的每一行。"
+  },
+  "definition-list-pairing": {
+    "subCategory": "界面微排版",
+    "shortDef": "将元数据面板、抽屉和规格表中的静音 `<dt>` 标签与清晰的 `<dd>` 值进行对比。",
+    "whyItMatters": "当标签和值共享相同的大小、粗细和黑度时，元数据网格就会变成难以阅读的文字墙。",
+    "symptoms": [
+      "键值详细信息面板看起来很混乱",
+      "标签与实际数据竞争",
+      "发票或订单汇总字段",
+      "键值对的语义 HTML"
+    ],
+    "vaguePrompt": "清理键值元数据部分。"
+  },
+  "truncate-single-line": {
+    "subCategory": "CSS 排版",
+    "shortDef": "将溢出的标签剪切到一行并带有尾随 `…` 省略号，同时将 `min-width: 0` 保留在 Flex 或网格父项内。",
+    "whyItMatters": "开发人员粘贴 `text-overflow: ellipsis` 并想知道为什么弹性项目仍然拉伸到屏幕外，因为默认 `min-width: auto` 会阻止收缩。",
+    "symptoms": [
+      "省略号 CSS 在 Flexbox 中不起作用",
+      "长文件名将操作图标推离行",
+      "单行标题剪辑",
+      "截断类"
+    ],
+    "vaguePrompt": "用三个点将长文件名截断为一行。"
+  },
+  "multi-line-clamp": {
+    "subCategory": "CSS 排版",
+    "shortDef": "以固定行数（通常为 2 或 3）限制卡片摘录或预览，并在最后允许的行上使用干净的省略号。",
+    "whyItMatters": "字符计数 JS 切片 (`slice(0, 120)`) 会剪切音节中间的单词，并在宽卡片上生成 2 行，在窄卡片上生成 5 行。",
+    "symptoms": [
+      "卡描述从 1 行到 7 行不等",
+      "JS 子字符串截断看起来参差不齐",
+      "将预览文本限制为 3 行",
+      "底部填充显示额外的剪裁线"
+    ],
+    "vaguePrompt": "将卡片摘要限制为最多 3 行。"
+  },
+  "tabular-price-alignment": {
+    "subCategory": "数字与数据",
+    "shortDef": "设置购物车总计、发票和订单摘要的格式，以便货币符号、千组和小数分隔符直接向下堆叠。",
+    "whyItMatters": "结帐摘要中未对齐的小数会削弱买家在付款时的信心。",
+    "symptoms": [
+      "结帐小计税金总小数位摆动",
+      "发票金额看起来不正确",
+      "负折扣 -10.00 打破对齐",
+      "分未对准"
+    ],
+    "vaguePrompt": "在订单摘要中正确排列价格。"
+  },
+  "currency-symbol-scaling": {
+    "subCategory": "数字与数据",
+    "shortDef": "将 `$` 或 `€` 字形设置为超大英雄价格的 45-60% 并将其提升至大写高度，以便数字具有视觉重量。",
+    "whyItMatters": "在定价卡上的 56px 处，全尺寸 `$` 或 `€` 看起来很笨重，并且与实际价格数字竞争。",
+    "symptoms": [
+      "巨大的美元符号压倒了定价卡",
+      "Stripe干净的英雄价格看看",
+      "大价格上的欧元符号放置",
+      "/mo 后缀太大声"
+    ],
+    "vaguePrompt": "让定价卡上的大价格看起来很时尚。"
+  },
+  "superscript-footnote-sizing": {
+    "subCategory": "OpenType 与 CSS",
+    "shortDef": "使用 `line-height: 0` （或 OpenType `sups`）对 `<sup>` 参考标记进行样式设置，以便脚注标注永远不会扩大其行上方的间隙。",
+    "whyItMatters": "浏览器默认设置 `vertical-align: super` 会膨胀包含行框，在每行上方留下一个丑陋的较高间隙，并带有引文。",
+    "symptoms": [
+      "带脚注的行上方有更大的间隙",
+      "SU 打破统一的段落领先",
+      "商标和引文编号看起来很薄弱",
+      "可访问的可点击脚注目标"
+    ],
+    "vaguePrompt": "防止脚注数字弄乱段落行距。"
+  },
+  "subscript-chemical-math": {
+    "subCategory": "OpenType 与 CSS",
+    "shortDef": "将 `CO₂`、`H₂O` 或 `x₁` 等公式中的 `<sub>` 索引干净地放置在基线上，而不会将下一行向下推。",
+    "whyItMatters": "默认值 `<sub>` 下降得太低，并且拉伸了科学、气候和金融界面中线框的底部。",
+    "symptoms": [
+      "二氧化碳在可持续发展仪表板中看起来很糟糕",
+      "子元素将下一行向下推",
+      "H2O 2 号太稀且太低",
+      "OpenType 子功能"
+    ],
+    "vaguePrompt": "将 CO2 和 H2O 公式清晰地格式化为文本。"
+  },
+  "slashed-zero-opentype": {
+    "subCategory": "OpenType 与 CSS",
+    "shortDef": "激活数字内部的斜线或内部点 `0`，这样它就不会被误认为是大写字母 `O`。",
+    "whyItMatters": "每当 `0` 和 `O` 看起来相同时，订单代码、许可证密钥、钱包地址和 2FA 代币（例如 `O0O8`）就会导致支持请求。",
+    "symptoms": [
+      "订单 ID 中的零或大写 O 是",
+      "序列号和 OTP 可读性",
+      "斜线零 CSS 属性",
+      "钱包哈希模糊性"
+    ],
+    "vaguePrompt": "使 ID 中的零与大写 O 明显不同。"
+  },
+  "case-sensitive-punctuation": {
+    "subCategory": "OpenType 与 CSS",
+    "shortDef": "一项 OpenType 功能 (`\"case\"`)，可将连字符、破折号、圆括号和方括号向上移动到全大写字母的中心。",
+    "whyItMatters": "标准连字符和括号以小写 x 高度为中心，因此在 `PRE-ORDER (2026)` 中它们明显下垂得太低。",
+    "symptoms": [
+      "全大写徽章中的连字符位置太低",
+      "大写文本周围的括号看起来下垂",
+      "OpenType 案例标签",
+      "guillemets 的大写法语标题未对齐"
+    ],
+    "vaguePrompt": "修复大写标签中连字符位置太低的问题。"
+  },
+  "optical-margin-alignment": {
+    "subCategory": "编辑排版构成",
+    "shortDef": "让开头引号、弯曲的大写字母（`O`、`C`）和细笔划稍微悬垂在左轴上，使列边缘看起来笔直。",
+    "whyItMatters": "严格的边界框左对齐会在大标题以 `“`、`«`、`O`、`T` 或 `V` 开头的地方留下视觉凹痕。",
+    "symptoms": [
+      "与眉毛相比，引用的标题看起来是缩进的",
+      "大写字母 O 或 T 看起来被向右推",
+      "英雄的左边缘感觉粗糙",
+      "悬挂标点优先"
+    ],
+    "vaguePrompt": "将引用的标题与下面的文字直观地对齐。"
+  },
+  "font-kerning-auto-vs-none": {
+    "subCategory": "CSS 排版",
+    "shortDef": "控制浏览器是否应用字体的字距调整表（`normal`）、启发式（`auto`）或禁用它们（`none`）。",
+    "whyItMatters": "显式 `font-kerning: normal` 可以防止浏览器快捷方式跳过标题上的字距调整，而 `none` 可以保持固定字符单元格稳定。",
+    "symptoms": [
+      "像 Wa To AV 这样的对在某些浏览器中看起来有间隙",
+      "强制在所有地方调整字距",
+      "禁用逐个字符动画中的字距调整",
+      "文本渲染差异"
+    ],
+    "vaguePrompt": "确保标题上的字体字距调整始终处于活动状态。"
+  },
+  "font-variant-numeric-css": {
+    "subCategory": "CSS 排版",
+    "shortDef": "标准的高级 CSS 属性结合了图形对齐、宽度、分数、序数和斜线零。",
+    "whyItMatters": "与 `font-feature-settings` 不同，`font-variant-numeric` 可以与其他字体变体安全地组合，而不会擦除连字或小型大写字母。",
+    "symptoms": [
+      "字体功能设置覆盖了我的其他 OpenType 标签",
+      "设置 tnum 和 lnum 的简洁 CSS 方法",
+      "结合表格数字和斜线零",
+      "语义 OpenType CSS"
+    ],
+    "vaguePrompt": "使用现代 CSS 而不是数字的原始 OpenType 标签。"
+  },
+  "font-feature-settings-low-level": {
+    "subCategory": "OpenType 与 CSS",
+    "shortDef": "使用 CSS 变量直接在 CSS 中传递四个字母的 OpenType 标签，例如 `\"cv02\"`、`\"ss03\"` 或 `\"case\"`，以便实用程序不会相互覆盖。",
+    "whyItMatters": "每个新的 `font-feature-settings` 声明都会替换整个列表；通过 CSS 自定义属性进行组合可防止无提示标签丢失。",
+    "symptoms": [
+      "添加 ss01 禁用了我的 cv11 字符变体",
+      "解锁国米单层A型和弧形L型",
+      "OpenType字符变体CSS",
+      "级联 clobber 字体功能设置"
+    ],
+    "vaguePrompt": "在国米中打开自定义角色变体，而不丢失其他OpenType设置。"
+  },
+  "variable-font-smooth-weight": {
+    "subCategory": "字体技术",
+    "shortDef": "使用精确的非百变权重，例如 `450`、`530` 或 `640` 来击中静态 400/500/700 跳跃错过的光学最佳点。",
+    "whyItMatters": "在高 DPI 屏幕上，400 通常在 14px 上看起来略显细小，而 500 看起来则过于粗体； `450` 提供轻松清晰的 UI。",
+    "symptoms": [
+      "400显得太瘦，500显得太大胆",
+      "700 粗体的副标题感觉卡通般沉重",
+      "微调 UI 文本密度",
+      "字体粗细 450 或 620"
+    ],
+    "vaguePrompt": "Regular 感觉稍弱，Medium 感觉太厚。"
+  },
+  "faux-bold-italic-pitfall": {
+    "subCategory": "字体技术",
+    "shortDef": "当 `<strong>` 或 `<em>` 缺少加载的字体粗细或斜体文件时，浏览器会生成模糊的双笔划或机械倾斜的字母。",
+    "whyItMatters": "合成粗木底衬线和废墟衬线；禁用综合会立即暴露缺失的 `@font-face` 声明。",
+    "symptoms": [
+      "粗体字母看起来被涂抹和堵塞",
+      "斜体衬线看起来粗暴地倾斜",
+      "忘记加载 700 或斜体字体文件",
+      "字体合成 无"
+    ],
+    "vaguePrompt": "粗体和斜体文本看起来模糊且难看。"
+  },
+  "synthetic-oblique-control": {
+    "subCategory": "字体技术",
+    "shortDef": "通过变量 `slnt` 字体上的 `font-style: oblique 8deg` 控制精确的倾斜度，同时阻止意外的浏览器剪切。",
+    "whyItMatters": "怪诞的可变字体通常会提供倾斜的 `slnt` 轴而不是草书 `ital` 文件，需要角度语法和合成规则。",
+    "symptoms": [
+      "变量无斜体角度太陡",
+      "字体样式倾斜 10deg",
+      "控制变量倾斜，没有字体变化设置错误",
+      "字体合成样式 无"
+    ],
+    "vaguePrompt": "在我们的可变 sans 上设置一个微妙的 8 度倾斜。"
+  },
+  "font-loading-priority": {
+    "subCategory": "字体性能",
+    "shortDef": "仅使用 `crossorigin` 预加载 1 或 2 个首屏 WOFF2 文件，因此辅助权重永远不会导致 LCP 图像或 CSS 匮乏。",
+    "whyItMatters": "预加载 7 个字体文件或省略 `crossorigin` 会导致双重下载并延迟最大内容绘制。",
+    "symptoms": [
+      "在“网络”选项卡中下载两次字体",
+      "预加载 6 种字体会减慢 LCP 速度",
+      "字体预加载缺少跨域",
+      "英雄标题延迟首次绘制"
+    ],
+    "vaguePrompt": "修复我们的字体预加载，以便英雄渲染速度更快。"
+  },
+  "unicode-range-subsetting": {
+    "subCategory": "字体性能",
+    "shortDef": "使用 `unicode-range` 将一种字体拆分为多个 `@font-face` 规则，以便浏览器仅在出现字符时才获取​​拉丁文扩展、希腊文或西里尔文切片。",
+    "whyItMatters": "英语或法语页面会下载一个很小的 ​​18 KB 拉丁语切片，而多语言页面会根据需要无缝地提取额外的字符切片。",
+    "symptoms": [
+      "多语言网站发布 300KB 单一字体文件",
+      "Google Fonts 如何拆分 latin 和 latin-ext",
+      "仅当俄语字符呈现时才下载西里尔字母",
+      "unicode 范围描述符"
+    ],
+    "vaguePrompt": "拆分我们的网络字体，以便用户只下载页面上的字符。"
+  },
+  "fallback-metric-overrides": {
+    "subCategory": "字体性能",
+    "shortDef": "在本地回退 `@font-face` 上配对 `ascent-override`、`descent-override` 和 `line-gap-override`，以便垂直线框将 Web 字体与像素匹配。",
+    "whyItMatters": "`size-adjust` 匹配水平宽度，但没有 ascent/descent 覆盖 20 段文章在字体交换时仍然垂直移动。",
+    "symptoms": [
+      "当网络字体交换时，CLS 仍然垂直发生",
+      "上升-覆盖 下降-覆盖 线间隙-覆盖",
+      "Arial 线的高度与 Inter 不同",
+      "零 CLS 字体后备"
+    ],
+    "vaguePrompt": "当我们的自定义字体交换时消除垂直跳跃。"
+  },
+  "dark-vs-light-polarity-weight": {
+    "subCategory": "屏幕辨识度与无障碍",
+    "shortDef": "在深色模式下稍微降低可变权重或等级（`wght` -30 或 `GRAD` -25），因为发光的白色笔划看起来比白色上的黑色墨水更厚。",
+    "whyItMatters": "与清晰的浅色模式相比，辐照使相同的字体粗细在深色表面上看起来臃肿且紧绷。",
+    "symptoms": [
+      "深色模式下的字体比浅色模式下看起来更粗",
+      "深色卡片上的白色文字感觉沉重且局促",
+      "光学重量补偿深色主题",
+      "极性照射效应"
+    ],
+    "vaguePrompt": "切换到深色模式时，文本看起来太粗太重。"
+  },
+  "halation-dark-screens": {
+    "subCategory": "屏幕辨识度与无障碍",
+    "shortDef": "由纯 `#FFFFFF` 文本在漆黑 `#000000` OLED 背景上引起的模糊光环和双视微光，尤其是散光。",
+    "whyItMatters": "大约三分之一的读者有一定程度的散光； `#000`上的软化`#FFF`到`#0B1120`上的`#E2E8F0`保持〜13:1对比度，没有眼睛疼痛。",
+    "symptoms": [
+      "纯黑的纯白文字刺痛我的眼睛",
+      "信件读完后留下幽灵般的条纹",
+      "OLED 暗模式眼睛疲劳",
+      "黑暗网站上的散光模糊"
+    ],
+    "vaguePrompt": "减少深色模式对眼睛的伤害。"
+  },
+  "minimum-body-size-16px": {
+    "subCategory": "屏幕辨识度与无障碍",
+    "shortDef": "将主要阅读副本和所有移动 `<input>` / `<textarea>` / `<select>` 控制保持在 `1rem` (16px) 或以上。",
+    "whyItMatters": "除了散文中的眼睛疲劳之外，16px下的任何`<input>`都会强制iOSSafari在点击时自动缩放视口并使页面保持放大状态。",
+    "symptoms": [
+      "iPhone Safari 点击输入时放大",
+      "13px博客文字感觉很累",
+      "表单缩放卡在移动设备上",
+      "1rem身体基线"
+    ],
+    "vaguePrompt": "点击表单输入时停止 iPhone 放大，并使文本可读。"
+  },
+  "label-contrast-ratio-aa": {
+    "subCategory": "屏幕辨识度与无障碍",
+    "shortDef": "在 24px（或 18.66px 粗体）下的任何文本与其实际表面颜色之间保持至少 4.5:1 的亮度比。",
+    "whyItMatters": "浅灰色 `#9CA3AF` 标签和占位符在白色分数 ~2.5:1 上，在户外或低亮度笔记本电脑上变得无法读取。",
+    "symptoms": [
+      "Lighthouse 对比审核在静音文本上失败",
+      "浅灰色时间戳在外部无法读取",
+      "占位符文本太淡",
+      "白卡上的文字-灰色-400"
+    ],
+    "vaguePrompt": "修复我们微弱的灰色帮助文本，以便它们通过可访问性。"
+  },
+  "large-text-contrast-3-to-1": {
+    "subCategory": "屏幕辨识度与无障碍",
+    "shortDef": "一旦文本达到 24px (`18pt`) 常规或 18.66px (`14pt`) 粗体，WCAG AA 规则允许 3:1 最小对比度。",
+    "whyItMatters": "了解确切的 24px / 18.66px 粗体阈值后，设计师可以在大显示标题上使用更温暖的品牌口音，同时保持正文黑色。",
+    "symptoms": [
+      "品牌珊瑚色或青色失败了 4.5:1，但适用于大型游戏",
+      "WCAG 大文本定义（以 px 为单位）",
+      "18pt vs 18px 混乱",
+      "彩色显示数字对比"
+    ],
+    "vaguePrompt": "我们可以在哪里安全地在文本上使用较浅的品牌强调色？"
+  },
+  "dyslexia-friendly-spacing": {
+    "subCategory": "屏幕辨识度与无障碍",
+    "shortDef": "左对齐的参差不齐的散文，开放式字体，宽大的 line/word 间距和布局，当用户覆盖文本间距时永远不会剪辑。",
+    "whyItMatters": "合理的河流，镜像 `b/d/p/q` 几何字体、全大写块和固定高度框会破坏阅读障碍用户的阅读效果，并导致 WCAG 1.4.12 失败。",
+    "symptoms": [
+      "WCAG 1.4.12 文本间距测试剪辑按钮",
+      "阅读困难学生的阅读模式选项",
+      "合理的文本会产生分散注意力的白色河流",
+      "b 和 d 看起来是镜像的"
+    ],
+    "vaguePrompt": "让我们的阅读视角对阅读困难的读者更加友好。"
+  },
+  "uppercase-micro-tracking": {
+    "subCategory": "界面微排版",
+    "shortDef": "每当 10 到 12px 表标题、部分标签或徽章设置为全部大写时，将积极跟踪的 `+0.06em` 添加到 `+0.12em`。",
+    "whyItMatters": "大写字母缺少上升部分和下降部分；以默认 0 打包，跟踪 11px、`MINIMUM` 或 `STATUS` 融合成致密的深色砖块。",
+    "symptoms": [
+      "11px 大写的表格标题看起来很拥挤",
+      "全部大写徽章难以辨认",
+      "布林赫斯特总是字母空格大写",
+      "字母 H I M N 粘在一起"
+    ],
+    "vaguePrompt": "使小写的表标题更易于阅读。"
+  },
+  "title-case-vs-sentence-case": {
+    "subCategory": "编辑排版与本地化",
+    "shortDef": "选择自然句子大小写 (`Create new project`) 而不是英语标题大小写 (`Create New Project`)，并且切勿将标题大小写应用于法语。",
+    "whyItMatters": "CSS `text-transform: capitalize` mangles 首字母缩略词 (`Api`)、介词 (`Of`) 和法语缩写 (`L’Utilisateur`)，看起来立即由 AI 生成。",
+    "symptoms": [
+      "人工智能将法语按钮中的每个单词大写",
+      "文本转换大写损坏首字母缩略词和撇号",
+      "应用程序中按钮外壳不一致",
+      "Apple vs Material UI 外壳"
+    ],
+    "vaguePrompt": "标准化按钮、菜单和标题的大小写。"
+  },
+  "smart-quotes-apostrophes": {
+    "subCategory": "编辑排版与本地化",
+    "shortDef": "使用真正的大写撇号 (`’`) 和语言环境引号（英语为 `“…”`，法语为 `« … »`）而不是直接的 ASCII `'` 和 `\"` 外部代码。",
+    "whyItMatters": "大英雄标题中的直英寸标记（`\"`）和打字机撇号（`'`）立即暴露了原始的未经修饰的副本。",
+    "symptoms": [
+      "英雄标题中的直打字机引号",
+      "法语副本使用“英语引号”而不是 « »",
+      "撇号看起来像垂直刻度线",
+      "smartypants Markdown 插件"
+    ],
+    "vaguePrompt": "修复整个网站上的直引号和撇号。"
+  },
+  "non-breaking-space-glue": {
+    "subCategory": "编辑排版与本地化",
+    "shortDef": "将数字与其单位（`24 GB`、`19 €`、`100 %`）或品牌名称（`Next.js 15`）与 `\\u00A0` 绑定，这样换行就不会单独将后半部分绞在一起。",
+    "whyItMatters": "在第 1 行末尾看到 `19`，在第 2 行开头看到孤立的 `€` 或 `%` 会破坏响应式卡片的阅读理解。",
+    "symptoms": [
+      "欧元或%符号单独下降到下一行",
+      "第 1 行 100，第 2 行 MB",
+      "版本号与产品名称无关",
+      "nbsp 在 Intl.NumberFormat"
+    ],
+    "vaguePrompt": "阻止像 € 和 MB 这样的单位在没有数字的情况下换行到下一行。"
+  },
+  "en-dash-for-ranges": {
+    "subCategory": "编辑排版与本地化",
+    "shortDef": "使用中宽破折号 `–` (`\\u2013`) 而不是短连字符 `-` 来表示数字、日期、时间和路线范围 (`2022–2026`、`09:00–17:30`)。",
+    "whyItMatters": "狭窄的连字符将 `14-18` 变成减号或复合代码，而 `14–18` 清楚地传达了一个具有平静间距的间隔。",
+    "symptoms": [
+      "日期范围 2021-2026 看起来很拥挤",
+      "开放时间 9:00-18:00 版式",
+      "巴黎-东京航线短跑",
+      "连字符与破折号"
+    ],
+    "vaguePrompt": "正确设置日期、价格和时间范围的格式。"
+  },
+  "thin-space-french-punctuation": {
+    "subCategory": "编辑排版与本地化",
+    "localTerm": "法语标点窄不换行空格",
+    "shortDef": "法语排版在 `;`、`!`、`?`、`%` 前和 `« … »` 的内侧插入窄不换行空格（`\\u202F`），并在 `:` 前插入 `\\u00A0`。",
+    "whyItMatters": "普通空格可能让 `?` 或 `!` 单独换到下一行。省去空格则会让法语排版生硬，看起来像按英语规则排的。",
+    "symptoms": [
+      "问号？用法语单独换行到下一行",
+      "手机上出现孤立感叹号",
+      "以前的差距很丑吗？法语",
+      "法语标点符号格式化程序"
+    ],
+    "vaguePrompt": "阻止问号和冒号在法语中单独换行。"
+  },
+  "narrow-column-hyphens": {
+    "subCategory": "CSS 排版",
+    "shortDef": "仅在长单词留下漏洞的窄列或卡片上启用字典连字符（`hyphens: auto` + 准确的 HTML `lang`）。",
+    "whyItMatters": "如果缺少 `lang=\"fr\"` 或 `lang=\"en\"`，`hyphens: auto` 则不执行任何操作，并且连字符标题或短大写标签看起来很糟糕。",
+    "symptoms": [
+      "连字符自动在浏览器中不起作用",
+      "狭窄的两列卡片中存在巨大的参差不齐的间隙",
+      "法语或德语长单词会破坏手机卡",
+      "标题意外地连字符"
+    ],
+    "vaguePrompt": "在狭窄的移动列内干净地连接长单词。"
+  },
+  "responsive-fluid-headings": {
+    "subCategory": "比例与层级",
+    "shortDef": "H1 到 H4 的一组协调的 `clamp()` 令牌，在手机上使用温和的 1.18 比率，在宽桌面上使用富有表现力的 1.33 比率。",
+    "whyItMatters": "仅使 H1 成为流体而 H2 保持固定会导致 H1 和 H2 在手机上以几乎相同的大小发生碰撞。",
+    "symptoms": [
+      "H1 和 H2 在移动设备上看起来大小相同",
+      "桌面标题看起来很胆怯或移动标题换行 6 行",
+      "乌托邦流体式量表",
+      "协调的钳位标题标记"
+    ],
+    "vaguePrompt": "创建适用于从移动设备到大屏幕的平滑标题比例。"
+  },
+  "container-query-typography": {
+    "subCategory": "CSS 排版",
+    "shortDef": "使用`cqi`（其父容器的内联宽度的1%）而不是完整的浏览器视口`vw`缩放可重复使用的卡片或小部件的标题。",
+    "whyItMatters": "放置在 1920px 显示器上的 260px 侧边栏中的卡片如果尺寸为 `vw`，则会放大其标题，而 `cqi` 会缩放到卡片的实际框。",
+    "symptoms": [
+      "可重复使用的卡片标题在狭窄的侧边栏中巨大",
+      "便当网格英雄图块与小图块字体大小",
+      "CQI CSS 单元",
+      "大众打破组件重用"
+    ],
+    "vaguePrompt": "使卡片标题根据卡片宽度而不是屏幕宽度进行缩放。"
+  },
+  "vertical-writing-mode": {
+    "subCategory": "CSS 排版",
+    "shortDef": "旋转书脊标签、密集矩阵标题或传统东亚列，使用 `writing-mode: vertical-rl` 或 `sideways-lr` 而不是 `transform: rotate()`。",
+    "whyItMatters": "CSS `transform: rotate(-90deg)` 保留元素的水平边界框并与邻居重叠，而 `writing-mode` 本身参与布局流。",
+    "symptoms": [
+      "变换旋转-90度留下巨大的空白宽度",
+      "杂志卡片上的垂直书脊标签",
+      "狭窄的权限矩阵列标题",
+      "日语竖排编辑文本"
+    ],
+    "vaguePrompt": "沿左边缘放置垂直部分标签，无需布局技巧。"
+  },
+  "truncated-breadcrumb-ellipsis": {
+    "subCategory": "界面微排版",
+    "shortDef": "将深层路径的中间部分折叠为交互式 `…` 菜单按钮，同时保留根和当前项目标签。",
+    "whyItMatters": "末端截断整个面包屑会隐藏实际的当前页面名称，这是用户最需要的部分。",
+    "symptoms": [
+      "6 级文件夹路径换行为 3 行",
+      "面包屑截断当前文件名",
+      "Finder 或 GitHub 中间...文件夹菜单",
+      "移动面包屑溢出"
+    ],
+    "vaguePrompt": "缩短长文件夹面包屑而不隐藏当前文件夹。"
+  },
+  "status-pill-font-weight": {
+    "subCategory": "界面微排版",
+    "shortDef": "在柔和的有色填充（`#D1FAE5`）上配对`font-weight: 600`深色语义墨水（`#065F46`），而不是明亮的霓虹绿上的白色文本。",
+    "whyItMatters": "亮绿色 (`#22C55E`) 或黄色 (`#EAB308`) 上的白色文本对比度约为 2.1:1，并将小 12px 状态词变成难以辨认的模糊。",
+    "symptoms": [
+      "绿色付费徽章上的白色文字不可读",
+      "黄色待处理药丸对比失败",
+      "状态徽章看起来响亮而花哨",
+      "语义色调+深色墨水标记"
+    ],
+    "vaguePrompt": "让我们的绿色、黄色和红色状态徽章可读且干净。"
+  },
+  "hero-display-stretch": {
+    "subCategory": "品牌视觉效果",
+    "shortDef": "驱动可变字体的宽度轴 (`wdth` / `font-stretch`) 而不是 CSS `transform: scaleX()`，以便显示文字标记干净地填充容器宽度。",
+    "whyItMatters": "`transform: scaleX(1.6)` 扭曲垂直茎，同时保持水平条细，而真正的 `wdth` 轴保持笔划对比度和谐。",
+    "symptoms": [
+      "页脚或英雄上的全角海报文字标记",
+      "scaleX使字母看起来扭曲且丑陋",
+      "Archivo 或 Syne 扩展了英雄外观",
+      "字体拉伸 125% 可变轴"
+    ],
+    "vaguePrompt": "将大品牌标题拉伸到整个容器，不要使字母变形。"
+  }
+}

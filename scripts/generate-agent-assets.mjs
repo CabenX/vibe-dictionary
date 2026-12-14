@@ -9,6 +9,10 @@ const termsDir = new URL('../src/data/terms/', import.meta.url)
 const overlaysDir = new URL('../src/data/overlays/', import.meta.url)
 const LOCALES = ['en', 'fr', 'es', 'zh', 'ja', 'ko', 'de', 'pt', 'ru', 'ar']
 const CORE_LOCALES = ['en', 'fr']
+const OVERLAY_FIELDS = new Set(['subCategory', 'localTerm', 'shortDef', 'whyItMatters', 'symptoms', 'vaguePrompt'])
+const REQUIRED_OVERLAY_FIELDS = ['subCategory', 'shortDef', 'whyItMatters', 'symptoms']
+const isText = value => typeof value === 'string' && value.trim() !== ''
+const isList = value => Array.isArray(value) && value.every(isText)
 // Every .ts file in src/data/terms is loaded, so `<domain>-extra-*.ts` files need no registration.
 // Each one exports TermEntry arrays. Sorting without the extension keeps a base file ahead of its extras.
 const termFiles = (await readdir(termsDir)).filter(file => file.endsWith('.ts'))
@@ -21,6 +25,7 @@ const ALL_TERMS = modules.flatMap(module => Object.values(module).filter(Array.i
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const domainIds = new Set(DOMAINS.map(domain => domain.id))
 const termIds = new Set()
+const termById = new Map(ALL_TERMS.map(term => [term.id, term]))
 const coverage = new Intl.ListFormat('en').format(DOMAINS.map(domain => domain.name.en))
 
 for (const term of ALL_TERMS) {
@@ -44,7 +49,7 @@ async function readOverlays(locale) {
     throw error
   }
   if (!files.length) return null
-  const overlays = {}
+  const overlays = Object.create(null)
   for (const file of files) {
     let entries
     try {
@@ -52,16 +57,31 @@ async function readOverlays(locale) {
     } catch (error) {
       throw new Error(`Invalid overlay ${locale}/${file}: ${error.message}`)
     }
+    if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+      throw new Error(`Expected a term map in overlay ${locale}/${file}`)
+    }
     for (const [id, fields] of Object.entries(entries)) {
-      if (termIds.has(id)) overlays[id] = fields
-      else console.warn(`Overlay ${locale}/${file}: unknown term id "${id}" ignored`)
+      const term = termById.get(id)
+      if (!term || term.domain !== file.slice(0, -5) || Object.hasOwn(overlays, id) ||
+          !fields || typeof fields !== 'object' || Array.isArray(fields)) {
+        throw new Error(`Invalid, wrong-domain or duplicate term ${id} in overlay ${locale}/${file}`)
+      }
+      for (const [name, value] of Object.entries(fields)) {
+        if (!OVERLAY_FIELDS.has(name) ||
+            !(name === 'symptoms' ? isList(value) && value.length === term.symptoms.en.length : isText(value))) {
+          throw new Error(`Invalid field ${name} for term ${id} in overlay ${locale}/${file}`)
+        }
+      }
+      overlays[id] = fields
     }
   }
   return overlays
 }
 
-const isText = value => typeof value === 'string' && value.trim() !== ''
-const isList = value => Array.isArray(value) && value.every(isText)
+function hasOverlay(term, overlay) {
+  return overlay && REQUIRED_OVERLAY_FIELDS.every(name => Object.hasOwn(overlay, name)) &&
+    (!term.vaguePrompt || Object.hasOwn(overlay, 'vaguePrompt'))
+}
 
 /** One term in one language. A missing or malformed overlay field falls back to English. */
 function flatTerm(term, locale, overlay) {
@@ -75,7 +95,7 @@ function flatTerm(term, locale, overlay) {
     whyItMatters: field('whyItMatters'),
     symptoms: field('symptoms', isList),
     vaguePrompt: field('vaguePrompt'),
-    promptTemplate: field('promptTemplate'),
+    promptTemplate: CORE_LOCALES.includes(locale) ? text(term.promptTemplate) : term.promptTemplate.en,
     demoSpec: term.demoSpec && Object.fromEntries(Object.entries(term.demoSpec).map(([key, value]) =>
       [key, value !== null && typeof value === 'object' && 'en' in value ? text(value) : value])),
     references: term.references?.map(reference => ({ ...reference, label: text(reference.label) })),
@@ -99,18 +119,21 @@ async function writeCatalogs() {
   await rm(new URL('data/', publicDir), { recursive: true, force: true })
   await mkdir(new URL('data/', publicDir), { recursive: true })
   const availableLocales = []
+  const localeCoverage = {}
   for (const locale of LOCALES) {
     const core = CORE_LOCALES.includes(locale)
     const overlays = core ? {} : await readOverlays(locale)
     if (!overlays) continue
-    if (!core) {
-      const missing = ALL_TERMS.filter(term => !overlays[term.id]).length
-      if (missing) console.warn(`Locale ${locale}: ${missing}/${ALL_TERMS.length} terms have no overlay and show in English`)
+    const localizedTerms = core ? ALL_TERMS.length : ALL_TERMS.filter(term => hasOverlay(term, overlays[term.id])).length
+    if (!core && localizedTerms < ALL_TERMS.length) {
+      console.warn(`Locale ${locale}: ${localizedTerms}/${ALL_TERMS.length} terms are fully localized; missing fields show in English`)
     }
+    localeCoverage[locale] = localizedTerms
     availableLocales.push(locale)
     await write(`data/${locale}.json`, JSON.stringify({
       locale,
       totalTerms: ALL_TERMS.length,
+      localizedTerms,
       domains: DOMAINS.map(domain => flatDomain(domain, locale)),
       terms: ALL_TERMS.map(term => flatTerm(term, locale, overlays[term.id])),
     }))
@@ -119,6 +142,7 @@ async function writeCatalogs() {
     totalTerms: ALL_TERMS.length,
     totalDomains: DOMAINS.length,
     availableLocales,
+    localeCoverage,
     upcomingLocales: LOCALES.filter(locale => !availableLocales.includes(locale)),
   }))
 }
