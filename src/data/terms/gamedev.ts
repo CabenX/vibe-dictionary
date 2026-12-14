@@ -405,4 +405,1191 @@ export const GAMEDEV_TERMS: TermEntry[] = [
     },
     demoId: 'air-control',
   },
+  {
+    id: 'game-bible',
+    domain: 'gamedev',
+    subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
+    term: 'Game Bible',
+    localTerm: { fr: 'Bible de jeu' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'A single reference document stating the pillars, rules, tone, controls and scope of the game so features stay coherent.',
+      fr: 'Un document unique qui fixe les piliers, les règles, le ton, les commandes et le périmètre du jeu pour garder un ensemble cohérent.',
+    },
+    whyItMatters: {
+      en: 'It gives the coding agent a stable source of truth before generating mechanics, levels or UI.',
+      fr: 'Ce mot donne à l’agent une source de vérité stable avant de générer des mécaniques, des niveaux ou de l’interface.',
+    },
+    symptoms: {
+      en: ['AI forgets my game rules', 'features contradict each other', 'keep game design consistent', 'design doc for my game', 'scope creep'],
+      fr: ['l’IA oublie les règles de mon jeu', 'les mécaniques se contredisent', 'garder un jeu cohérent', 'document de conception du jeu', 'projet qui part dans tous les sens'],
+    },
+    vaguePrompt: {
+      en: 'Write down everything about my game idea so we do not lose track.',
+      fr: 'Note tout sur mon idée de jeu pour qu’on ne s’y perde pas.',
+    },
+    promptTemplate: {
+      en: 'Create a concise Game Bible in docs/game-bible.md covering 3 core pillars, the core loop, player controls, numeric movement constants, art/UI rules and explicit non-goals.',
+      fr: 'Crée une Game Bible concise dans docs/game-bible.md avec 3 piliers, la boucle principale, les commandes, les constantes chiffrées de déplacement, les règles visuelles et les hors-périmètre explicites.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Remember how my roguelike works when adding new items.',
+        fr: 'Souviens-toi du fonctionnement de mon roguelike quand tu ajoutes des objets.',
+      },
+      precise: {
+        en: 'Read docs/game-bible.md first and enforce its 3 design pillars, turn economy and stat caps before proposing or coding new items.',
+        fr: 'Lis d’abord docs/game-bible.md et respecte ses 3 piliers, l’économie de tours et les plafonds de stats avant de proposer ou coder un objet.',
+      },
+      outcome: {
+        en: 'Anchors every generated mechanic to explicit rules and numeric caps instead of improvising.',
+        fr: 'Ancre chaque mécanique générée dans des règles explicites et des plafonds chiffrés au lieu d’improviser.',
+      },
+    },
+  },
+  {
+    id: 'debug-menu',
+    domain: 'gamedev',
+    subCategory: { en: 'Tooling and QA', fr: 'Outils et test' },
+    term: 'Debug Menu (F5)',
+    localTerm: { fr: 'Menu de débogage' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'A hidden developer overlay toggled with a shortcut key to spawn items, skip levels, show hitboxes or tweak variables live.',
+      fr: 'Un panneau caché réservé au développeur, ouvert via un raccourci pour faire apparaître des objets, changer de niveau, voir les hitboxes ou régler des variables en direct.',
+    },
+    whyItMatters: {
+      en: 'It lets you test a late-game boss or tune jump gravity in seconds without replaying from the start.',
+      fr: 'Ce mot permet de tester un boss de fin ou d’ajuster la gravité en quelques secondes sans tout rejouer.',
+    },
+    symptoms: {
+      en: ['tired of replaying to test a boss', 'change jump speed live', 'cheat menu for testing', 'show hitboxes in game', 'dev overlay'],
+      fr: ['marre de tout rejouer pour tester', 'changer la vitesse en direct', 'menu triche pour tester', 'afficher les hitboxes en jeu', 'panneau développeur'],
+    },
+    vaguePrompt: {
+      en: 'Give me a secret panel so I can test parts of the game faster.',
+      fr: 'Fais-moi un panneau secret pour tester des passages du jeu plus vite.',
+    },
+    promptTemplate: {
+      en: 'Add a Debug Menu toggled with F5 in dev builds only: god mode, hitbox overlay, FPS/frame-time readout, level warp dropdown, and live sliders for gravity and move speed.',
+      fr: 'Ajoute un Debug Menu activable avec F5 uniquement en mode dev : invincibilité, affichage des hitboxes, compteur FPS/temps d’image, choix direct du niveau et curseurs en direct pour la gravité et la vitesse.',
+    },
+    demoSpec: {
+      kind: 'layout',
+      mode: 'z-index',
+      itemCount: 3,
+      beforeStyle: { zIndex: '1', opacity: '0.35' },
+      afterStyle: { zIndex: '10', outline: '2px solid var(--highlight)' },
+    },
+  },
+  {
+    id: 'nine-patch',
+    domain: 'gamedev',
+    subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
+    term: 'Nine-Patch (9-Slice)',
+    localTerm: { fr: 'Découpe en 9 zones' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Splitting a UI frame into nine regions so its four corners keep their crisp pixel shape while the edges and center resize.',
+      fr: 'Découper un cadre d’interface en neuf zones pour que ses quatre coins gardent leur forme nette pendant que les bords et le centre s’étirent.',
+    },
+    whyItMatters: {
+      en: 'It stops pixel-art or ornate dialog boxes from looking blurry and stretched when resized.',
+      fr: 'Ce mot évite que les boîtes de dialogue ou cadres en pixel art paraissent flous et déformés quand leur taille change.',
+    },
+    symptoms: {
+      en: ['UI border looks stretched', 'pixel art button corners are distorted', 'dialog box blurry when wide', 'resizable RPG frame', 'UI scaling'],
+      fr: ['bordure d’interface déformée', 'coins du bouton pixel art étirés', 'boîte de dialogue floue en grand', 'cadre RPG redimensionnable', 'interface étirée'],
+    },
+    vaguePrompt: {
+      en: 'Make the dialog box bigger without ruining the corners of the border image.',
+      fr: 'Agrandis la boîte de dialogue sans abîmer les coins de l’image de bordure.',
+    },
+    promptTemplate: {
+      en: 'Render the dialog frame as a 9-slice (border-image-slice: 12 fill with nearest-neighbor scaling) so the 12px corners stay 1:1 at any width or height.',
+      fr: 'Affiche le cadre de dialogue en 9-slice (border-image-slice: 12 fill en rendu pixelisé nearest-neighbor) pour que les coins de 12px restent nets quelle que soit la taille.',
+    },
+    demoSpec: {
+      kind: 'layout',
+      mode: 'grid',
+      itemCount: 9,
+      beforeStyle: { gridTemplateColumns: '1fr 1fr 1fr', gap: '2px' },
+      afterStyle: { gridTemplateColumns: '26px 1fr 26px', gap: '4px' },
+    },
+  },
+  {
+    id: 'game-juice',
+    domain: 'gamedev',
+    subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
+    term: 'Juice (Game Feel)',
+    localTerm: { fr: 'Jutosité (ressenti de jeu)' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'Layered audiovisual feedback on small actions: punchy easing, flashes, particles, sound pitch variation and subtle recoil.',
+      fr: 'Une couche de retours visuels et sonores sur chaque action : courbes nerveuses, flashs, particules, variation de hauteur sonore et léger recul.',
+    },
+    whyItMatters: {
+      en: 'It tells the agent to add responsive feedback layers without altering core gameplay rules or hitboxes.',
+      fr: 'Ce mot demande d’ajouter des retours nerveux et gratifiants sans modifier les règles du jeu ni les hitboxes.',
+    },
+    symptoms: {
+      en: ['game works but feels lifeless', 'actions feel flat and boring', 'make shooting more satisfying', 'arcade punchiness', 'needs more polish'],
+      fr: ['le jeu marche mais manque de vie', 'actions plates et molles', 'rendre les tirs plus satisfaisants', 'nervosité arcade', 'manque de punch'],
+    },
+    vaguePrompt: {
+      en: 'Make the game feel way more fun and punchy when I shoot and hit blocks.',
+      fr: 'Rends le jeu plus fun et percutant quand je tire et détruis des blocs.',
+    },
+    promptTemplate: {
+      en: 'Add juice to brick hits: 40ms white flash, scale pop to 1.18 with overshoot easing, 10 debris particles, and +/-8% random pitch variation on the impact sound.',
+      fr: 'Ajoute du juice à l’impact sur les briques : flash blanc de 40ms, rebond d’échelle à 1,18 avec courbe overshoot, 10 particules de débris et variation aléatoire de +/-8 % sur la hauteur du son.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0, 0, 1, 1],
+      afterBezier: [0.34, 1.56, 0.64, 1],
+      durationMs: 520,
+    },
+  },
+  {
+    id: 'core-loop',
+    domain: 'gamedev',
+    subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
+    term: 'Core Loop',
+    localTerm: { fr: 'Boucle de gameplay principale' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'The repeating 10-to-60-second cycle of actions the player performs constantly, such as aim, shoot, dodge and collect.',
+      fr: 'Le cycle d’actions de 10 à 60 secondes que le joueur répète sans cesse, par exemple viser, tirer, esquiver et ramasser.',
+    },
+    whyItMatters: {
+      en: 'It tells the agent to make the minute-to-minute action fun and complete before building menus, shops or lore.',
+      fr: 'Ce mot demande de réussir et boucler l’action seconde par seconde avant de coder les menus, la boutique ou l’histoire.',
+    },
+    symptoms: {
+      en: ['do not know what to prototype first', 'too many menus no gameplay', 'minute to minute gameplay', 'basic playable prototype', 'game loop'],
+      fr: ['je ne sais pas quoi prototyper en premier', 'trop de menus pas de jeu', 'gameplay seconde par seconde', 'prototype jouable minimal', 'boucle de jeu'],
+    },
+    vaguePrompt: {
+      en: 'Build the main part of my dungeon game first without all the extra stuff.',
+      fr: 'Construis d’abord la partie principale de mon jeu de donjon sans tout le reste.',
+    },
+    promptTemplate: {
+      en: 'Prototype only the core loop in one room: enter, fight 3 enemies, dodge telegraphed attacks, collect gold drops, and trigger the next wave. Skip menus and inventory for now.',
+      fr: 'Prototype uniquement la core loop dans une seule salle : entrer, combattre 3 ennemis, esquiver leurs attaques annoncées, ramasser l’or et lancer la vague suivante. Ignore menus et inventaire pour l’instant.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Start coding my survivor game with characters, shop, achievements and levels.',
+        fr: 'Commence à coder mon jeu survivor avec personnages, boutique, succès et niveaux.',
+      },
+      precise: {
+        en: 'Implement only the 30-second core loop first: auto-fire weapon, enemy wave spawning, XP gem magnet pickup, and instant level-up choice.',
+        fr: 'Implémente d’abord uniquement la core loop de 30 secondes : tir automatique, vagues d’ennemis, aimant à gemmes d’XP et choix immédiat au gain de niveau.',
+      },
+      outcome: {
+        en: 'Produces a tight, testable playable loop right away instead of half-built menus.',
+        fr: 'Produit tout de suite une boucle jouable et testable au lieu de menus à moitié finis.',
+      },
+    },
+  },
+  {
+    id: 'meta-loop',
+    domain: 'gamedev',
+    subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
+    term: 'Meta Loop',
+    localTerm: { fr: 'Méta-boucle de progression' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'The long-term progression cycle between runs or matches: spending currencies, unlocking upgrades and planning the next attempt.',
+      fr: 'Le cycle de progression à long terme entre deux parties : dépenser ses ressources, débloquer des améliorations et préparer l’essai suivant.',
+    },
+    whyItMatters: {
+      en: 'It separates persistent account upgrades saved between sessions from temporary in-run power-ups.',
+      fr: 'Ce mot sépare les améliorations permanentes sauvegardées entre les parties des bonus temporaires d’une session.',
+    },
+    symptoms: {
+      en: ['no reason to replay after dying', 'upgrades between runs', 'roguelite hub progression', 'permanent unlocks', 'long term retention'],
+      fr: ['aucune raison de rejouer après la mort', 'améliorations entre les parties', 'progression permanente roguelite', 'déblocages durables', 'envie de relancer une partie'],
+    },
+    vaguePrompt: {
+      en: 'Let players keep some stuff when they die so they can buy upgrades before playing again.',
+      fr: 'Laisse les joueurs garder des trucs quand ils meurent pour acheter des bonus avant de rejouer.',
+    },
+    promptTemplate: {
+      en: 'Add a meta loop between runs: convert 25% of run score into persistent Shards saved in localStorage, spent in a hub tree for permanent unlocks before starting a fresh run.',
+      fr: 'Ajoute une meta loop entre les parties : convertis 25 % du score en Éclats permanents sauvegardés dans localStorage, à dépenser dans un arbre du hub avant de relancer une partie.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Add upgrades to the game.',
+        fr: 'Ajoute des améliorations au jeu.',
+      },
+      precise: {
+        en: 'Keep temporary in-run perks separate from the persistent meta loop: reset perks on death, but persist Meta Coins and unlocked starter classes.',
+        fr: 'Sépare les bonus temporaires de partie et la meta loop persistante : réinitialise les bonus à la mort, mais conserve les pièces méta et les classes débloquées.',
+      },
+      outcome: {
+        en: 'Prevents state mixing between ephemeral run stats and saved long-term unlocks.',
+        fr: 'Évite de mélanger les stats temporaires d’une manche avec la sauvegarde à long terme.',
+      },
+    },
+  },
+  {
+    id: 'finite-state-machine',
+    domain: 'gamedev',
+    subCategory: { en: 'AI and logic', fr: 'IA et logique' },
+    term: 'Finite State Machine (FSM)',
+    localTerm: { fr: 'Machine à états finis' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'A character can only be in one named state at a time (Idle, Run, Jump, Attack), with explicit rules for switching states.',
+      fr: 'Un personnage ne peut être que dans un seul état nommé à la fois (Repos, Course, Saut, Attaque), avec des règles précises de transition.',
+    },
+    whyItMatters: {
+      en: 'It eliminates tangled boolean flags like isJumping && !isAttacking && !isDead that cause impossible animations.',
+      fr: 'Ce mot élimine les dizaines de booléens emmêlés qui causent des bugs où le personnage attaque tout en étant mort.',
+    },
+    symptoms: {
+      en: ['player can attack while dead', 'spaghetti booleans isJumping isDashing', 'animations overlap and glitch', 'enemy AI states', 'clean character controller'],
+      fr: ['le joueur peut attaquer en étant mort', 'booléens spaghetti partout', 'animations qui se chevauchent', 'états de l’IA ennemie', 'contrôleur de personnage propre'],
+    },
+    vaguePrompt: {
+      en: 'Fix all the bugs where the player dashes, jumps and attacks at the exact same time.',
+      fr: 'Corrige tous les bugs où le joueur dash, saute et attaque en même temps.',
+    },
+    promptTemplate: {
+      en: 'Refactor the player controller into an explicit Finite State Machine with states Idle, Move, Jump, Fall, Dash, Attack and Hurt, each having enter(), update(dt) and exit() hooks.',
+      fr: 'Refactorise le contrôleur du joueur en Finite State Machine explicite avec les états Idle, Move, Jump, Fall, Dash, Attack et Hurt, chacun doté de méthodes enter(), update(dt) et exit().',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Stop the enemy from shooting while it is stunned or patrolling.',
+        fr: 'Empêche l’ennemi de tirer pendant qu’il est étourdi ou en patrouille.',
+      },
+      precise: {
+        en: 'Model the enemy with an FSM (Patrol -> Alert -> Attack -> Stunned) where Stunned interrupts Attack on enter() and transitions back to Alert after 1.2s.',
+        fr: 'Modélise l’ennemi avec une FSM (Patrol -> Alert -> Attack -> Stunned) où Stunned interrompt Attack dès enter() et renvoie vers Alert après 1,2 s.',
+      },
+      outcome: {
+        en: 'Replaces fragile nested if-statements with deterministic, mutually exclusive states.',
+        fr: 'Remplace des conditions imbriquées fragiles par des états exclusifs et prévisibles.',
+      },
+    },
+  },
+  {
+    id: 'procedural-generation',
+    domain: 'gamedev',
+    subCategory: { en: 'World building', fr: 'Génération de monde' },
+    term: 'Procedural Generation',
+    localTerm: { fr: 'Génération procédurale' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Creating levels, maps or loot layouts algorithmically from rules and a seed instead of placing everything by hand.',
+      fr: 'Créer des niveaux, des cartes ou des salles par algorithme à partir de règles et d’une graine (seed), plutôt qu’à la main.',
+    },
+    whyItMatters: {
+      en: 'It lets you ask for seeded randomness with solvability constraints so every generated map is playable and reproducible.',
+      fr: 'Ce mot permet d’exiger une graine reproductible et des contraintes de validité pour qu’aucun niveau généré ne soit bloqué.',
+    },
+    symptoms: {
+      en: ['new dungeon every run', 'random map sometimes impossible to beat', 'infinite world generation', 'shareable map seed', 'roguelike rooms'],
+      fr: ['nouveau donjon à chaque partie', 'carte aléatoire parfois impossible à finir', 'monde généré à l’infini', 'code de carte partageable', 'salles de roguelike'],
+    },
+    vaguePrompt: {
+      en: 'Make a new random dungeon map every time the game starts.',
+      fr: 'Crée une nouvelle carte de donjon aléatoire à chaque lancement du jeu.',
+    },
+    promptTemplate: {
+      en: 'Generate dungeons procedurally from a seedable PRNG: place 8 to 12 non-overlapping rooms connected by corridors, guarantee a valid path from spawn to boss, and display the seed string.',
+      fr: 'Génère le donjon de façon procédurale avec un PRNG à seed : place 8 à 12 salles sans chevauchement reliées par des couloirs, garantis un chemin valide jusqu’au boss et affiche la seed.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Randomly put walls and enemies on the grid.',
+        fr: 'Mets des murs et des ennemis au hasard sur la grille.',
+      },
+      precise: {
+        en: 'Use seeded procedural generation (cellular automata + flood-fill connectivity check) so caves look organic and isolated pockets are removed.',
+        fr: 'Utilise une génération procédurale à seed (automate cellulaire + vérification de connexité par flood-fill) pour obtenir des grottes naturelles sans zones inaccessibles.',
+      },
+      outcome: {
+        en: 'Guarantees playable, shareable maps instead of chaotic unsolvable layouts.',
+        fr: 'Garantit des cartes jouables et reproductibles au lieu d’un chaos parfois bloquant.',
+      },
+    },
+  },
+  {
+    id: 'pathfinding-astar',
+    domain: 'gamedev',
+    subCategory: { en: 'AI and logic', fr: 'IA et logique' },
+    term: 'Pathfinding (A*)',
+    localTerm: { fr: 'Recherche de chemin (A*)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'An algorithm that finds the shortest walkable route around walls and obstacles on a grid or graph.',
+      fr: 'Un algorithme qui calcule le chemin praticable le plus court pour contourner les murs et les obstacles sur une grille ou un graphe.',
+    },
+    whyItMatters: {
+      en: 'It stops enemies from walking straight into walls when chasing the player around corners.',
+      fr: 'Ce mot évite que les ennemis foncent bêtement contre un mur quand le joueur passe derrière un coin.',
+    },
+    symptoms: {
+      en: ['enemies get stuck on walls', 'zombies walk into obstacles', 'click to move around furniture', 'smart enemy chase', 'grid navigation'],
+      fr: ['les ennemis restent coincés contre les murs', 'les monstres foncent dans les obstacles', 'cliquer pour contourner un meuble', 'poursuite intelligente', 'navigation sur grille'],
+    },
+    vaguePrompt: {
+      en: 'Make the enemies smart enough to walk around walls to reach me.',
+      fr: 'Rends les ennemis assez intelligents pour contourner les murs jusqu’à moi.',
+    },
+    promptTemplate: {
+      en: 'Implement A* pathfinding on the 16x16 tile grid using Manhattan heuristic, avoiding wall tiles, prevented from cutting solid diagonal corners, and recalculating at most every 250ms.',
+      fr: 'Implémente un pathfinding A* sur la grille de tuiles 16x16 avec heuristique de Manhattan, évitement des murs, interdiction de couper les coins pleins en diagonale et recalcul toutes les 250ms maximum.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Move enemy toward player X and Y.',
+        fr: 'Déplace l’ennemi vers le X et le Y du joueur.',
+      },
+      precise: {
+        en: 'Follow waypoints computed by A* pathfinding around blocked tiles, falling back to direct steering only when line-of-sight is clear.',
+        fr: 'Suis les points de passage calculés par A* autour des tuiles bloquées, avec déplacement direct uniquement si la ligne de vue est dégagée.',
+      },
+      outcome: {
+        en: 'Enemies navigate rooms and corridors smoothly without snagging on corners.',
+        fr: 'Les ennemis traversent salles et couloirs proprement sans se bloquer dans les angles.',
+      },
+    },
+  },
+  {
+    id: 'spatial-audio',
+    domain: 'gamedev',
+    subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
+    term: 'Spatial Audio',
+    localTerm: { fr: 'Audio spatialisé' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Positioning sound effects in 2D or 3D space so volume drops with distance and pans left or right relative to the listener.',
+      fr: 'Positionner les bruitages dans l’espace 2D ou 3D pour que le volume baisse avec la distance et bascule à gauche ou à droite selon la position.',
+    },
+    whyItMatters: {
+      en: 'It gives the player directional awareness of off-screen hazards instead of blasting every sound equally loud.',
+      fr: 'Ce mot permet au joueur de localiser un danger hors écran à l’oreille au lieu d’entendre toute la carte au même volume.',
+    },
+    symptoms: {
+      en: ['can hear enemies from across the entire map', 'no stereo direction for footsteps', 'sounds all play at full volume', 'positional sound effects', 'offscreen enemy cue'],
+      fr: ['j’entends les ennemis à l’autre bout de la carte', 'aucune direction gauche droite pour les pas', 'tous les sons jouent à fond', 'son selon la distance', 'indice sonore hors écran'],
+    },
+    vaguePrompt: {
+      en: 'Make explosions quieter when they happen far away and come from the side where they happened.',
+      fr: 'Rends les explosions moins fortes quand elles sont loin et fais-les venir du bon côté.',
+    },
+    promptTemplate: {
+      en: 'Route world SFX through spatial audio relative to the camera center: linear distance falloff from 100% under 150px to 0% beyond 900px, and stereo pan mapped across viewport width.',
+      fr: 'Passe les bruitages du monde en spatial audio par rapport au centre caméra : atténuation linéaire de 100 % sous 150px à 0 % au-delà de 900px, et panoramique stéréo calé sur la largeur d’écran.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Play turret_shoot.wav whenever any turret fires.',
+        fr: 'Joue turret_shoot.wav dès qu’une tourelle tire.',
+      },
+      precise: {
+        en: 'Play turret_shoot.wav with 2D spatial audio (maxRadius: 800px, stereo pan from dx / 500) and skip playback completely when outside audible range.',
+        fr: 'Joue turret_shoot.wav en spatial audio 2D (rayon max : 800px, panoramique stéréo selon dx / 500) et ignore la lecture hors de portée audible.',
+      },
+      outcome: {
+        en: 'Clears audio clutter and turns stereo panning into readable gameplay feedback.',
+        fr: 'Évite la cacophonie et transforme le son stéréo en repère de jeu lisible.',
+      },
+    },
+  },
+  {
+    id: 'ragdoll-physics',
+    domain: 'gamedev',
+    subCategory: { en: 'Physics', fr: 'Physique' },
+    term: 'Ragdoll Physics',
+    localTerm: { fr: 'Physique ragdoll (poupée de chiffon)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Replacing canned character animations with jointed physical limbs that tumble, bounce and drape over stairs or ledges on knockout.',
+      fr: 'Remplacer l’animation précalculée d’un personnage par des membres articulés soumis à la physique qui tombent et rebondissent sur le décor.',
+    },
+    whyItMatters: {
+      en: 'It lets you specify joint angle limits and damping so knocked-out bodies react dynamically without twisting unnaturally.',
+      fr: 'Ce mot permet de fixer des limites d’angles articulaires et un amortissement pour des chutes dynamiques sans torsions absurdes.',
+    },
+    symptoms: {
+      en: ['same boring death animation every time', 'body floats over ledge when killed', 'floppy physics knockout', 'limbs react to explosion', 'funny physics fall'],
+      fr: ['toujours la même animation de mort rigide', 'corps qui flotte dans le vide au bord', 'chute physique réaliste ou comique', 'projection par une explosion', 'membres articulés'],
+    },
+    vaguePrompt: {
+      en: 'When an enemy dies, make their body flop down the stairs using physics.',
+      fr: 'Quand un ennemi meurt, fais tomber son corps dans les escaliers avec la physique.',
+    },
+    promptTemplate: {
+      en: 'On enemy knockout, disable the animator and activate ragdoll physics: 6 rigid segments with hinge angle limits, inherit the killing blow impulse, and freeze bodies to sleep after 2.5s.',
+      fr: 'Au KO d’un ennemi, coupe l’animateur et active une physique ragdoll : 6 segments rigides avec limites d’angle sur les charnières, impulsion du coup final et mise en veille physique après 2,5 s.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Turn on physics joints on character limbs when dead.',
+        fr: 'Active des joints physiques sur les membres à la mort.',
+      },
+      precise: {
+        en: 'Switch from kinematic capsule to angular-constrained ragdoll on KO, transfer current velocity + hit impulse, and put bodies to sleep once velocity < 5 px/s.',
+        fr: 'Bascule de la capsule cinématique au ragdoll à angles limités au KO, transfère la vitesse + l’impulsion du coup, puis fige les corps dès que la vitesse passe sous 5 px/s.',
+      },
+      outcome: {
+        en: 'Prevents wild limb spinning and protects frame rate once bodies settle.',
+        fr: 'Empêche les membres de tournoyer follement et préserve les performances une fois au sol.',
+      },
+    },
+  },
+  {
+    id: 'object-pooling',
+    domain: 'gamedev',
+    subCategory: { en: 'Performance', fr: 'Performance' },
+    term: 'Object Pooling',
+    localTerm: { fr: 'Pool d’objets (recyclage)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Pre-allocating a fixed stash of bullets, particles or enemies and recycling inactive ones instead of creating and destroying them every frame.',
+      fr: 'Pré-créer une réserve fixe de balles, particules ou ennemis et recycler ceux qui deviennent inactifs au lieu d’allouer et détruire en continu.',
+    },
+    whyItMatters: {
+      en: 'It eliminates garbage-collection stutters during bullet-hell waves or rapid particle bursts.',
+      fr: 'Ce mot élimine les micro-saccades liées au ramasse-miettes mémoire lors des tirs rapides ou des vagues massives.',
+    },
+    symptoms: {
+      en: ['game stutters when firing fast', 'lag spikes with lots of bullets', 'garbage collection freeze', 'bullet hell optimization', 'too many particles lag'],
+      fr: ['le jeu saccade quand je tire vite', 'pics de lag avec beaucoup de projectiles', 'micro-gel en plein combat', 'optimiser un bullet hell', 'trop de particules ralentissent'],
+    },
+    vaguePrompt: {
+      en: 'Stop the game from lagging every few seconds when lots of bullets and sparks spawn.',
+      fr: 'Empêche le jeu de saccader toutes les quelques secondes quand il y a plein de balles.',
+    },
+    promptTemplate: {
+      en: 'Use object pooling for projectiles and hit sparks: pre-allocate 300 bullets and 500 particles at startup, reset and reuse inactive instances via acquire()/release(), with zero runtime new allocations.',
+      fr: 'Utilise l’object pooling pour les projectiles et étincelles : pré-alloue 300 balles et 500 particules au démarrage, réinitialise et recycle via acquire()/release(), sans aucune allocation pendant le jeu.',
+    },
+    demoSpec: {
+      kind: 'layout',
+      mode: 'grid',
+      itemCount: 8,
+      beforeStyle: { gridTemplateColumns: 'repeat(8, 1fr)', opacity: '0.45', gap: '3px' },
+      afterStyle: { gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' },
+    },
+  },
+  {
+    id: 'delta-time',
+    domain: 'gamedev',
+    subCategory: { en: 'Engine loop', fr: 'Boucle moteur' },
+    term: 'Delta Time',
+    localTerm: { fr: 'Temps delta (dt)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'The elapsed time in seconds since the previous frame, used to scale movement speeds so gameplay runs identically at 60Hz or 144Hz.',
+      fr: 'Le temps écoulé en secondes depuis l’image précédente, utilisé pour multiplier les vitesses afin que le jeu tourne à la même allure à 60 Hz ou 144 Hz.',
+    },
+    whyItMatters: {
+      en: 'It prevents characters from running twice as fast on a 120Hz monitor or teleporting after an alt-tab.',
+      fr: 'Ce mot évite que le personnage coure deux fois plus vite sur un écran 120 Hz ou traverse un mur après un retour sur l’onglet.',
+    },
+    symptoms: {
+      en: ['game runs twice as fast on 144hz monitor', 'player teleports after switching browser tabs', 'speed changes with FPS', 'slow motion when frame rate drops', 'frame rate dependent movement'],
+      fr: ['le jeu va deux fois plus vite sur un écran 144 Hz', 'téléportation en revenant sur l’onglet', 'la vitesse change selon les FPS', 'ralenti quand le jeu rame', 'vitesse liée aux images par seconde'],
+    },
+    vaguePrompt: {
+      en: 'My friend has a fast monitor and my game runs way too fast on their screen, fix it.',
+      fr: 'Mon ami a un écran rapide et mon jeu tourne beaucoup trop vite chez lui, corrige ça.',
+    },
+    promptTemplate: {
+      en: 'Express all velocities in pixels per second multiplied by delta time (dt in seconds), and clamp dt to a maximum of 0.05s so tabbing back never causes huge position jumps.',
+      fr: 'Exprime toutes les vitesses en pixels par seconde multipliées par le delta time (dt en secondes), et plafonne dt à 0,05 s maximum pour éviter tout bond géant au retour sur l’onglet.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Move the player with player.x += 5 every requestAnimationFrame.',
+        fr: 'Avance le joueur avec player.x += 5 à chaque requestAnimationFrame.',
+      },
+      precise: {
+        en: 'Compute dt = Math.min((now - last) / 1000, 0.05) and update player.x += 300 * dt so speed stays 300 px/s at any refresh rate.',
+        fr: 'Calcule dt = Math.min((now - last) / 1000, 0.05) et mets à jour player.x += 300 * dt pour garder 300 px/s quelle que soit la fréquence d’écran.',
+      },
+      outcome: {
+        en: 'Identical gameplay speed across 30Hz laptops, 60Hz screens and 240Hz gaming monitors.',
+        fr: 'Une vitesse de jeu identique sur portable à 30 Hz, écran 60 Hz ou moniteur 240 Hz.',
+      },
+    },
+  },
+  {
+    id: 'fixed-timestep',
+    domain: 'gamedev',
+    subCategory: { en: 'Engine loop', fr: 'Boucle moteur' },
+    term: 'Fixed Timestep',
+    localTerm: { fr: 'Pas de temps fixe' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Advancing physics and collisions in constant time slices (such as 1/60s) via an accumulator, decoupled from variable rendering frames.',
+      fr: 'Faire avancer la physique et les collisions par tranches de temps constantes (comme 1/60 s) via un accumulateur, séparément de l’affichage.',
+    },
+    whyItMatters: {
+      en: 'It makes jump heights deterministic and stops fast objects from tunneling through thin walls during a lag spike.',
+      fr: 'Ce mot rend la hauteur des sauts 100 % reproductible et empêche une balle rapide de traverser un mur lors d’une baisse de FPS.',
+    },
+    symptoms: {
+      en: ['jump height changes slightly every time', 'bullets pass through thin walls on lag', 'physics simulation explodes', 'replay desyncs', 'inconsistent gravity'],
+      fr: ['la hauteur de saut varie légèrement', 'les balles traversent les murs quand ça rame', 'la physique explose', 'replays désynchronisés', 'gravité irrégulière'],
+    },
+    vaguePrompt: {
+      en: 'Make sure physics and jumps always reach the exact same height even if FPS fluctuates.',
+      fr: 'Fais en sorte que la physique et les sauts atteignent toujours exactement la même hauteur même si les FPS bougent.',
+    },
+    promptTemplate: {
+      en: 'Run physics in a fixed timestep loop at 60Hz (STEP = 1/60s) using a time accumulator capped at 0.25s, and interpolate render positions using accumulator / STEP for smooth display.',
+      fr: 'Exécute la physique en fixed timestep à 60 Hz (STEP = 1/60 s) avec un accumulateur plafonné à 0,25 s, et interpole les positions d’affichage avec accumulator / STEP pour un rendu fluide.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Update gravity and collisions directly inside the render callback.',
+        fr: 'Mets à jour la gravité et les collisions directement dans la boucle de rendu.',
+      },
+      precise: {
+        en: 'Step physics in fixed 16.667ms increments via an accumulator and interpolate sprite transforms between previous and current physics states.',
+        fr: 'Avance la physique par pas fixes de 16,667ms via un accumulateur et interpole l’affichage des sprites entre l’état précédent et l’état courant.',
+      },
+      outcome: {
+        en: 'Delivers deterministic collisions and identical jump arcs on every machine.',
+        fr: 'Assure des collisions déterministes et des courbes de saut identiques sur chaque machine.',
+      },
+    },
+  },
+  {
+    id: 'fog-of-war',
+    domain: 'gamedev',
+    subCategory: { en: 'World building', fr: 'Génération de monde' },
+    term: 'Fog of War',
+    localTerm: { fr: 'Brouillard de guerre' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'Hiding unexplored map areas in darkness and dimming visited rooms outside current sight range to hide enemy movements.',
+      fr: 'Plonger dans le noir les zones inexplorées et assombrir les salles déjà visitées hors du champ de vision actuel pour cacher les ennemis.',
+    },
+    whyItMatters: {
+      en: 'It distinguishes three visibility states (unexplored, explored memory, currently visible) instead of a simple black circle.',
+      fr: 'Ce mot distingue trois états précis (inconnu, décor mémorisé, vision active) au lieu d’un simple masque rond.',
+    },
+    symptoms: {
+      en: ['player can see the whole dungeon immediately', 'hide enemies outside vision range', 'RTS map darkness', 'remember explored rooms but hide monsters', 'vision cone'],
+      fr: ['on voit tout le donjon dès le début', 'cacher les ennemis hors de vue', 'zones sombres façon RTS', 'garder le plan exploré mais cacher les monstres', 'champ de vision'],
+    },
+    vaguePrompt: {
+      en: 'Make the map dark until I walk there, and hide enemies if I leave the room.',
+      fr: 'Rends la carte sombre tant que je n’y suis pas allé, et cache les ennemis quand je quitte la salle.',
+    },
+    promptTemplate: {
+      en: 'Implement 3-state Fog of War: 100% black for unseen tiles, 55% dimmed terrain-only for previously explored tiles, and full brightness with enemies rendered inside an 8-tile line-of-sight radius.',
+      fr: 'Implémente un Fog of War à 3 états : noir complet sur les tuiles jamais vues, décor assombri à 55 % sans ennemis sur les tuiles déjà explorées, et visibilité complète dans un rayon de vue de 8 tuiles.',
+    },
+    demoSpec: {
+      kind: 'layout',
+      mode: 'grid',
+      itemCount: 6,
+      beforeStyle: { opacity: '0.25', filter: 'blur(3px)' },
+      afterStyle: { opacity: '1', filter: 'none' },
+    },
+  },
+  {
+    id: 'frame-budget',
+    domain: 'gamedev',
+    subCategory: { en: 'Performance', fr: 'Performance' },
+    term: 'Frame Budget (16.6ms)',
+    localTerm: { fr: 'Budget temps par image (16,6ms)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'The strict maximum milliseconds available to run input, AI, physics and rendering for a single frame (16.67ms for 60 FPS, 8.33ms for 120 FPS).',
+      fr: 'Le nombre maximal de millisecondes disponibles pour traiter entrées, IA, physique et rendu sur une seule image (16,67ms à 60 FPS, 8,33ms à 120 FPS).',
+    },
+    whyItMatters: {
+      en: 'It gives the agent a hard millisecond ceiling to profile against and spread heavy work across multiple frames.',
+      fr: 'Ce mot fixe à l’agent un plafond chiffré en millisecondes pour profiler et étaler les calculs lourds sur plusieurs images.',
+    },
+    symptoms: {
+      en: ['FPS drops below 60 during combat', 'frame hitch when enemies calculate paths', 'keep web game smooth', 'how fast does my game loop need to be', 'stutter every second'],
+      fr: ['les FPS tombent sous 60 en combat', 'accroc quand tous les ennemis calculent leur chemin', 'garder un jeu web fluide', 'temps de calcul trop long par image', 'saccade régulière'],
+    },
+    vaguePrompt: {
+      en: 'Optimize my game loop so it never drops frames when lots of things happen.',
+      fr: 'Optimise ma boucle de jeu pour qu’elle ne perde jamais d’images quand il se passe plein de choses.',
+    },
+    promptTemplate: {
+      en: 'Keep total work inside a 16.6ms frame budget: profile update() vs render(), cap A* pathfinding requests to a queue of 4 agents per frame, and cull off-screen draw calls.',
+      fr: 'Maintiens la boucle sous un frame budget de 16,6ms : mesure séparément update() et render(), limite la file de requêtes A* à 4 ennemis par image et ignore le dessin des entités hors écran.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Make the AI and rendering faster.',
+        fr: 'Rends l’IA et l’affichage plus rapides.',
+      },
+      precise: {
+        en: 'Budget 4ms max for AI/physics and 8ms for Canvas rendering so every frame finishes well under the 16.6ms 60fps ceiling.',
+        fr: 'Alloue au maximum 4ms à l’IA/physique et 8ms au rendu Canvas pour boucler chaque image largement sous le plafond de 16,6ms à 60 FPS.',
+      },
+      outcome: {
+        en: 'Turns vague optimization into measurable per-subsystem millisecond limits.',
+        fr: 'Transforme une demande floue en limites mesurables en millisecondes par sous-système.',
+      },
+    },
+  },
+  {
+    id: 'collision-layers-masks',
+    domain: 'gamedev',
+    subCategory: { en: 'Collisions', fr: 'Collisions' },
+    term: 'Collision Layers / Masks',
+    localTerm: { fr: 'Couches et masques de collision' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Bitflags defining what category an object belongs to (its layer) and which categories it is allowed to collide with (its mask).',
+      fr: 'Des indicateurs binaires qui définissent à quelle catégorie appartient un objet (layer) et quelles catégories il peut toucher (mask).',
+    },
+    whyItMatters: {
+      en: 'It cleanly prevents player bullets from hitting the player or enemy projectiles from colliding with other enemies.',
+      fr: 'Ce mot évite proprement que le joueur se touche avec ses propres tirs ou que les ennemis bloquent leurs propres projectiles.',
+    },
+    symptoms: {
+      en: ['player shoots themselves with their own bullet', 'enemies block enemy bullets', 'let player walk through coins but hit walls', 'ghost mode through certain walls', 'selective collision'],
+      fr: ['le joueur se blesse avec ses propres balles', 'les ennemis bloquent les tirs ennemis', 'traverser les alliés mais pas les murs', 'filtrer qui touche quoi', 'collision sélective'],
+    },
+    vaguePrompt: {
+      en: 'Stop my bullets from hitting me and stop enemies from shooting each other.',
+      fr: 'Empêche mes balles de me toucher et empêche les ennemis de se tirer dessus entre eux.',
+    },
+    promptTemplate: {
+      en: 'Define collision layers as bitflags (WORLD=1, PLAYER=2, ENEMY=4, PLAYER_PROJ=8, ENEMY_PROJ=16, PICKUP=32) and assign explicit collision masks so projectiles only hit opposing actors and WORLD.',
+      fr: 'Définis des collision layers en bitflags (WORLD=1, PLAYER=2, ENEMY=4, PLAYER_PROJ=8, ENEMY_PROJ=16, PICKUP=32) et des masks explicites pour que chaque projectile ne touche que le camp adverse et WORLD.',
+    },
+    demoSpec: {
+      kind: 'layout',
+      mode: 'z-index',
+      itemCount: 3,
+      beforeStyle: { opacity: '0.4', zIndex: '1' },
+      afterStyle: { zIndex: '6', transform: 'translateY(-4px)' },
+    },
+  },
+  {
+    id: 'navmesh',
+    domain: 'gamedev',
+    subCategory: { en: 'AI and logic', fr: 'IA et logique' },
+    term: 'NavMesh',
+    localTerm: { fr: 'Maillage de navigation' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'A network of convex walkable polygons baked over freeform 2D or 3D floors so AI agents steer smoothly without snapping to a square grid.',
+      fr: 'Un réseau de polygones praticables calculé sur le sol d’un niveau 2D libre ou 3D pour que les ennemis se déplacent avec fluidité sans grille carrée.',
+    },
+    whyItMatters: {
+      en: 'It gives natural diagonal and curved movement in 3D or non-grid worlds at a fraction of fine-grid A* cost.',
+      fr: 'Ce mot offre des trajectoires fluides en 3D ou hors grille, bien plus légères qu’une grille A* minuscule.',
+    },
+    symptoms: {
+      en: ['3D enemies walk in robotic zigzags', 'NPC walks off ledges or through ramps', 'freeform movement around obstacles', 'Three.js enemy navigation', 'smooth path around rocks'],
+      fr: ['ennemis 3D qui marchent en zigzag robotique', 'PNJ qui tombe des rebords ou bloque sur les rampes', 'navigation fluide sans grille', 'déplacement IA dans Three.js', 'contourner des rochers naturellement'],
+    },
+    vaguePrompt: {
+      en: 'Let NPCs walk naturally across bridges, ramps and rooms in my 3D level.',
+      fr: 'Permets aux PNJ de marcher naturellement sur les ponts, les rampes et les salles de mon niveau 3D.',
+    },
+    promptTemplate: {
+      en: 'Generate a NavMesh over surfaces with slope < 40 degrees and agent radius padding of 0.45m, then steer agents along funnel-smoothed polygon portals.',
+      fr: 'Génère un NavMesh sur les surfaces de pente inférieure à 40 degrés avec une marge de rayon d’agent de 0,45 m, puis guide les ennemis via un lissage en entonnoir (funnel) entre polygones.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Use a tiny 10cm square grid for 3D enemy pathfinding.',
+        fr: 'Utilise une toute petite grille de 10 cm pour déplacer les ennemis 3D.',
+      },
+      precise: {
+        en: 'Bake a polygon NavMesh padded by agent radius and smooth paths with the string-pulling funnel algorithm.',
+        fr: 'Génère un NavMesh polygonal élargi du rayon de l’agent et lisse les trajectoires avec l’algorithme d’entonnoir (string-pulling).',
+      },
+      outcome: {
+        en: 'Cuts memory and CPU drastically while eliminating robotic 8-way grid zigzags.',
+        fr: 'Réduit fortement le coût CPU et supprime les déplacements robotiques en escalier.',
+      },
+    },
+  },
+  {
+    id: 'difficulty-curve',
+    domain: 'gamedev',
+    subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
+    term: 'Difficulty Curve / Flow Channel',
+    localTerm: { fr: 'Courbe de difficulté (canal de flow)' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'Pacing challenge upward in waves—alternating intense peaks with brief breathers—so players stay between boredom and frustration.',
+      fr: 'Faire monter le défi par vagues, en alternant pics de tension et courtes respirations, pour maintenir le joueur entre l’ennui et la frustration.',
+    },
+    whyItMatters: {
+      en: 'It replaces naive linear enemy scaling (which quickly becomes an impossible wall) with paced waves and relief moments.',
+      fr: 'Ce mot remplace une hausse linéaire brutale (qui devient vite un mur infranchissable) par un rythme maîtrisé avec temps de répit.',
+    },
+    symptoms: {
+      en: ['game starts too slow then gets impossible', 'wave 5 is an unfair difficulty spike', 'players get exhausted without breaks', 'pacing enemy waves', 'keep game challenging'],
+      fr: ['le début est ennuyeux puis ça devient impossible', 'pic de difficulté brutal à la vague 5', 'joueur épuisé sans pause', 'rythmer les vagues d’ennemis', 'équilibrer la difficulté'],
+    },
+    vaguePrompt: {
+      en: 'Make the game get harder as you play without becoming unfair all of a sudden.',
+      fr: 'Rends le jeu de plus en plus dur sans qu’il devienne injuste d’un seul coup.',
+    },
+    promptTemplate: {
+      en: 'Shape the difficulty curve in 3-wave cycles: ramp threat budget +18% on waves 1-2, peak with an elite on wave 3, then drop budget by 20% with a heal pickup on wave 4 before climbing higher.',
+      fr: 'Structure la courbe de difficulté par cycles de 3 vagues : hausse du budget de menace de +18 % sur les vagues 1 et 2, pic avec un élite en vague 3, puis répit à -20 % avec soin en vague 4 avant de remonter.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0.9, 0, 0.95, 1],
+      afterBezier: [0.4, 0.15, 0.6, 0.85],
+      durationMs: 1400,
+    },
+  },
+  {
+    id: 'rubber-banding',
+    domain: 'gamedev',
+    subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
+    term: 'Rubber Banding',
+    localTerm: { fr: 'Effet élastique (rattrapage)' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'Subtly boosting trailing competitors or easing pressure on a struggling player so races and chases stay tense until the finish.',
+      fr: 'Aider légèrement les poursuivants distancés ou relâcher la pression sur un joueur en difficulté pour que la course reste tendue jusqu’au bout.',
+    },
+    whyItMatters: {
+      en: 'It lets you bound catch-up multipliers strictly so races stay exciting without feeling blatantly rigged.',
+      fr: 'Ce mot permet de plafonner finement l’aide au rattrapage pour garder du suspense sans que le joueur se sente volé.',
+    },
+    symptoms: {
+      en: ['one crash ruins the whole race', 'AI racers fall way behind and disappear', 'AI cheats on the final lap', 'keep chase tense', 'kart game balance'],
+      fr: ['une seule erreur ruine toute la course', 'les adversaires IA sont largués trop loin', 'l’IA triche dans le dernier tour', 'garder une poursuite tendue', 'équilibrage jeu de course'],
+    },
+    vaguePrompt: {
+      en: 'Keep the AI cars close to the player so the race does not become boring.',
+      fr: 'Garde les voitures IA proches du joueur pour que la course ne devienne pas ennuyeuse.',
+    },
+    promptTemplate: {
+      en: 'Apply subtle rubber banding to AI racers: cap top-speed bonus at +7% when more than 120m behind and -4% when more than 80m ahead, and disable any boost during the final 300m.',
+      fr: 'Applique un rubber banding subtil aux pilotes IA : plafonne le bonus de vitesse à +7 % au-delà de 120 m de retard et -4 % au-delà de 80 m d’avance, et coupe tout bonus dans les 300 derniers mètres.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0, 0, 1, 1],
+      afterBezier: [0.65, 0, 0.2, 1],
+      durationMs: 1100,
+    },
+  },
+  {
+    id: 'risk-reward-loop',
+    domain: 'gamedev',
+    subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
+    term: 'Risk-Reward Loop',
+    localTerm: { fr: 'Boucle risque-récompense' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'Tempting the player to take optional danger—like fighting close, holding a charge longer, or pushing one room deeper—for exponentially better payoffs.',
+      fr: 'Inciter le joueur à prendre un risque volontaire, comme jouer au corps à corps ou pousser une salle de plus, en échange d’un gain nettement supérieur.',
+    },
+    whyItMatters: {
+      en: 'It discourages passive camping by tying the best resources or score multipliers directly to bold play.',
+      fr: 'Ce mot décourage le jeu passif ou trop prudent en liant les meilleures récompenses à une prise de risque choisie.',
+    },
+    symptoms: {
+      en: ['players just camp in the corner safely', 'no incentive to play aggressively', 'greed mechanic like Dark Souls or Ultrakill', 'cash out or push further', 'combat is too passive'],
+      fr: ['les joueurs campent dans un coin sans bouger', 'aucune raison de jouer agressif', 'mécanique de prise de risque', 'encaisser son butin ou continuer', 'combat trop passif'],
+    },
+    vaguePrompt: {
+      en: 'Give players a reason to stop hiding in the corner and actually take risks.',
+      fr: 'Donne aux joueurs une bonne raison d’arrêter de se cacher dans un coin et de prendre des risques.',
+    },
+    promptTemplate: {
+      en: 'Add a risk-reward loop: coins vanish after 3.5s so players must leave cover, grazing enemy bullets within 18px charges super meter 3x faster, and banking loot ends the streak multiplier.',
+      fr: 'Ajoute une boucle risque-récompense : les pièces disparaissent après 3,5 s pour forcer à sortir à découvert, frôler un projectile à moins de 18px charge la jauge 3x plus vite, et encaisser remet le multiplicateur à zéro.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Drop healing potions randomly across the arena.',
+        fr: 'Fais tomber des potions de soin au hasard dans l’arène.',
+      },
+      precise: {
+        en: 'Tie healing to a risk-reward mechanic: melee hits within 2s after taking damage recover 60% of lost HP (rally health), rewarding aggressive counterplay.',
+        fr: 'Lie le soin à une mécanique risque-récompense : frapper au corps à corps dans les 2 s suivant un dégât rend 60 % des PV perdus, pour récompenser la contre-attaque.',
+      },
+      outcome: {
+        en: 'Turns timid kiting into exciting, deliberate player decisions under pressure.',
+        fr: 'Transforme la fuite prudente en décisions tendues et assumées sous pression.',
+      },
+    },
+  },
+  {
+    id: 'cooldown-telegraph',
+    domain: 'gamedev',
+    subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
+    term: 'Cooldown Telegraph',
+    localTerm: { fr: 'Signal de fin de recharge' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'A diegetic flash, sound tick or radial sweep near the character showing when a dash or skill is ready again without looking down at the corner HUD.',
+      fr: 'Un flash, un clic sonore ou un arc près du personnage qui signale qu’un dash ou un pouvoir est rechargé sans quitter l’action des yeux.',
+    },
+    whyItMatters: {
+      en: 'It keeps the player’s eyes on enemy attacks instead of glancing at tiny bottom-bar timers.',
+      fr: 'Ce mot garde le regard du joueur fixé sur l’action plutôt que sur une petite icône tout en bas de l’écran.',
+    },
+    symptoms: {
+      en: ['I die while looking at my cooldown bar', 'hard to tell when dash is ready', 'ability ready flash on character', 'sound cue when skill recharges', 'HUD tunnel vision'],
+      fr: ['je meurs en regardant ma barre de recharge', 'difficile de savoir quand le dash revient', 'flash sur le perso quand le sort est prêt', 'petit son de fin de cooldown', 'yeux rivés sur le bas de l’écran'],
+    },
+    vaguePrompt: {
+      en: 'Make it obvious when my dash is ready again so I do not have to stare at the bottom corner.',
+      fr: 'Rends visible le moment où mon dash est prêt sans que j’aie à fixer le coin de l’écran.',
+    },
+    promptTemplate: {
+      en: 'Add a cooldown telegraph for the dash: show a subtle 24px radial arc below the player feet while recharging, and trigger a brief cyan rim-flash plus a soft chime the instant it hits 100%.',
+      fr: 'Ajoute un cooldown telegraph pour le dash : affiche un discret arc circulaire de 24px sous les pieds pendant la recharge, puis un bref flash cyan sur le contour et un son léger dès qu’il atteint 100 %.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Put a countdown number on the bottom-left dash icon.',
+        fr: 'Mets un chiffre de compte à rebours sur l’icône du dash en bas à gauche.',
+      },
+      precise: {
+        en: 'Keep the HUD icon AND add an on-character cooldown telegraph (brief silhouette glint + distinct soft tick) on recharge completion.',
+        fr: 'Garde l’icône du HUD ET ajoute un cooldown telegraph directement sur le personnage (reflet bref sur la silhouette + clic sonore doux) à la fin de la recharge.',
+      },
+      outcome: {
+        en: 'Players react immediately in peripheral vision while keeping eyes on threats.',
+        fr: 'Le joueur perçoit la disponibilité en vision périphérique sans lâcher les menaces des yeux.',
+      },
+    },
+  },
+  {
+    id: 'hit-confirm',
+    domain: 'gamedev',
+    subCategory: { en: 'Combat design', fr: 'Conception des combats' },
+    term: 'Hit Confirm',
+    localTerm: { fr: 'Confirmation de touche' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Unmistakable instant audiovisual cues—distinct spark, crisp sound and cancel window—telling the player an attack connected rather than whiffed or got blocked.',
+      fr: 'Des signaux visuels et sonores immédiats et distincts (étincelle, son net, fenêtre d’enchaînement) qui confirment qu’un coup a touché au lieu d’être paré ou dans le vide.',
+    },
+    whyItMatters: {
+      en: 'It lets players visually verify contact within ~250ms before committing to a risky follow-up finisher.',
+      fr: 'Ce mot permet au joueur de vérifier en ~250ms que son coup est passé avant d’engager une attaque finale risquée.',
+    },
+    symptoms: {
+      en: ['cannot tell if my shot hit or was blocked', 'blocked hits look the same as damage hits', 'crosshair hitmarker', 'combo follow-up feels blind', 'clear combat feedback'],
+      fr: ['impossible de voir si mon coup est passé ou bloqué', 'coup paré identique à un coup réussi', 'marqueur de touche sur le viseur', 'enchaînement de combo à l’aveugle', 'lisibilité des impacts'],
+    },
+    vaguePrompt: {
+      en: 'Make it super clear whether my attack actually damaged the enemy or hit their shield.',
+      fr: 'Rends très clair si mon attaque a vraiment blessé l’ennemi ou tapé dans son bouclier.',
+    },
+    promptTemplate: {
+      en: 'Differentiate hit confirms clearly: clean hits trigger an orange slash spark, meaty crunch SFX, 50ms hitstop and a 220ms combo-followup window; blocked hits emit blue sparks, metallic clang and zero combo cancel.',
+      fr: 'Différencie nettement le hit confirm : un coup valide déclenche une étincelle orange, un son sourd d’impact, 50ms de hitstop et 220ms de fenêtre de combo ; un coup bloqué produit des étincelles bleues, un son métallique et aucun enchaînement.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Play a hit sound whenever the sword touches an enemy.',
+        fr: 'Joue un son d’impact dès que l’épée touche un ennemi.',
+      },
+      precise: {
+        en: 'Split hit confirm states into Whiff, Blocked (blue spark + metallic ping) and Clean Hit (amber flash + crunch + 220ms special-cancel window).',
+        fr: 'Sépare les retours en Coup dans le vide, Bloqué (étincelle bleue + tintement) et Hit Confirm franc (flash ambre + impact lourd + fenêtre d’annulation de 220ms).',
+      },
+      outcome: {
+        en: 'Makes combat readable at a glance and rewards reactive combo decisions.',
+        fr: 'Rend le combat lisible instantanément et récompense les décisions réactives.',
+      },
+    },
+  },
+  {
+    id: 'animation-canceling',
+    domain: 'gamedev',
+    subCategory: { en: 'Combat design', fr: 'Conception des combats' },
+    term: 'Animation Canceling',
+    localTerm: { fr: 'Annulation d’animation' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Allowing high-priority actions like dodge or parry to interrupt the recovery tail of an attack animation instead of locking the player until the last frame.',
+      fr: 'Autoriser une action prioritaire comme une esquive ou une parade à interrompre la fin de récupération d’une attaque sans attendre la toute dernière image.',
+    },
+    whyItMatters: {
+      en: 'It makes combat feel snappy and responsive while preserving startup commitment so players cannot spam infinitely.',
+      fr: 'Ce mot rend les combats nerveux et réactifs tout en gardant l’engagement du début d’attaque pour éviter le spam infini.',
+    },
+    symptoms: {
+      en: ['controls feel sluggish during combat', 'cannot dodge while sword swing finishes', 'character stuck in long recovery animation', 'responsive hack and slash', 'interrupt attack with roll'],
+      fr: ['commandes lourdes en combat', 'impossible d’esquiver à la fin d’un coup d’épée', 'personnage bloqué jusqu’à la fin de l’animation', 'combat nerveux hack and slash', 'couper une attaque par une roulade'],
+    },
+    vaguePrompt: {
+      en: 'Let me dodge right away instead of waiting for my character to put the sword away.',
+      fr: 'Laisse-moi esquiver tout de suite sans attendre que le personnage finisse de ranger son épée.',
+    },
+    promptTemplate: {
+      en: 'Divide attacks into Startup (120ms, locked), Active (80ms, locked) and Recovery (260ms): allow animation canceling out of Recovery into Dodge on frame 1 of recovery, or into Combo Hit 2 on hit confirm.',
+      fr: 'Découpe les attaques en Startup (120ms, verrouillé), Active (80ms, verrouillé) et Recovery (260ms) : autorise l’animation canceling dès le début de Recovery vers l’esquive, ou vers le coup 2 du combo après un hit confirm.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0.5, 0, 0.9, 1],
+      afterBezier: [0.08, 0.95, 0.2, 1],
+      durationMs: 340,
+    },
+  },
+  {
+    id: 'camera-lead',
+    domain: 'gamedev',
+    subCategory: { en: 'Camera', fr: 'Caméra' },
+    term: 'Camera Lead (Look-Ahead)',
+    localTerm: { fr: 'Avance de caméra (anticipation)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Shifting the camera target ahead of the player in their movement or aiming direction so upcoming obstacles fill more of the screen than empty space behind.',
+      fr: 'Décaler la cible de la caméra en avant du joueur dans le sens de sa course ou de sa visée, pour montrer les obstacles à venir plutôt que le décor déjà franchi.',
+    },
+    whyItMatters: {
+      en: 'It gives fast runners and twin-stick shooters enough reaction distance without zooming out and shrinking sprites.',
+      fr: 'Ce mot offre du temps de réaction à haute vitesse ou en visée sans dézoomer au point de rendre les personnages minuscules.',
+    },
+    symptoms: {
+      en: ['cannot see spikes ahead when running fast', 'camera shows too much behind me', 'blind jumps in platformer', 'aiming off screen in top down shooter', 'look ahead camera'],
+      fr: ['je ne vois pas les pièges devant en courant vite', 'la caméra montre trop ce qui est derrière moi', 'sauts à l’aveugle', 'viser plus loin en vue de dessus', 'caméra qui anticipe'],
+    },
+    vaguePrompt: {
+      en: 'Move the camera slightly in front of my character so I can see where I am running.',
+      fr: 'Décale un peu la caméra devant mon personnage pour que je voie où je cours.',
+    },
+    promptTemplate: {
+      en: 'Add camera lead: offset the camera target by up to 110px in the player’s facing/velocity direction and 30% toward the aim cursor, smoothed with exponential damping (rate 6) so turning around never snaps.',
+      fr: 'Ajoute un camera lead : décale la cible caméra jusqu’à 110px dans la direction de déplacement et de 30 % vers le curseur de visée, lissé avec un amortissement exponentiel (taux 6) pour éviter tout à-coup au demi-tour.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0, 0, 1, 1],
+      afterBezier: [0.16, 1, 0.3, 1],
+      durationMs: 680,
+    },
+  },
+  {
+    id: 'ledge-grab',
+    domain: 'gamedev',
+    subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
+    term: 'Ledge Grab / Mantle',
+    localTerm: { fr: 'Accroche de rebord (rétablissement)' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'When a jump barely misses a platform top by a few pixels, the character catches the corner or hoists themselves up instead of sliding down the wall.',
+      fr: 'Quand un saut rate le sommet d’une plateforme de quelques pixels, le personnage agrippe l’arête ou se hisse dessus au lieu de glisser contre le mur.',
+    },
+    whyItMatters: {
+      en: 'It forgives near-miss jumps at chest-to-shin height, making platforming feel generous rather than pixel-punishing.',
+      fr: 'Ce mot pardonne les sauts trop courts d’un cheveu à hauteur de torse ou de tibias, rendant les plateformes fluides plutôt que punitives.',
+    },
+    symptoms: {
+      en: ['stubbing toes on platform edge and falling', 'missed jump by two pixels', 'climb up ledge automatically', 'corner forgiveness platformer', 'parkour vault up'],
+      fr: ['je me cogne les pieds au bord de la plateforme et je tombe', 'saut raté à deux pixels près', 'se hisser automatiquement sur un rebord', 'indulgence sur les coins de plateforme', 'grimper une corniche'],
+    },
+    vaguePrompt: {
+      en: 'Stop my character from falling down when their knees hit the very top edge of a platform.',
+      fr: 'Empêche mon personnage de tomber quand ses genoux tapent juste le coin supérieur d’une plateforme.',
+    },
+    promptTemplate: {
+      en: 'Add ledge mantle forgiveness: if the player is airborne, holding toward a wall, with an open space above the corner and the ledge top within 14px of their waist-to-feet zone, smoothly hoist them onto the platform over 140ms.',
+      fr: 'Ajoute un ledge mantle indulgent : si le joueur est en l’air, maintient la direction vers un mur libre au-dessus et que l’arête arrive à moins de 14px de la zone taille-pieds, hisse-le sur la plateforme en 140ms.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0, 0, 1, 1],
+      afterBezier: [0.22, 1.25, 0.36, 1],
+      durationMs: 420,
+    },
+  },
+  {
+    id: 'boss-phase-transition',
+    domain: 'gamedev',
+    subCategory: { en: 'Combat design', fr: 'Conception des combats' },
+    term: 'Boss Phase Transition',
+    localTerm: { fr: 'Transition de phase de boss' },
+    partOfSpeech: 'n.',
+    shortDef: {
+      en: 'A staged threshold (such as 50% HP) where a boss clears active hazards, plays a dramatic tell, shifts visuals and unlocks an evolved attack pattern.',
+      fr: 'Un palier mis en scène (par exemple à 50 % de vie) où le boss nettoie les projectiles actifs, change d’apparence et adopte un nouveau schéma d’attaque.',
+    },
+    whyItMatters: {
+      en: 'It prevents unfair mid-combo pattern swaps or wasted player ultimates during an untelegraphed invulnerability spike.',
+      fr: 'Ce mot évite un changement d’attaque brutal en plein combo ou le gaspillage d’un coup spécial sur un boss devenu invulnérable sans prévenir.',
+    },
+    symptoms: {
+      en: ['boss fight feels repetitive for 3 minutes', 'boss changes attack mid-swing unfairly', 'player wastes ultimate when boss turns invincible', 'second phase power up', 'dramatic boss transformation'],
+      fr: ['combat de boss répétitif et trop long', 'le boss change d’attaque en plein coup', 'coup ultime gaspillé sur un boss invincible', 'passage en phase 2 du boss', 'transformation spectaculaire'],
+    },
+    vaguePrompt: {
+      en: 'Make the boss get angry and use harder attacks when its health reaches half.',
+      fr: 'Fais en sorte que le boss s’énerve et utilise des attaques plus dures à la moitié de sa vie.',
+    },
+    promptTemplate: {
+      en: 'At 50% HP, trigger a clean Boss Phase Transition: cancel active enemy projectiles, lock boss HP at 50% with a gold shield aura during a 1.1s roar telegraph, darken the arena palette, and switch the FSM to Phase 2 patterns.',
+      fr: 'À 50 % des PV, lance une Boss Phase Transition propre : efface les projectiles ennemis actifs, bloque les PV à 50 % avec une aura dorée lisible pendant 1,1 s de rugissement, assombris l’arène et bascule la FSM sur les attaques de Phase 2.',
+    },
+    demoSpec: {
+      kind: 'easing',
+      beforeBezier: [0, 0, 1, 1],
+      afterBezier: [0.75, 0, 0.15, 1],
+      durationMs: 950,
+    },
+  },
+  {
+    id: 'loot-table',
+    domain: 'gamedev',
+    subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
+    term: 'Loot Table / Drop Rate',
+    localTerm: { fr: 'Table de butin et taux de drop' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'A weighted data table defining what items a chest or enemy can drop, their relative probabilities, and optional bad-luck protection (pity counter).',
+      fr: 'Une table de données pondérée qui fixe quels objets un coffre ou un monstre peut lâcher, leurs probabilités relatives et une éventuelle sécurité anti-malchance (pity).',
+    },
+    whyItMatters: {
+      en: 'It centralizes economy tuning in data weights instead of scattering fragile Math.random() checks across enemy scripts.',
+      fr: 'Ce mot centralise l’équilibrage dans une table pondérée au lieu d’éparpiller des Math.random() arbitraires dans le code des ennemis.',
+    },
+    symptoms: {
+      en: ['rare items drop way too often or never', 'hardcoded random drops everywhere', 'unlucky streak zero healing drops', 'weighted chest rarity', 'RPG item probabilities'],
+      fr: ['objets rares qui tombent trop souvent ou jamais', 'probabilités codées en dur partout', 'série noire sans aucun objet de soin', 'rareté pondérée des coffres', 'taux de butin RPG'],
+    },
+    vaguePrompt: {
+      en: 'Make chests drop common items most of the time and legendary swords rarely.',
+      fr: 'Fais en sorte que les coffres donnent souvent du commun et rarement des épées légendaires.',
+    },
+    promptTemplate: {
+      en: 'Drive drops from a weighted Loot Table (Common: 70, Rare: 22, Epic: 7, Legendary: 1) decoupled from item code, plus a pity counter guaranteeing at least one Rare+ every 6 chests.',
+      fr: 'Pilote les récompenses via une Loot Table pondérée (Commun : 70, Rare : 22, Épique : 7, Légendaire : 1) séparée du code des objets, avec un compteur pity garantissant au moins un Rare+ tous les 6 coffres.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Use if (Math.random() < 0.05) inside Goblin.ts to drop a rare ring.',
+        fr: 'Mets un if (Math.random() < 0.05) dans Goblin.ts pour lâcher un anneau rare.',
+      },
+      precise: {
+        en: 'Define declarative weighted Loot Tables in data/lootTables.ts with tier weights, level requirements and a deterministic rollLoot(tableId, rng) helper.',
+        fr: 'Définis des Loot Tables pondérées déclaratives dans data/lootTables.ts avec poids de rareté, niveau requis et une fonction testable rollLoot(tableId, rng).',
+      },
+      outcome: {
+        en: 'Keeps drop rates transparent, testable and easy to rebalance in one place.',
+        fr: 'Rend l’économie lisible, testable et facile à rééquilibrer en un seul fichier.',
+      },
+    },
+  },
+  {
+    id: 'save-state-checkpoint',
+    domain: 'gamedev',
+    subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
+    term: 'Save State / Checkpoint',
+    localTerm: { fr: 'Sauvegarde d’état et point de passage' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Serializing clean, versioned game progress at safe milestones so players respawn or reload without corrupting doors, quests or half-dead enemies.',
+      fr: 'Sérialiser une progression propre et versionnée à des points sûrs pour réapparaître ou recharger la partie sans corrompre les portes, quêtes ou ennemis.',
+    },
+    whyItMatters: {
+      en: 'It forces a versioned JSON schema and safe respawn conditions, avoiding soft-locks from saving mid-fall over lava.',
+      fr: 'Ce mot impose un schéma JSON versionné et des points sûrs, évitant de sauvegarder le joueur en pleine chute au-dessus de la lave.',
+    },
+    symptoms: {
+      en: ['respawning inside lava death loop', 'refreshing browser loses all progress', 'old save breaks after game update', 'opened doors reset on death', 'checkpoint flag'],
+      fr: ['boucle de mort infinie à la réapparition', 'tout est perdu en rafraîchissant la page', 'ancienne sauvegarde cassée après mise à jour', 'portes ouvertes qui se referment à la mort', 'point de sauvegarde'],
+    },
+    vaguePrompt: {
+      en: 'Save the player’s game in the browser so they do not start over when they die or close the tab.',
+      fr: 'Sauvegarde la partie dans le navigateur pour éviter de tout recommencer à la mort ou en fermant l’onglet.',
+    },
+    promptTemplate: {
+      en: 'Implement versioned Save State & Checkpoints: serialize { schemaVersion: 1, checkpointId, inventory, worldFlags } to localStorage only when touching grounded checkpoint shrines, with a migration fallback on load.',
+      fr: 'Implémente Save State et Checkpoints versionnés : sérialise { schemaVersion: 1, checkpointId, inventory, worldFlags } dans localStorage uniquement sur un autel au sol sûr, avec gestion de migration au chargement.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'JSON.stringify the entire player object every 5 seconds into localStorage.',
+        fr: 'Fais un JSON.stringify de tout l’objet joueur toutes les 5 secondes dans localStorage.',
+      },
+      precise: {
+        en: 'Snapshot a minimal versioned SaveState DTO only at safe grounded checkpoints, never mid-air or at 0 HP, and validate it before restoring.',
+        fr: 'Enregistre un objet SaveState minimal et versionné uniquement sur un checkpoint sûr au sol, jamais en l’air ni à 0 PV, et valide-le avant restauration.',
+      },
+      outcome: {
+        en: 'Eliminates infinite death-loop saves and prevents crashes after code updates.',
+        fr: 'Élimine les sauvegardes piégées en boucle de mort et les plantages après mise à jour.',
+      },
+    },
+  },
+  {
+    id: 'playtest-telemetry',
+    domain: 'gamedev',
+    subCategory: { en: 'Tooling and QA', fr: 'Outils et test' },
+    term: 'Playtest Telemetry',
+    localTerm: { fr: 'Télémétrie de playtest' },
+    partOfSpeech: 'tech.',
+    shortDef: {
+      en: 'Recording structured gameplay events—death coordinates, run duration, weapon pick rates and choke points—to balance based on real player behavior.',
+      fr: 'Enregistrer des événements de jeu structurés (coordonnées de mort, durée d’essai, choix d’armes, passages bloquants) pour équilibrer selon le vrai comportement des joueurs.',
+    },
+    whyItMatters: {
+      en: 'It reveals the exact jump or enemy killing 80% of testers even when nobody writes feedback.',
+      fr: 'Ce mot révèle le saut précis ou l’ennemi qui tue 80 % des testeurs, même quand personne ne remplit de formulaire.',
+    },
+    symptoms: {
+      en: ['do not know where players quit my game', 'death heatmap on level', 'which weapon is overpowered', 'track how far testers get', 'balance data'],
+      fr: ['je ne sais pas où les joueurs abandonnent', 'carte thermique des morts sur le niveau', 'savoir quelle arme est trop forte', 'voir jusqu’où vont les testeurs', 'données d’équilibrage'],
+    },
+    vaguePrompt: {
+      en: 'Log some stats while people test my game so I can see if it is too hard.',
+      fr: 'Enregistre quelques stats pendant que les gens testent mon jeu pour voir s’il est trop dur.',
+    },
+    promptTemplate: {
+      en: 'Add local opt-in Playtest Telemetry: log { event, levelId, x, y, cause, runTimeSec } into a ring buffer, render a toggleable death-heatmap overlay in the F5 debug menu, and allow JSON export.',
+      fr: 'Ajoute une Playtest Telemetry locale : enregistre { event, levelId, x, y, cause, runTimeSec } dans un tampon circulaire, affiche une carte thermique des morts dans le menu F5 et permets l’export JSON.',
+    },
+    demoSpec: {
+      kind: 'prompt-diff',
+      vague: {
+        en: 'Console.log whenever the player dies.',
+        fr: 'Fais un console.log quand le joueur meurt.',
+      },
+      precise: {
+        en: 'Record structured playtest telemetry (death coordinates, damage source, time-in-room, unused abilities) with a debug heatmap overlay and JSON download.',
+        fr: 'Enregistre une télémétrie de playtest structurée (coordonnées de mort, source du dégât, temps par salle, capacités ignorées) avec carte thermique en debug et export JSON.',
+      },
+      outcome: {
+        en: 'Pinpoints unfair blind jumps and dead items visually instead of guessing.',
+        fr: 'Localise visuellement les pièges injustes et les objets boudés au lieu de deviner.',
+      },
+    },
+  },
 ]
