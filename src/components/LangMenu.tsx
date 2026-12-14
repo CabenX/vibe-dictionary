@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { LOCALE_NAMES, LOCALES, type Strings } from '../i18n'
+import { languageTag, LOCALE_NAMES, LOCALES, type Strings } from '../i18n'
 import type { Locale } from '../types/dictionary'
 
 type Props = {
@@ -64,7 +64,7 @@ export function LangMenu({ t, locale, available, onLocale }: Props) {
               <li key={id}>
                 <button type="button" aria-current={id === locale ? 'true' : undefined}
                   onClick={() => choose(id)}>
-                  <span lang={id}>{LOCALE_NAMES[id]}</span>
+                  <span lang={languageTag(id)}>{LOCALE_NAMES[id]}</span>
                   <span className="lang-code">{id.toUpperCase()}</span>
                 </button>
               </li>
@@ -76,7 +76,7 @@ export function LangMenu({ t, locale, available, onLocale }: Props) {
               {soon.map(id => (
                 <li key={id}>
                   <button type="button" disabled>
-                    <span lang={id}>{LOCALE_NAMES[id]}</span>
+                    <span lang={languageTag(id)}>{LOCALE_NAMES[id]}</span>
                   </button>
                 </li>
               ))}

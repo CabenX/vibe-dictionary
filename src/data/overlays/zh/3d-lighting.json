@@ -1,0 +1,1871 @@
+{
+  "global-illumination": {
+    "subCategory": "光照基础",
+    "localTerm": "全局光照",
+    "shortDef": "模拟光线在墙面、地板和物体之间反弹，让阴影处也有柔和的光，并把表面的颜色带到附近。",
+    "whyItMatters": "有了反弹的间接光，光源照不到的表面也能保留层次，避免早期 3D 画面里一片漆黑的效果。",
+    "symptoms": [
+      "阴影黑成一片",
+      "房间内部很假，像没打光",
+      "阳光照到地板，天花板还是黑的",
+      "红墙的颜色映到旁边",
+      "反弹的间接光"
+    ],
+    "vaguePrompt": "让 3D 客厅里的阴影更通透自然，像真实照片一样。"
+  },
+  "rim-light-backlight": {
+    "subCategory": "影视布光",
+    "localTerm": "轮廓光与逆光",
+    "shortDef": "放置在拍摄对象后面的灯光，沿着其边缘描绘出明亮的发光轮廓，将其与黑暗背景清晰地分开。",
+    "whyItMatters": "它可以立即从背景中突出黑色字符或产品，而不会用平面光淹没正面。",
+    "symptoms": [
+      "深色字符融入深色背景",
+      "轮廓周围的发光边缘轮廓",
+      "与背景的电影分离",
+      "演员背后的头发光",
+      "产品拍摄边缘高光"
+    ],
+    "vaguePrompt": "让黑色耳机在黑暗的工作室背景下更加突出。"
+  },
+  "volumetric-fog-god-rays": {
+    "subCategory": "大气与特效",
+    "localTerm": "体积雾与光束",
+    "shortDef": "3D 空间中悬浮的灰尘或薄雾会散射定向光束，使可见的阳光穿过窗户或树木。",
+    "whyItMatters": "光束在真空中是不可见的；要求体积散射会产生有形的空气、尺度和光柱。",
+    "symptoms": [
+      "阳光透过大教堂的窗户",
+      "聚光锥在空气中是看不见的",
+      "布满灰尘的电影放映机光束",
+      "森林光轴",
+      "黄昏射线"
+    ],
+    "vaguePrompt": "早晨的阳光透过仓库的窗户照射进来，令人惊叹。"
+  },
+  "ambient-occlusion-ssao": {
+    "subCategory": "光照基础",
+    "localTerm": "环境光遮蔽（SSAO）",
+    "shortDef": "由于周围的几何形状阻挡了周围的天空光，软接触使角落、缝隙以及物体接触地板的地方变暗。",
+    "whyItMatters": "如果没有接触遮挡，家具和角色看起来就像悬停在地板上方一厘米处。",
+    "symptoms": [
+      "物体看起来像是漂浮在地板上方",
+      "墙角看起来平坦且无缝",
+      "缝隙和褶皱没有深度",
+      "接触阴影缺失",
+      "Three.js场景看起来失重"
+    ],
+    "vaguePrompt": "让椅子脚看起来实际上是固定在木地板上的，而不是粘贴在上面的。"
+  },
+  "lightmaps-baked-lighting": {
+    "subCategory": "实时优化",
+    "localTerm": "光照贴图与烘焙光照",
+    "shortDef": "将昂贵的弹跳和软阴影离线预先计算到存储在静态墙壁和地板上的纹理中，以便移动或 WebGL 场景以 60 FPS 运行。",
+    "whyItMatters": "它为浏览器和 VR 场景提供离线质量的全局照明，每帧 GPU 照明成本几乎为零。",
+    "symptoms": [
+      "实时阴影杀死 WebGL 帧率",
+      "移动设备上真实的建筑演练",
+      "预计算 Blender 循环照明 Three.js",
+      "UV2 光照贴图通道",
+      "静态房间快速照明"
+    ],
+    "vaguePrompt": "使这个 Three.js 公寓看起来像 Blender 自行车一样逼真，并在手机上顺利运行。"
+  },
+  "light-probes": {
+    "subCategory": "实时优化",
+    "localTerm": "光照探针",
+    "shortDef": "采样点分散在 3D 空间中，记录来自各个方向的入射光，以便移动的角色与房间的烘焙照明相匹配。",
+    "whyItMatters": "烘焙光照贴图仅适用于静态几何体；光探头可阻止移动的玩家在黑暗的走廊内发出明亮的光。",
+    "symptoms": [
+      "移动的角色看起来粘贴到烘焙室上",
+      "玩家在黑暗的隧道内保持明亮",
+      "将动态对象与烘焙的 GI 相匹配",
+      "球谐波照明网格",
+      "辐照量"
+    ],
+    "vaguePrompt": "修复为什么行走的角色在进入阴影房间时看起来太亮的问题。"
+  },
+  "pbr-rendering": {
+    "subCategory": "材质与纹理",
+    "localTerm": "基于物理的渲染（PBR）",
+    "shortDef": "一种植根于节能的着色模型，其中材料在任何照明条件下（从正午阳光到烛光室内）都会发生合理的反应。",
+    "whyItMatters": "请求 PBR 材料可确保资产在白天、夜间和 HDRI 交换中看起来可信，而不是在移动灯时损坏。",
+    "symptoms": [
+      "3D模型看起来像闪亮的 1990s 塑料",
+      "房间里的材料看起来还不错，外面却坏了",
+      "MeshStandardMaterial 与 MeshPhongMaterial",
+      "节能着色器",
+      "逼真的金属木皮革"
+    ],
+    "vaguePrompt": "使 3D 手表材料看起来更逼真，而不是廉价的闪​​亮塑料。"
+  },
+  "metallic-roughness-workflow": {
+    "subCategory": "材质与纹理",
+    "localTerm": "金属度／粗糙度工作流",
+    "shortDef": "标准的双滑块 PBR 设置：金属设置表面是电介质（0：木材、塑料、皮肤）还是原始金属 (1)，粗糙度设置镜面光滑 (0) 到粉笔哑光 (1)。",
+    "whyItMatters": "设置分数金属值（例如 0.4）或忘记粗糙度贴图上的线性色彩空间是造成 3D 资源浑浊、假冒的第一大原因。",
+    "symptoms": [
+      "金色金属看起来灰暗无光泽",
+      "涂漆金属在金属 0.5 时看起来很奇怪",
+      "湿鹅卵石外观与干鹅卵石外观",
+      "污迹和指纹破裂",
+      "glTF ORM 打包纹理"
+    ],
+    "vaguePrompt": "使黄铜拉丝并略有磨损，不是完美的镀铬镜子。"
+  },
+  "bloom-glow-3d": {
+    "subCategory": "后期处理",
+    "shortDef": "后处理光晕会在比 HDR 阈值更亮的像素周围发出柔和的光线，使霓虹灯、火花和阳光闪烁得令人眼花缭乱。",
+    "whyItMatters": "标准显示器上限为纯白色（#FFFFFF）；选择性 HDR 光晕是指明亮的发射器被视为发光而不是平淡的白色涂料。",
+    "symptoms": [
+      "霓虹灯标志看起来像平面彩色油漆",
+      "整个屏幕看起来模糊而梦幻",
+      "发光光剑或 LED 灯带",
+      "Unreal Engine HDR 自发光",
+      "选择性亮度阈值"
+    ],
+    "vaguePrompt": "使网络仪表板状态 LED 实际发光，而不会模糊所有白色文本。"
+  },
+  "ray-tracing": {
+    "subCategory": "渲染流水线",
+    "localTerm": "光线追踪",
+    "shortDef": "通过 3D 场景追踪数学光线，以计算精确的镜面反射、透过玻璃的折射以及从锐利到柔和的区域阴影。",
+    "whyItMatters": "它解决了屏幕空间光栅技巧失效的屏幕外反射和精确的玻璃折射问题。",
+    "symptoms": [
+      "当物体离开相机视野时镜子消失",
+      "准确的玻璃折射和镀铬反射",
+      "混合栅格 + RT 反射",
+      "阴影在接触处附近变得锐利，远离接触处则变得柔和",
+      "硬件 RT 内核"
+    ],
+    "vaguePrompt": "使水坑反射准确地显示相机后面的霓虹灯标志。"
+  },
+  "path-tracing": {
+    "subCategory": "渲染流水线",
+    "localTerm": "路径追踪",
+    "shortDef": "一种公正的渲染方法，每个像素发射数百个随机弹跳光路，直到噪声收敛到照片级的真实感。",
+    "whyItMatters": "它是离线产品拍摄的黄金标准（Blender Cycles，Arnold，Three.js GPU 路径跟踪器），用渲染秒数换取毫不费力的物理真相。",
+    "symptoms": [
+      "粒状萤火虫 Blender Cycles render",
+      "照片真实的珠宝或瓶子包装照片",
+      "相机停止时渐进累积渲染",
+      "Eevee 与 Cycles 的选择",
+      "蒙特卡罗去噪"
+    ],
+    "vaguePrompt": "使用完美的玻璃、液体和工作室弹跳渲染我们的香水瓶包装镜头。"
+  },
+  "subsurface-scattering": {
+    "subCategory": "材质与纹理",
+    "localTerm": "次表面散射",
+    "shortDef": "光线穿透半透明材料（人的皮肤、蜡、玉、树叶、牛奶），在其内部散射，并在附近发出温暖的内部辉光。",
+    "whyItMatters": "如果没有次表面散射，人的耳朵、鼻子、蜡烛和水果看起来就像死涂的石膏或人体模型塑料。",
+    "symptoms": [
+      "3D 人体皮肤看起来像蜡质人体模型或粘土",
+      "背光耳朵和手指发出红光",
+      "蜡烛蜡看起来像粉笔一样不透明",
+      "半透明玉石或大理石",
+      "脸上的软阴影终结者"
+    ],
+    "vaguePrompt": "让角色的皮肤看起来生动而温暖，而不是灰色塑料。"
+  },
+  "normal-map": {
+    "subCategory": "材质与纹理",
+    "localTerm": "法线贴图",
+    "shortDef": "紫蓝色 RGB 纹理对每像素 X/Y/Z 表面倾斜角度进行编码，因此低多边形网格可以捕获细孔、织物编织或铆钉等定向光。",
+    "whyItMatters": "它以零额外三角形成本伪造了数百万个精细的照明细节，前提是您将其加载到线性空间中并匹配 OpenGL (+Y) 与 DirectX (-Y) 惯用手。",
+    "symptoms": [
+      "表面细节看起来从错误的颠倒方向照亮",
+      "紫蓝色浮雕纹理",
+      "添加皮革纹理而不添加多边形",
+      "OpenGL vs DirectX 绿色通道翻转",
+      "将高多边形雕塑烘焙到低多边形上"
+    ],
+    "vaguePrompt": "在夹克上添加微小的织物线和划痕，无需制作 3D 文件 200 MB。"
+  },
+  "bump-vs-displacement-map": {
+    "subCategory": "材质与纹理",
+    "shortDef": "凹凸（或法线）贴图仅在平面轮廓内伪造阴影；置换贴图沿着高度图物理地将顶点向外推，从而改变外部轮廓。",
+    "whyItMatters": "如果特写的砖墙或岩石悬崖的外部轮廓保持笔直，那么它们会在掠射角度立即暴露出来。",
+    "symptoms": [
+      "砖墙沿着拐角边缘看起来很平坦",
+      "高度图不会改变对象轮廓",
+      "灰度纹理的真实 3D 地形高程",
+      "UV 接缝处的位移撕裂孔",
+      "何时使用法线与位移"
+    ],
+    "vaguePrompt": "使石柱变得粗糙，以便石头实际上沿着侧面伸出。"
+  },
+  "cel-shading-toon": {
+    "subCategory": "着色器与风格化",
+    "localTerm": "卡通渲染",
+    "shortDef": "一种非真实感着色器，可将平滑的照明渐变捕捉到两个或三个清晰的色带，通常与墨水轮廓配对。",
+    "whyItMatters": "用阶梯式斜坡阈值和倒置的船体轮廓来命名卡通着色可以防止浑浊的灰色阴影破坏动画或漫画的美学。",
+    "symptoms": [
+      "塞尔达荒野之息或动漫 3D 外观",
+      "阶梯式平坦阴影带而不是渐变",
+      "3D 网格上的漫画书墨水轮廓",
+      "3D 卡通阴影看起来脏灰色",
+      "程式化的 NPR 渲染"
+    ],
+    "vaguePrompt": "使这个 3D 角色看起来像手绘的 2D 动漫插图。"
+  },
+  "fresnel-effect": {
+    "subCategory": "材质与纹理",
+    "localTerm": "菲涅尔效应",
+    "shortDef": "物理规则是，当直视时（就像直视清澈的水中），表面反射很少，并且在掠边角处变得像镜子一样。",
+    "whyItMatters": "逼真的 glass/water/car-绘画着色器和风格化的 hologram/energy-盾牌边缘发光都直接依赖于 `pow(1.0 - dot(N, V), p)`。",
+    "symptoms": [
+      "玻璃球看起来像一个扁平的透明圆圈",
+      "全息图或力场发光边缘着色器",
+      "湖水倒映着地平线上的天空，但近岸清澈见底",
+      "汽车漆面边缘光泽",
+      "掠射角反射率"
+    ],
+    "vaguePrompt": "使科幻能量球的中间透明，并在其外边缘发出亮青色的光。"
+  },
+  "specular-highlight": {
+    "subCategory": "材质与纹理",
+    "localTerm": "镜面高光",
+    "shortDef": "光源从光滑或潮湿的表面反射到相机镜头中的明亮直接反射，例如眼睛中的聚光灯。",
+    "whyItMatters": "控制镜面高光的大小、柔和度和形状可以告诉人眼物体是湿陶瓷、缎面铝还是干粘土。",
+    "symptoms": [
+      "角色的眼睛看上去死气沉沉、毫无生气",
+      "陶瓷杯看起来又白又干",
+      "点光源发出的刺眼的小白点",
+      "产品瓶上的柔光箱反光条",
+      "眼神中的聚光灯"
+    ],
+    "vaguePrompt": "让陶瓷花瓶看起来像工作室照片一样光滑，没有丑陋的小白点。"
+  },
+  "golden-hour-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "日出或日落时的低角度太阳（海拔约 5 至 12 度，3000K-3500K）投射出长长的阴影，阴影充满了凉爽的蓝天穹顶。",
+    "whyItMatters": "它赋予外部场景即时的温暖感、长长的建筑阴影几何形状以及自然的暖色与冷色对比。",
+    "symptoms": [
+      "中午的室外渲染看起来粗糙、平坦和临床",
+      "温暖的夕阳电影心情",
+      "长长的戏剧性建筑阴影",
+      "琥珀色的阳光与蓝色的阴影",
+      "魔法时刻外观"
+    ],
+    "vaguePrompt": "使 3D 房屋外观看起来温暖、舒适且具有电影感，而不是刺眼的正午白色。"
+  },
+  "chiaroscuro-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "大胆的高对比度照明灵感来自卡拉瓦乔和伦勃朗，其中单向光池将主题从周围的黑暗中雕刻出来。",
+    "whyItMatters": "除非您明确要求高关键填充比和负填充，否则生成模型和默认 3D 场景会均匀地填充所有内容。",
+    "symptoms": [
+      "场景中的所有东西都被均匀照亮并且无聊",
+      "卡拉瓦乔或伦勃朗的戏剧肖像",
+      "高对比度喜怒无常的黑暗工作室",
+      "暗室中的单轴光",
+      "黑色电影阴影比例"
+    ],
+    "vaguePrompt": "使人像照明变得超级戏剧化、喜怒无常且富有艺术感。"
+  },
+  "three-point-lighting": {
+    "subCategory": "光照基础",
+    "localTerm": "三点布光",
+    "shortDef": "经典的工作室装备，由三个互补灯光组成：强大的形状关键灯、用于控制阴影暗度的较柔和的相反填充灯以及用于边缘分离的 Back/Rim 灯。",
+    "whyItMatters": "它以干净、可控的层次结构取代了随机浮动灯或平面默认环境光，适用于任何 3D 产品或角色展示。",
+    "symptoms": [
+      "Three.js 模型看起来平坦 AmbientLight",
+      "标准演播室产品灯光设置",
+      "采访或角色展示装备",
+      "多重阴影横穿各处",
+      "干净的 3D 查看器照明"
+    ],
+    "vaguePrompt": "像专业工作室一样为这款 3D 运动鞋查看器提供良好的照明。"
+  },
+  "key-light": {
+    "subCategory": "光照基础",
+    "shortDef": "场景中的主要定向光源，用于确定主要高光、主要投射阴影方向和情绪基调。",
+    "whyItMatters": "具有来自相对两侧的两束相同光线的场景会破坏体积；命名一个明确无误的主光可以立即恢复深度。",
+    "symptoms": [
+      "两个交叉的阴影使脸看起来扁平",
+      "不清楚光从哪里来",
+      "主工作室柔光箱放置",
+      "使用一个主要来源雕刻 3D 形状",
+      "前置摄像头光线看起来像闪光灯照片"
+    ],
+    "vaguePrompt": "两边都放灯，这样我们就可以清楚地看到整个产品。"
+  },
+  "fill-light": {
+    "subCategory": "光照基础",
+    "shortDef": "放置在阴影一侧的宽阔、柔和的辅助光（或反射卡）可提升黑暗区域，而不会投射竞争性的第二个阴影。",
+    "whyItMatters": "调整键与填充的比率可以直接将情绪从明亮的电子商务清晰度 (2:1) 转换为喜怒无常的惊悚片 (8:1)。",
+    "symptoms": [
+      "产品的阴影一半隐藏了所有纹理细节",
+      "第二盏灯创造了丑陋的双鼻阴影",
+      "弹跳卡软升降",
+      "控制对比度 2:1 vs 8:1",
+      "无光一侧太暗"
+    ],
+    "vaguePrompt": "提亮半边脸，同时又不失去漂亮的侧面照明。"
+  },
+  "practical-light": {
+    "subCategory": "影视布光",
+    "shortDef": "框架内实际可见的灯具，例如台灯、蜡烛、电视屏幕或霓虹灯，可激发房间的照明。",
+    "whyItMatters": "从可见的实用灯中激发隐藏的 3D 区域灯，让室内立即感觉有人居住且可信。",
+    "symptoms": [
+      "房间不知从哪里亮起来，看不到灯",
+      "舒适的夜间卧室配有温暖的台灯",
+      "激发电视或霓虹灯的主光",
+      "照亮附近桌子时灯罩会发光",
+      "电影室内现实主义"
+    ],
+    "vaguePrompt": "让夜间办公场景感觉大气可信，而不是人工照明。"
+  },
+  "depth-of-field-3d": {
+    "subCategory": "相机与光学",
+    "localTerm": "景深",
+    "shortDef": "目标距离周围的清晰聚焦区域，而前景和背景物体根据镜头光圈和焦距逐渐模糊。",
+    "whyItMatters": "无处不在的无限清晰度让 CGI 看起来毫无生气，而在极小的焦距上过度 DoF 会将城市缩小成玩具微型模型（移轴）。",
+    "symptoms": [
+      "3D 场景中的所有内容从前到后都清晰可见",
+      "城市渲染意外地看起来像一个微型乐高模型",
+      "模糊英雄道具背后分散注意力的背景",
+      "f 光圈 f/1.8 与 f/11",
+      "焦距相机装置"
+    ],
+    "vaguePrompt": "像真正的电影镜头一样模糊 3D 角色背后的背景。"
+  },
+  "bokeh-blur": {
+    "subCategory": "相机与光学",
+    "shortDef": "当小的失焦光和镜​​面闪光扩展成相机光圈叶片的形状时，就会形成明显的圆形或多边形圆盘。",
+    "whyItMatters": "廉价的高斯模糊将明亮的背景光涂抹到昏暗的灰色糊状物中，而真正的散景将 HDR 能量保留到清晰的发光圆盘中。",
+    "symptoms": [
+      "模糊的背景路灯看起来暗淡而泥泞",
+      "夜间肖像背后的奶油色圆形光球",
+      "六角形或变形椭圆形孔径盘",
+      "高斯模糊与物理镜头模糊",
+      "失焦的仙女灯"
+    ],
+    "vaguePrompt": "在产品后面放置一个带有发光圆圈的模糊夜晚城市。"
+  },
+  "tone-mapping-aces": {
+    "subCategory": "后期处理",
+    "shortDef": "将 3D 渲染器的宽 HDR 光强度压缩为可显示的屏幕颜色，并使用类似电影的高光滚降而不是严酷的剪裁。",
+    "whyItMatters": "如果没有 filmic/AgX/ACES 色调映射，强烈的彩色灯光会严重剪辑到高光周围难看的放射性黄色或青色带。",
+    "symptoms": [
+      "明亮的高光剪辑到丑陋的霓虹黄色条纹",
+      "Three.js 颜色看起来过分且刺眼",
+      "ACESFilmicToneMapping 与 AgX",
+      "电影精彩片段衰减",
+      "线性 HDR 至 sRGB 显示"
+    ],
+    "vaguePrompt": "阻止明亮的橙色火光在脸上变成奇怪的霓虹黄色斑点。"
+  },
+  "uv-mapping": {
+    "subCategory": "几何与 UV",
+    "localTerm": "UV 映射",
+    "shortDef": "将网格的 3D 表面展开到平面 2D 坐标正方形（U 水平，V 垂直）上，以便 2D 图像纹理环绕它而不拉伸。",
+    "whyItMatters": "拉伸的纹理、角色前额的可见接缝以及破碎的烘焙光照贴图都可以追溯到不良的 UV 接缝或不均匀的纹素密度。",
+    "symptoms": [
+      "木质纹理在盒子的两侧奇怪地伸展",
+      "模型上可见丑陋的接缝线",
+      "棋盘格UV畸变测试",
+      "零件之间的纹素密度不匹配",
+      "重叠的 UV 破坏了烘烤"
+    ],
+    "vaguePrompt": "修复为什么砖块纹理在一堵墙上看起来被压扁而在屋顶上看起来巨大的原因。"
+  },
+  "texture-atlasing": {
+    "subCategory": "实时优化",
+    "shortDef": "将许多小道具的纹理打包到一个共享图像表中，以便数十个对象可以共享单一材质并快速一起渲染。",
+    "whyItMatters": "四十个市场摊位道具，有四十个独立的 1K 材料集摊位 WebGL 绘制调用和纹理绑定；一个 4K 阿特拉斯将它们渲染在一个批次中。",
+    "symptoms": [
+      "Three.js 中有太多单独的纹理 PNG 下载",
+      "120 个小道具导致 120 个绘制调用",
+      "将材料合并到一张纹理表中",
+      "装饰板环境艺术",
+      "缩小地图集时出现出血边缘"
+    ],
+    "vaguePrompt": "加快浏览器中 60 个桌面道具的加载和渲染速度。"
+  },
+  "level-of-detail-lod": {
+    "subCategory": "实时优化",
+    "shortDef": "当复杂的 3D 网格远离相机时，自动将其交换为更轻的低多边形版本（LOD1、LOD2、广告牌）。",
+    "whyItMatters": "在覆盖地平线上 12 个像素的树上渲染 80,000 个三角形会浪费 GPU 顶点吞吐量并触发子像素闪烁。",
+    "symptoms": [
+      "缩小整个城市或森林时，FPS 会下降",
+      "远处的树每棵都有 50k 个三角形",
+      "当网格在远处交换时可见弹出",
+      "THREE.LOD 阈值",
+      "gltfpack 网格抽取"
+    ],
+    "vaguePrompt": "当相机缩小以查看每座建筑物时，请保持我们的 3D 校园地图流畅。"
+  },
+  "frustum-culling": {
+    "subCategory": "实时优化",
+    "localTerm": "视锥剔除",
+    "shortDef": "对于边界球体或盒子完全位于相机金字塔形视锥体（截头体）之外的任何 3D 对象，跳过绘制提交。",
+    "whyItMatters": "将整个城市合并到一个巨大的网格中或在着色器中替换顶点而不更新边界框会意外地破坏视锥体剔除。",
+    "symptoms": [
+      "动画顶点着色器对象在屏幕边缘附近消失",
+      "合并的巨型城市网格甚至在相机后面也能渲染",
+      "frustumCulled = 错误的解决方法",
+      "重新计算 boundingSphere",
+      "相机剪辑平面 near/far"
+    ],
+    "vaguePrompt": "修复了为什么每当我将相机转动一半时我的挥舞旗帜着色器就会随机消失。"
+  },
+  "draw-calls": {
+    "subCategory": "实时优化",
+    "shortDef": "CPU 每帧发送单独的命令，指示 GPU 渲染具有特定材质状态的网格。",
+    "whyItMatters": "如果将一个总共只有 50,000 个三角形的场景分成 3,000 个单独的绘制调用，导致 CPU 驱动程序停顿，那么在 18 FPS 下仍然会卡顿。",
+    "symptoms": [
+      "Three.js 中多边形数量较少，但 FPS 很糟糕",
+      "renderer.info.render.calls 已超过 1500",
+      "CPU 瓶颈 3D 网络场景",
+      "太多单独的网格和材质",
+      "批量静态几何"
+    ],
+    "vaguePrompt": "我的Three.js仓库里只有简单的箱子，为什么延迟20FPS？"
+  },
+  "gpu-instancing": {
+    "subCategory": "实时优化",
+    "shortDef": "将一个网格和材质上传到 GPU 一次，并使用每个实例变换矩阵和颜色的紧凑缓冲区在一次绘制调用中绘制数千个副本。",
+    "whyItMatters": "这就是 WebGL/WebGPU 中 50,000 个草叶、体育场座椅、体素网格或小行星带以 60 FPS 渲染的森林的方式。",
+    "symptoms": [
+      "渲染 20,000 个草叶或树木 60fps",
+      "体育场座位滞后于浏览器",
+      "重复螺栓椅子体素",
+      "THREE.InstancedMesh",
+      "每个实例的颜色变化"
+    ],
+    "vaguePrompt": "循环 10,000 次并 scene.add(treeMesh.clone()) 来构建我们的松树林。"
+  },
+  "vertex-vs-fragment-shader": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "大规模并行运行的小型 GPU 程序：顶点着色器在 3D 空间中定位每个网格角，片段（像素）着色器计算每个覆盖的屏幕像素的最终颜色。",
+    "whyItMatters": "了解哪个阶段执行的操作会告诉您在 GPU 上的顶点着色器中对海浪进行动画处理（而不是 CPU JavaScript 循环），并在片段着色器中计算每个像素的 patterns/lighting。",
+    "symptoms": [
+      "在 JS 中对网格顶点进行动画处理 requestAnimationFrame 非常慢",
+      "自定义着色器中波浪与颜色的去向",
+      "从顶点到像素改变传递数据",
+      "着色器碎片艺术之书",
+      "ShaderMaterial 与 onBeforeCompile"
+    ],
+    "vaguePrompt": "循环遍历 JavaScript 每一帧中的所有 40,000 个水顶点来制作海浪动画。"
+  },
+  "glsl-wgsl": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "Web 的 GPU 着色语言：类似 C 的 GLSL 为 WebGL 着色器提供动力，而现代 Rust 启发的 WGSL（和 Three.js TSL 节点着色器）为 WebGPU 渲染和计算管道提供动力。",
+    "whyItMatters": "命名确切的着色语言和版本（`GLSL ES 3.00` vs `WGSL` vs Three.js `TSL`）可以防止语法错误，例如将 `gl_FragColor` 与 `@fragment fn` 混合。",
+    "symptoms": [
+      "gl_FragColor WebGL2 中已弃用的错误",
+      "将 Shadertoy GLSL 移植到 WebGPU WGSL",
+      "Three.js TSL节点材料",
+      "在浏览器中计算着色器",
+      "vec3 与 vec3<f32> 语法"
+    ],
+    "vaguePrompt": "为我们新的 WebGPU Three.js 渲染器编写自定义浏览器着色器。"
+  },
+  "signed-distance-field-sdf": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "将 2D 或 3D 形状表示为数学函数，返回从任意点到其边界的最短距离（内部为负，边缘为零，外部为正）。",
+    "whyItMatters": "SDF 支持无限锐利的可扩展 3D 文本、形状之间的黄油般光滑的液体布尔混合 (`smin`) 和零多边形程序几何体。",
+    "symptoms": [
+      "近距离放大时 3D 画布文本看起来模糊",
+      "元球液体斑点平滑地融合在一起",
+      "Inigo Quilez 程序形状",
+      "着色器中的圆角框和布尔减法",
+      "MSDF 清晰字体渲染"
+    ],
+    "vaguePrompt": "当两个 3D 球体靠近时，它们会像液态水银一样顺利地融化在一起。"
+  },
+  "raymarching": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "沿着片段着色器内的相机光线前进（使用 SDF 的安全距离或固定体积步长），在单个全屏四边形上渲染程序 3D 世界、云或分形。",
+    "whyItMatters": "球体辅助光线行进渲染无法用三角形网格构建的无限分形、体积云和变形 SDF 雕塑。",
+    "symptoms": [
+      "Shadertoy 在一个片段着色器中呈现完整的 3D 世界",
+      "体积蓬松的 3D 云",
+      "变形程序雕塑英雄背景",
+      "球体追踪 SDF 步骤",
+      "无限重复的 3D 几何"
+    ],
+    "vaguePrompt": "在全屏 WebGL 画布上构建 Shadertoy 风格的变形 3D 液体雕塑。"
+  },
+  "post-processing-stack": {
+    "subCategory": "后期处理",
+    "shortDef": "应用于渲染帧缓冲区的全屏图像通道的有序管道，例如 SSAO、DoF、HDR Bloom、色调映射、颜色分级和抗锯齿。",
+    "whyItMatters": "通道顺序和合并效果通道决定图像质量和 FPS：Bloom 和 DoF 必须在色调映射和 sRGB 转换之前以线性 HDR 运行。",
+    "symptoms": [
+      "添加 EffectComposer FPS 减半且颜色变暗",
+      "绽放和色调映射的顺序错误",
+      "与 pmndrs 后处理合并通道",
+      "双 sRGB 伽玛褪色图像",
+      "小插图颗粒 LUT 管道"
+    ],
+    "vaguePrompt": "将 SSAO、绽放、颜色分级和抗锯齿添加到 Three.js，无需坦克性能或洗掉颜色。"
+  },
+  "anti-aliasing-msaa-taa": {
+    "subCategory": "后期处理",
+    "shortDef": "消除锯齿状阶梯像素边缘和闪烁细线的技术：MSAA 对几何边缘进行超级采样、SMAA 过滤后处理边缘，以及 TAA 混合随时间推移的抖动帧。",
+    "whyItMatters": "一旦您通过默认后处理 EffectComposer 进行渲染，除非您配置 MSAA 目标或 SMAA/TAA，否则会在 WebGLRenderer 上启用 `antialias: true`。",
+    "symptoms": [
+      "添加绽放后出现锯齿状阶梯边缘",
+      "当相机移动时，细电线和栅栏会闪烁",
+      "抗锯齿：true 停止使用 EffectComposer",
+      "TAA 的模糊重影轨迹",
+      "devicePixelRatio 视网膜清晰度"
+    ],
+    "vaguePrompt": "在我们的 3D 配置器中消除锯齿状边缘和闪烁的细金属条。"
+  },
+  "shadow-map-soft-shadows": {
+    "subCategory": "光照基础",
+    "shortDef": "从光的角度将深度渲染到纹理中，以测试阴影中的内容，通过 PCF 或接触硬化 PCSS 进行过滤，使阴影边缘随着距离的增加而自然柔化。",
+    "whyItMatters": "块状像素化阴影、墙壁上丑陋的条纹“阴影痤疮”以及漂浮的分离的“彼得·潘宁”脚都来自松散的阴影截锥体边界和不良的偏差值。",
+    "symptoms": [
+      "Three.js 中的阴影看起来块状且像素化",
+      "明亮的墙壁上遍布条纹摩尔纹（阴影痤疮）",
+      "影子从角色脚上脱离（彼得·潘宁）",
+      "阴影在方框外被切断",
+      "接触硬化软阴影 PCSS"
+    ],
+    "vaguePrompt": "修复 3D 地板上丑陋的像素化阴影和奇怪的条纹伪影。"
+  },
+  "environment-map-hdri": {
+    "subCategory": "光照基础",
+    "shortDef": "环绕场景的 360 度高动态范围全景图 (.hdr / .exr)，提供逼真的环境照明（基于图像的照明）和光滑表面上的真实世界反射。",
+    "whyItMatters": "Chrome，玻璃、珠宝和光泽涂料在没有环境贴图的情况下看起来完全是黑色的，因为金属 PBR 表面几乎100%其外观源自它们所反射的内容。",
+    "symptoms": [
+      "铬和金色看起来漆黑 Three.js",
+      "金属 glTF 模型加载后看起来很黑",
+      "基于图像的照明 IBL",
+      "PMREMGenerator 工作室反思",
+      "没有可见 HDRI 背景的光场景"
+    ],
+    "vaguePrompt": "我的进口金戒指glTF模型在Three.js中是完全深黑色的，修复灯光。"
+  },
+  "skybox-3d": {
+    "subCategory": "大气与特效",
+    "shortDef": "无限远的背景立方体、等距长方体球体或程序大气着色器包围世界，因此地平线和天空永远不会显示空虚。",
+    "whyItMatters": "将天空盒太阳方向和地平线颜色与定向阴影和距离雾同步，将前景几何体无缝地绑定到世界中。",
+    "symptoms": [
+      "室外 3D 地形周围空荡荡的黑色虚空",
+      "带有移动太阳的程序天空着色器",
+      "6 面立方体贴图背景",
+      "地平面和天空之间的地平线接缝",
+      "白天到夜晚的天空过渡"
+    ],
+    "vaguePrompt": "在我们的 3D 岛屿后面添加逼真的天空，从中午到日落平滑变化。"
+  },
+  "reflection-probe": {
+    "subCategory": "实时优化",
+    "shortDef": "放置在特定房间或走廊内的本地 360 度立方体贴图相机，以便镜子、瓷砖和金属反映实际房间而不是室外天空 HDRI。",
+    "whyItMatters": "如果没有本地盒式投影反射探头，无窗浴室内的镀铬水龙头会笨拙地反射室外的蓝色云彩。",
+    "symptoms": [
+      "室内镀铬透过墙壁反射室外蓝天",
+      "大理石地板反射与房间墙壁不对齐",
+      "盒投影立方体贴图视差校正",
+      "CubeCamera 本地捕获 Three.js",
+      "逐个房间的镜面反射"
+    ],
+    "vaguePrompt": "阻止闪亮的厨房柜台反射室外晴朗的天空。"
+  },
+  "wireframe-mesh": {
+    "subCategory": "几何与 UV",
+    "shortDef": "仅将连接 3D 模型多边形的边渲染为可见线，既可用于检查网格拓扑，也可用于技术蓝图美观。",
+    "whyItMatters": "标准`material.wireframe = true`绘制凌乱的对角三角形分割并卡住1px线；命名 `EdgesGeometry` 或重心线框会产生具有可控厚度的干净 quad/CAD 线条。",
+    "symptoms": [
+      "线框显示平面正方形上丑陋的对角线",
+      "WebGL lineWidth 上面 1px 不起作用",
+      "CAD蓝图技术线叠加",
+      "检查多边形密度调试开关",
+      "EdgesGeometry阈值角度"
+    ],
+    "vaguePrompt": "沿着 3D 机器零件的外边缘绘制干净的 2px 技术蓝图线，不要出现杂乱的三角形。"
+  },
+  "polygon-budget-low-poly": {
+    "subCategory": "几何与 UV",
+    "shortDef": "为资产或整个场景（用于性能）设置的目标三角形天花板，或由干净、稀疏的几何平面构建的有意的多面美学。",
+    "whyItMatters": "未经优化的 CAD 导出或 AI 生成的 3D 扫描通常会将 180 万个三角形打包到一把椅子中，从而在没有多边形预算的情况下立即冻结移动浏览器。",
+    "symptoms": [
+      "85 MB glb 文件崩溃 iPhone Safari",
+      "Three.js 着陆页有多少个三角形",
+      "多面风格化低聚岛屿艺术",
+      "减少 CAD 或 AI 生成的 3D 网格",
+      "gltf 变换简化"
+    ],
+    "vaguePrompt": "将这个原始 90 MB CAD 机器模型放到我们的营销主页上，以便它立即加载到手机上。"
+  },
+  "subdivision-surface": {
+    "subCategory": "几何与 UV",
+    "shortDef": "一种非破坏性修改器 (Catmull-Clark)，可递归地将粗糙四边形笼分割并平滑为光滑、连续的有机或工业曲线。",
+    "whyItMatters": "带有固定支撑环（或边缘折痕）的简洁四边形拓扑让您可以轻松编辑 200 个控制点，同时渲染无缝的汽车级曲率。",
+    "symptoms": [
+      "弯曲的 3D 瓶子显示平坦的分段多边形边缘",
+      "卡特穆尔-克拉克将我锋利的立方体融化成一团",
+      "三角形和多边形的挤压伪影",
+      "保持支撑边缘环",
+      "Blender 细分曲面修改器"
+    ],
+    "vaguePrompt": "平滑这款 3D 手机机身的多面边缘，而不熔化锋利的屏幕边框。"
+  },
+  "rigging-and-skinning": {
+    "subCategory": "动画与变形",
+    "shortDef": "索具在模型内构建由骨骼和控制手柄组成的铰接骨架；蒙皮（权重绘制）指定每个网格顶点跟随最多四个附近骨骼的强度。",
+    "whyItMatters": "塌陷的糖果包装肘部、肩膀夹入胸部以及在 glTF 播放期间固定在地板上的杂散顶点都是蒙皮重量问题。",
+    "symptoms": [
+      "角色的肘部像弯曲的稻草一样平坦地塌陷",
+      "一个杂散顶点延伸回世界原点 (0,0,0)",
+      "动画静态 3D 角色网格",
+      "权重绘画骨骼影响",
+      "SkinnedMesh glTF 出口"
+    ],
+    "vaguePrompt": "修复为什么我的动画 glTF 角色的夹克在行走时会撕裂并伸展到地板上。"
+  },
+  "inverse-kinematics-ik": {
+    "subCategory": "动画与变形",
+    "shortDef": "从目标手或脚目标向后求解关节角度（将手放在门把手上，解算器自动弯曲手腕、肘部和肩膀），而不是从父级到子级旋转（正向运动学）。",
+    "whyItMatters": "如果没有 IK，脚会在不平坦的楼梯上滑动，并且机器人手臂无法在运行时顺利到达动态世界目标。",
+    "symptoms": [
+      "角色的脚在不平坦的楼梯上滑动和夹住",
+      "机械臂需要抓取鼠标点击的3D点",
+      "肘部以错误的方式向后弯曲",
+      "CCDIKSolver 或 FABRIK",
+      "脚锁定在地形上"
+    ],
+    "vaguePrompt": "让3D机械臂顺利到达用户在配置器中点击的任何部分。"
+  },
+  "gpu-particle-system": {
+    "subCategory": "大气与特效",
+    "shortDef": "通过乒乓纹理或 WebGPU 计算着色器完全在 GPU 上模拟和渲染数以万计的微小精灵或实例化四边形（火花、尘埃微粒、雨、萤火虫、卷曲噪声轨迹）。",
+    "whyItMatters": "更新 JavaScript 中的 100,000 个粒子位置会导致主线程停顿，而 GPU 卷曲噪声 compute/GPGPU 通道可以毫不费力地对 25 万个粒子进行动画处理。",
+    "symptoms": [
+      "50,000 个流动粒子滞后 JavaScript 主线程",
+      "旋转旋涡噪声粒子星系英雄效果",
+      "光束中漂浮的大气尘埃微粒",
+      "WebGPU计算着色器粒子",
+      "FBO 乒乓球模拟"
+    ],
+    "vaguePrompt": "以 60 FPS 的速度制作 150,000 个对鼠标光标做出反应的旋转发光粒子的动画。"
+  },
+  "light-caustics": {
+    "subCategory": "光照基础",
+    "shortDef": "当光线通过起伏的水、弯曲的玻璃或酒杯折射时，明亮、闪闪发光的丝带和聚焦光弧投射到地板或桌子上。",
+    "whyItMatters": "标准阴影贴图和基本路径追踪器将玻璃阴影视为深灰色；命名焦散告诉 artist/agent 实时投影动画水焦散纹理或离线启用焦散解算器。",
+    "symptoms": [
+      "游泳池地板缺乏闪烁的水光图案",
+      "酒杯在桌布上投射出深灰色的阴影",
+      "水下阳光在沙子上泛起涟漪",
+      "循环流形下一个事件估计焦散",
+      "实时投影水焦散"
+    ],
+    "vaguePrompt": "在我们的 3D 游泳池底部添加那些漂亮的舞动水下灯光线。"
+  },
+  "atmospheric-perspective-fog": {
+    "subCategory": "大气与特效",
+    "shortDef": "随着山脉和建筑物在数英里的空中后退数公里，对比度逐渐丧失并转向凉爽的地平线薄雾。",
+    "whyItMatters": "如果没有与天空地平线相匹配的远距离雾，远处的地形会突然在相机远平面上剪辑，巨大的风景就会失去所有的巨大规模感。",
+    "symptoms": [
+      "远处的山脉看起来就像岩石一样黑暗和尖锐 2m",
+      "地形在远剪裁平面处突然切断",
+      "景观中缺少巨大的尺度感",
+      "THREE.FogExp2高度雾",
+      "空中透视深度线索"
+    ],
+    "vaguePrompt": "让遥远的山脉感觉有数英里之遥，并隐藏 3D 地形的边缘。"
+  },
+  "hemisphere-light": {
+    "subCategory": "光照基础",
+    "shortDef": "一种环境双色光源，将上方的天空颜色混合为下方穿过表面法线的地面反射颜色。",
+    "whyItMatters": "与消除所有 3D 形式的平面单色 AmbientLight 不同，HemisphereLight 以几乎为零的 GPU 成本保留了顶部与底部的体积。",
+    "symptoms": [
+      "AmbientLight 使 3D 模型看起来完全平坦",
+      "便宜的户外天空和地面填充 Three.js",
+      "网格的底面看起来与顶部相同",
+      "轻量级移动环境填充"
+    ],
+    "vaguePrompt": "添加柔和的室外环境光，使阴影不是黑色，同时不会使 3D 对象看起来平坦。"
+  },
+  "area-light-softbox": {
+    "subCategory": "影视布光",
+    "shortDef": "具有真实物理宽度和高度的矩形或圆盘发射器，可在主体周围包裹柔和的镜面渐变和羽化阴影。",
+    "whyItMatters": "点光源会产生微小的针刺眩光和刺眼的阴影；大面积灯光是奢侈品摄影和工作室肖像背后的秘密。",
+    "symptoms": [
+      "有光泽的产品上有微小的刺眼白点反射",
+      "豪华工作室 Packshot 软反光条",
+      "RectAreaLight 在 Three.js",
+      "室内人像的阴影太锐利"
+    ],
+    "vaguePrompt": "为这款 3D 手机提供平滑的工作室反射，就像 Apple 产品广告一样。"
+  },
+  "spot-light-cone-penumbra": {
+    "subCategory": "光照基础",
+    "shortDef": "由其外截止角和边缘从明亮中心到黑暗的半影百分比定义的定向锥形光束。",
+    "whyItMatters": "将半影保留为 0 会在地板上产生卡通化的千篇一律的圆圈，而不是可信的戏剧或建筑装置。",
+    "symptoms": [
+      "聚光灯在地板上形成一个丑陋的硬圆圈",
+      "手电筒光束边缘看起来很假",
+      "博物馆艺术品重点聚光灯",
+      "舞台灯光池衰减"
+    ],
+    "vaguePrompt": "在展厅地板上的英雄汽车上放置一盏柔和的聚光灯。"
+  },
+  "point-light-attenuation": {
+    "subCategory": "光照基础",
+    "shortDef": "从单点辐射出的全向光，其强度随距离的平方而下降 (`decay = 2`)，明亮地照亮附近的物体，同时快速减弱远处的物体。",
+    "whyItMatters": "Linear 或零衰减使小蜡烛照亮 50 米外的墙壁，破坏空间深度和局部亲密感。",
+    "symptoms": [
+      "蜡烛照亮了整个偌大的房间",
+      "灯会灼伤附近的物体或无法熄灭",
+      "Three.js物理光衰2坎德拉",
+      "舒适的局部灯笼衰减"
+    ],
+    "vaguePrompt": "让床头灯只自然地照亮床头柜区域，而不是整个卧室。"
+  },
+  "directional-sun-light": {
+    "subCategory": "光照基础",
+    "shortDef": "平行光线来自无限远的光源，因此整个世界上的每个物体都会以完全相同的角度投射阴影，而不会出现距离衰减。",
+    "whyItMatters": "对太阳光或月光使用 PointLight 会导致大片景观中出现发散的径向阴影和剪切照明。",
+    "symptoms": [
+      "室外建筑物的阴影指向不同方向",
+      "地形一侧的阳光变暗",
+      "正交阴影相机平截头体",
+      "太阳高度角和方位角"
+    ],
+    "vaguePrompt": "午后清爽的阳光均匀地照亮了整个街区。"
+  },
+  "volumetric-light-shafts": {
+    "subCategory": "大气与特效",
+    "shortDef": "Raymarched 3D 锥体或经过阴影测试的雾体积，其中遮挡器将可见光束和黑暗阴影通道穿过灰尘或薄雾的空气。",
+    "whyItMatters": "与 2D 屏幕空间模糊条纹不同，即使您垂直于窗户或灯看，真正的 3D 体积轴仍然可见。",
+    "symptoms": [
+      "当相机转离窗户时光束消失",
+      "3D 可见舞台音乐会探照灯锥",
+      "福塞尔体积散射",
+      "雾气中的阴影条纹"
+    ],
+    "vaguePrompt": "让戏剧性的舞台聚光灯光束在烟雾弥漫的空气中从每个摄像机角度都可见。"
+  },
+  "rim-separation": {
+    "subCategory": "影视布光",
+    "shortDef": "将后四分之三重点光放置在脸颊、肩部或底盘斜角上，这样黑暗的前景材料就不会融入黑暗的风景中。",
+    "whyItMatters": "在低调或夜间渲染中，色调分离来自于掠过镜面反射，而不是提高整体曝光度。",
+    "symptoms": [
+      "哑光黑色产品消失在木炭背景上",
+      "夜景人物融入阴影",
+      "四分之三后踢球亮点",
+      "深色盔甲上的斜边闪闪发光"
+    ],
+    "vaguePrompt": "保持深色碳纤维无人机黑暗而喜怒无常，只需让它的形状在夜空中清晰可见即可。"
+  },
+  "backlit-silhouette": {
+    "subCategory": "影视布光",
+    "shortDef": "纯粹为了拍摄对象背后的明亮背景、雾墙或日落而曝光，同时消除正面填充，使人物看起来像一个鲜明的图形剪切图。",
+    "whyItMatters": "AI 图像生成器和 3D 照明设置会添加自动前填充，除非您明确禁止前 key/fill 灯并针对背光进行曝光。",
+    "symptoms": [
+      "当我想要黑暗的轮廓时，AI 会持续照亮角色的脸部",
+      "戏剧性的门口雾剪切镜头",
+      "背景零前补曝光",
+      "明亮的天空下的图形阴影图"
+    ],
+    "vaguePrompt": "展示一位神秘的战士站在完全处于阴影中的明亮门户前。"
+  },
+  "split-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "将主光放置在与脸部或物体侧面正好 90 度的位置，使一半明亮，另一半陷入深阴影。",
+    "whyItMatters": "它能立即发出内心冲突、二元性或惊悚张力的信号，这比要求“戏剧性的肖像照明”更可靠。",
+    "symptoms": [
+      "半张脸在光下 半张脸在阴影下",
+      "90度侧键光人像",
+      "道德二元性惊悚灯光",
+      "鼻子下方的中心线阴影很刺眼"
+    ],
+    "vaguePrompt": "戏剧性地照亮侦探的脸，以显示他有阴暗的一面。"
+  },
+  "rembrandt-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "经典的 45 度侧面和上方肖像位置，通过落在眼睛正下方阴影脸颊上的小倒三角形光线来识别。",
+    "whyItMatters": "它直接在电影、Blender 设置和 AI 图像模型中命名，它可以塑造颧骨深度，同时通过聚光灯保持双眼活力。",
+    "symptoms": [
+      "眼下阴影脸颊上的三角形光",
+      "绘画古典3D人物肖像",
+      "45度高调光雕脸",
+      "电影采访灯光"
+    ],
+    "vaguePrompt": "像一幅富有表现力的油画一样照亮这个人物肖像，并具有良好的阴影深度。"
+  },
+  "butterfly-paramount-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "美颜主光直接在脸部正前方和上方居中，在鼻子正下方投射出对称的蝴蝶形阴影，使颧骨凹陷。",
+    "whyItMatters": "它为时尚、化妆品和风格化 3D 头像提供迷人、对称的编辑照明，而不会产生不均匀的侧面阴影。",
+    "symptoms": [
+      "对称美时尚人像布光",
+      "鼻子正下方的小蝴蝶阴影",
+      "雕刻颧骨编辑造型",
+      "蛤壳式反光板填充下巴下方"
+    ],
+    "vaguePrompt": "像奢华香水广告一样干净、对称地照亮模特的脸部。"
+  },
+  "bounce-light-color-bleed": {
+    "subCategory": "光照基础",
+    "shortDef": "反射的漫射光携带其所撞击的表面的颜料（例如温暖的赤陶地板，给白色灰泥墙着色）进入邻近的阴影区域。",
+    "whyItMatters": "颜色溢出将单独的 3D 道具粘合到单个共享环境中，而不是看起来是由不相关的渲染合成的。",
+    "symptoms": [
+      "白色的墙壁在温暖的木地板旁边看起来是无菌的灰色",
+      "道具看起来粘贴在房间里，颜色不和谐",
+      "光能传递间接色调转移",
+      "反射器弹跳填充"
+    ],
+    "vaguePrompt": "让白色的沙发自然地拾起了一些赤土庭院的温暖。"
+  },
+  "high-key-vs-low-key-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "高调的画面充满明亮的色调和低对比度（1.5:1 比例），营造出轻快的乐观气氛；低调使大部分画面处于深阴影中，并具有高对比度（8:1+），以呈现神秘和奢华。",
+    "whyItMatters": "在选择单个灯颜色之前，命名关键机制可设置直方图分布和关键填充比。",
+    "symptoms": [
+      "干净明亮的医疗或 SaaS 3D英雄场景",
+      "喜怒无常的深色奢华手表商业外观",
+      "键填充对比度 2:1 vs 8:1",
+      "直方图偏亮与暗"
+    ],
+    "vaguePrompt": "让我们的陶瓷护肤罐渲染感觉超级通风、干净和乐观。"
+  },
+  "motivated-lighting": {
+    "subCategory": "影视布光",
+    "shortDef": "设计屏幕外工作室或 3D 灯光，使其方向、色温和柔和度看起来自然来自世界上的合理来源（窗户、火或路灯）。",
+    "whyItMatters": "无动机的浮动灯光会立即破坏沉浸感，因为观众下意识地注意到指向空墙的阴影。",
+    "symptoms": [
+      "灯光给人一种人造的和游戏般的感觉",
+      "阴影指向窗户而不是远离窗户",
+      "升压实用灯到达无形",
+      "3D 室内空间的电影自然主义"
+    ],
+    "vaguePrompt": "照亮小屋内部，让夜间在壁炉打开的情况下感觉舒适可信。"
+  },
+  "practical-neon-glow": {
+    "subCategory": "影视布光",
+    "shortDef": "将框架中可见的发射玻璃管网格与匹配的 area/rect 灯光和湿表面镜面反射反射配对，以便赛博朋克或零售标牌实际上照亮附近的脸部和墙壁。",
+    "whyItMatters": "在像Three.js、`emissive`这样的光栅引擎中，材质仅将像素涂亮+触发光晕；它们将零光投射到邻近的几何体上，除非与分析光或 GI 配对。",
+    "symptoms": [
+      "发光霓虹灯招牌绽放光芒，但其后面的墙壁保持黑色",
+      "赛博朋克湿巷霓虹灯反射",
+      "Three.js发射网格不发光",
+      "湿沥青上的彩色管灯包裹"
+    ],
+    "vaguePrompt": "让砖墙上的粉色霓虹灯真正照亮小巷和潮湿的人行道。"
+  },
+  "emissive-material": {
+    "subCategory": "材质与纹理",
+    "shortDef": "一个着色器通道 (`emissive` + `emissiveMap` + `emissiveIntensity`)，输出独立于外部灯的自发光亮度，用于屏幕、熔岩脉、LED 和科幻装饰。",
+    "whyItMatters": "使用发射面罩可以让微型指示器 LED 或 OLED 屏幕在漆黑中保持清晰明亮，而周围的塑料外壳对阴影正常反应。",
+    "symptoms": [
+      "当房间灯光昏暗时笔记本电脑屏幕变暗",
+      "发光的科幻装甲裂纹和状态 LED",
+      "emissiveMap sRGB 色彩空间",
+      "PBR 网格上不发光的发光部分"
+    ],
+    "vaguePrompt": "即使手表旋转到阴影中，智能手表屏幕和电源 LED 也能保持明亮。"
+  },
+  "clearcoat-layer": {
+    "subCategory": "材质与纹理",
+    "shortDef": "透明的光泽漆瓣覆盖在较粗糙的基材上，在金属汽车薄片、碳纤维或清漆木材上产生锐利的镜面高光。",
+    "whyItMatters": "单一的粗糙度值无法同时绘制出宽阔的金属片状闪光和锋利的漆面反射； `MeshPhysicalMaterial` 透明涂层解决了这个问题。",
+    "symptoms": [
+      "汽车漆看起来像平面金属喷涂而不是深漆",
+      "编织碳纤维上有光泽的树脂",
+      "粗糙的石地板上的湿外套",
+      "MeshPhysicalMaterial clearcoatRoughness"
+    ],
+    "vaguePrompt": "在金属薄片上给跑车车身涂上深光泽的汽车漆。"
+  },
+  "anisotropic-reflection": {
+    "subCategory": "材质与纹理",
+    "shortDef": "定向微凹槽将镜面高光拉伸成垂直于拉丝方向的长带，可在拉丝钢表盘、黑胶唱片、头发和丝绸上看到。",
+    "whyItMatters": "各向同性粗糙度总是产生圆形高光；径向拉丝手表边框或不锈钢器具看起来很假，没有各向异性。",
+    "symptoms": [
+      "拉丝不锈钢旋钮缺乏径向光条纹",
+      "手表表盘旭日纹反射效果",
+      "丝绸面料或发带亮点",
+      "MeshPhysicalMaterial各向异性旋转"
+    ],
+    "vaguePrompt": "让音量旋钮看起来像带有 X 形光条纹的径向拉丝铝。"
+  },
+  "iridescence-thin-film": {
+    "subCategory": "材质与纹理",
+    "shortDef": "彩虹色调的变化是由光波干扰纳米薄涂层引起的，这种变化可以在肥皂泡、浮油、相机镜头涂层、钛排气管和甲虫壳上看到。",
+    "whyItMatters": "当相机绕轨道运行时，在 baseColor 上绘制静态彩虹渐变看起来很死；物理薄膜厚度会根据视角动态改变色调。",
+    "symptoms": [
+      "肥皂泡或全息箔着色器",
+      "热蓝钛合金排气变色",
+      "防反光紫绿色相机镜头色调",
+      "glTF KHR_materials_iridescence"
+    ],
+    "vaguePrompt": "当您旋转运动鞋遮阳板时，它会产生变化的珠光油光颜色效果。"
+  },
+  "transmission-glass-ior": {
+    "subCategory": "材质与纹理",
+    "shortDef": "通过固体电介质 (`transmission: 1`) 的物理折射由折射率（水 1.33、玻璃 1.5、晶体 2.0、金刚石 2.42）和体积 `thickness` 控制，而不是平面 alpha 不透明度。",
+    "whyItMatters": "降低 `opacity: 0.3` 也会淡化镜面高光，将玻璃变成微弱的幽灵，而不是弯曲背景物体，同时保持明亮的白色反射。",
+    "symptoms": [
+      "Three.js不透明度0.2的玻璃看起来像褪色的幽灵",
+      "玻璃卡后面的磨砂亚克力模糊",
+      "香水瓶弯曲背景折射",
+      "attenuationColor 有色厚玻璃"
+    ],
+    "vaguePrompt": "让威士忌酒杯看起来像真正的厚重水晶玻璃，而不是透明的灰色圆柱体。"
+  },
+  "roughness-map": {
+    "subCategory": "材质与纹理",
+    "shortDef": "控制每个像素微表面散射的线性灰度纹理（黑色 0.0 = 湿镜面，白色 1.0 = 哑光粉笔），造成污迹、边缘磨损和水坑。",
+    "whyItMatters": "单一均匀的粗糙度滑块是 AI 和初学者 3D 表面看起来乏味的原因；即使在纯色网格上，微妙的粗糙度分解也能体现出真实感。",
+    "symptoms": [
+      "3D桌子看起来太干净和CG",
+      "指纹和污迹只有在光线照射下才会显现出来",
+      "干混凝土着色器上的湿水坑",
+      "由于 sRGB，粗糙度纹理看起来不正确"
+    ],
+    "vaguePrompt": "使黑色哑光笔记本电脑盖子看起来有点老旧，在光线下有微妙的皮肤污迹。"
+  },
+  "specular-map": {
+    "subCategory": "材质与纹理",
+    "shortDef": "控制基线非金属反射率的遮罩（`F0`，通常在电介质上为 2% 至 8%），因此深孔、织物空腔或白垩灰尘可抑制高光而不变黑。",
+    "whyItMatters": "即使在 `roughness: 1.0` 下，标准 PBR 电介质仍保持 4% F0 菲涅耳光泽；空腔镜面遮挡可防止布料、皮肤毛孔和灰尘橡胶上出现蜡状白色光泽。",
+    "symptoms": [
+      "哑光棉织物边缘仍具有蜡状塑料光泽",
+      "皮肤毛孔在应该被堵塞的地方发亮",
+      "Specular/Glossiness遗留资产转换",
+      "specularIntensityMap 在 MeshPhysicalMaterial"
+    ],
+    "vaguePrompt": "防止布满灰尘的哑光橡胶轮胎出现奇怪的塑料边缘光泽。"
+  },
+  "occlusion-roughness-metallic-orm": {
+    "subCategory": "材质与纹理",
+    "shortDef": "标准 glTF 通道封装纹理在单个线性 RGB 图像内存储红色的环境光遮挡、绿色的粗糙度和蓝色的金属。",
+    "whyItMatters": "将三个灰度图打包到一个线性纹理中，可以将 WebGL 和游戏引擎中的 VRAM 内存和纹理采样器查找次数减少三分之二。",
+    "symptoms": [
+      "纹理文件太多导致加载速度变慢 WebGL",
+      "glTF metallicRoughnessTexture绿色和蓝色通道",
+      "奇怪的粉色-绿色-黄色 PBR 实用图",
+      "VRAM 优化通道封装"
+    ],
+    "vaguePrompt": "减少我们 3D 家具目录的纹理内存，而不降低视觉质量。"
+  },
+  "alpha-cutout-vs-alpha-blend": {
+    "subCategory": "渲染流水线",
+    "shortDef": "Alpha Cutout (`alphaTest: 0.5`) 丢弃二进制样式的像素，同时干净地写入深度缓冲区； Alpha Blend (`transparent: true`) 可以平滑地合成半透明，但会禁用深度写入并出现排序故障。",
+    "whyItMatters": "在树叶、草、栅栏或睫毛上使用 `transparent: true` 会导致每当相机旋转时，后面的树枝会奇怪地弹出到前面的树枝前面。",
+    "symptoms": [
+      "树叶从前到后的绘制顺序错误",
+      "旋转相机时链环栅栏或草卡闪烁",
+      "树叶不会投射形状阴影",
+      "alphaTest 0.5 vs 透明真实 Three.js"
+    ],
+    "vaguePrompt": "修复了 3D 树的后叶不断绘制在前叶之上的原因。"
+  },
+  "backface-culling": {
+    "subCategory": "渲染流水线",
+    "shortDef": "跳过顶点缠绕顺序背向相机的三角形（`FrontSide`），将封闭实体上的片段工作减半，同时在法线翻转时显示“看不见的由内而外的墙”。",
+    "whyItMatters": "了解背面剔除可以告诉您如何修复“从内到外透明Blender导出”（向外重新计算法线）以及何时单页cloth/foliage真正需要`DoubleSide`。",
+    "symptoms": [
+      "导入的 Blender 网格看起来从内到外或从一侧看不到",
+      "斗篷或植物叶子的背面消失",
+      "Three.js DoubleSide 与 FrontSide 性能",
+      "翻转多边形缠绕顺序"
+    ],
+    "vaguePrompt": "导出的 3D 建筑墙的一部分是不可见的，直到我将相机移动到其中为止。"
+  },
+  "z-fighting": {
+    "subCategory": "渲染流水线",
+    "shortDef": "当两个共面三角形占据完全相同的 3D 深度并以浮点深度缓冲精度随机连接时，锯齿状条纹闪烁。",
+    "whyItMatters": "地板贴花、道路标记、重叠的 CAD 面和过小的相机 `near` 剪辑平面 (`0.0001`) 经常会发生这种情况。",
+    "symptoms": [
+      "两堵墙或贴花重叠处闪烁的斑马条纹",
+      "当相机移动时，道路线会剧烈闪烁",
+      "相机近平面 0.001 毁掉远距离深度精度",
+      "polygonOffset 贴花修复"
+    ],
+    "vaguePrompt": "当我绕轨道运行时，防止地毯和地板线相互干扰和闪烁。"
+  },
+  "depth-buffer-z-buffer": {
+    "subCategory": "渲染流水线",
+    "shortDef": "每像素灰度纹理存储迄今为止绘制的最近相机距离，用于丢弃隐藏表面并驱动相交泡沫、软粒子和后处理 fog/DOF。",
+    "whyItMatters": "在自定义着色器中读取场景 `DepthTexture` 可以让水泡沫自动出现在岩石周围，并阻止烟雾颗粒猛烈地夹入地板。",
+    "symptoms": [
+      "水刀以粗糙的直线切开岩石",
+      "烟雾精灵锐利地夹入墙壁",
+      "logarithmicDepthBuffer 行星规模",
+      "从深度纹理重建世界位置"
+    ],
+    "vaguePrompt": "在岩石或船体接触水面的地方添加自动白色海岸线泡沫。"
+  },
+  "stencil-buffer": {
+    "subCategory": "渲染流水线",
+    "shortDef": "GPU 上的 8 位整数每像素掩码，在一次绘制过程中标记像素区域，以便后续过程仅在确切的屏幕轮廓内部（或外部）进行渲染。",
+    "whyItMatters": "这是构建通往其他世界的魔法门户窗口、X 射线检查镜头、CAD 横截面盖和不重叠的 UI 遮罩的最干净的零模糊方式。",
+    "symptoms": [
+      "渲染另一个仅通过传送门可见的 3D 世界",
+      "剪切 CAD 横截面平面上的实心盖填充",
+      "X射线扫描仪窗口效果 Three.js",
+      "stencilWrite stencilRef EqualStencilFunc"
+    ],
+    "vaguePrompt": "在房间里做一个拱门，透过它看去，会看到一个完全不同的沙漠世界。"
+  },
+  "render-pass-framebuffer": {
+    "subCategory": "渲染流水线",
+    "shortDef": "将场景绘制到离屏 GPU 纹理 (`WebGLRenderTarget`)，而不是直接绘制到画布，以便后续着色器通道可以对颜色、法线或深度进行采样。",
+    "whyItMatters": "3D 房间中的安全摄像头监视器、折射玻璃背景、乒乓球流体模拟和后处理管道都依赖于屏幕外 FBO 通行证。",
+    "symptoms": [
+      "3D 场景内的现场闭路电视监控屏幕",
+      "WebGLRenderTarget HalfFloatType 高动态范围",
+      "乒乓球 FBO GPU 模拟",
+      "读取和写入相同纹理的反馈循环错误"
+    ],
+    "vaguePrompt": "在控制室电视屏幕上显示摄像机 B 的实时安全画面。"
+  },
+  "screen-space-reflections-ssr": {
+    "subCategory": "后期处理",
+    "shortDef": "后处理通道，使光线穿过已渲染的深度和颜色缓冲区，在光滑的地板和水坑上创建实时局部反射，而无需硬件光线追踪。",
+    "whyItMatters": "SSR 在 WebGL/game 引擎中添加动态移动接触反射，前提是您可以优雅地将屏幕边缘淡入 HDRI/cubemap 后备（屏幕外数据丢失）。",
+    "symptoms": [
+      "湿地板不反映行走的角色 Three.js",
+      "SSR 反射在屏幕顶部边缘突然中断",
+      "无需 RT 的实时光泽地板反射",
+      "将 SSR 淡入envMap后备"
+    ],
+    "vaguePrompt": "让抛光的大理石博物馆地板实时反映雕塑和行走的游客。"
+  },
+  "planar-reflection": {
+    "subCategory": "渲染流水线",
+    "shortDef": "使用倾斜剪辑平面从平面（如浴室镜子、平静的湖泊或陈列室舞台）上镜像的虚拟相机第二次渲染场景。",
+    "whyItMatters": "与 SSR 不同，当物体离开主相机框架时，平面反射永远不会消失，这使得它们对于 Three.js（`MeshReflectorMaterial`）中的一个英雄平面镜或陈列室地板来说是无与伦比的。",
+    "symptoms": [
+      "陈列室汽车地板反射 React 三纤维",
+      "WebGL 中的墙镜，不丢失屏幕外部件",
+      "MeshReflectorMaterial模糊和分辨率",
+      "水下几何形状渗入湖面倒影"
+    ],
+    "vaguePrompt": "将 3D 运动鞋放在深色光滑的工作室地板上，下面有柔和的逼真反射。"
+  },
+  "cubemap-reflection": {
+    "subCategory": "渲染流水线",
+    "shortDef": "六个方形 90 度渲染围绕一个点形成 360 度立方体 (`CubeCamera`)，可以选择视差校正到房间边界，以便内墙反射在您移动时正确对齐。",
+    "whyItMatters": "标准的无限距离立方体贴图使室内窗户反射在地板上奇怪地滑动；盒子投影立方体贴图以超高 FPS 将反射锁定到房间的真实墙壁。",
+    "symptoms": [
+      "当摄像机移动时，室内地板反射会不自然地滑动",
+      "Three.js CubeCamera 实时镀铬球体",
+      "盒投影 envMap 视差校正",
+      "6面环境捕捉"
+    ],
+    "vaguePrompt": "修复公寓地板上的窗户反射与实际窗户不一致的原因。"
+  },
+  "bloom-threshold-radius": {
+    "subCategory": "后期处理",
+    "shortDef": "两个关键的光晕控制：阈值设置发出辉光所需的最小 HDR 亮度 (`> 1.0`)，而半径控制多 mip 高斯光晕在屏幕空间中传播的宽度。",
+    "whyItMatters": "设置 `threshold < 0.9` 是典型的肥皂剧错误，它使白衬衫、纸张和 UI 标签像放射性凡士林一样发光。",
+    "symptoms": [
+      "白色的墙壁和衬衫因绽放而发出不自然的光芒",
+      "UnrealBloomPass使整个图像变得模糊",
+      "紧密清晰的 LED 光晕与宽阔的大气辉光",
+      "mip链开花膝盖"
+    ],
+    "vaguePrompt": "保持发动机推进器发出明亮的光，而不会使白色的宇宙飞船船体变得模糊。"
+  },
+  "vignette-post-process": {
+    "subCategory": "后期处理",
+    "shortDef": "在 3D 后处理链的末端应用轻微的径向周边变暗（`cos⁴(θ)` 光学衰减），将观看者的眼睛拉向中心主体。",
+    "whyItMatters": "默认情况下，针孔 3D 相机具有零光学外围衰减，使均匀的边到边角感觉无菌，直到微妙的 10%–20% 小插图构成镜头。",
+    "symptoms": [
+      "3D 渲染角将注意力从中心产品上转移开",
+      "厚重的黑色隧道小插图看起来很业余",
+      "自然 cos4 镜头衰减着色器",
+      "pmndrs 后处理 Vignette"
+    ],
+    "vaguePrompt": "将 3D 手表的边缘设置得稍暗一些，这样您的眼睛就可以直接看到表盘。"
+  },
+  "color-lookup-table-3d-lut": {
+    "subCategory": "后期处理",
+    "shortDef": "一种 3D 体积纹理（通常是 `.cube` 文件中的 32³ 或 64³ RGB 晶格），可在一次硬件三线性查找中重新映射每个输出 RGB 三元组，以实现电影色彩分级。",
+    "whyItMatters": "3D LUT 允许调色师对 DaVinci Resolve 中的屏幕截图进行分级，并在 Three.js 中以 120 FPS 实时应用精确的非线性分割色调和胶片模拟。",
+    "symptoms": [
+      "将 DaVinci Resolve .cube 等级应用于 Three.js 场景",
+      "3D 渲染颜色看起来原始且未分级",
+      "LUT3dlLoader / LUTCubeLoader 阴影中的条带",
+      "四面体与三线 3D 纹理 LUT"
+    ],
+    "vaguePrompt": "为我们的实时 3D 配置器提供我们品牌视频中精确的温暖柯达胶片等级。"
+  },
+  "film-grain-overlay": {
+    "subCategory": "后期处理",
+    "shortDef": "添加亮度加权动画微噪点作为最后的后处理步骤，既可以赋予有机 35mm 纹理，又可以打破平滑天空或雾梯度上的 8 位色带。",
+    "whyItMatters": "平滑的 3D 工作室背景和体积雾在标准显示器上会出现丑陋的同心 8 位马赫带，除非使用精细的亮度加权颗粒进行抖动。",
+    "symptoms": [
+      "深色工作室渐变背景上丑陋的同心色环",
+      "8位天空和雾带 WebGL",
+      "3D 渲染感觉过于临床和数字化",
+      "亮度加权胶片颗粒着色器"
+    ],
+    "vaguePrompt": "摆脱 3D 耳机后面深色渐变背景上那些难看的色环。"
+  },
+  "chromatic-dispersion": {
+    "subCategory": "材质与纹理",
+    "shortDef": "钻石、棱镜和厚晶体内部与波长相关的折射，其中红色、绿色和蓝色光线以略微不同的 IOR 弯曲，将白光分裂成光谱火焰。",
+    "whyItMatters": "与 2D 屏幕边缘色差（相机镜头缺陷）不同，3D 材料 `dispersion` 实际发生在刻面宝石和玻璃器皿内​​部（`KHR_materials_dispersion`）。",
+    "symptoms": [
+      "3D 钻石看起来就像没有彩虹火的普通窗玻璃",
+      "棱镜光谱折射 MeshPhysicalMaterial",
+      "glTF KHR_materials_dispersion",
+      "多样本 RGB IOR 偏移"
+    ],
+    "vaguePrompt": "使切割钻石戒指的刻面内闪烁真正的彩虹棱镜颜色。"
+  },
+  "god-rays-crepuscular-rays": {
+    "subCategory": "后期处理",
+    "shortDef": "源自太阳投影的 2D 屏幕坐标的快速屏幕空间径向模糊通道，在前景树枝或柱子上向外划出明亮的天空间隙。",
+    "whyItMatters": "当完整的 3D raymarched froxel 雾对于移动设备来说太重时 WebGL，遮挡遮蔽的屏幕空间 GodRays 通道会在下方提供引人注目的阳光 0.4 ms。",
+    "symptoms": [
+      "移动设备上穿过森林树叶的轻量阳光 WebGL",
+      "pmndrs GodRaysEffect 太阳网",
+      "径向遮挡模糊通道",
+      "黄昏光线日落剪影"
+    ],
+    "vaguePrompt": "添加快速的阳光穿过寺庙柱射向相机，而不会影响移动 FPS。"
+  },
+  "perlin-simplex-noise": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "2D/3D/4D 空间中平滑、连续的梯度噪声，其中相邻坐标返回平滑的相关值，而不是混乱的电视静态，形成程序地形、云和火焰的基础。",
+    "whyItMatters": "每个顶点使用 `Math.random()` 会创建尖刺的白噪声豪猪；相干 3D 单纯形噪声 (`snoise(vec3(pos * freq + time))`) 会产生有机滚动波和斑点。",
+    "symptoms": [
+      "随机顶点偏移看起来像尖刺电视静态",
+      "有机摆动液体斑点着色器 Three.js",
+      "3D 程序大理石或地形高度",
+      "Simplex 与 Perlin 定向网格伪影"
+    ],
+    "vaguePrompt": "为这个 3D 球体设置动画，使其像活的液滴一样平滑变形。"
+  },
+  "voronoi-cellular-pattern": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "通过测量到最近的种子 (`F1`) 和第二最近的种子 (`F2 - F1`) 的距离来划分抖动特征点周围的空间，生成破裂的泥浆、程式化的水焦散、鳞片和彩色玻璃。",
+    "whyItMatters": "Perlin 噪声无法绘制尖锐的多边形脊或细胞边界； `F2 - F1` Voronoi 在程序上产生清晰的有机裂缝和池焦散。",
+    "symptoms": [
+      "程序游泳池焦散网络着色器",
+      "破裂的沙漠土地或破碎的石脊",
+      "生物细胞膜或龙鳞纹理",
+      "沃利 F2 减去 F1 边缘距离"
+    ],
+    "vaguePrompt": "创建在泳池地板上舞动的动画风格水焦线。"
+  },
+  "fbm-fractal-brownian-motion": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "堆叠多个八度音程的噪声，每层将频率加倍（`lacunarity ~ 2.0`）并将振幅减半（`gain / persistence ~ 0.5`），在宽阔的山丘或云顶上添加细小的峭壁和微缕。",
+    "whyItMatters": "单八度柏林噪音总是看起来像光滑的培乐多 (Play-Doh)； 4 到 6 个八度的 FBM（或域扭曲 FBM）将平滑的斑点变成逼真的山脉、烟羽和旋转的大理石。",
+    "symptoms": [
+      "程序地形看起来像光滑的橡胶山",
+      "云缺乏精细的纤细边缘细节",
+      "Inigo Quilez 域扭曲 FBM",
+      "空缺性和持久性八度音阶"
+    ],
+    "vaguePrompt": "使程序山地地形看起来岩石且细致，而不是平滑滚动的斑点。"
+  },
+  "uv-unwrapping-seams": {
+    "subCategory": "几何与 UV",
+    "shortDef": "在 3D 网格上切割战略边缘接缝，使其皮肤变平到 2D `[0..1]` UV 方块，具有均匀的纹素密度、最小的拉伸和防止 mipmap 出血的岛状填充。",
+    "whyItMatters": "不良 UV 会导致一侧木纹拉伸模糊，当 mipmap 渗漏背景颜色时，远处可见深色接缝线，并且烘焙会损坏 normal/lightmap。",
+    "symptoms": [
+      "纹理在垂直边拉伸成长条纹",
+      "从远处看，沿着 3D 模型接缝出现细黑线",
+      "棋盘格UV畸变测试",
+      "零件之间的纹素密度不匹配"
+    ],
+    "vaguePrompt": "修复沙发扶手上的拉伸织物纹理以及缩小时的深色接缝线。"
+  },
+  "triplanar-mapping": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "沿 X、Y 和 Z world/object 轴投影可平铺纹理，并通过表面法线 (`abs(normal)^sharpness`) 混合三个样本，从而消除 UV 展开和悬崖拉伸。",
+    "whyItMatters": "程序体素地形、行进立方体洞穴、CSG 布尔值和陡峭的山崖没有干净的 UV；三平面贴图以统一的比例无缝地纹理化它们。",
+    "symptoms": [
+      "陡峭的地形悬崖纹理垂直延伸",
+      "没有 UV 的纹理程序行进立方体或布尔网格",
+      "任意 CAD 对象的砖块或混凝土比例一致",
+      "三平面法线贴图混合"
+    ],
+    "vaguePrompt": "阻止岩石纹理在陡峭的悬崖上延伸成丑陋的垂直条纹。"
+  },
+  "vertex-displacement": {
+    "subCategory": "着色器与风格化",
+    "shortDef": "在顶点着色器内的 GPU 上动态偏移网格顶点位置（通过正弦波、Gerstner 海浪、音频 FFT 纹理或高度图），无需接触 CPU JavaScript 阵列。",
+    "whyItMatters": "在 JS 中循环遍历 `geometry.attributes.position`，每帧在 20,000 个顶点处停止； GPU 顶点位移着色器可以毫不费力地以 120 FPS 的速度制作 500,000 个海洋顶点的动画。",
+    "symptoms": [
+      "更新 BufferGeometry JS 中的位置会降低帧率",
+      "实时格斯特纳海浪 Three.js",
+      "音频反应 3D 地形或球体网格",
+      "customDepthMaterial位移顶点的阴影同步"
+    ],
+    "vaguePrompt": "以 60 FPS 流畅地制作密集的 3D 波网格动画，没有 JavaScript 延迟。"
+  },
+  "billboarding-sprites": {
+    "subCategory": "实时优化",
+    "shortDef": "在顶点着色器中旋转一个轻量级 2 三角形纹理四边形，使其始终面向相机（对于 sparks/flares 为球形，对于远处的树木和人群为 Y 轴圆柱形）。",
+    "whyItMatters": "它允许场景使用两个三角形而不是完整的网格来绘制 50,000 棵远处的森林树木、浮动 3D 标签或体积外观的烟雾。",
+    "symptoms": [
+      "3D 标签或标记图标在轨道运行时边缘打开并消失",
+      "廉价地渲染 20,000 棵远处的森林树木",
+      "Y轴圆柱形广告牌与全球形精灵",
+      "当相机垂直向下倾斜时，烟雾粒子四边形会奇怪地翻转"
+    ],
+    "vaguePrompt": "保持热点图钉图标和远处的背景松树始终面向观看者。"
+  },
+  "mesh-decimation-retopology": {
+    "subCategory": "几何与 UV",
+    "shortDef": "抽取算法会在静态 scans/CAD 导出上折叠平坦或冗余的三角形；重新拓扑在雕塑上重建干净的四边环，以便角色可以在动画关节处平滑变形。",
+    "whyItMatters": "原始摄影测量扫描、AI 生成的 3D 网格 (Meshy/Tripo/Rodin) 和 ZBrush 雕刻带有数百万个凌乱的三角形，这些三角形会导致移动浏览器崩溃，直到被摧毁或重新拓扑。",
+    "symptoms": [
+      "AI生成的GLB模型是95 MB并且滞后于浏览器",
+      "摄影测量扫描有 400 万个三角形",
+      "毁灭后进行操纵时，角色肘部会严重挤压",
+      "gltfpack meshopt 简化比率"
+    ],
+    "vaguePrompt": "优化这个沉重的 80 MB 扫描雕像 GLB，使其立即加载到落地页上。"
+  },
+  "baking-high-to-low-poly": {
+    "subCategory": "几何与 UV",
+    "shortDef": "将光线从干净的低多边形 game/web 网格（使用挤压笼）投射到百万多边形雕塑上，以将斜角、螺栓、曲率和腔 AO 转换为 2D 法线和 AO 贴图。",
+    "whyItMatters": "一旦平滑倾斜的高多边形边缘被烘焙到其法线贴图上而不添加斜角三角形，即使是一个简单的低多边形板条箱看起来也会贵三倍。",
+    "symptoms": [
+      "低多边形硬 90 度边缘捕捉零边缘亮点",
+      "正常烘烤后沿 90 度边缘出现深色波浪状伪影",
+      "笼射线距离挤压 Substance/Blender",
+      "硬边烘烤时需要分割 UV 接缝"
+    ],
+    "vaguePrompt": "为我们的低多边形 WebGL 音频接口提供漂亮的圆形倒角金属边缘和面板螺钉，而不会增加三角形数量。"
+  },
+  "physically-based-camera": {
+    "subCategory": "相机与光学",
+    "shortDef": "以真实光度单位（流明、勒克斯、坎德拉、尼特）校准 3D 灯光，并通过真实摄影 EV100 控件曝光虚拟传感器（`f-stop`、`shutter speed`、`ISO`），将亮度与灯光创作分离。",
+    "whyItMatters": "任意 `intensity: 1.5` 将资产从太阳光（100,000 勒克斯）转移到蜡烛（12 流明）时，猜测会崩溃； EV100 物理相机设置可保持真实的光比，并将光圈直接与景深模糊联系起来。",
+    "symptoms": [
+      "阳光和室内灯泡强度一起没有意义",
+      "阳光16户外EV15 vs 室内EV6曝光",
+      "将光圈值与景深模糊圈联系起来",
+      "Unreal / Blender / 灯丝物理相机EV100"
+    ],
+    "vaguePrompt": "为我们的建筑别墅渲染设置逼真的室外日光和相机曝光。"
+  },
+  "focal-length-24mm-vs-85mm": {
+    "subCategory": "相机与光学",
+    "shortDef": "近距离放置的宽 24mm 镜头 (`fov ~ 74°`) 夸大了透视深度和 nose/corner 畸变； 85mm–105mm portrait/product 镜头 (`fov ~ 20°–28°`) 后退压缩比例，使几何形状更加平坦。",
+    "whyItMatters": "Three.js 默认为 `fov = 75`（~21mm 超宽）或 `50`（~40mm），这会使特写 3D 产品和面部看起来像鱼眼网络摄像头一样球状和扭曲，直到您切换到 `fov = 25–32` 并将相机拉回。",
+    "symptoms": [
+      "3D 产品在 Three.js 默认相机中看起来扭曲且呈球状",
+      "人物鼻子在特写肖像中看起来很大",
+      "PerspectiveCamera fov 75 鱼眼畸变",
+      "豪华包射击 85mm 或 105mm 压缩"
+    ],
+    "vaguePrompt": "与 Blender 工作室渲染相比，为什么我的 3D 手表看起来奇怪地拉伸且廉价？"
+  },
+  "orthographic-vs-perspective-camera": {
+    "subCategory": "相机与光学",
+    "shortDef": "透视将平行线向消失点汇聚，因此远处的物体会缩小；正交投影无需透视即可投射平行光线，因此平行网格线保持平行，并且对象比例在深度上保持恒定。",
+    "whyItMatters": "等距立体模型、SaaS 技术图表、CAD 蓝图和战术网格游戏需要 `OrthographicCamera`（通常旋转 45° 偏航，~35.264° 俯仰以获得真正的等距）。",
+    "symptoms": [
+      "等距 3D 房间西洋镜外观",
+      "平行网格线应保持平行，没有消失点",
+      "CAD建筑立面图 Three.js",
+      "OrthographicCamera缩放视锥体方面调整大小"
+    ],
+    "vaguePrompt": "以干净的等距插图风格渲染这个小型 3D 服务器机架室，其中所有线条都是平行的。"
+  },
+  "three-instanced-mesh": {
+    "subCategory": "Three.js",
+    "shortDef": "一个 Three.js 网格，可绘制共享几何体和材质的许多变换。",
+    "whyItMatters": "相同树干的森林可以提交更少的绘制调用，同时保留独立的放置。",
+    "symptoms": [
+      "数百个相同的网格速度很慢",
+      "树仅在变换上有所不同",
+      "对一种材质进行多次绘制调用",
+      "移动的实例在帧边缘附近消失"
+    ],
+    "vaguePrompt": "让这片森林顺利运转。"
+  },
+  "buffer-geometry": {
+    "subCategory": "Three.js",
+    "shortDef": "Three.js 几何图形存储为带有可选索引缓冲区的顶点属性数组。",
+    "whyItMatters": "网格生成器可以重用索引顶点并显式控制纹理坐标和法线。",
+    "symptoms": [
+      "程序网格需要三角形",
+      "UV 滑过自定义网格",
+      "共享角重复",
+      "相邻面之间的照明中断"
+    ],
+    "vaguePrompt": "构建一个程序平面。"
+  },
+  "orbit-controls-damping": {
+    "subCategory": "Three.js",
+    "shortDef": "一个 OrbitControls 选项，可让摄像机运动在输入后逐渐稳定。",
+    "whyItMatters": "当拖动结束或方向改变时，对象查看器感觉更平滑。",
+    "symptoms": [
+      "轨道突然停止",
+      "触摸拖动感觉僵硬",
+      "阻尼已启用，但运动未稳定",
+      "相机过冲小转弯"
+    ],
+    "vaguePrompt": "使围绕物体运行的感觉更加平滑。"
+  },
+  "environment-intensity": {
+    "subCategory": "Three.js",
+    "shortDef": "环境贴图贡献的照明比例。",
+    "whyItMatters": "一种控制可以抑制强烈的反射，同时保留可见的背景和直射光。",
+    "symptoms": [
+      "HDR 反射压倒了关键",
+      "背景很好，但物体太亮",
+      "金属高光夹",
+      "间接填充掩盖了材质对比"
+    ],
+    "vaguePrompt": "降低工作室 HDR 的强度。"
+  },
+  "pmrem-prefiltered-envmap": {
+    "subCategory": "Three.js",
+    "shortDef": "针对基于图像的照明在多个粗糙度级别上过滤的环境表示。",
+    "whyItMatters": "抛光表面保留明确的反射，而粗糙表面则获得更广泛、更平滑的高光。",
+    "symptoms": [
+      "粗糙的金属反射锐利的窗户",
+      "闪亮的球体看起来太模糊",
+      "HDR 反射在运动过程中闪烁",
+      "不同的粗糙度值看起来相同"
+    ],
+    "vaguePrompt": "使环境反射与材质相匹配。"
+  },
+  "shadow-bias-acne": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "补偿阴影贴图比较中的精度误差的深度或法线偏移。",
+    "whyItMatters": "小的偏移可以消除虚假的自阴影，同时保留对象脚部的接触。",
+    "symptoms": [
+      "明亮的脸上出现条纹阴影",
+      "散斑随光照角度变化",
+      "影子从脚上脱落",
+      "倾斜的表面会出现痤疮"
+    ],
+    "vaguePrompt": "修复斑点阴影。"
+  },
+  "cascaded-shadow-maps-csm": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "定向阴影渲染为连续相机深度范围的单独贴图。",
+    "whyItMatters": "每张地图都服务于视图的较小部分，在更广泛的户外场景中保留近摄像机的细节。",
+    "symptoms": [
+      "附近的阴影是块状的",
+      "一张阴影图覆盖了整个山谷",
+      "阴影清晰度在距离范围内跳跃",
+      "行走时影子闪烁"
+    ],
+    "vaguePrompt": "锐化室外关卡中的阴影。"
+  },
+  "contact-shadows": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "接触或紧密间隔的表面附近的短程阴影。",
+    "whyItMatters": "即使主阴影贴图错过了小特征，局部接地也会显示物体相遇的位置。",
+    "symptoms": [
+      "椅子似乎漂浮在空中",
+      "鞋子浮在地板上方",
+      "小折痕失去了基础",
+      "对象基础需要柔和的深色足迹"
+    ],
+    "vaguePrompt": "将产品放在桌子上。"
+  },
+  "baked-ambient-occlusion": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "存储静态网格物体离线计算的局部环境光遮挡的纹理。",
+    "whyItMatters": "细小的缝隙在运行时会保留深度，即使它们对于屏幕空间效果来说太小。",
+    "symptoms": [
+      "柔光下面板接缝消失",
+      "静态缝隙看起来均匀明亮",
+      "相机移动时 AO 会闪烁",
+      "小空腔需要在移动设备上稳定着色"
+    ],
+    "vaguePrompt": "增加静态面板接缝的深度。"
+  },
+  "real-time-gi-ddgi": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "动态漫反射全局照明 (DDGI) 更新探针体积中采样的间接光。",
+    "whyItMatters": "移动的灯光可以在游戏过程中改变漫反射和颜色溢出。",
+    "symptoms": [
+      "光线变化留下烘焙反弹",
+      "红墙永远不会使相邻表面着色",
+      "间接光透过薄壁泄漏",
+      "间接光滞后灯具的更新"
+    ],
+    "vaguePrompt": "当灯移动时更新房间反射光。"
+  },
+  "path-traced-reference": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "用作另一个渲染器或设置的比较目标的聚合路径跟踪渲染。",
+    "whyItMatters": "受控比较揭示了阴影柔软度、间接光和材料响应的差异。",
+    "symptoms": [
+      "实时渲染感觉太平淡",
+      "间接光没有基线",
+      "不同的曝光隐藏了阴影错误",
+      "噪音使得比较没有结论"
+    ],
+    "vaguePrompt": "让实时渲染看起来更加准确。"
+  },
+  "caustics-projection": {
+    "subCategory": "阴影与间接光",
+    "shortDef": "描绘通过折射或反射集中的光的投影或计算图案。",
+    "whyItMatters": "动画投影可以以较低的渲染成本建议在泳池地板上移动水。",
+    "symptoms": [
+      "泳池地板灯保持平坦",
+      "折射波纹缺失",
+      "明亮的涟漪沿着墙壁滑动",
+      "腐蚀性纹理看起来像静态壁纸"
+    ],
+    "vaguePrompt": "在水池下方添加水光。"
+  },
+  "volumetric-clouds-raymarch": {
+    "subCategory": "大气与着色器",
+    "shortDef": "云被建模为沿着视图光线逐步采样的 3D 密度场。",
+    "whyItMatters": "真正的密度场支持云岸周围的内部阴影和令人信服的视差。",
+    "symptoms": [
+      "云看起来像剪纸",
+      "相机在平板上移动",
+      "阴影云核缺乏深度",
+      "天空闪烁，脚步变得清晰可见"
+    ],
+    "vaguePrompt": "给云更多体积。"
+  },
+  "height-fog-vs-distance-fog": {
+    "subCategory": "大气与着色器",
+    "shortDef": "高度雾的密度随高度变化。在更简单的密度模型下，距离雾会随着相机深度的变化而变化累积效果。",
+    "whyItMatters": "海拔剖面可以掩埋山谷，同时保持相似距离的山顶清晰。",
+    "symptoms": [
+      "山谷和山顶同样朦胧",
+      "雾气随着相机移动",
+      "雾气笼罩了楼上",
+      "地面雾缺乏明确的上限"
+    ],
+    "vaguePrompt": "保持山谷里的晨雾。"
+  },
+  "exponential-fog": {
+    "subCategory": "大气与着色器",
+    "shortDef": "距离雾中，透射光随光学深度呈指数衰减。",
+    "whyItMatters": "密度参数可实现从可读前景对象到模糊地平线的平滑淡入淡出。",
+    "symptoms": [
+      "雾在一条硬线处切断",
+      "近处和远处的物体同样褪色",
+      "地平线在烟雾中太干净",
+      "向前移动可以看到明显的雾带"
+    ],
+    "vaguePrompt": "让走廊变成薄雾。"
+  },
+  "sky-shader-rayleigh-mie": {
+    "subCategory": "大气与着色器",
+    "shortDef": "一个程序天空模型，近似空气分子和较大大气颗粒的散射。",
+    "whyItMatters": "当太阳移动时，地平线、日晕和天顶会做出一致的反应。",
+    "symptoms": [
+      "地平线太饱和",
+      "日落保持正午的蓝色",
+      "太阳没有大气晕",
+      "天空颜色不随太阳角度变化"
+    ],
+    "vaguePrompt": "让天空对一天中的时间做出反应。"
+  },
+  "fresnel-rim-shader": {
+    "subCategory": "大气与着色器",
+    "shortDef": "与角度相关的着色器蒙版，可增强掠视角的边缘色调。",
+    "whyItMatters": "当相机移动时，角色盾牌会获得与视图相关的轮廓，该轮廓遵循其圆形形状。",
+    "symptoms": [
+      "盾牌看起来颜色均匀",
+      "边缘保持涂漆到位",
+      "边缘发射覆盖面部",
+      "球形力场缺乏轮廓"
+    ],
+    "vaguePrompt": "给盾牌一个发光的边缘。"
+  },
+  "matcap-shading": {
+    "subCategory": "大气与着色器",
+    "shortDef": "使用视图空间法线从纹理读取捕获的材质外观的着色。",
+    "whyItMatters": "一种纹理可以产生可读的雕刻预览，而无需构建工作室灯光设备。",
+    "symptoms": [
+      "雕刻预览需要快速可读的突出显示",
+      "缩略图随场景灯光而变化",
+      "物体需要粘土检查材料",
+      "烘焙高光应遵循相机基础"
+    ],
+    "vaguePrompt": "给雕塑一个粘土预览。"
+  },
+  "halftone-dither-shader": {
+    "subCategory": "大气与着色器",
+    "shortDef": "半色调使用不同的网点覆盖范围，而抖动则在级别之间分配样本以建议中间色调。",
+    "whyItMatters": "有限的调色板可以保留阴影或通过有意控制的图案唤起印刷纹理。",
+    "symptoms": [
+      "颜色渐变显示条带",
+      "漫画渲染缺乏点纹理",
+      "平移期间打印点爬行",
+      "色调分离的阴影失去细节"
+    ],
+    "vaguePrompt": "给这张照片赋予打印效果。"
+  },
+  "outline-inverted-hull": {
+    "subCategory": "大气与着色器",
+    "shortDef": "使用网格的扩展副本绘制的轮廓效果，该网格的正面已被剔除。",
+    "whyItMatters": "原始表面隐藏了大部分展开的外壳，留下了可控的外线。",
+    "symptoms": [
+      "卡通人物融入背景",
+      "轮廓画在脸上",
+      "硬质网眼角分割线",
+      "线宽随缩放变化太大"
+    ],
+    "vaguePrompt": "在模型上画出干净的动漫轮廓。"
+  },
+  "dissolve-noise-shader": {
+    "subCategory": "大气与着色器",
+    "shortDef": "当移动阈值穿过噪声场时，着色器会移除片段。",
+    "whyItMatters": "稳定的噪声场会产生在运动过程中粘附在物体上的分解模式。",
+    "symptoms": [
+      "消失的物体只会均匀地消失",
+      "溶解图案随着对象的移动而游动",
+      "整个网格上立即出现孔洞",
+      "燃烧边缘宽度不均匀"
+    ],
+    "vaguePrompt": "使这个道具溶解成发光的碎片。"
+  },
+  "water-ripples-normal-scroll": {
+    "subCategory": "大气与着色器",
+    "shortDef": "移动扰乱水高光的法线纹理而不改变表面几何形状。",
+    "whyItMatters": "结合两种流动可以在廉价的平面上产生变化的波浪细节。",
+    "symptoms": [
+      "水中的倒影被冻结",
+      "单个波纹瓷砖明显重复",
+      "整个湖水同步滚动",
+      "小波纹需要移动，不需要额外的顶点"
+    ],
+    "vaguePrompt": "让湖面轻轻荡漾。"
+  },
+  "parallax-occlusion-mapping-pom": {
+    "subCategory": "大气与着色器",
+    "shortDef": "沿着视图方向搜索高度图以偏移纹理采样并模拟凹槽的着色器。",
+    "whyItMatters": "凹入的细节在远离暴露轮廓的平面网格上获得与视图相关的深度。",
+    "symptoms": [
+      "砖缝看起来像是被漆过的",
+      "瓷砖凹槽在倾斜角度下保持平坦",
+      "高度纹理在放牧的景色中游动",
+      "浮雕墙需要有限的网格预算细节"
+    ],
+    "vaguePrompt": "赋予砖缝真实的深度。"
+  },
+  "detail-normal-map": {
+    "subCategory": "大气与着色器",
+    "shortDef": "重复的精细尺度法线纹理与材质的主法线贴图相结合。",
+    "whyItMatters": "特写镜头保留微观结构，而无需提高每个特定对象贴图的分辨率。",
+    "symptoms": [
+      "特写皮革看起来光滑",
+      "主要褶皱细致，但毛孔模糊",
+      "细小的凹凸在远处闪闪发光",
+      "添加细节使原始法线贴图变得平坦"
+    ],
+    "vaguePrompt": "为皮革特写添加毛孔。"
+  },
+  "vertex-colors": {
+    "subCategory": "几何与动画",
+    "shortDef": "每个顶点存储颜色属性并跨面插值。",
+    "whyItMatters": "网格可以直接在其几何体中携带色调、混合蒙版或团队颜色。",
+    "symptoms": [
+      "地形过渡看起来很突然",
+      "导入的网格失去其绘制的色调",
+      "材质需要无纹理渐变",
+      "稀疏三角形上的顶点蒙版细节消失"
+    ],
+    "vaguePrompt": "在地形上绘制从草地到岩石的渐变效果。"
+  },
+  "morph-targets-blendshapes": {
+    "subCategory": "几何与动画",
+    "shortDef": "使用可调节权重将替代顶点形状混合到基础网格中。",
+    "whyItMatters": "面部姿势和形状变化可以在运行时连续组合。",
+    "symptoms": [
+      "表达式在网格之间捕捉",
+      "微笑扭曲了错误的顶点",
+      "眨眼和微笑会干扰",
+      "呼吸需要轻微的形状变化"
+    ],
+    "vaguePrompt": "给角色一个流畅的微笑和眨眼。"
+  },
+  "skeletal-animation-blending": {
+    "subCategory": "几何与动画",
+    "shortDef": "根据权重和过渡组合多个动画剪辑中的骨骼姿势。",
+    "whyItMatters": "角色可以改变步态或添加手势，同时保持运动连续。",
+    "symptoms": [
+      "角色从步行变为奔跑",
+      "转换过程中脚会滑动",
+      "瞄准姿势让双腿停下来",
+      "动作变化感觉突然"
+    ],
+    "vaguePrompt": "平滑从步行到跑步的过渡。"
+  },
+  "spring-bone-physics": {
+    "subCategory": "几何与动画",
+    "shortDef": "由阻尼弹簧和可选碰撞约束驱动的二次骨骼运动。",
+    "whyItMatters": "头发、带子或尾巴可能会滞后于身体动作，并在手势之间自然地稳定下来。",
+    "symptoms": [
+      "头发从肩部夹起",
+      "尾巴感觉与身体焊接在一起",
+      "流苏无限摇曳",
+      "快速转弯导致不稳定的运动"
+    ],
+    "vaguePrompt": "给马尾辫一个柔和的后续。"
+  },
+  "cloth-simulation": {
+    "subCategory": "几何与动画",
+    "shortDef": "使用力、拉伸和弯曲约束以及碰撞来更新纺织网格的解算器。",
+    "whyItMatters": "旗帜或斗篷可以形成褶皱并对风和附近的物体做出反应。",
+    "symptoms": [
+      "斗篷看起来很僵硬",
+      "织物像橡胶一样伸展",
+      "旗帜从旗杆上脱落",
+      "折叠穿过角色"
+    ],
+    "vaguePrompt": "让这面旗帜在风中飘扬。"
+  },
+  "gpu-compute-shader": {
+    "subCategory": "几何与动画",
+    "shortDef": "运行并行工作项并可以为后续通道写入数据的着色器。",
+    "whyItMatters": "大粒子或模拟更新可以在帧之间保留在 GPU 上。",
+    "symptoms": [
+      "CPU 粒子更新主导帧时间",
+      "GPU 数据每帧都会复制回来",
+      "网格根据模拟结果变形",
+      "最后一个调度组写入数组"
+    ],
+    "vaguePrompt": "加快粒子模拟速度。"
+  },
+  "tone-mapping-exposure": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "在将线性场景值映射到显示范围之前应用到线性场景值的乘数。",
+    "whyItMatters": "调整曝光会改变阴影、中间调和高光落在同一显示曲线上的情况。",
+    "symptoms": [
+      "工作室亮点压倒了产品",
+      "日光图像具有深色中间色调",
+      "包围在渲染中不一致",
+      "改变光功率改变物质平衡"
+    ],
+    "vaguePrompt": "提亮产品，同时保留高光细节。"
+  },
+  "filmic-vs-reinhard-vs-agx": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "三种压缩显示场景动态范围的方法，具有不同的高光对比度和颜色处理。",
+    "whyItMatters": "根据所选的变换，相同的 HDR 图像可以保留非常不同的高光和颜色分离。",
+    "symptoms": [
+      "霓虹灯的颜色随着接近白色而变化",
+      "窗口细节消失",
+      "预览之间的中间色调对比度有所不同",
+      "亮点感觉突然被剪掉了"
+    ],
+    "vaguePrompt": "让镜头的高光更加柔和。"
+  },
+  "gamma-correction-srgb-linear": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "显示编码的 sRGB 值与用于照明和混合的线性光值之间的转换。",
+    "whyItMatters": "正确的转换可防止意外的深色混合、洗色和损坏的数据图。",
+    "symptoms": [
+      "灰色渐变看起来太暗",
+      "底色被洗掉",
+      "导入后法线贴图看起来扭曲",
+      "经过后处理后，输出看起来有所不同"
+    ],
+    "vaguePrompt": "修复渲染中不一致的颜色。"
+  },
+  "hdr-bloom-pipeline": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "后处理链，在最终显示转换之前提取并传播明亮的场景参考值。",
+    "whyItMatters": "使用 HDR 信号将真正的发光高光与普通浅色表面分开。",
+    "symptoms": [
+      "白色的墙壁像霓虹灯一样闪闪发光",
+      "开花前明亮的标牌剪辑",
+      "启用色调映射后光晕消失",
+      "辉光冲淡了整个画面"
+    ],
+    "vaguePrompt": "让标志发光并保持墙壁干净。"
+  },
+  "dof-bokeh-shape": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "亮点失焦时所形成的孔径形状的足迹。",
+    "whyItMatters": "光圈形状为人像或夜间拍摄提供可识别的离焦光图案。",
+    "symptoms": [
+      "每一个散焦的光都变成同一个软盘",
+      "六边形散景缺失",
+      "背景灯涂抹到前景边缘",
+      "主体随着背景变得柔和"
+    ],
+    "vaguePrompt": "赋予城市灯光电影般的散景效果。"
+  },
+  "lens-flare-anamorphic-streak": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "镜头光晕模拟镜头中的杂散光，其中条纹是一种可能的拉长伪像。",
+    "whyItMatters": "依赖于光源的放置和遮挡使风格化的光斑附着在镜头的灯光上。",
+    "symptoms": [
+      "耀斑独立于灯光而漂浮",
+      "一条条纹穿过墙壁",
+      "每个亮点都会形成一条蓝线",
+      "逆光拍摄需要水平光迹"
+    ],
+    "vaguePrompt": "添加车头灯的水平耀斑。"
+  },
+  "motion-vector-blur": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "沿着帧之间的每像素运动进行采样的屏幕空间模糊。",
+    "whyItMatters": "相机移动和独立移动的物体可以接收不同的模糊长度和方向。",
+    "symptoms": [
+      "快速道具看起来频闪",
+      "当一个物体移动时整个画面就会模糊",
+      "次要动画对象过于清晰",
+      "剪影将前景色拖入背景"
+    ],
+    "vaguePrompt": "为踏板车添加可信的速度模糊。"
+  },
+  "gtao-screen-space": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "一种屏幕空间环境光遮挡方法，通过搜索每个像素周围的深度范围来估计可见度。",
+    "whyItMatters": "局部环境阴影获得形状，而输入仍仅限于屏幕上可见的表面。",
+    "symptoms": [
+      "墙角看起来平坦",
+      "剪影周围出现深色光晕",
+      "图像边缘附近的遮挡消失",
+      "桌腿缺乏接触阴影"
+    ],
+    "vaguePrompt": "在房间角落添加自然阴影。"
+  },
+  "taa-history-reprojection": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "通过将早期帧中的样本重新投影到当前帧中并拒绝无效历史记录来重用它们。",
+    "whyItMatters": "良好的重投影可以稳定精细细节，同时限制移动几何体后面的痕迹。",
+    "symptoms": [
+      "当相机移动时，细细的栏杆会闪烁",
+      "移动的人物留下幽灵痕迹",
+      "新可见的表面继承旧颜色",
+      "剪切后图像有污点"
+    ],
+    "vaguePrompt": "稳定细线而不留下痕迹。"
+  },
+  "fxaa-vs-smaa": {
+    "subCategory": "后期处理与色彩",
+    "shortDef": "两种单帧后处理抗锯齿方法，其中 FXAA 使用局部对比度，SMAA 使用边缘图案分析。",
+    "whyItMatters": "帧时间和清晰度比较有助于为目标设备选择轻量级选项。",
+    "symptoms": [
+      "倾斜的边缘看起来呈锯齿状",
+      "后处理抗锯齿软化字体",
+      "便宜的边缘通行证错过了楼梯台阶",
+      "框架预算排除了代价高昂的影响"
+    ],
+    "vaguePrompt": "便宜地平滑锯齿状边缘。"
+  },
+  "mipmapping-anisotropic-filtering": {
+    "subCategory": "资产与性能",
+    "shortDef": "Mipmap 样本降低了纹理级别。各向异性过滤改进了斜角细长足迹的纹理采样。",
+    "whyItMatters": "有纹理的地板在某个角度上保持更清晰，并且在远处闪烁得更少。",
+    "symptoms": [
+      "低角度时地板纹理会变成糊状",
+      "远处的砖块图案闪闪发光",
+      "平移过程中地面细节闪烁",
+      "近处清晰的纹理在远处看起来不稳定"
+    ],
+    "vaguePrompt": "相机向下倾斜时，请保持路面畅通。"
+  },
+  "texture-compression-ktx2-basis": {
+    "subCategory": "资产与性能",
+    "shortDef": "KTX2 可以携带 Basis Universal 纹理数据，以便转码为设备支持的 GPU 格式。",
+    "whyItMatters": "压缩纹理可以减少下载量和 GPU 内存，同时保留单独的颜色和数据处理。",
+    "symptoms": [
+      "纹理主导下载大小",
+      "查看器耗尽 GPU 内存",
+      "法线贴图显示压缩伪影",
+      "压缩后的颜色显示编码不正确"
+    ],
+    "vaguePrompt": "使模型纹理在移动设备上更轻。"
+  },
+  "draco-mesh-compression": {
+    "subCategory": "资产与性能",
+    "shortDef": "网格索引和顶点属性的几何压缩，由 glTF 扩展支持。",
+    "whyItMatters": "减少传输大小会影响解码时间和可能的量化伪影。",
+    "symptoms": [
+      "密集的几何形状主导模型下载",
+      "解码器导致加载暂停",
+      "压缩轮廓展现多面性",
+      "接缝处的量化 UV 偏移"
+    ],
+    "vaguePrompt": "使交付模型下载速度更快。"
+  },
+  "gltf-glb-asset-pipeline": {
+    "subCategory": "资产与性能",
+    "shortDef": "用于导出和验证运行时 3D 资产的工作流程，使用 glTF JSON 和资源或其 GLB 二进制容器。",
+    "whyItMatters": "验证导出有助于跨工具保留单位、颜色、UV 和动画。",
+    "symptoms": [
+      "部署后纹理丢失",
+      "导出的动画名称更改",
+      "资产导入规模错误",
+      "二进制资源仍然引用外部文件"
+    ],
+    "vaguePrompt": "准备此 Blender 场景以进行网络交付。"
+  },
+  "draw-call-batching": {
+    "subCategory": "资产与性能",
+    "shortDef": "将具有兼容渲染状态的几何体分组，以减少单独的绘制提交。",
+    "whyItMatters": "当许多小对象已经共享材质和绘制状态时，CPU 提交开销可能会下降。",
+    "symptoms": [
+      "尽管三角形很少，但帧时间很高",
+      "数千个静态道具共享一种材质",
+      "合并网格剔除效果不佳",
+      "材质切换主导框架"
+    ],
+    "vaguePrompt": "优化仓库中的杂乱情况。"
+  },
+  "frustum-vs-occlusion-culling": {
+    "subCategory": "资产与性能",
+    "shortDef": "视锥体剔除会跳过相机体积之外的对象。遮挡剔除会跳过隐藏在其中其他几何体后面的对象。",
+    "whyItMatters": "大型室内场景可以节省处理封闭墙壁后面的对象的工作，即使这些对象位于视野内。",
+    "symptoms": [
+      "封闭的房间仍然需要渲染时间",
+      "面对坚固的墙壁时场景会变慢",
+      "对象在可见性转变时弹出",
+      "只有屏幕外的对象才会从绘制统计中消失"
+    ],
+    "vaguePrompt": "跳过隐藏在墙后的房间。"
+  },
+  "webgpu-compute-pipeline": {
+    "subCategory": "资产与性能",
+    "shortDef": "WebGPU 管道将计算入口点与资源布局配对以分派工作组。",
+    "whyItMatters": "显式输入和输出缓冲区让后面的通道可以直接使用并行结果​​。",
+    "symptoms": [
+      "调度未通过绑定验证",
+      "计算输出被不必要地复制",
+      "最后一个工作组写入超出范围",
+      "应用程序每帧重新编译管道"
+    ],
+    "vaguePrompt": "在显卡上运行我的变形。"
+  },
+  "studio-cyclorama-backdrop": {
+    "subCategory": "影棚布光",
+    "shortDef": "弯曲的工作室背景，在相机视图中连接地板和墙壁，没有硬缝。",
+    "whyItMatters": "拍摄对象背后的连续色调使产品镜头更容易照明和调色。",
+    "symptoms": [
+      "从地板到墙壁的线条分散了拍摄对象的注意力",
+      "横扫有硬折痕",
+      "背景看起来不完整",
+      "无缝背景仍需接地气"
+    ],
+    "vaguePrompt": "为 Packshot 提供无缝的工作室背景。"
+  },
+  "gobo-light-pattern": {
+    "subCategory": "影棚布光",
+    "shortDef": "通过遮蔽或纹理化光束而形成的图案，如窗户或树叶模板。",
+    "whyItMatters": "投影的高光和阴影暗示了画面之外的光源并组织构图。",
+    "symptoms": [
+      "钥匙下的墙壁看起来一片空白",
+      "场景需要没有可见窗口的窗口阴影",
+      "投影的树叶边缘太锋利",
+      "图案亮度会分散拍摄对象的注意力"
+    ],
+    "vaguePrompt": "在墙上添加午后窗户图案。"
+  },
+  "practical-color-contrast-warm-cool": {
+    "subCategory": "影棚布光",
+    "shortDef": "一种将可见光源与对比鲜明的暖色和冷色外观配对的照明设计。",
+    "whyItMatters": "色温将一组区域分开，并表示哪个可见灯具照亮每个表面。",
+    "symptoms": [
+      "该套装具有单一的色偏",
+      "台灯并不显眼",
+      "蓝色阴影使皮肤变得浑浊",
+      "暖光源和冷光源相互抵消"
+    ],
+    "vaguePrompt": "让房间感觉里面温暖，窗外凉爽。"
+  }
+}

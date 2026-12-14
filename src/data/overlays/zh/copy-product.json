@@ -1,0 +1,1877 @@
+{
+  "prd": {
+    "subCategory": "产品",
+    "localTerm": "产品需求文档（PRD）",
+    "shortDef": "一份简短的文档，写清要解决的问题、目标用户、开发范围与排除项，以及如何衡量成效。",
+    "whyItMatters": "给智能体一个明确的目标，避免需求随着对话不断变化。",
+    "symptoms": [
+      "AI 做错了功能",
+      "范围一直扩大",
+      "先写需求再写代码",
+      "功能清单",
+      "到底要做什么"
+    ],
+    "vaguePrompt": "给健身的人做个应用。"
+  },
+  "mvp": {
+    "subCategory": "产品",
+    "localTerm": "最小可行产品（MVP）",
+    "shortDef": "为真实用户提供核心价值并教您一些东西的最小版本。",
+    "whyItMatters": "它削减了几个月没人要求的功能。",
+    "symptoms": [
+      "太多的功能",
+      "从不启动",
+      "第一个版本",
+      "快速测试这个想法",
+      "我可以剪什么"
+    ],
+    "vaguePrompt": "制作包含所有内容的完整版本。"
+  },
+  "above-the-fold": {
+    "subCategory": "落地页",
+    "localTerm": "首屏",
+    "shortDef": "访问者在滚动之前在页面上看到的内容。",
+    "whyItMatters": "它决定了它们是否留下来，因此标题、证明和主按钮都属于那里。",
+    "symptoms": [
+      "按钮隐藏在下面",
+      "访客快速离开",
+      "英雄太高了",
+      "第一个屏幕",
+      "移动英雄"
+    ],
+    "vaguePrompt": "让我的页面顶部变得更好。"
+  },
+  "value-proposition": {
+    "subCategory": "传播主张",
+    "localTerm": "价值主张",
+    "shortDef": "一个清晰的句子说明该产品的用途、为谁服务以及为什么它优于其他产品。",
+    "whyItMatters": "它将模糊的口号变成了尝试的理由。",
+    "symptoms": [
+      "人们不明白它的作用",
+      "模糊的标题",
+      "解释我的产品",
+      "为什么选择我们",
+      "主页标题"
+    ],
+    "vaguePrompt": "为我的应用程序写一个很酷的口号。"
+  },
+  "social-proof": {
+    "subCategory": "说服设计",
+    "localTerm": "社会认同",
+    "shortDef": "其他人已经信任或使用该产品的证据：评论、数字、徽标、报价。",
+    "whyItMatters": "访问者更相信其他用户而不是你自己的说法。",
+    "symptoms": [
+      "没有人信任我的页面",
+      "感言",
+      "客户标志",
+      "看起来没人用",
+      "星级评定"
+    ],
+    "vaguePrompt": "让我的网站看起来很受欢迎。"
+  },
+  "cta-hierarchy": {
+    "subCategory": "落地页",
+    "localTerm": "行动号召层级",
+    "shortDef": "一个主要动作很突出，而次要动作则明显更安静。 CTA 的意思是号召性用语。",
+    "whyItMatters": "相互竞争的按钮让访问者无法做出任何选择。",
+    "symptoms": [
+      "按钮太多",
+      "一切看起来都很重要",
+      "没有人点击注册",
+      "主要和次要按钮",
+      "令人困惑的选择"
+    ],
+    "vaguePrompt": "让按钮更加突出。"
+  },
+  "onboarding-flow": {
+    "subCategory": "用户激活",
+    "localTerm": "新手引导流程",
+    "shortDef": "新用户从注册到第一个有用结果的第一个屏幕。",
+    "whyItMatters": "大多数人在看到任何价值之前就放弃了。",
+    "symptoms": [
+      "用户注册并离开",
+      "空仪表板",
+      "第一次经历",
+      "教程太长",
+      "新用户流失"
+    ],
+    "vaguePrompt": "当人们注册时添加教程。"
+  },
+  "aha-moment": {
+    "subCategory": "用户激活",
+    "localTerm": "顿悟时刻",
+    "shortDef": "新用户第一次感受到产品价值的那一刻。",
+    "whyItMatters": "识别它可以告诉您必须尽快达到什么目标。",
+    "symptoms": [
+      "用户什么时候得到它",
+      "第一个值太晚了",
+      "为什么有些人留下来",
+      "实现价值的时间",
+      "让他们看到魔法"
+    ],
+    "vaguePrompt": "让用户快速喜欢上该应用。"
+  },
+  "paywall": {
+    "subCategory": "定价",
+    "localTerm": "付费墙",
+    "shortDef": "在用户付款或订阅之前限制访问的屏幕。",
+    "whyItMatters": "它的时机和清晰度很大程度上决定了你的收入。",
+    "symptoms": [
+      "我什么时候应该要钱",
+      "升级画面",
+      "没有人升级",
+      "高级锁定功能",
+      "订阅弹出窗口"
+    ],
+    "vaguePrompt": "添加一个屏幕让人们付费。"
+  },
+  "free-trial-vs-freemium": {
+    "subCategory": "定价",
+    "shortDef": "试用版可在有限时间内提供完全访问权限。免费增值永远提供有限的功能。",
+    "whyItMatters": "该选择会影响注册、成本和付费转化。",
+    "symptoms": [
+      "免费计划成本太高",
+      "14 天试用",
+      "免费用户从不付费",
+      "如何免费提供",
+      "注册时使用信用卡"
+    ],
+    "vaguePrompt": "我应该免费提供我的应用程序吗？"
+  },
+  "churn-rate": {
+    "subCategory": "指标",
+    "localTerm": "流失率",
+    "shortDef": "一段时间内失去的客户或收入份额。",
+    "whyItMatters": "高流失率会取消所有新注册。",
+    "symptoms": [
+      "人们取消",
+      "订户离开",
+      "每月失去客户",
+      "他们为什么退出",
+      "取消页面"
+    ],
+    "vaguePrompt": "人们不断取消，修复它。"
+  },
+  "arr-mrr": {
+    "subCategory": "指标",
+    "shortDef": "每月和每年的经常性收入：订阅定期带来的收入，不包括一次性销售。",
+    "whyItMatters": "这是订阅业务的主要健康指标。",
+    "symptoms": [
+      "每月收入",
+      "订阅收入",
+      "业务有多大",
+      "年度计划数学",
+      "收入仪表板"
+    ],
+    "vaguePrompt": "显示我赚了多少钱。"
+  },
+  "waitlist": {
+    "subCategory": "产品发布",
+    "localTerm": "候补名单",
+    "shortDef": "在产品打开之前想要访问的人员的注册列表。",
+    "whyItMatters": "它测试需求并为您提供发布当天的受众。",
+    "symptoms": [
+      "产品尚未准备好",
+      "在启动前收集电子邮件",
+      "即将推出页面",
+      "验证这个想法",
+      "抢先体验"
+    ],
+    "vaguePrompt": "制作一个即将推出的页面。"
+  },
+  "lead-magnet": {
+    "subCategory": "用户获取",
+    "localTerm": "获客诱因",
+    "shortDef": "提供免费的有用资源以换取电子邮件地址。",
+    "whyItMatters": "它为访问者提供了在准备购买之前订阅的理由。",
+    "symptoms": [
+      "增加我的电子邮件列表",
+      "免费导游",
+      "没有人订阅",
+      "下载电子邮件",
+      "时事通讯注册"
+    ],
+    "vaguePrompt": "让人们给我他们的电子邮件。"
+  },
+  "microcopy": {
+    "subCategory": "传播主张",
+    "localTerm": "微文案",
+    "shortDef": "小界面文本：按钮标签、提示、错误、空状态。",
+    "whyItMatters": "几句话通常可以消除阻碍点击的疑虑。",
+    "symptoms": [
+      "不清楚的按钮",
+      "令人困惑的错误消息",
+      "表单提示",
+      "空白屏幕文本",
+      "用户犹豫不决"
+    ],
+    "vaguePrompt": "改进我的应用程序中的文本。"
+  },
+  "brand-voice-tone": {
+    "subCategory": "传播主张",
+    "localTerm": "品牌声音与语气",
+    "shortDef": "声音是品牌稳定的个性。语气会根据情况进行调整，例如启动或错误。",
+    "whyItMatters": "它可以防止 AI 文案听起来很普通且不一致。",
+    "symptoms": [
+      "复制听起来像机器人",
+      "每一页听起来都不一样",
+      "AI书写文本",
+      "写作风格指南",
+      "太企业化了"
+    ],
+    "vaguePrompt": "用友好的方式写出来。"
+  },
+  "tagline": {
+    "subCategory": "传播主张",
+    "localTerm": "品牌标语",
+    "shortDef": "与名称或徽标一起总结品牌的令人难忘的简短台词。",
+    "whyItMatters": "它有助于记忆，但不能取代清晰的标题。",
+    "symptoms": [
+      "标志下的口号",
+      "难忘的短语",
+      "品牌线",
+      "一行",
+      "X生物"
+    ],
+    "vaguePrompt": "给我一个朗朗上口的口号。"
+  },
+  "content-pillars": {
+    "subCategory": "内容",
+    "localTerm": "内容支柱",
+    "shortDef": "您的内容始终会返回的 3 到 5 个重复主题。",
+    "whyItMatters": "它们使发帖变得更加容易，并告诉人们为什么关注您。",
+    "symptoms": [
+      "不知道要发布什么",
+      "随机主题",
+      "内容日历",
+      "我的帐户没有焦点",
+      "在X上成长"
+    ],
+    "vaguePrompt": "给我帖子的想法。"
+  },
+  "upper-vs-lower-funnel": {
+    "subCategory": "用户获取",
+    "shortDef": "上漏斗可以在不认识您的人中建立意识。较低的漏斗会促使准备好的买家采取行动。",
+    "whyItMatters": "它可以阻止您立即要求陌生人购买。",
+    "symptoms": [
+      "广告没有销售",
+      "品牌知名度",
+      "卖得太早",
+      "营销漏斗",
+      "冷漠的观众"
+    ],
+    "vaguePrompt": "制作一个有销量的广告。"
+  },
+  "hook": {
+    "subCategory": "内容",
+    "localTerm": "开头吸引点",
+    "shortDef": "让某人停止滚动的第一行或第一秒。",
+    "whyItMatters": "如果失败了，没有人会看到剩下的事情。",
+    "symptoms": [
+      "帖子没有浏览量",
+      "第一行很无聊",
+      "3秒后视频消失",
+      "开线器",
+      "停止滚动"
+    ],
+    "vaguePrompt": "让我的帖子更有趣。"
+  },
+  "feature-vs-benefit": {
+    "subCategory": "传播主张",
+    "shortDef": "特征是产品所具有的。利益是用户从中获得的。",
+    "whyItMatters": "人们购买的是结果，而不是技术部分的列表。",
+    "symptoms": [
+      "页面列出规格",
+      "那么又怎样",
+      "技术术语",
+      "我为什么要关心",
+      "特色部分"
+    ],
+    "vaguePrompt": "列出我的应用程序可以执行的操作。"
+  },
+  "objection-handling": {
+    "subCategory": "说服设计",
+    "localTerm": "异议处理",
+    "shortDef": "在访客提出之前或提出时回答不购买的原因。",
+    "whyItMatters": "未得到解答的疑虑就是无声的销售损失。",
+    "symptoms": [
+      "太贵了",
+      "我没有时间",
+      "安全吗",
+      "他们在结帐时犹豫不决",
+      "销售页面疑点"
+    ],
+    "vaguePrompt": "在我的页面上更多地说服人们。"
+  },
+  "pricing-anchor": {
+    "subCategory": "定价",
+    "localTerm": "价格锚点",
+    "shortDef": "第一个看到的价格设定了判断其他价格的参考。",
+    "whyItMatters": "它改变了真实报价的昂贵程度。",
+    "symptoms": [
+      "价格似乎很高",
+      "显示每年节省的金额",
+      "首先是昂贵的计划",
+      "划掉的价格",
+      "价值比较"
+    ],
+    "vaguePrompt": "让我的价格看起来更便宜。"
+  },
+  "decoy-pricing": {
+    "subCategory": "定价",
+    "localTerm": "诱饵定价",
+    "shortDef": "添加了一个不太有吸引力的选项，因此另一个选项看起来是显而易见的选择。",
+    "whyItMatters": "它指导计划之间的选择，并且必须保持诚实以保持信任。",
+    "symptoms": [
+      "大家都选最便宜的",
+      "三个定价等级",
+      "推动专业计划",
+      "中间选项",
+      "方案设计"
+    ],
+    "vaguePrompt": "我如何让人们接受这个大计划？"
+  },
+  "loss-aversion": {
+    "subCategory": "说服设计",
+    "localTerm": "损失厌恶",
+    "shortDef": "人们对损失的感觉比同等收益更强烈。",
+    "whyItMatters": "如果这是真的的话，框定因等待而失去的东西可以激励你。",
+    "symptoms": [
+      "用户推迟",
+      "试用结束消息",
+      "不要错过",
+      "他们失去了什么",
+      "取消屏幕"
+    ],
+    "vaguePrompt": "写一条消息，这样他们就不会离开。"
+  },
+  "progressive-profiling": {
+    "subCategory": "用户激活",
+    "shortDef": "当用户信息变得有用时，一次询问一点点。",
+    "whyItMatters": "冗长的注册表单在开始之前就失去了人们的注意力。",
+    "symptoms": [
+      "注册表单太长",
+      "人们放弃了形式",
+      "稍后询问",
+      "太多领域",
+      "减少摩擦"
+    ],
+    "vaguePrompt": "我的注册表单有太多问题。"
+  },
+  "user-flow": {
+    "subCategory": "产品",
+    "localTerm": "用户流程",
+    "shortDef": "用户为实现目标而经历的屏幕和决策的顺序。",
+    "whyItMatters": "它在编码之前暴露了死胡同和缺失状态。",
+    "symptoms": [
+      "用户陷入困境",
+      "单击此按钮后会发生什么",
+      "映射屏幕",
+      "步骤太多",
+      "缺少错误屏幕"
+    ],
+    "vaguePrompt": "使预订成为我的应用程序的一部分。"
+  },
+  "jobs-to-be-done": {
+    "subCategory": "调研",
+    "localTerm": "用户待办任务（JTBD）",
+    "shortDef": "一种研究人们为什么“雇用”产品的方法：他们在特定情况下想要的进步。",
+    "whyItMatters": "它揭示了真正的竞争对手和重要的功能。",
+    "symptoms": [
+      "人们为什么购买",
+      "谁是我真正的竞争对手",
+      "客户访谈",
+      "他们解决什么问题",
+      "猜测特征"
+    ],
+    "vaguePrompt": "找到用户想要的功能。"
+  },
+  "ideal-customer-profile": {
+    "subCategory": "调研",
+    "localTerm": "理想客户画像（ICP）",
+    "shortDef": "对获得最大价值和最容易购买的客户的精确描述。",
+    "whyItMatters": "向所有人推销会让每一条信息都变得无力。",
+    "symptoms": [
+      "我的观众是所有人",
+      "我应该瞄准谁",
+      "消息平淡",
+      "错误的客户",
+      "B2B 定位"
+    ],
+    "vaguePrompt": "我的产品适合所有人。"
+  },
+  "positioning-statement": {
+    "subCategory": "传播主张",
+    "localTerm": "定位陈述",
+    "shortDef": "一个内部句子：对于谁，哪个类别，什么关键区别，与哪个替代方案。",
+    "whyItMatters": "它将每个页面和帖子以相同的角度对齐。",
+    "symptoms": [
+      "我们有何不同",
+      "看起来像每个竞争对手",
+      "消息传递分散",
+      "类别不明确",
+      "与其他人相比"
+    ],
+    "vaguePrompt": "说说为什么我的产品是最好的。"
+  },
+  "conversion-rate": {
+    "subCategory": "指标",
+    "shortDef": "完成所需操作的访问者比例。",
+    "whyItMatters": "它显示是否修复页面或带来更多流量。",
+    "symptoms": [
+      "有流量但没有注册",
+      "没有人买",
+      "页面性能",
+      "点击了多少次",
+      "改善着陆"
+    ],
+    "vaguePrompt": "让我有更多的注册。"
+  },
+  "bounce-rate": {
+    "subCategory": "指标",
+    "shortDef": "没有有意义的互动而结束的访问比例。每个分析工具都有自己的定义方式。",
+    "whyItMatters": "它标记与访问者期望不符的页面。",
+    "symptoms": [
+      "人们立即离开",
+      "只访问一页",
+      "广告流量消失",
+      "缓慢着陆",
+      "分析报告"
+    ],
+    "vaguePrompt": "为什么每个人都离开我的网站？"
+  },
+  "retention-curve": {
+    "subCategory": "指标",
+    "shortDef": "几天或几周内仍然活跃的一组用户所占比例的图表。",
+    "whyItMatters": "变平的曲线表示人们保留的产品；一个落到零则不会。",
+    "symptoms": [
+      "用户不会回来",
+      "第 7 天保留",
+      "队列分析",
+      "是粘的吗",
+      "产品市场契合度"
+    ],
+    "vaguePrompt": "人们会回到我的应用程序吗？"
+  },
+  "activation-metric": {
+    "subCategory": "指标",
+    "shortDef": "证明新用户已获得第一个价值的可衡量行动。",
+    "whyItMatters": "它将真正的用户与单纯的注册分开。",
+    "symptoms": [
+      "注册人数多，用户少",
+      "什么算作激活",
+      "入职成功",
+      "第一个关键行动",
+      "虚荣号码"
+    ],
+    "vaguePrompt": "统计我的真实用户。"
+  },
+  "north-star-metric": {
+    "subCategory": "指标",
+    "shortDef": "最能反映为客户提供的价值并预测长期增长的单一数字。",
+    "whyItMatters": "它专注于决策，而不是追逐许多虚荣的数字。",
+    "symptoms": [
+      "KPI 过多",
+      "我们应该优化什么",
+      "团队采取不同的方式",
+      "虚荣指标",
+      "一个主要目标"
+    ],
+    "vaguePrompt": "我应该看哪些数字？"
+  },
+  "viral-loop-referral": {
+    "subCategory": "用户获取",
+    "shortDef": "使用该产品会导致用户引入新用户，而新用户也会做同样的事情。",
+    "whyItMatters": "当邀请是自然且有价值的时，它会降低获取成本。",
+    "symptoms": [
+      "邀请朋友",
+      "无需广告即可成长",
+      "可分享的结果",
+      "推荐计划",
+      "口碑"
+    ],
+    "vaguePrompt": "让我的应用程序像病毒一样传播。"
+  },
+  "build-in-public": {
+    "subCategory": "内容",
+    "shortDef": "在制作产品时分享进展、数字、选择和失败。",
+    "whyItMatters": "它在发布前就赢得了观众和反馈。",
+    "symptoms": [
+      "记录旅程",
+      "向任何人发射",
+      "分享我的收入",
+      "X 上的更新",
+      "独立黑客"
+    ],
+    "vaguePrompt": "帮助我发布有关我的项目的信息。"
+  },
+  "scarcity-urgency": {
+    "subCategory": "说服设计",
+    "shortDef": "数量有限或有实际截止日期，鼓励您立即做出决定。",
+    "whyItMatters": "它仅在 true 时才起作用；假计时器会破坏信任，并且可能是非法的。",
+    "symptoms": [
+      "人们永远等待",
+      "倒计时器",
+      "只有几个座位",
+      "推出优惠",
+      "限量版"
+    ],
+    "vaguePrompt": "添加计时器，以便人们快速购买。"
+  },
+  "trust-signals": {
+    "subCategory": "落地页",
+    "shortDef": "让网站感到安全的可见元素：安全支付、清晰联系、政策、真实的人。",
+    "whyItMatters": "访问者不会在看似匿名的网站上输入卡片。",
+    "symptoms": [
+      "看起来像一个骗局",
+      "害怕进卡",
+      "没有联系方式",
+      "页脚为空",
+      "让买家放心"
+    ],
+    "vaguePrompt": "让我的网站看起来合法。"
+  },
+  "risk-reversal": {
+    "subCategory": "说服设计",
+    "shortDef": "卖方承担买方的风险，例如提供退款保证。",
+    "whyItMatters": "它消除了付款前的最后一个障碍。",
+    "symptoms": [
+      "害怕浪费钱",
+      "退款保证",
+      "如果不起作用怎么办",
+      "犹豫是否购买",
+      "免费取消"
+    ],
+    "vaguePrompt": "让人们不再害怕购买。"
+  },
+  "headline-formula": {
+    "subCategory": "营销文案",
+    "shortDef": "用于编写标题的可重复使用的模式，例如结果+时间范围+删除的反对意见。",
+    "whyItMatters": "它让您通过可测试的选项跨越空白页。",
+    "symptoms": [
+      "无聊的标题",
+      "不知道怎么写标题",
+      "英雄文本",
+      "文章标题",
+      "更多点击次数"
+    ],
+    "vaguePrompt": "写一个更好的标题。"
+  },
+  "subheadline": {
+    "subCategory": "营销文案",
+    "shortDef": "标题下的句子解释了如何、为谁或用什么证据。",
+    "whyItMatters": "它让标题保持简短而不含糊。",
+    "symptoms": [
+      "标题太长",
+      "标题下的文字",
+      "它到底是做什么的",
+      "英雄段落",
+      "顶部文字太多"
+    ],
+    "vaguePrompt": "在我的标题下添加一些文字。"
+  },
+  "comparison-table": {
+    "subCategory": "落地页",
+    "shortDef": "按照相同标准并列列出计划或竞争对手的表格。",
+    "whyItMatters": "当行公平且相关时，它使选择变得容易。",
+    "symptoms": [
+      "我应该选择哪个计划",
+      "我们与他们",
+      "功能清单",
+      "定价栏",
+      "很难比较"
+    ],
+    "vaguePrompt": "展示为什么我们比其他人更好。"
+  },
+  "faq-objection-crusher": {
+    "subCategory": "营销文案",
+    "shortDef": "常见问题解答是根据购买疑虑而不是内部琐事构建的。",
+    "whyItMatters": "它在访问者做出决定的地方回答了犹豫。",
+    "symptoms": [
+      "无聊的常见问题解答",
+      "通过电子邮件提出同样的问题",
+      "购买前的疑虑",
+      "问题部分",
+      "支持过载"
+    ],
+    "vaguePrompt": "在底部添加常见问题解答。"
+  },
+  "abandonment-recovery": {
+    "subCategory": "用户生命周期",
+    "shortDef": "将在完成购买或注册之前离开的用户带回的消息。",
+    "whyItMatters": "这些人已经表现出了意图，所以他们是最容易赢回来的。",
+    "symptoms": [
+      "购物车被遗弃",
+      "结账未完成",
+      "提醒邮件",
+      "他们付款后离开",
+      "未完成的注册"
+    ],
+    "vaguePrompt": "给没有购买的人发电子邮件。"
+  },
+  "ad-recall": {
+    "subCategory": "用户获取",
+    "shortDef": "记得看过广​​告的人所占的比例。",
+    "whyItMatters": "它对那些不打算当场销售的宣传活动进行评判。",
+    "symptoms": [
+      "有人记得我的广告吗",
+      "品牌提升",
+      "宣传活动",
+      "视频广告影响力",
+      "可识别的创意"
+    ],
+    "vaguePrompt": "让人们记住广告。"
+  },
+  "cpm-cpc-cac": {
+    "subCategory": "指标",
+    "shortDef": "每千次展示成本、每次点击成本以及赢得一名付费客户的总成本。",
+    "whyItMatters": "只有最后一项才能说明这笔支出是否赚钱。",
+    "symptoms": [
+      "广告费用太高",
+      "廉价点击没有销量",
+      "营销预算",
+      "每个客户的成本",
+      "广告仪表板"
+    ],
+    "vaguePrompt": "我的广告值得吗？"
+  },
+  "ltv": {
+    "subCategory": "指标",
+    "shortDef": "客户预计为整个关系带来的总利润。",
+    "whyItMatters": "它设定了你可以花多少钱来购买一件产品的上限。",
+    "symptoms": [
+      "我可以在广告上花多少钱",
+      "一个客户的价值",
+      "是否有利可图",
+      "LTV 与 CAC 比率",
+      "单位经济"
+    ],
+    "vaguePrompt": "一个客户值多少钱？"
+  },
+  "ab-testing": {
+    "subCategory": "调研",
+    "shortDef": "向随机组显示两个版本，并比较哪个版本在一项指标上表现更好。",
+    "whyItMatters": "如果有足够的流量，它就会用证据取代意见。",
+    "symptoms": [
+      "哪个版本更好",
+      "按钮颜色争论",
+      "测试两个标题",
+      "分割测试",
+      "没有足够的访客"
+    ],
+    "vaguePrompt": "尝试两个版本，看看哪个最好。"
+  },
+  "landing-page-anatomy": {
+    "subCategory": "落地页",
+    "shortDef": "通常的块顺序：英雄、证明、问题、解决方案、好处、定价、常见问题解答、最终号召性用语。",
+    "whyItMatters": "它为智能体提供了一个可遵循的结构，而不是随机的部分。",
+    "symptoms": [
+      "页面没有结构",
+      "我需要哪些部分",
+      "销售页面布局",
+      "一页网站",
+      "部分顺序错误"
+    ],
+    "vaguePrompt": "为我的产品制作一个落地页。"
+  },
+  "problem-agitate-solve": {
+    "subCategory": "营销文案",
+    "shortDef": "复制结构：指出问题，说明其成本，然后提出解决方案。",
+    "whyItMatters": "它让人工智能从读者的痛苦出发，而不是从你的功能列表出发。",
+    "symptoms": [
+      "副本以我们是开始",
+      "读者没有紧迫感",
+      "平面产品描述",
+      "帖子没有得到回复"
+    ],
+    "vaguePrompt": "写一些可以推销我的发票工具的东西。"
+  },
+  "aida-formula": {
+    "subCategory": "营销文案",
+    "shortDef": "有说服力的文案的顺序是：注意力、兴趣、欲望、行动。",
+    "whyItMatters": "它为页面或电子邮件提供了以一个操作结束的清晰进程。",
+    "symptoms": [
+      "电子邮件无处可去",
+      "没有明确的下一步",
+      "随机顺序的部分",
+      "人们中途停下来"
+    ],
+    "vaguePrompt": "写一封启动电子邮件。"
+  },
+  "before-after-bridge": {
+    "subCategory": "营销文案",
+    "shortDef": "描述今天的生活，然后描述生活一旦解决，然后从一种到另一种的方式。",
+    "whyItMatters": "它使变化可见，这对于简短的社交帖子非常有效。",
+    "symptoms": [
+      "利益是抽象的",
+      "帖子听起来像广告",
+      "很难展示收获",
+      "转型故事"
+    ],
+    "vaguePrompt": "发表一篇关于我的膳食计划应用程序的帖子。"
+  },
+  "power-words": {
+    "subCategory": "营销文案",
+    "shortDef": "简短、具体、能引发反应的词语，在标题和按钮中很少使用。",
+    "whyItMatters": "只要每一个主张都是正确的，它就会强化弱动词。",
+    "symptoms": [
+      "按钮说提交",
+      "标题平淡",
+      "没有人点击",
+      "企业词汇"
+    ],
+    "vaguePrompt": "让我的按钮更令人兴奋。"
+  },
+  "specificity-over-hype": {
+    "subCategory": "营销文案",
+    "shortDef": "用事实代替最高级：数字、持续时间、名称和示例。",
+    "whyItMatters": "这是消除通用人工智能销售声音的最快方法。",
+    "symptoms": [
+      "听起来是人工智能编写的",
+      "到处都是一流的",
+      "没有人相信",
+      "可以描述任何产品"
+    ],
+    "vaguePrompt": "让描述听起来令人惊奇。"
+  },
+  "outcome-first-headline": {
+    "subCategory": "落地页",
+    "shortDef": "在描述工具之前说明访问者获得的结果的标题。",
+    "whyItMatters": "访客在几秒钟内就能决定这是否适合他们。",
+    "symptoms": [
+      "标题命名了该技术",
+      "访客询问它的作用",
+      "欢迎来到我们的平台",
+      "首页跳出率高"
+    ],
+    "vaguePrompt": "给我的页面一个更好的标题。"
+  },
+  "subhead-clarity": {
+    "subCategory": "落地页",
+    "shortDef": "标题下的一行清楚地说明了产品是什么、为谁提供以及如何提供。",
+    "whyItMatters": "一个大胆的标题需要一个清醒的句子才能被理解。",
+    "symptoms": [
+      "副标题重复标题",
+      "三行模糊段落",
+      "到底是什么",
+      "英雄下的行话"
+    ],
+    "vaguePrompt": "在标题下添加一行。"
+  },
+  "micro-commitment": {
+    "subCategory": "用户激活",
+    "shortDef": "第一个很小的动作会让下一个更大的动作感觉很自然。",
+    "whyItMatters": "提出一个简单的问题胜过预先申请一个帐户。",
+    "symptoms": [
+      "注册表单让人们感到害怕",
+      "一次问太多",
+      "游客在开始前离开",
+      "测验式入职"
+    ],
+    "vaguePrompt": "让更多的人开始行动。"
+  },
+  "frictionless-signup": {
+    "subCategory": "用户激活",
+    "shortDef": "使用尽可能少的字段、点击和等待来创建帐户。",
+    "whyItMatters": "每一个不必要的领域都会在人们看到任何价值之前就失去他们。",
+    "symptoms": [
+      "需要注册的八个字段",
+      "密码规则令人沮丧",
+      "电子邮件确认阻止进入",
+      "许多放弃的注册"
+    ],
+    "vaguePrompt": "简化注册。"
+  },
+  "magic-link-onboarding": {
+    "subCategory": "用户激活",
+    "shortDef": "用户通过单击通过电子邮件发送的一次性链接进行登录，无需密码。",
+    "whyItMatters": "只要处理过期和重用，它就消除了密码创建。",
+    "symptoms": [
+      "用户忘记密码",
+      "重置门票堆积",
+      "无密码登录",
+      "在密码步骤中注册下降"
+    ],
+    "vaguePrompt": "我不想在我的应用程序中使用密码。"
+  },
+  "interactive-product-tour": {
+    "subCategory": "用户激活",
+    "shortDef": "简短的引导演练，用户可以执行实际操作，而不仅仅是阅读气泡。",
+    "whyItMatters": "人们会记住他们所做的事情，并跳过只告诉他们的事情。",
+    "symptoms": [
+      "用户跳过工具提示",
+      "从未发现的功能",
+      "空白仪表板混乱",
+      "我该点击哪里"
+    ],
+    "vaguePrompt": "向新用户解释该应用程序。"
+  },
+  "time-to-value": {
+    "subCategory": "指标",
+    "shortDef": "注册到获得第一个有用结果之间的时间。",
+    "whyItMatters": "它给出了一个要缩短的数字，以指导入职决策。",
+    "symptoms": [
+      "用户在第一天就离开",
+      "在一切正常之前进行长时间的设置",
+      "必须先导入数据",
+      "试用结束未使用"
+    ],
+    "vaguePrompt": "新用户放弃得太快。"
+  },
+  "empty-state-activation": {
+    "subCategory": "用户激活",
+    "shortDef": "将还没有数据的屏幕变成明确邀请采取第一个行动的信息。",
+    "whyItMatters": "新用户看到的第一个屏幕通常是空的，因此必须进行教学。",
+    "symptoms": [
+      "还没有数据，也没有其他信息",
+      "新用户盯着空白页",
+      "第一个项目从未创建",
+      "仪表盘上全是零"
+    ],
+    "vaguePrompt": "空白的页面看起来很悲伤。"
+  },
+  "checklist-gamification": {
+    "subCategory": "用户激活",
+    "shortDef": "设置步骤的简短列表，其中包含可见的进度，奖励完成。",
+    "whyItMatters": "如果每一步都能带来真正的价值，那么一份未完成的清单就会促使人们去完成它。",
+    "symptoms": [
+      "设置完成一半",
+      "用户不知道下一步",
+      "个人资料从未完成",
+      "关键功能被忽略"
+    ],
+    "vaguePrompt": "推动用户完成设置。"
+  },
+  "habit-loop": {
+    "subCategory": "用户生命周期",
+    "shortDef": "提示会提示一个简单的操作，该操作会提供奖励，让用户重新回来。",
+    "whyItMatters": "它解释了为什么某种产品会被使用一次或成为日常用品。",
+    "symptoms": [
+      "用过一次就忘记了",
+      "没有理由回来",
+      "每周使用量低",
+      "每日连胜的想法"
+    ],
+    "vaguePrompt": "我希望人们每天都回来。"
+  },
+  "re-engagement-email": {
+    "subCategory": "用户生命周期",
+    "shortDef": "发送给不活跃用户的消息，其中包含返回的具体原因。",
+    "whyItMatters": "赢回已知用户的成本低于寻找新用户的成本。",
+    "symptoms": [
+      "账户数周保持沉默",
+      "我们空虚地想念你",
+      "休眠名单",
+      "试用用户消失了"
+    ],
+    "vaguePrompt": "给停止使用它的人发电子邮件。"
+  },
+  "drip-sequence": {
+    "subCategory": "用户生命周期",
+    "shortDef": "执行操作后按设定的时间间隔自动发送的一系列电子邮件。",
+    "whyItMatters": "它可以在几天内进行教学和销售，无需手工操作。",
+    "symptoms": [
+      "只有一封欢迎电子邮件",
+      "线索变冷",
+      "一条消息太多",
+      "手动跟进"
+    ],
+    "vaguePrompt": "注册后发送电子邮件。"
+  },
+  "lifecycle-messaging": {
+    "subCategory": "用户生命周期",
+    "shortDef": "根据每个用户的立场选择消息：新的、活跃的、有风险的或消失的。",
+    "whyItMatters": "它用适合行为的消息取代了对每个人的一次爆炸。",
+    "symptoms": [
+      "给每个人都发同样的电子邮件",
+      "付费用户获得试用促销",
+      "高退订率",
+      "没有行为触发"
+    ],
+    "vaguePrompt": "设置我们的客户电子邮件。"
+  },
+  "product-led-growth": {
+    "subCategory": "用户获取",
+    "shortDef": "产品本身就可以赢得、转化和扩大用户，而无需销售团队或很少。",
+    "whyItMatters": "对于独立创始人来说很有用：免费体验必须起到销售作用。",
+    "symptoms": [
+      "演示调用无法扩展",
+      "创始人亲手销售",
+      "购买前先尝试",
+      "共享内置于使用中"
+    ],
+    "vaguePrompt": "我希望该应用程序能够自我推销。"
+  },
+  "freemium-paywall-trigger": {
+    "subCategory": "定价",
+    "shortDef": "向免费用户显示升级优惠的精确使用限制或操作。",
+    "whyItMatters": "展示得太早，它会被排斥，展示得太晚，没有人付钱。",
+    "symptoms": [
+      "免费用户永远不会升级",
+      "第一次访问时弹出",
+      "无人能及的极限",
+      "升级按钮被忽略"
+    ],
+    "vaguePrompt": "要求免费用户付费。"
+  },
+  "usage-based-pricing": {
+    "subCategory": "定价",
+    "shortDef": "客户根据他们使用的内容付费，例如通话时间、分钟数或积分。",
+    "whyItMatters": "当每次使用都需要花钱时，它可以保护利润，就像人工智能一样。",
+    "symptoms": [
+      "重度用户的成本高于他们支付的费用",
+      "人工智能费用随着使用量的增加而增长",
+      "平面计划亏钱",
+      "学分制度"
+    ],
+    "vaguePrompt": "我的成本取决于有多少人使用它。"
+  },
+  "good-better-best-tiers": {
+    "subCategory": "定价",
+    "shortDef": "三个价值不断增长的计划，其中一个是明确推荐的。",
+    "whyItMatters": "它让买家可以在计划之间进行选择，而不是在购买或不购买之间进行选择。",
+    "symptoms": [
+      "单一价格",
+      "六个令人困惑的计划",
+      "游客无法选择",
+      "没有升级路径"
+    ],
+    "vaguePrompt": "制作定价页面。"
+  },
+  "annual-discount-nudge": {
+    "subCategory": "定价",
+    "shortDef": "鼓励一次性支付一年费用的折扣或免费月份。",
+    "whyItMatters": "它可以更早地带来现金并减少每月的取消。",
+    "symptoms": [
+      "大家每月都会挑选",
+      "用户生命周期短",
+      "需要现金流",
+      "没有年度选项"
+    ],
+    "vaguePrompt": "鼓励每年订阅。"
+  },
+  "founder-story-why-now": {
+    "subCategory": "说服设计",
+    "shortDef": "简短真实地说明您为何构建此项目以及为何此时此刻是正确的。",
+    "whyItMatters": "人们更信任一个有实际问题的人，而不是一个匿名品牌。",
+    "symptoms": [
+      "不露面的网站",
+      "我为什么要相信你",
+      "关于页面是公司页面",
+      "拥挤的市场"
+    ],
+    "vaguePrompt": "写一个关于页面。"
+  },
+  "case-study-structure": {
+    "subCategory": "说服设计",
+    "shortDef": "以客户故事为起点、采取的行动和衡量的结果。",
+    "whyItMatters": "它将满意的客户变成了潜在客户可以比较的证据。",
+    "symptoms": [
+      "结果很好，但网上没有证据",
+      "证词太模糊",
+      "潜在客户要求提供示例",
+      "销售周期长"
+    ],
+    "vaguePrompt": "写一篇喜欢我们的客户的故事。"
+  },
+  "quantified-testimonial": {
+    "subCategory": "说服设计",
+    "shortDef": "真实的客户报价，包含号码、姓名和上下文。",
+    "whyItMatters": "“每周节省 6 小时”比“很棒的工具”更令人信服。",
+    "symptoms": [
+      "引用说伟大的产品",
+      "匿名感言",
+      "看起来很假",
+      "没有数字"
+    ],
+    "vaguePrompt": "向页面添加一些评论。"
+  },
+  "logo-wall-trust-bar": {
+    "subCategory": "说服设计",
+    "shortDef": "一排已经信任您的客户、合作伙伴或媒体的徽标。",
+    "whyItMatters": "它一眼就能看出合法性，只有经过许可和真正的关系。",
+    "symptoms": [
+      "页面看起来未经证实",
+      "未显示已知客户",
+      "还有谁使用它",
+      "B2B 怀疑论"
+    ],
+    "vaguePrompt": "放一些公司标志。"
+  },
+  "security-privacy-badge": {
+    "subCategory": "说服设计",
+    "shortDef": "在出现疑问的地方提供有关数据、支付和隐私的简短可见的保证。",
+    "whyItMatters": "如果每项声明都是真实的，它可以减轻注册和结账时的担忧。",
+    "symptoms": [
+      "用户犹豫上传文件",
+      "我的卡安全吗",
+      "我的数据在哪里",
+      "结账时掉落"
+    ],
+    "vaguePrompt": "让人们放心安全。"
+  },
+  "live-demo-embed": {
+    "subCategory": "落地页",
+    "shortDef": "直接放置在落地页上的产品的工作版本。",
+    "whyItMatters": "尝试胜过阅读，它证明了产品的存在。",
+    "symptoms": [
+      "仅截图",
+      "必须注册才能看到任何内容",
+      "很难用言语解释",
+      "持怀疑态度的开发商"
+    ],
+    "vaguePrompt": "让参观者看看它是如何工作的。"
+  },
+  "calculator-lead-magnet": {
+    "subCategory": "用户获取",
+    "shortDef": "一个免费的计算器，可以给出个人数字并邀请访问者继续。",
+    "whyItMatters": "个人结果会吸引链接和合格的联系人。",
+    "symptoms": [
+      "PDF指南无人下载",
+      "我能节省多少钱",
+      "需要合格的潜在客户",
+      "很少有反向链接"
+    ],
+    "vaguePrompt": "制作一个免费的电子邮件工具。"
+  },
+  "waitlist-referral-queue": {
+    "subCategory": "产品发布",
+    "shortDef": "等待名单中邀请朋友可以让您排在前面。",
+    "whyItMatters": "它将早期的兴趣转化为产品上市前的分享。",
+    "symptoms": [
+      "候补名单没有增长",
+      "没有理由分享",
+      "发布前的热议",
+      "注册人数变冷"
+    ],
+    "vaguePrompt": "让我的候补名单迅速传播。"
+  },
+  "launch-day-playbook": {
+    "subCategory": "产品发布",
+    "shortDef": "一个定时计划，规定发布的内容、发布者、发布地点以及如果发布失败该怎么办。",
+    "whyItMatters": "它避免了当流量和问题同时出现时即兴发挥。",
+    "symptoms": [
+      "发射后和沉默",
+      "网站启动时崩溃",
+      "未答复",
+      "最后一刻写的所有内容"
+    ],
+    "vaguePrompt": "帮我下周启动。"
+  },
+  "changelog-marketing": {
+    "subCategory": "用户获取",
+    "shortDef": "将产品更新发布为显示动力和价值的内容。",
+    "whyItMatters": "发送的工作变成了帖子和电子邮件，没有额外的发明。",
+    "symptoms": [
+      "默默地运送",
+      "没有可发布的内容",
+      "用户错过新功能",
+      "产品看起来被遗弃了"
+    ],
+    "vaguePrompt": "告诉人们我们添加了什么。"
+  },
+  "programmatic-seo-pages": {
+    "subCategory": "用户获取",
+    "shortDef": "许多搜索页面都是根据一个模板和真实数据构建的，每个页面都会回答一个特定的查询。",
+    "whyItMatters": "它可以扩展流量，但薄副本会被忽略，因此每个页面都需要独特的内容。",
+    "symptoms": [
+      "每个城市或工具一页",
+      "长尾搜索",
+      "数以千计的近似重复",
+      "未编入索引的页面"
+    ],
+    "vaguePrompt": "为 Google 生成大量页面。"
+  },
+  "comparison-page-vs": {
+    "subCategory": "用户获取",
+    "shortDef": "比较两种指定产品的页面，供人们选择。",
+    "whyItMatters": "这些搜索来自买家，诚实是他们继续阅读的原因。",
+    "symptoms": [
+      "前景与我们比较",
+      "竞争对手为我们的名字排名",
+      "你有什么不同",
+      "后期漏斗流量"
+    ],
+    "vaguePrompt": "说说为什么我们比他们好。"
+  },
+  "alternative-page": {
+    "subCategory": "用户获取",
+    "shortDef": "该页面供人们寻找他们想要留下的产品的替代品。",
+    "whyItMatters": "当顾客准备搬家时，它会抓住那些不满意的顾客。",
+    "symptoms": [
+      "搜索的替代方案",
+      "竞争对手提高价格",
+      "人们想要留下一个工具",
+      "迁移是可怕的"
+    ],
+    "vaguePrompt": "吸引离开竞争对手的人。"
+  },
+  "open-graph-card": {
+    "subCategory": "用户获取",
+    "shortDef": "共享链接时显示的图像、标题和说明。",
+    "whyItMatters": "没有预览的共享链接获得的点击次数要少得多。",
+    "symptoms": [
+      "链接在 X 上没有显示图像",
+      "分享时标题错误",
+      "裁剪预览",
+      "旧图像不断显示"
+    ],
+    "vaguePrompt": "当我分享时，链接看起来很糟糕。"
+  },
+  "meta-title-description": {
+    "subCategory": "用户获取",
+    "shortDef": "搜索引擎可以在结果中显示的页面标题和摘要。",
+    "whyItMatters": "它们是您在结果中的广告，重复或删除会失去点击次数。",
+    "symptoms": [
+      "每个标题为“主页”的页面",
+      "用点切割文本",
+      "展示次数但点击次数很少",
+      "React 具有一个标题的应用程序"
+    ],
+    "vaguePrompt": "改进我的 SEO 标题。"
+  },
+  "utm-tracking-parameters": {
+    "subCategory": "指标",
+    "shortDef": "添加到链接的标签记录了访问的来源、媒体和活动。",
+    "whyItMatters": "没有它们，您就无法判断哪个帖子或电子邮件真正有效。",
+    "symptoms": [
+      "所有流量均显示为直达",
+      "哪个帖子带来了注册",
+      "混乱的活动名称",
+      "无法比较频道"
+    ],
+    "vaguePrompt": "我想知道访客来自哪里。"
+  },
+  "cohort-retention-table": {
+    "subCategory": "指标",
+    "shortDef": "网格显示每组新用户每周有多少人返回。",
+    "whyItMatters": "它揭示了变化是否可以提高保留率，而总数则被隐藏。",
+    "symptoms": [
+      "用户总数增加但使用量持平",
+      "重新设计有帮助吗",
+      "增长隐藏的流失",
+      "仅一个平均数"
+    ],
+    "vaguePrompt": "让我看看用户是否坚持下来。"
+  },
+  "funnel-drop-off-analysis": {
+    "subCategory": "指标",
+    "shortDef": "测量旅程每一步之间有多少人离开。",
+    "whyItMatters": "它告诉您首先要修复哪个步骤。",
+    "symptoms": [
+      "有访问但没有销售",
+      "他们离开哪里",
+      "结帐已放弃",
+      "猜猜出了什么问题"
+    ],
+    "vaguePrompt": "人们不买账，找出原因。"
+  },
+  "activation-funnel": {
+    "subCategory": "指标",
+    "shortDef": "从注册到真正价值的第一个时刻，份额不断通过。",
+    "whyItMatters": "如果新帐户永远不会启动，那么获得更多访问者就会被浪费。",
+    "symptoms": [
+      "许多注册者很少活跃",
+      "帐户创建后闲置",
+      "跳过设置步骤",
+      "电子邮件从未验证过"
+    ],
+    "vaguePrompt": "注册并不使用该产品。"
+  },
+  "payback-period": {
+    "subCategory": "指标",
+    "shortDef": "收回获取客户成本所需的保证金月数。",
+    "whyItMatters": "它决定了你是否能用你的现金支付广告费用。",
+    "symptoms": [
+      "广告支出先于收入",
+      "我们可以扩大收购规模吗",
+      "现金在增长时耗尽",
+      "折扣太大"
+    ],
+    "vaguePrompt": "我的广告值得吗？"
+  },
+  "net-revenue-retention": {
+    "subCategory": "指标",
+    "shortDef": "一段时间内来自现有客户的收入，包括升级，减去降级和离开。",
+    "whyItMatters": "在 100% 上方，即使没有新客户，业务也会增长。",
+    "symptoms": [
+      "增长仅取决于新销量",
+      "降级被忽视",
+      "投资者询问NRR",
+      "漏桶"
+    ],
+    "vaguePrompt": "现有客户的支出是增加还是减少？"
+  },
+  "expansion-revenue": {
+    "subCategory": "指标",
+    "shortDef": "来自现有客户的额外经常性收入：升级、附加服务或更多座位。",
+    "whyItMatters": "向满意的用户出售更多产品通常是最便宜的增长方式。",
+    "symptoms": [
+      "不提供追加销售",
+      "团队共享一个帐户",
+      "客户的增长超出了计划的范围",
+      "每个帐户的收入持平"
+    ],
+    "vaguePrompt": "从现有客户那里赚取更多。"
+  },
+  "cancellation-flow-save-offer": {
+    "subCategory": "用户生命周期",
+    "shortDef": "取消的步骤，询问原因并提供一种合适的替代方案。",
+    "whyItMatters": "它留住了一些顾客，并告诉你为什么其他人会离开，而不会困住任何人。",
+    "symptoms": [
+      "无故取消",
+      "取消按钮隐藏",
+      "愤怒的退款",
+      "缺少暂停选项"
+    ],
+    "vaguePrompt": "阻止人们取消。"
+  },
+  "exit-intent-survey": {
+    "subCategory": "调研",
+    "shortDef": "当访客即将离开时显示的一个问题，以了解是什么阻碍了他们。",
+    "whyItMatters": "它收集那些永远不会写信给你的人的反对意见。",
+    "symptoms": [
+      "访客悄然离去",
+      "定价页面退出",
+      "未知的反对意见",
+      "猜测他们为什么不买"
+    ],
+    "vaguePrompt": "询问人们离开的原因。"
+  },
+  "customer-discovery-interview": {
+    "subCategory": "调研",
+    "shortDef": "在提出任何建议之前，讨论某人今天如何处理问题。",
+    "whyItMatters": "过去的行为比对你的想法的看法更能预测购买行为。",
+    "symptoms": [
+      "建造了一些没人想要的东西",
+      "朋友说好主意",
+      "没有付费用户",
+      "不确定疼痛"
+    ],
+    "vaguePrompt": "写问题来检查我的想法。"
+  },
+  "smoke-test-fake-door": {
+    "subCategory": "调研",
+    "shortDef": "提出尚未构建的报价，以在构建之前衡量实际兴趣。",
+    "whyItMatters": "如果诚实地告诉参观者，一天的测试可以节省数周的建造时间。",
+    "symptoms": [
+      "在未使用的功能上花费了几周的时间",
+      "想法未经验证",
+      "接下来是哪个功能",
+      "无需求数据"
+    ],
+    "vaguePrompt": "人们会使用这个功能吗？"
+  },
+  "positioning-matrix": {
+    "subCategory": "调研",
+    "shortDef": "两轴图表放置产品以显示您的产品的独特之处。",
+    "whyItMatters": "它迫使我们选择客户真正关心的两个标准。",
+    "symptoms": [
+      "我们和大家一样",
+      "竞争对手太多",
+      "不明确的利基",
+      "无对比度的音调"
+    ],
+    "vaguePrompt": "我们与其他人有何不同？"
+  },
+  "category-design": {
+    "subCategory": "定位",
+    "shortDef": "命名并设计一种新产品，以便买家根据您的标准来评判它。",
+    "whyItMatters": "它避免了又一个克隆，但只有在问题确实是新问题时才有效。",
+    "symptoms": [
+      "与错误的工具相比",
+      "很难解释它是什么",
+      "被视为一个特征",
+      "与现有企业的价格战"
+    ],
+    "vaguePrompt": "让我的产品脱颖而出。"
+  },
+  "wedge-strategy": {
+    "subCategory": "定位",
+    "shortDef": "以一种狭窄的用途进入一个市场，在扩张之前完全获胜。",
+    "whyItMatters": "一个小小的、明确的承诺比整个平台更容易销售。",
+    "symptoms": [
+      "产品做一切",
+      "无第一用户段",
+      "路线图太宽",
+      "面对大对手时表现疲弱"
+    ],
+    "vaguePrompt": "启动我的多合一工具。"
+  },
+  "hair-on-fire-problem": {
+    "subCategory": "定位",
+    "shortDef": "这个问题如此紧迫，以至于人们已经开始寻找任何可行的解决方案并付费。",
+    "whyItMatters": "紧迫性比抛光更重要。",
+    "symptoms": [
+      "人们说好主意然后离开",
+      "当前没有解决方法",
+      "销售周期拖累",
+      "没有人搜索它"
+    ],
+    "vaguePrompt": "我的想法好不好？"
+  },
+  "vitamin-vs-painkiller": {
+    "subCategory": "定位",
+    "shortDef": "产品是否是一个很好的改进或减轻了真正的、感受到的痛苦。",
+    "whyItMatters": "它改变了标题、价格和频道。",
+    "symptoms": [
+      "已注册但未使用",
+      "第一项从预算中削减的项目",
+      "好处听起来可选",
+      "高流失率"
+    ],
+    "vaguePrompt": "为什么没人付钱？"
+  },
+  "one-liner-pitch": {
+    "subCategory": "定位",
+    "shortDef": "一句话就说明了它的用途、用途和收益。",
+    "whyItMatters": "如果你不能用一句话说出来，访客就无法重复。",
+    "symptoms": [
+      "它有什么作用",
+      "充满流行语的生物",
+      "需要很长的解释",
+      "没有人推荐它"
+    ],
+    "vaguePrompt": "描述一下我的产品。"
+  },
+  "elevator-pitch": {
+    "subCategory": "定位",
+    "shortDef": "约 30 秒的口头陈述，涵盖问题、解决方案和证明。",
+    "whyItMatters": "它强制会议、演示和视频的优先级。",
+    "symptoms": [
+      "漫无目的的介绍",
+      "听众失去兴趣",
+      "从技术开始",
+      "最后没有问"
+    ],
+    "vaguePrompt": "帮我介绍一下我的创业公司。"
+  },
+  "unique-mechanism": {
+    "subCategory": "定位",
+    "shortDef": "你的产品获得结果的具体方式，要表述得让人感觉可信且与众不同。",
+    "whyItMatters": "读者已经听到了这个承诺；他们想知道为什么这次有效。",
+    "symptoms": [
+      "与竞争对手相同的主张",
+      "怀疑的评论",
+      "由人工智能驱动作为唯一的论点",
+      "没有理由相信"
+    ],
+    "vaguePrompt": "说说我们为什么不同。"
+  },
+  "proof-stack": {
+    "subCategory": "落地页",
+    "shortDef": "声明附近放置了几种不同类型的证据：演示、数字、引用、名称。",
+    "whyItMatters": "一份证词很容易让人怀疑；收敛证明则不然。",
+    "symptoms": [
+      "没有证据的主张",
+      "隐藏在底部的感言",
+      "游客对价格犹豫不决",
+      "所有证据看起来都很相似"
+    ],
+    "vaguePrompt": "添加更多证据。"
+  },
+  "before-after-visual-proof": {
+    "subCategory": "落地页",
+    "shortDef": "两张真实图像显示使用产品之前和之后的相同情况。",
+    "whyItMatters": "收获无需阅读即可理解。",
+    "symptoms": [
+      "结果很难想象",
+      "解释更改的长文本",
+      "阶段性比较",
+      "每侧都有不同的框架"
+    ],
+    "vaguePrompt": "展示我的工具的作用。"
+  },
+  "interactive-sandbox-hero": {
+    "subCategory": "落地页",
+    "shortDef": "顶部部分，访问者无需帐户即可立即试用产品。",
+    "whyItMatters": "尝试胜过阅读那些价值可见的工具。",
+    "symptoms": [
+      "需要注册才能看到任何内容",
+      "对英雄的高弹跳",
+      "截图没人看懂",
+      "仅限演示预订"
+    ],
+    "vaguePrompt": "让英雄更具吸引力。"
+  },
+  "live-counter-social-proof": {
+    "subCategory": "落地页",
+    "shortDef": "显示使用情况的真实的、更新的数字，例如处理的文件。",
+    "whyItMatters": "它标志着活动，但假冒或微小的计数器会损害信任。",
+    "symptoms": [
+      "页面看起来已被废弃",
+      "对可疑数字进行四舍五入",
+      "重新加载时计数器重置",
+      "十二位用户自豪地展示"
+    ],
+    "vaguePrompt": "表明人们使用它。"
+  },
+  "founder-video-loom": {
+    "subCategory": "落地页",
+    "shortDef": "一段简短的、非正式的屏幕录制，创始人用他们的脸或声音展示产品。",
+    "whyItMatters": "当公司不为人所知时，真正的人会让人放心。",
+    "symptoms": [
+      "不露面的匿名网站",
+      "光鲜亮丽的视频没人完成",
+      "难以遵循的特征",
+      "谁是这背后的主使"
+    ],
+    "vaguePrompt": "为该网站制作视频。"
+  },
+  "changelog-transparency": {
+    "subCategory": "社群",
+    "shortDef": "将过时的更改、修复和事件发布到用户可以看到的位置。",
+    "whyItMatters": "它证明了产品是活的，并且承认了问题。",
+    "symptoms": [
+      "这还保留着吗",
+      "用户偶然发现变化",
+      "错误已悄然修复",
+      "几个月没有消息"
+    ],
+    "vaguePrompt": "告诉用户有什么新内容。"
+  },
+  "public-roadmap": {
+    "subCategory": "社群",
+    "shortDef": "正在建造、计划或考虑的项目的可见列表。",
+    "whyItMatters": "它会回答您是否会添加此内容，而不会承诺您无法遵守的日期。",
+    "symptoms": [
+      "每周询问相同的功能",
+      "买家在黑暗中等待",
+      "错过了公开截止日期",
+      "想法在消息中丢失"
+    ],
+    "vaguePrompt": "分享我们的计划。"
+  },
+  "upvote-feature-board": {
+    "subCategory": "社群",
+    "shortDef": "用户建议功能并对其进行投票的页面。",
+    "whyItMatters": "它聚集了需求，但投票只是一种信号，而不是决定。",
+    "symptoms": [
+      "到处都有重复的请求",
+      "声音最大的用户获胜",
+      "没有想法状态",
+      "投票项目从未得到答复"
+    ],
+    "vaguePrompt": "收集功能创意。"
+  },
+  "community-led-growth": {
+    "subCategory": "社群",
+    "shortDef": "用户围绕共同兴趣互相帮助和吸引，推动增长。",
+    "whyItMatters": "它很复杂，但需要超越你的产品的真正价值。",
+    "symptoms": [
+      "空聊天服务器",
+      "只有创始人的帖子",
+      "支持未回答的问题",
+      "为广告而建的社区"
+    ],
+    "vaguePrompt": "建立一个社区。"
+  },
+  "affiliate-ambassador-loop": {
+    "subCategory": "分发",
+    "shortDef": "通过佣金或地位奖励那些带来客户的人。",
+    "whyItMatters": "您为结果付费，并且付费链接必须公开。",
+    "symptoms": [
+      "广告太贵了",
+      "粉丝无偿分享",
+      "联盟欺诈",
+      "未公开的促销"
+    ],
+    "vaguePrompt": "让其他人来宣传我们。"
+  },
+  "content-distribution-flywheel": {
+    "subCategory": "分发",
+    "shortDef": "在该系统中，一种内容会变成多种格式，其结果会提供给下一种内容。",
+    "whyItMatters": "发布一次就浪费了大部分工作。",
+    "symptoms": [
+      "发布并忘记",
+      "常量空白页",
+      "每个网络上都有相同的文本",
+      "不知道什么有效"
+    ],
+    "vaguePrompt": "发布更多内容。"
+  },
+  "hook-story-offer": {
+    "subCategory": "营销文案",
+    "shortDef": "结构：吸引读者，讲述相关故事，然后展示报价。",
+    "whyItMatters": "报价是在利息之后而不是之前到达的。",
+    "symptoms": [
+      "帖子打开时显示价格",
+      "没有意义的故事",
+      "没有号召性用语",
+      "读者跳过"
+    ],
+    "vaguePrompt": "写一篇有销量的帖子。"
+  },
+  "curiosity-gap": {
+    "subCategory": "营销文案",
+    "shortDef": "揭示的内容足以提出读者想要回答的问题。",
+    "whyItMatters": "只要内容交付，它就能赢得点击。",
+    "symptoms": [
+      "标题暴露了一切",
+      "点击诱饵的强烈反对",
+      "无人关心的模糊谜团",
+      "打开率低"
+    ],
+    "vaguePrompt": "使标题有趣。"
+  },
+  "pattern-interrupt-copy": {
+    "subCategory": "营销文案",
+    "shortDef": "一行打破了读者的期望，因此他们停止滚动。",
+    "whyItMatters": "Feed 训练人们跳过熟悉的开头。",
+    "symptoms": [
+      "帖子看起来和其他帖子一样",
+      "兴奋地宣布",
+      "停留时间短",
+      "表情符号墙被忽略"
+    ],
+    "vaguePrompt": "让人们停止滚动。"
+  },
+  "cliffhanger-transition": {
+    "subCategory": "营销文案",
+    "shortDef": "以开放点结束一个部分或帖子，将读者拉到下一个。",
+    "whyItMatters": "它让读者不断浏览帖子和视频。",
+    "symptoms": [
+      "在第一篇文章后删除",
+      "每个部分都感觉很完整",
+      "视频留存率下降",
+      "下面重复更多"
+    ],
+    "vaguePrompt": "让他们继续阅读。"
+  },
+  "scannable-bullet-hierarchy": {
+    "subCategory": "营销文案",
+    "shortDef": "列表按重要性排序，形式平行且短到足以浏览。",
+    "whyItMatters": "大多数访问者在阅读之前都会略读。",
+    "symptoms": [
+      "子弹墙",
+      "最后列出的最佳点",
+      "混合句形",
+      "三个嵌套级别"
+    ],
+    "vaguePrompt": "把它变成子弹。"
+  },
+  "bold-lead-in-bullets": {
+    "subCategory": "营销文案",
+    "shortDef": "以两到四个粗体单词开头的项目符号总结了要点。",
+    "whyItMatters": "仅阅读粗体字即可了解完整信息。",
+    "symptoms": [
+      "处处大胆",
+      "子弹看起来相同",
+      "读者没有抓住要点",
+      "导入什么也没说"
+    ],
+    "vaguePrompt": "使列表更易于阅读。"
+  },
+  "white-space-pacing": {
+    "subCategory": "营销文案",
+    "shortDef": "使用换行符和间距来控制阅读速度并隔离关键行。",
+    "whyItMatters": "密集的块会被跳过，尤其是在手机上。",
+    "symptoms": [
+      "手机上的文字墙",
+      "每个字一行的样式",
+      "笑点被埋没",
+      "没有喘息的空间"
+    ],
+    "vaguePrompt": "减轻它的重量。"
+  },
+  "plain-language-editing": {
+    "subCategory": "营销文案",
+    "shortDef": "重写，以便目标读者第一次阅读时就能理解。",
+    "whyItMatters": "清晰度也可以帮助专家，并提高转化率和支持。",
+    "symptoms": [
+      "超过30个单词的句子",
+      "读者问你的意思",
+      "按钮页面上的法律提示音",
+      "名义风格"
+    ],
+    "vaguePrompt": "让事情变得更简单。"
+  },
+  "jargon-detox": {
+    "subCategory": "营销文案",
+    "shortDef": "删除隐藏产品功能的内部言论和流行语。",
+    "whyItMatters": "由人工智能驱动的无缝协同作用不会告诉访客任何信息。",
+    "symptoms": [
+      "随处杠杆和解锁",
+      "标题适合任何公司",
+      "客户使用其他词语",
+      "首字母缩略词未定义"
+    ],
+    "vaguePrompt": "让它听起来很专业。"
+  },
+  "active-voice-rule": {
+    "subCategory": "营销文案",
+    "shortDef": "写出以表演者为主语的句子。",
+    "whyItMatters": "它更短，说明谁做什么。",
+    "symptoms": [
+      "您的文件将被处理",
+      "不清楚谁必须采取行动",
+      "又长又重的句子",
+      "犯了错误"
+    ],
+    "vaguePrompt": "让它更直接。"
+  },
+  "second-person-framing": {
+    "subCategory": "营销文案",
+    "shortDef": "将读者视为你自己，并将句子集中在他们的情况上。",
+    "whyItMatters": "访客比您的公司更关心他们的结果。",
+    "symptoms": [
+      "每一行都以我们开头",
+      "公司历史第一",
+      "用户作为第三方",
+      "混合正式和非正式的你"
+    ],
+    "vaguePrompt": "让它感觉个性化。"
+  },
+  "empathetic-error-microcopy": {
+    "subCategory": "用户体验文案",
+    "shortDef": "一条错误消息，说明发生了什么、如何修复它，并且不会责怪用户。",
+    "whyItMatters": "错误是人们放弃的地方。",
+    "symptoms": [
+      "无效输入",
+      "错误后清除表格",
+      "显示原始代码",
+      "支付失败时的笑话"
+    ],
+    "vaguePrompt": "修复错误消息。"
+  },
+  "empty-state-coaching": {
+    "subCategory": "用户体验文案",
+    "shortDef": "使用空白屏幕来解释将出现的内容以及如何创建第一个项目。",
+    "whyItMatters": "否则新用户就会陷入死胡同。",
+    "symptoms": [
+      "没有任何数据",
+      "新用户卡住了",
+      "没有任何动作的插图",
+      "过滤后的相同文本"
+    ],
+    "vaguePrompt": "改进空白页。"
+  },
+  "button-action-verb": {
+    "subCategory": "用户体验文案",
+    "shortDef": "按钮标签以动词开头并命名单击的结果。",
+    "whyItMatters": "人们在施压之前应该知道会发生什么。",
+    "symptoms": [
+      "到处提交",
+      "确定并取消混乱",
+      "点击这里",
+      "标签与结果不匹配"
+    ],
+    "vaguePrompt": "编写更好的按钮文本。"
+  },
+  "form-helper-text": {
+    "subCategory": "用户体验文案",
+    "shortDef": "字段下方的简短永久提示，解释预期格式或询问原因。",
+    "whyItMatters": "它可以防止错误发生。",
+    "symptoms": [
+      "打字时提示消失",
+      "失败后密码规则显露出来",
+      "你为什么需要我的手机",
+      "许多格式错误"
+    ],
+    "vaguePrompt": "帮助人们填写表格。"
+  },
+  "inline-trust-reassurance": {
+    "subCategory": "用户体验文案",
+    "shortDef": "位于引起担忧的按钮或字段旁边的简短真实保证。",
+    "whyItMatters": "疑问在出现的那一刻就得到了解答。",
+    "symptoms": [
+      "付款时下降",
+      "电子邮件字段被放弃",
+      "保证隐藏在页脚中",
+      "害怕垃圾邮件"
+    ],
+    "vaguePrompt": "让人们放心。"
+  },
+  "no-credit-card-cue": {
+    "subCategory": "定价",
+    "shortDef": "一个明显的说明是，免费启动不需要任何付款详细信息。",
+    "whyItMatters": "它消除了对意外指控的担忧并提高了试用注册人数。",
+    "symptoms": [
+      "访客停止免费试用",
+      "害怕自动计费",
+      "尽管免费领取但仍被要求刷卡",
+      "试用启动率低"
+    ],
+    "vaguePrompt": "获得更多的尝试。"
+  },
+  "transparent-price-breakdown": {
+    "subCategory": "定价",
+    "shortDef": "在结账前显示价格的各个部分，包括税费、限额和额外费用。",
+    "whyItMatters": "迟来的惊喜会破坏信任并导致放弃。",
+    "symptoms": [
+      "结帐时的总跳跃次数",
+      "隐藏的限制",
+      "联系我们获取简单的计划",
+      "退款请求"
+    ],
+    "vaguePrompt": "让定价更加清晰。"
+  },
+  "enterprise-custom-anchor": {
+    "subCategory": "定价",
+    "shortDef": "根据要求定价的顶级产品，为大买家提供服务，并使其他计划看起来适中。",
+    "whyItMatters": "它打开了销售对话，但不限制价格。",
+    "symptoms": [
+      "大团队支付小计划",
+      "没有满足安全需求的途径",
+      "空企业栏",
+      "通过电子邮件提出销售请求"
+    ],
+    "vaguePrompt": "添加企业计划。"
+  },
+  "per-seat-vs-flat-rate": {
+    "subCategory": "定价",
+    "shortDef": "按用户收费与整个团队采用固定价格。",
+    "whyItMatters": "这种选择决定了采用率以及收入的增长方式。",
+    "symptoms": [
+      "团队共享一个登录名",
+      "大用户像小用户一样付费",
+      "害怕邀请同事",
+      "账单难以预测"
+    ],
+    "vaguePrompt": "我该如何向团队收费？"
+  },
+  "usage-overage-guardrail": {
+    "subCategory": "定价",
+    "shortDef": "警报和上限可防止客户收到意外的使用账单。",
+    "whyItMatters": "一张令人震惊的发票可能会永远失去一位客户。",
+    "symptoms": [
+      "意外发票投诉",
+      "没有用量表",
+      "脚本循环花费了一大笔钱",
+      "服务无预警中断"
+    ],
+    "vaguePrompt": "避免巨额账单。"
+  },
+  "pause-subscription": {
+    "subCategory": "定价",
+    "shortDef": "让客户在一段时间内暂停计费而不是取消计费。",
+    "whyItMatters": "它让人们有暂时停下来的理由。",
+    "symptoms": [
+      "取消假期月份",
+      "季节性顾客离开",
+      "回来意味着重新开始",
+      "取消隐藏"
+    ],
+    "vaguePrompt": "停止取消。"
+  },
+  "win-back-campaign": {
+    "subCategory": "分发",
+    "shortDef": "发送给前客户的消息，以让他们回来并提供相关原因。",
+    "whyItMatters": "如果你解决了他们离开的原因，他们已经了解了该产品。",
+    "symptoms": [
+      "流失的用户从未联系过",
+      "折扣垃圾邮件",
+      "给每个人都发同一封电子邮件",
+      "没有有关修复的消息"
+    ],
+    "vaguePrompt": "给离开的人发电子邮件。"
+  },
+  "net-promoter-score": {
+    "subCategory": "调研",
+    "shortDef": "推荐可能性从 0 到 10 的分数：9-10 的份额减去 0-6 的份额。",
+    "whyItMatters": "趋势和评论比单个数字更重要。",
+    "symptoms": [
+      "没有后续的分数",
+      "第一天的调查",
+      "庆祝小样本",
+      "每次访问都会询问"
+    ],
+    "vaguePrompt": "询问人们是否喜欢它。"
+  },
+  "pmf-survey": {
+    "subCategory": "调研",
+    "shortDef": "一项调查询问用户如果不再使用该产品会有什么感受。",
+    "whyItMatters": "来自非常失望的用户的评论表明了该为谁构建。",
+    "symptoms": [
+      "增长而不保留",
+      "不确定谁喜欢它",
+      "礼貌的积极反馈",
+      "路线图的猜测"
+    ],
+    "vaguePrompt": "人们真的想要这个吗？"
+  },
+  "sean-ellis-test": {
+    "subCategory": "调研",
+    "shortDef": "经验法则：大约 40% 的人回答非常失望，表明产品与市场契合。",
+    "whyItMatters": "它给出了一个门槛，而不是证明，需要足够多的真实用户。",
+    "symptoms": [
+      "朋友宣布适合",
+      "只有八个答案",
+      "过早调整广告规模",
+      "无可测量信号"
+    ],
+    "vaguePrompt": "我们是否达到了产品与市场的契合度？"
+  },
+  "qualitative-user-session": {
+    "subCategory": "调研",
+    "shortDef": "观察一个人在实际任务中使用该产品，同时大声思考。",
+    "whyItMatters": "行为显示了调查从未提及的问题。",
+    "symptoms": [
+      "分析显示下降，但没有说明原因",
+      "创始人在测试期间解释",
+      "仅收集意见",
+      "从未关注过用户"
+    ],
+    "vaguePrompt": "获取用户反馈。"
+  },
+  "first-5-seconds-clarity-test": {
+    "subCategory": "调研",
+    "shortDef": "检查新用户是否在五秒内掌握了页面提供的内容以及为谁提供的信息。",
+    "whyItMatters": "大多数游客决定很快留下来。",
+    "symptoms": [
+      "口号代替解释",
+      "英雄动画隐藏文本",
+      "朋友不能说那是什么",
+      "高弹跳"
+    ],
+    "vaguePrompt": "我的目标网页清晰吗？"
+  },
+  "five-second-recall-test": {
+    "subCategory": "调研",
+    "shortDef": "展示一个设计五秒钟，然后隐藏它，然后询问人们记得什么。",
+    "whyItMatters": "它揭示了真正突出的内容，而不是您想要的内容。",
+    "symptoms": [
+      "人们还记得这张照片",
+      "品牌名称忘记了",
+      "错过了主要信息",
+      "一切都在竞争"
+    ],
+    "vaguePrompt": "哪种设计更好？"
+  },
+  "value-metric-alignment": {
+    "subCategory": "定价",
+    "shortDef": "当客户获得更多价值时，对增长的单位进行收费。",
+    "whyItMatters": "成功带来收入，而且价格感觉很公平。",
+    "symptoms": [
+      "价格与无用的东西挂钩",
+      "小客户多付钱",
+      "大客户支付固定费用",
+      "关闭时需要折扣"
+    ],
+    "vaguePrompt": "我应该收取什么费用？"
+  },
+  "north-star-habit-trigger": {
+    "subCategory": "调研",
+    "shortDef": "将用户带回与您的主要指标相关的操作的重复时刻。",
+    "whyItMatters": "保留取决于返回的真实情况，而不是更多通知。",
+    "symptoms": [
+      "用过一次就忘记了",
+      "通知疲劳",
+      "没有自然的节奏",
+      "每周公制单位"
+    ],
+    "vaguePrompt": "让用户回来。"
+  },
+  "launch-thread-structure": {
+    "subCategory": "分发",
+    "shortDef": "启动线程的顺序：结果、问题、演示、方法、证明，然后是一个链接。",
+    "whyItMatters": "第一篇文章必须单独工作，因为许多人只阅读该文章。",
+    "symptoms": [
+      "我们很高兴推出",
+      "首先链接，没有上下文",
+      "功能列表线程",
+      "没有视觉"
+    ],
+    "vaguePrompt": "写我的启动线程。"
+  }
+}
