@@ -2,7 +2,6 @@ import { searchCatalog } from '../src/data/search.mjs'
 
 export const protocolVersions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 
-const domain = { type: 'string', enum: ['web-ui', 'audio', 'video', 'gamedev'] }
 const locale = { type: 'string', enum: ['en', 'fr'], default: 'en' }
 const text = { type: 'string' }
 
@@ -15,11 +14,14 @@ function tool(name, description, properties, required) {
   }
 }
 
-const tools = [
-  tool('search_vibe_terms', 'Search by term, symptom, definition or domain alias.', { query: text, domain }, ['query']),
-  tool('get_term_details', 'Look up a dictionary entry by stable ID.', { id: text }, ['id']),
-  tool('get_domain_glossary', 'List the terms in one dictionary domain.', { domain }, ['domain']),
-]
+function buildTools({ domains }) {
+  const domain = { type: 'string', enum: domains.map(entry => entry.id) }
+  return [
+    tool('search_vibe_terms', 'Search by term, symptom, definition or domain alias.', { query: text, domain }, ['query']),
+    tool('get_term_details', 'Look up a dictionary entry by stable ID.', { id: text }, ['id']),
+    tool('get_domain_glossary', 'List the terms in one dictionary domain.', { domain }, ['domain']),
+  ]
+}
 
 function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -91,23 +93,25 @@ export async function handleMessage(message, loadCatalog) {
     case 'ping':
       return success(id, {})
     case 'tools/list':
-      return success(id, { tools })
     case 'tools/call':
       break
     default:
       return rpcError(id, -32601, 'Method not found')
   }
 
-  const selected = tools.find(candidate => candidate.name === params?.name)
-  if (!selected) return rpcError(id, -32602, 'Unknown tool')
-  const args = params.arguments ?? {}
-  if (!validArguments(args, selected.inputSchema)) {
-    return rpcError(id, -32602, 'Invalid tool arguments')
-  }
-  const language = args.locale ?? 'en'
-
   try {
     const catalog = await loadCatalog()
+    const tools = buildTools(catalog)
+    if (method === 'tools/list') return success(id, { tools })
+
+    const selected = tools.find(candidate => candidate.name === params?.name)
+    if (!selected) return rpcError(id, -32602, 'Unknown tool')
+    const args = params.arguments ?? {}
+    if (!validArguments(args, selected.inputSchema)) {
+      return rpcError(id, -32602, 'Invalid tool arguments')
+    }
+    const language = args.locale ?? 'en'
+
     if (selected.name === 'search_vibe_terms') {
       const terms = searchCatalog(catalog, args.query, language, args.domain)
       return toolResult(id, { terms: terms.map(term => localizeTerm(term, language)) })

@@ -125,10 +125,25 @@ code, kbd, pre { font-family: var(--font-mono) }
   position: sticky; top: var(--header-h); z-index: 10;
   background: var(--background); border-bottom: 1px solid var(--hairline);
 }
+.domain-scroller { position: relative; margin: 0 calc(-1 * clamp(16px, 4vw, 40px)) }
 .domain-tabs {
   display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
-  margin: 0 calc(-1 * clamp(16px, 4vw, 40px)); padding: 0 clamp(16px, 4vw, 40px);
+  scroll-behavior: smooth; overscroll-behavior-x: contain; scroll-padding-inline: 48px;
+  padding: 0 clamp(16px, 4vw, 40px);
 }
+.domain-tabs[data-start] { mask-image: linear-gradient(to right, transparent 24px, #000 72px) }
+.domain-tabs[data-end] { mask-image: linear-gradient(to left, transparent 24px, #000 72px) }
+.domain-tabs[data-start][data-end] {
+  mask-image: linear-gradient(to right, transparent 24px, #000 72px, #000 calc(100% - 72px), transparent calc(100% - 24px));
+}
+.domain-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 36px; padding: 0;
+  border: 0; background: transparent; cursor: pointer; font-size: 22px; line-height: 1; color: var(--text-2);
+}
+.domain-arrow:hover { color: var(--foreground) }
+.domain-arrow-start { left: 2px }
+.domain-arrow-end { right: 2px }
+.domain-tab:focus-visible { outline-offset: -2px }
 .domain-tabs::-webkit-scrollbar { display: none }
 .domain-tab {
   position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px;
@@ -155,6 +170,7 @@ code, kbd, pre { font-family: var(--font-mono) }
 .results-count { font-family: var(--font-mono); font-size: 13px; color: var(--text-2); margin-bottom: 20px; overflow-wrap: anywhere }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
 @media (min-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px } }
+.show-more { display: flex; margin: 32px auto 0 }
 
 .card {
   display: flex; flex-direction: column; gap: 16px; min-width: 0;

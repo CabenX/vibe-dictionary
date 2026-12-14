@@ -9,6 +9,7 @@ import { ALL_TERMS, DOMAINS, searchTerms } from './data'
 import { initialLocale, initialTheme, save, STRINGS, type Theme } from './i18n'
 import type { DomainId, Locale } from './types/dictionary'
 
+const PAGE_SIZE = 24
 const NUMBER = new Map(ALL_TERMS.map((term, i) => [term.id, i + 1]))
 const DOMAIN = new Map(DOMAINS.map(domain => [domain.id, domain]))
 
@@ -17,6 +18,7 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme)
   const [query, setQuery] = useState('')
   const [domain, setDomain] = useState<DomainId | null>(null)
+  const [limit, setLimit] = useState(PAGE_SIZE)
   const [connectOpen, setConnectOpen] = useState(false)
   const t = STRINGS[locale]
   const deferredQuery = useDeferredValue(query)
@@ -34,18 +36,22 @@ export default function App() {
 
   const matches = useMemo(() => searchTerms(deferredQuery, locale), [deferredQuery, locale])
   const counts = useMemo(() => {
-    const result = { all: matches.length, 'web-ui': 0, audio: 0, video: 0, gamedev: 0 }
+    const result = Object.fromEntries([['all', matches.length], ...DOMAINS.map(d => [d.id, 0])]) as Record<DomainId | 'all', number>
     for (const term of matches) result[term.domain]++
     return result
   }, [matches])
   const visible = domain ? matches.filter(term => term.domain === domain) : matches
 
+  const left = visible.length - limit
+
+  const onQuery = useCallback((value: string) => { setQuery(value); setLimit(PAGE_SIZE) }, [])
+  const onDomain = useCallback((value: DomainId | null) => { setDomain(value); setLimit(PAGE_SIZE) }, [])
   const onSymptom = useCallback((symptom: string) => {
-    setQuery(symptom)
-    setDomain(null)
+    onQuery(symptom)
+    onDomain(null)
     document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [])
-  const reset = () => { setQuery(''); setDomain(null) }
+  }, [onQuery, onDomain])
+  const reset = () => { onQuery(''); onDomain(null) }
 
   return (
     <>
@@ -53,20 +59,27 @@ export default function App() {
         onConnect={() => setConnectOpen(true)} />
 
       <main id="top">
-        <Hero t={t} query={query} onQuery={setQuery} />
-        <DomainBar t={t} locale={locale} domains={DOMAINS} active={domain} counts={counts} onSelect={setDomain} />
+        <Hero t={t} query={query} onQuery={onQuery} />
+        <DomainBar t={t} locale={locale} domains={DOMAINS} active={domain} counts={counts} onSelect={onDomain} />
 
         <section id="results" className="results shell" aria-live="polite" aria-busy={query !== deferredQuery}>
           <p className="results-count">
             {t.results(visible.length)}{deferredQuery.trim() && <> {t.forQuery(deferredQuery.trim())}</>}
           </p>
           {visible.length > 0 ? (
-            <div className="grid">
-              {visible.map(term => (
-                <TermCard key={term.id} term={term} index={NUMBER.get(term.id) ?? 0}
-                  domain={DOMAIN.get(term.domain)!} locale={locale} t={t} onSymptom={onSymptom} />
-              ))}
-            </div>
+            <>
+              <div className="grid">
+                {visible.slice(0, limit).map(term => (
+                  <TermCard key={term.id} term={term} index={NUMBER.get(term.id) ?? 0}
+                    domain={DOMAIN.get(term.domain)!} locale={locale} t={t} onSymptom={onSymptom} />
+                ))}
+              </div>
+              {left > 0 && (
+                <button type="button" className="btn btn-ghost show-more" onClick={() => setLimit(limit + PAGE_SIZE)}>
+                  {t.showMore(Math.min(PAGE_SIZE, left), left)}
+                </button>
+              )}
+            </>
           ) : (
             <div className="empty">
               <p className="empty-title">{t.emptyTitle}</p>

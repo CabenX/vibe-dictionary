@@ -1,13 +1,15 @@
-import type { TermEntry, Locale } from '../types/dictionary'
+import type { ComponentType } from 'react'
+import type { DomainId, TermEntry, Locale } from '../types/dictionary'
 import { AudioDemo } from './AudioDemo'
 import { DEDICATED_DEMOS } from './dedicated'
-import { DemoFallback } from './DemoFallback'
+import { DemoFallback, type DemoProps } from './DemoFallback'
 import { GameDevDemo } from './GameDevDemo'
 import { ParamDemo } from './ParamDemo'
 import { VideoDemo } from './VideoDemo'
 import { WebUIDemo } from './WebUIDemo'
 
-const demos = {
+/** Domains without hand-written demos rely on demoSpec or vaguePrompt. */
+const demos: Partial<Record<DomainId, ComponentType<DemoProps>>> = {
   'web-ui': WebUIDemo,
   audio: AudioDemo,
   video: VideoDemo,

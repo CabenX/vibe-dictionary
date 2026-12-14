@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ALL_TERMS } from '../data'
 import type { Strings } from '../i18n'
 import type { DomainMeta, Locale } from '../types/dictionary'
 import { CopyButton } from './CopyButton'
@@ -43,7 +44,7 @@ export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
           <h2 id="connect-title">{t.modalTitle}</h2>
           <button type="button" className="btn btn-ghost" onClick={onClose}>{t.close}</button>
         </header>
-        <p className="connect-lead">{t.modalLead}</p>
+        <p className="connect-lead">{t.modalLead(ALL_TERMS.length)}</p>
 
         <div className="tabs" role="tablist" aria-label={t.modalTitle}>
           {tabs.map(([id, label]) => (
