@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { ALL_TERMS, DOMAINS } from '../data'
 import type { Strings } from '../i18n'
 import { Signature } from './Signature'
 
@@ -25,7 +26,7 @@ export function Hero({ t, query, onQuery }: Props) {
       <h1 id="hero-title" className="hero-title">
         {t.heroTitle.map((line, i) => <span key={i} className={i ? 'hero-accent' : undefined}>{line}</span>)}
       </h1>
-      <p className="hero-lead">{t.heroLead}</p>
+      <p className="hero-lead">{t.heroLead(ALL_TERMS.length, DOMAINS.length)}</p>
       <Signature label={t.madeBy} />
 
       <form className="search" role="search" onSubmit={event => event.preventDefault()}>

@@ -7,6 +7,7 @@ const publicDir = new URL('../public/', import.meta.url)
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const domainIds = new Set(DOMAINS.map(domain => domain.id))
 const termIds = new Set()
+const coverage = new Intl.ListFormat('en').format(DOMAINS.map(domain => domain.name.en))
 
 for (const term of ALL_TERMS) {
   if (!slug.test(term.id) || termIds.has(term.id) || !domainIds.has(term.domain)) {
@@ -68,7 +69,7 @@ function skill(name, description, domains) {
 const index = [
   '# Vibe Dictionary',
   '',
-  '> A bilingual glossary for describing web interfaces, audio, video editing and game development in AI prompts.',
+  `> A bilingual glossary for writing precise AI prompts. Domains: ${plainMarkdown(coverage)}.`,
   '',
   '## Exports',
   '',
@@ -91,7 +92,7 @@ await Promise.all([
     vibeTranslatorSkill({ terms: ALL_TERMS, domains: DOMAINS, site: process.env.SITE_URL })),
   write('api/terms.json', JSON.stringify({ domains: DOMAINS, terms: ALL_TERMS }, null, 2)),
   write('skills/vibe-dictionary-all.SKILL.md',
-    skill('vibe-dictionary-all', 'Find precise vocabulary and sample prompts for web UI, audio, video editing and game development.', DOMAINS)),
+    skill('vibe-dictionary-all', `Find precise vocabulary and sample prompts for ${coverage}.`, DOMAINS)),
   ...DOMAINS.map(domain => write(
     `skills/${domain.id}.SKILL.md`,
     skill(`vibe-dictionary-${domain.id}`, `Find vocabulary and sample prompts for ${domain.name.en} in English and French.`, [domain]),

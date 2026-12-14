@@ -2,8 +2,8 @@
 
 # Vibe Dictionary
 
-A bilingual glossary for writing more precise prompts about web UI, audio,
-video editing and game development.
+A bilingual glossary for writing more precise prompts, organised in ten domains
+(see `src/data/domains.ts`).
 
 ## Local development
 
@@ -15,9 +15,9 @@ npm run dev
 npm run build
 ```
 
-Add entries to the four files under `src/data/terms/`. Every build regenerates
-`public/llms.txt`, `public/api/terms.json` and six `public/skills/*.SKILL.md`
-files (including `vibe-translator.SKILL.md`), then copies them to `dist/`. Set
+Add entries to the files under `src/data/terms/`. Every build regenerates
+`public/llms.txt`, `public/api/terms.json` and the `public/skills/*.SKILL.md`
+files (one per domain, the full pack and `vibe-translator.SKILL.md`), then copies them to `dist/`. Set
 `SITE_URL` at build time to write the public address into the translator skill. Use an exported skill as a `SKILL.md` file
 in the skill directory supported by your client.
 

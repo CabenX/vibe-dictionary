@@ -1,5 +1,7 @@
 export type Locale = 'en' | 'fr'
-export type DomainId = 'web-ui' | 'audio' | 'video' | 'gamedev'
+export type DomainId =
+  | 'web-ui' | 'ai-agents' | 'audio' | 'video' | 'gamedev'
+  | 'typography' | '3d-lighting' | 'motion-ui' | 'engineering' | 'copy-product'
 export type LocalizedText = Record<Locale, string>
 export type LocalizedList = Record<Locale, string[]>
 
