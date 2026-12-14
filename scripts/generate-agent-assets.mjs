@@ -73,14 +73,14 @@ const index = [
   '',
   '## Exports',
   '',
-  '- [Vibe Translator Skill](/skills/vibe-translator.SKILL.md): turns vague requests into precise terms before implementing.',
-  '- [Full catalog](/api/terms.json): English and French domains and terms as JSON.',
-  '- [All-domain Agent Skill](/skills/vibe-dictionary-all.SKILL.md): glossary and example prompts.',
+  '- [Vibe Translator Skill](skills/vibe-translator.SKILL.md): turns vague requests into precise terms before implementing.',
+  '- [Full catalog](api/terms.json): English and French domains and terms as JSON.',
+  '- [All-domain Agent Skill](skills/vibe-dictionary-all.SKILL.md): glossary and example prompts.',
   '',
   '## Domains and terms',
   '',
   ...DOMAINS.flatMap(domain => [
-    `- [${plainMarkdown(domain.name.en)}](/skills/${domain.id}.SKILL.md): ${plainMarkdown(domain.tagline.en)}`,
+    `- [${plainMarkdown(domain.name.en)}](skills/${domain.id}.SKILL.md): ${plainMarkdown(domain.tagline.en)}`,
     ...ALL_TERMS.filter(term => term.domain === domain.id)
       .map(term => `  - ${plainMarkdown(term.term)} (${term.id}): ${plainMarkdown(term.shortDef.en)}`),
   ]),

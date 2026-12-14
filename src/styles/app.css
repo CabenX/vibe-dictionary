@@ -82,6 +82,42 @@ code, kbd, pre { font-family: var(--font-mono) }
 .seg-icon { display: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .seg button[aria-pressed='true'] { background: var(--foreground); color: var(--background) }
 
+/* Language menu */
+.lang-menu { position: relative }
+.lang-trigger {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px;
+  border: 1px solid var(--hairline); border-radius: 999px; background: transparent; cursor: pointer;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-2);
+  transition: color .15s, border-color .15s;
+}
+.lang-trigger:hover, .lang-trigger[aria-expanded='true'] { color: var(--foreground); border-color: var(--foreground) }
+.lang-icon, .lang-chevron {
+  flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.lang-chevron { width: 12px; height: 12px; transition: transform .15s }
+.lang-trigger[aria-expanded='true'] .lang-chevron { transform: rotate(180deg) }
+.lang-code { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-3) }
+.lang-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 30;
+  width: 240px; max-width: calc(100vw - 32px); padding: 8px;
+  border: 1px solid var(--hairline); border-radius: 14px; background: var(--surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .18);
+}
+.lang-panel ul { display: grid; gap: 2px }
+.lang-panel button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent;
+  font-size: 14px; font-weight: 500; color: var(--foreground); text-align: left; cursor: pointer;
+}
+.lang-panel button:hover:not(:disabled) { background: var(--wash) }
+.lang-panel button[aria-current='true'] { font-weight: 700 }
+.lang-panel button[aria-current='true'] .lang-code { color: var(--highlight) }
+.lang-panel button:disabled { color: var(--text-3); cursor: not-allowed }
+.lang-soon {
+  margin: 10px 10px 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--text-3);
+}
+
 /* Hero */
 .hero { padding-top: clamp(48px, 9vw, 112px); padding-bottom: clamp(32px, 5vw, 56px) }
 .hero-title {
@@ -302,6 +338,8 @@ code, kbd, pre { font-family: var(--font-mono) }
   .connect-short { display: inline }
   .btn-connect { min-height: 34px; padding: 0 12px; font-size: 13px }
   .seg button { padding: 0 8px; min-height: 28px; font-size: 11px }
+  .lang-trigger { min-height: 34px; padding: 0 8px; gap: 4px }
+  .lang-chevron { display: none }
   .seg-icon { display: block }
   .seg-text { display: none }
   .brand-name { font-size: 16px }
@@ -316,6 +354,7 @@ code, kbd, pre { font-family: var(--font-mono) }
   .brand-name { font-size: 14px; letter-spacing: -0.03em }
   .btn-connect { padding: 0 10px }
   .seg button { padding: 0 7px }
+  .lang-trigger { padding: 0 7px }
 }
 @media (max-width: 360px) {
   .brand-name { font-size: 12px }

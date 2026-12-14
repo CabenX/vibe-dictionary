@@ -29,8 +29,9 @@ export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
     if (!open && dialog.open) dialog.close()
   }, [open])
 
-  const origin = typeof location === 'undefined' ? 'https://your-site' : location.origin
-  const hosted = JSON.stringify({ mcpServers: { 'vibe-dictionary': { url: `${origin}/api/mcp` } } }, null, 2)
+  const base = import.meta.env.BASE_URL
+  const siteUrl = typeof location === 'undefined' ? 'https://your-site/' : new URL(base, location.href).href
+  const hosted = JSON.stringify({ mcpServers: { 'vibe-dictionary': { url: `${siteUrl}api/mcp` } } }, null, 2)
   const local = JSON.stringify({
     mcpServers: { 'vibe-dictionary': { command: 'node', args: ['/absolute/path/to/mcp/server.mjs'] } },
   }, null, 2)
@@ -83,18 +84,18 @@ export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
                 <p>{t.translatorText}</p>
                 <code>vibe-translator.SKILL.md</code>
               </div>
-              <a className="btn btn-small" href="/skills/vibe-translator.SKILL.md" download>{t.downloadSkill}</a>
+              <a className="btn btn-small" href={`${base}skills/vibe-translator.SKILL.md`} download>{t.downloadSkill}</a>
             </div>
             <p>{t.skillText}</p>
             <ul className="file-list">
               <li>
                 <span><strong>{t.skillAll}</strong><code>vibe-dictionary-all.SKILL.md</code></span>
-                <a className="btn btn-small" href="/skills/vibe-dictionary-all.SKILL.md" download>{t.downloadSkill}</a>
+                <a className="btn btn-small" href={`${base}skills/vibe-dictionary-all.SKILL.md`} download>{t.downloadSkill}</a>
               </li>
               {domains.map(domain => (
                 <li key={domain.id}>
                   <span><strong>{domain.name[locale]}</strong><code>{domain.id}.SKILL.md</code></span>
-                  <a className="btn btn-small" href={`/skills/${domain.id}.SKILL.md`} download>{t.downloadSkill}</a>
+                  <a className="btn btn-small" href={`${base}skills/${domain.id}.SKILL.md`} download>{t.downloadSkill}</a>
                 </li>
               ))}
             </ul>
@@ -103,12 +104,12 @@ export function ConnectPanel({ open, onClose, t, locale, domains }: Props) {
           {tab === 'llms' && <>
             <p>{t.llmsText}</p>
             <ul className="file-list">
-              {[['/llms.txt', t.llmsDesc], ['/api/terms.json', t.jsonDesc]].map(([path, desc]) => (
+              {[['llms.txt', t.llmsDesc], ['api/terms.json', t.jsonDesc]].map(([path, desc]) => (
                 <li key={path}>
                   <span><strong>{desc}</strong><code>{path}</code></span>
                   <span className="file-actions">
-                    <CopyButton text={`${origin}${path}`} label={t.copyShort} done={t.copied} className="btn btn-small btn-ghost" />
-                    <a className="btn btn-small" href={path} target="_blank" rel="noopener">{t.open}</a>
+                    <CopyButton text={`${siteUrl}${path}`} label={t.copyShort} done={t.copied} className="btn btn-small btn-ghost" />
+                    <a className="btn btn-small" href={`${base}${path}`} target="_blank" rel="noopener">{t.open}</a>
                   </span>
                 </li>
               ))}

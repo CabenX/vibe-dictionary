@@ -89,6 +89,7 @@ const en = {
   theme: { night: 'Night', paper: 'Paper' },
   themeLabel: 'Theme',
   langLabel: 'Language',
+  soon: 'Coming soon',
 }
 
 export type Strings = typeof en
@@ -154,6 +155,7 @@ const fr: Strings = {
   theme: { night: 'Night', paper: 'Paper' },
   themeLabel: 'Thème',
   langLabel: 'Langue',
+  soon: 'Bientôt',
 }
 
 export const STRINGS: Record<Locale, Strings> = { en, fr }
