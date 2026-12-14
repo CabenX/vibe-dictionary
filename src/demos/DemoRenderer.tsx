@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { DomainId, TermEntry, Locale } from '../types/dictionary'
+import type { DomainId, FlatTermEntry, Locale } from '../types/dictionary'
 import { AudioDemo } from './AudioDemo'
 import { DEDICATED_DEMOS } from './dedicated'
 import { DemoFallback, type DemoProps } from './DemoFallback'
@@ -16,7 +16,7 @@ const demos: Partial<Record<DomainId, ComponentType<DemoProps>>> = {
   gamedev: GameDevDemo,
 }
 
-type Props = { term: TermEntry; locale?: Locale }
+type Props = { term: FlatTermEntry; locale?: Locale }
 
 /** Order: dedicated demo, then demoSpec, then a vaguePrompt comparison. The last two work for any domain. */
 export function DemoRenderer({ term, locale = 'en' }: Props) {

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import type { Bezier, CssProps, DemoSpec, Locale } from '../types/dictionary'
+import type { Bezier, CssProps, FlatDemoSpec, Locale } from '../types/dictionary'
 import { startPreset, type Preset, type Sound } from './lib/audioEngine'
 import { Compare, paint } from './lib/Controls'
 
-type Props = { spec: DemoSpec; locale: Locale }
-type Of<K extends DemoSpec['kind']> = { spec: Extract<DemoSpec, { kind: K }>; locale: Locale }
+type Props = { spec: FlatDemoSpec; locale: Locale }
+type Of<K extends FlatDemoSpec['kind']> = { spec: Extract<FlatDemoSpec, { kind: K }>; locale: Locale }
 
 /** Reusable demo engines driven by data. Every engine is 186px tall: a 144px stage and a control row. */
 export function ParamDemo({ spec, locale }: Props) {
@@ -25,10 +25,10 @@ function css(props: CssProps): CSSProperties {
 
 function Typography({ spec, locale }: Of<'typography'>) {
   const [on, setOn] = useState(true)
-  const label = (on ? spec.labelAfter : spec.labelBefore)?.[locale]
+  const label = on ? spec.labelAfter : spec.labelBefore
   return <div className="vd">
     <div className="vd-stage" data-scroll>
-      <p className="vd-type" style={css(on ? spec.afterCss : spec.beforeCss)}>{spec.sample[locale]}</p>
+      <p className="vd-type" style={css(on ? spec.afterCss : spec.beforeCss)}>{spec.sample}</p>
       {label && <p className="vd-caption">{label}</p>}
     </div>
     <div className="vd-row"><Compare locale={locale} on={on} change={setOn} /></div>
@@ -44,7 +44,7 @@ function Color({ spec, locale }: Of<'color'>) {
       <div className="vd-swatches">
         {spec.swatches.map((swatch, i) => <span key={i} title={swatch} style={{ background: swatch }} />)}
       </div>
-      <div className="vd-card" style={{ background, color }}>{spec.sample[locale]}</div>
+      <div className="vd-card" style={{ background, color }}>{spec.sample}</div>
       <p className="vd-caption">{color} / {background}</p>
     </div>
     <div className="vd-row"><Compare locale={locale} on={on} change={setOn} /></div>
@@ -157,9 +157,9 @@ function PromptDiff({ spec, locale }: Of<'prompt-diff'>) {
   return <div className="vd">
     <div className="vd-stage vd-diff" data-scroll tabIndex={0} role="group"
       aria-label={fr ? 'Prompt flou comparé au prompt précis' : 'Vague prompt compared with precise prompt'}>
-      <div className="vd-tile"><h4>{fr ? 'Prompt flou' : 'Vague prompt'}</h4><p>{spec.vague[locale]}</p></div>
-      <div className="vd-tile" data-precise><h4>↓ {fr ? 'Prompt précis' : 'Precise prompt'}</h4><p>{spec.precise[locale]}</p></div>
-      <div><h4>{fr ? 'Ce que ça change' : 'What it changes'}</h4><p>{spec.outcome[locale]}</p></div>
+      <div className="vd-tile"><h4>{fr ? 'Prompt flou' : 'Vague prompt'}</h4><p dir="auto">{spec.vague}</p></div>
+      <div className="vd-tile" data-precise><h4>↓ {fr ? 'Prompt précis' : 'Precise prompt'}</h4><p dir="auto">{spec.precise}</p></div>
+      <div><h4>{fr ? 'Ce que ça change' : 'What it changes'}</h4><p dir="auto">{spec.outcome}</p></div>
     </div>
   </div>
 }

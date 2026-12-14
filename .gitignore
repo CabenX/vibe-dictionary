@@ -1,5 +1,6 @@
 /node_modules/
 /dist/
 /public/api/terms.json
+/public/data/
 /public/llms.txt
 /public/skills/*.SKILL.md
