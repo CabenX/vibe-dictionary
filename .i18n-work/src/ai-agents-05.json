@@ -1,0 +1,276 @@
+{
+ "rubber-duck-spec-interview": {
+  "term": "Spec Interview (Grill-Me Prompt)",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Flipping roles before coding so the AI interviews you one focused question at a time about edge cases, permissions, and UX tradeoffs until a crisp spec emerges.",
+  "whyItMatters": "Vibecoders know what they want in general (\"add team invites\") while missing 8 crucial decisions (expiry, seat billing, duplicate emails) that otherwise get guessed wrong in code.",
+  "symptoms": [
+   "vague feature idea needs fleshing out before coding",
+   "AI silently makes 10 product assumptions I disagree with",
+   "interview me one question at a time to write a spec",
+   "grill me on edge cases before building",
+   "turn rough idea into airtight spec.md"
+  ],
+  "vaguePrompt": "Ask me whatever questions you need before you start building our subscription sharing feature."
+ },
+ "throwaway-prototype": {
+  "term": "Throwaway Prototype (Spike)",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Vibecoding a fast, disposable proof-of-concept in an isolated branch or mock folder strictly to test feel and feasibility, then rewriting cleanly from lessons learned.",
+  "whyItMatters": "Generated spike code accumulates shortcuts and messy state; deliberately throwing away the code while keeping the validated spec gives you both fast discovery and clean architecture.",
+  "symptoms": [
+   "prototype turned into unmaintainable production spaghetti",
+   "test 2 UI interaction ideas quickly in separate branches",
+   "explore technical feasibility in 20 minutes",
+   "discard spike code keep the lessons",
+   "mock data prototype before touching real DB"
+  ],
+  "vaguePrompt": "Whip up a super quick dirty version of this canvas editor just so I can play with how dragging feels."
+ },
+ "vibe-to-spec-transition": {
+  "term": "Vibe-to-Spec Transition",
+  "subCategory": "Workflows and safety",
+  "shortDef": "The deliberate inflection point where a project graduates from freeform conversational prompting to locked types, architecture docs, test gates, and small scoped diffs.",
+  "whyItMatters": "Pure vibe coding feels magical from line 0 to 2,000 and hits a wall around 5,000+ lines where every prompt breaks two old features unless invariants and tests take over.",
+  "symptoms": [
+   "every new prompt breaks two existing features",
+   "app grew past MVP and AI edits keep regressing",
+   "stabilize vibecoded prototype for real users",
+   "extract invariants types and smoke tests from working app",
+   "graduate from pure vibe coding"
+  ],
+  "vaguePrompt": "My vibecoded app works pretty well now, help me lock it down so future AI edits stop breaking stuff."
+ },
+ "autonomous-overnight-run": {
+  "term": "Autonomous Unattended Run",
+  "subCategory": "Automation and pipelines",
+  "shortDef": "Running an agent unattended for hours inside an isolated sandbox/worktree against a machine-verifiable objective (such as raising coverage or migrating 60 files) with hard cost and step caps.",
+  "whyItMatters": "Unattended loops thrive only when three things exist together: deterministic pass/fail verification, sandbox isolation, and a hard circuit-breaker budget.",
+  "symptoms": [
+   "run coding agent overnight safely",
+   "unattended migration loop in isolated git worktree",
+   "prevent infinite loop burning $200 while asleep",
+   "machine-verifiable stop condition",
+   "morning PR ready for review"
+  ],
+  "vaguePrompt": "Work through migrating all 50 legacy components to our new UI kit overnight while I sleep."
+ },
+ "agent-trace-spans": {
+  "term": "Agent Observability Trace (Spans)",
+  "subCategory": "Testing and quality",
+  "shortDef": "A hierarchical timeline recording every LLM call, prompt version, retrieved RAG chunk, tool input/output, token count, cost, and subagent branch inside a single agent run.",
+  "whyItMatters": "When an agent gives a wrong final answer after 9 steps, plain HTTP logs hide whether retrieval missed the doc, a tool errored silently, or the prompt misinterpreted valid data.",
+  "symptoms": [
+   "cannot tell if bad answer came from RAG retrieval or LLM generation",
+   "which step in 10-turn agent loop took 14 seconds",
+   "OpenTelemetry GenAI spans Langfuse Phoenix Braintrust",
+   "inspect exact prompt and tool JSON sent in prod",
+   "cost breakdown per subagent run"
+  ],
+  "vaguePrompt": "Add logging to our AI agent so we can actually see why it gave a weird answer or took so long."
+ },
+ "prompt-decomposition-chaining": {
+  "term": "Prompt Chaining (Step Decomposition)",
+  "subCategory": "Prompt engineering",
+  "shortDef": "Breaking one overloaded mega-prompt into a pipeline of 2–4 focused stages where each stage’s validated structured output feeds the next stage.",
+  "whyItMatters": "Asking one single prompt to extract facts, translate, check compliance, and format HTML causes instruction drop-off; small chained stages hit near-100% compliance.",
+  "symptoms": [
+   "2000-word mega-prompt ignores rules in the middle",
+   "doing extraction analysis and formatting in one call fails",
+   "pipeline of small focused LLM calls",
+   "validate intermediate JSON between steps",
+   "lost-in-the-middle instruction drop"
+  ],
+  "vaguePrompt": "Our giant prompt tries to do 6 things at once and keeps forgetting rules; make it reliable."
+ },
+ "xml-delimiter-tagging": {
+  "term": "XML / Delimiter Tagging",
+  "subCategory": "Prompt engineering",
+  "shortDef": "Wrapping distinct sections of a prompt (system rules, reference docs, untrusted user input, examples) inside explicit named tags like `<context>` and `<user_input>`.",
+  "whyItMatters": "Clear structural boundaries stop the model from confusing quoted text inside a document with instructions meant for the assistant.",
+  "symptoms": [
+   "model treats instructions inside pasted email as commands",
+   "separate RAG chunks from user question cleanly",
+   "prompt sections bleed into each other",
+   "wrap examples and documents in XML tags",
+   "clear boundary around untrusted text"
+  ],
+  "vaguePrompt": "Stop the AI from getting confused about where the reference article ends and my instructions begin."
+ },
+ "parent-document-retrieval": {
+  "term": "Small-to-Big / Parent Retrieval",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Indexing fine-grained child snippets (100 tokens) for sharp embedding matches, then fetching their surrounding parent section or full function body to feed the LLM.",
+  "whyItMatters": "Tiny chunks match specific questions best during search, whereas the LLM needs the broader 600-token surrounding section to answer without missing caveats.",
+  "symptoms": [
+   "small chunks match well but lack enough context to answer",
+   "large chunks dilute embedding similarity score",
+   "sentence-window retrieval",
+   "match child sentence return parent markdown section",
+   "retrieve whole function when matching docstring"
+  ],
+  "vaguePrompt": "Search tiny specific lines accurately, and still give the AI the full section around that line so it understands everything."
+ },
+ "semantic-response-cache": {
+  "term": "Exact & Semantic Response Cache",
+  "subCategory": "Performance and cost",
+  "shortDef": "Short-circuiting repeated or near-identical read-only user queries by returning a previously verified answer keyed by normalized hash or high-threshold embedding match.",
+  "whyItMatters": "In documentation search and product FAQs, the top 15% of recurring questions generate half of all traffic; caching serves them in 20 ms at $0.",
+  "symptoms": [
+   "1000 users ask the exact same FAQ question every morning",
+   "instant 20ms answer on repeated classification inputs",
+   "false positive danger when semantic cache threshold is too loose",
+   "invalidate cache when knowledge base updates",
+   "hash input + prompt_sha + model"
+  ],
+  "vaguePrompt": "Do not pay the AI API over and over when different users ask the exact same common questions."
+ },
+ "streaming-partial-json": {
+  "term": "Streaming Structured UI (Partial JSON)",
+  "subCategory": "Tools and integrations",
+  "shortDef": "Incrementally parsing incomplete JSON tokens as they stream from the model so cards, tables, and form fields render progressively in the UI instead of blocking until the final brace.",
+  "whyItMatters": "Structured JSON outputs ordinarily break streaming UX because `JSON.parse` fails until byte 100%; partial-JSON streaming combines typed schemas with live progressive rendering.",
+  "symptoms": [
+   "JSON mode kills streaming UX with a 10-second blank skeleton",
+   "render array of recipe or task cards one by one as tokens arrive",
+   "Vercel AI SDK streamObject partialObjectStream",
+   "incremental JSON parser on incomplete stream",
+   "put summary field first in schema for fast UI reveal"
+  ],
+  "vaguePrompt": "Show the generated itinerary cards appearing live one by one instead of waiting 12 seconds for the whole JSON."
+ },
+ "prompt-eval-dataset-split": {
+  "term": "Dev vs Holdout Eval Split",
+  "subCategory": "Testing and quality",
+  "shortDef": "Keeping a locked holdout set of real test cases separate from the dev examples you inspect while iterating on a prompt or few-shot shots.",
+  "whyItMatters": "If you paste special rules into a prompt for every single failure in a 30-item eval list, you hit 100% on those 30 items while overfitting and degrading unseen user inputs.",
+  "symptoms": [
+   "prompt hits 98% on our 25 test cases then flops on real users",
+   "overfitting system prompt to tiny eval set",
+   "few-shot examples leaked from test set",
+   "separate prompt-tuning dev set from blind holdout set",
+   "prompt bloat full of hyper-specific exceptions"
+  ],
+  "vaguePrompt": "Make sure we are actually improving the prompt in general and not just gaming our 30 test examples."
+ },
+ "lazy-tool-loading": {
+  "term": "Lazy Tool Loading (Tool Search)",
+  "subCategory": "Tools and integrations",
+  "shortDef": "Keeping only core tools in the initial prompt and providing a lightweight `tool_search` directory so the agent loads full JSON schemas for specialized MCP tools only when needed.",
+  "whyItMatters": "Connecting 6 MCP servers eagerly dumps 40,000 tokens of tool schemas into turn 1 before the user even says \"hello\", slowing TTFT and confusing tool selection.",
+  "symptoms": [
+   "MCP servers eat 35k tokens before conversation even starts",
+   "too many tools degrade tool-calling accuracy",
+   "defer tool schemas behind tool_search",
+   "dynamic tool discovery on demand",
+   "eager vs lazy MCP tool registration"
+  ],
+  "vaguePrompt": "Connect 80 tools from our MCP integrations without bloating every single prompt with huge tool schemas."
+ },
+ "deterministic-post-check": {
+  "term": "Deterministic Post-Check (Code Over Prompt)",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Verifying hard invariants on an AI output with plain deterministic code (compilers, math checks, URL existence, regex, AST rules) and feeding concrete errors back for an automatic retry.",
+  "whyItMatters": "Never spend three paragraphs begging an LLM to count characters, balance invoice totals, or check valid SQL syntax when ten lines of TypeScript can verify it at 100%.",
+  "symptoms": [
+   "LLM fails character count or word limit rules",
+   "generated invoice line items do not sum to total",
+   "AI outputs invalid mermaid or SQL syntax",
+   "validate with code and retry with exact error message",
+   "don’t ask an LLM to do a parser’s job"
+  ],
+  "vaguePrompt": "Please make 100% sure the generated Mermaid diagram never has any syntax errors!"
+ },
+ "prompt-injection-canary-defense": {
+  "term": "Untrusted Data Quarantine (Dual-LLM)",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Processing untrusted external text (scraped pages, inbound emails, third-party tickets) inside a tool-less quarantined LLM call that emits only restricted typed fields to the privileged agent.",
+  "whyItMatters": "An agent that reads incoming emails AND holds `send_email` or `bash` tools in the same context is one hidden prompt-injection sentence away from data exfiltration.",
+  "symptoms": [
+   "lethal trifecta private data + untrusted content + external comms",
+   "scraped webpage hijacks agent tool calls",
+   "indirect prompt injection via inbound email or GitHub issue",
+   "quarantined reader LLM with zero tools",
+   "Simon Willison dual LLM pattern"
+  ],
+  "vaguePrompt": "Protect our email assistant so a malicious email cannot trick it into forwarding private data outside."
+ },
+ "multi-agent-handoff": {
+  "term": "Multi-Agent Handoff",
+  "subCategory": "Orchestration",
+  "shortDef": "A transfer of control from one agent to another, with the goal, the state and the open questions.",
+  "whyItMatters": "It stops the second agent from restarting the work or guessing what was already decided.",
+  "symptoms": [
+   "the next agent redoes everything",
+   "decisions get lost between agents",
+   "user repeats the same facts",
+   "agents contradict each other"
+  ],
+  "vaguePrompt": "Pass this on to the other agent."
+ },
+ "shared-memory-board": {
+  "term": "Shared Memory Board",
+  "subCategory": "Orchestration",
+  "shortDef": "A common store where several agents post facts, claims and status that the others can read.",
+  "whyItMatters": "It lets parallel agents coordinate without copying every conversation into each other.",
+  "symptoms": [
+   "two agents fix the same bug",
+   "findings stay trapped in one session",
+   "no overview of progress",
+   "agents overwrite each other"
+  ],
+  "vaguePrompt": "Make the agents work together."
+ },
+ "state-checkpointing": {
+  "term": "State Persistence / Checkpointing",
+  "subCategory": "Reliability",
+  "shortDef": "Saving the progress of an agent run after each step so it can resume after a crash or pause.",
+  "whyItMatters": "Long runs survive errors and approvals without paying for the finished steps again.",
+  "symptoms": [
+   "a crash restarts everything",
+   "emails get sent twice",
+   "cannot pause for approval",
+   "long runs never finish"
+  ],
+  "vaguePrompt": "Do not lose progress if it crashes."
+ },
+ "deterministic-tool-wrapper": {
+  "term": "Deterministic Tool Wrapper",
+  "subCategory": "Reliability",
+  "shortDef": "Plain code around a risky operation that fixes parameters, validates input and returns a predictable shape.",
+  "whyItMatters": "The model picks the action while code guarantees how it is carried out.",
+  "symptoms": [
+   "model writes raw shell commands",
+   "same request behaves differently",
+   "wrong flags on every run",
+   "tool output changes format"
+  ],
+  "vaguePrompt": "Let the agent run the deploy."
+ },
+ "schema-first-extraction": {
+  "term": "Schema-First Extraction",
+  "subCategory": "Reliability",
+  "shortDef": "Defining the exact fields, types and allowed values before asking a model to pull data from a text.",
+  "whyItMatters": "It turns free text into rows your code can trust and test.",
+  "symptoms": [
+   "dates come in five formats",
+   "fields appear and disappear",
+   "made-up values fill the gaps",
+   "parser breaks on prose"
+  ],
+  "vaguePrompt": "Pull the info out of these invoices."
+ },
+ "json-repair-loop": {
+  "term": "JSON Repair Loop",
+  "subCategory": "Reliability",
+  "shortDef": "Validating model output and sending the parse error back for a bounded number of corrections.",
+  "whyItMatters": "It recovers from small format slips without crashing the pipeline or looping forever.",
+  "symptoms": [
+   "trailing commas crash the app",
+   "answer wrapped in code fences",
+   "missing required field",
+   "random parse errors in logs"
+  ],
+  "vaguePrompt": "Make sure the JSON works."
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "dissolve-noise-shader": {
+  "term": "Dissolve Noise Shader",
+  "subCategory": "Atmosphere and shaders",
+  "shortDef": "A shader that removes fragments as a moving threshold crosses a noise field.",
+  "whyItMatters": "A stable noise field gives a breakup pattern that clings to the object during motion.",
+  "symptoms": [
+   "A disappearing object only fades uniformly",
+   "The dissolve pattern swims as the object moves",
+   "Holes pop across the whole mesh at once",
+   "The burning edge has uneven width"
+  ],
+  "vaguePrompt": "Make this prop dissolve into glowing fragments."
+ },
+ "water-ripples-normal-scroll": {
+  "term": "Water Ripples / Scrolling Normals",
+  "subCategory": "Atmosphere and shaders",
+  "shortDef": "Moving normal textures that perturb water highlights without changing surface geometry.",
+  "whyItMatters": "Combining two flows produces changing wave detail on an inexpensive flat surface.",
+  "symptoms": [
+   "Water reflections are frozen",
+   "A single ripple tile repeats visibly",
+   "The entire lake scrolls in lockstep",
+   "Small ripples need movement without extra vertices"
+  ],
+  "vaguePrompt": "Make the lake surface ripple gently."
+ },
+ "parallax-occlusion-mapping-pom": {
+  "term": "Parallax Occlusion Mapping (POM)",
+  "subCategory": "Atmosphere and shaders",
+  "shortDef": "A shader that searches a height map along the view direction to offset texture sampling and simulate recesses.",
+  "whyItMatters": "Recessed details gain view-dependent depth on a flat mesh used away from exposed silhouettes.",
+  "symptoms": [
+   "Brick joints look painted on",
+   "Tile grooves stay flat at oblique angles",
+   "A height texture swims on grazing views",
+   "A relief wall needs detail on a limited mesh budget"
+  ],
+  "vaguePrompt": "Give the brick joints real-looking depth."
+ },
+ "detail-normal-map": {
+  "term": "Detail Normal Map",
+  "subCategory": "Atmosphere and shaders",
+  "shortDef": "A repeated fine-scale normal texture combined with a material’s main normal map.",
+  "whyItMatters": "Close-ups retain microstructure without raising the resolution of every object-specific map.",
+  "symptoms": [
+   "Close-up leather looks smooth",
+   "Main folds are detailed but pores blur",
+   "Fine bumps shimmer in the distance",
+   "Adding detail flattens the original normal map"
+  ],
+  "vaguePrompt": "Add pores to the leather close-up."
+ },
+ "vertex-colors": {
+  "term": "Vertex Colors",
+  "subCategory": "Geometry and animation",
+  "shortDef": "Color attributes stored per vertex and interpolated across faces.",
+  "whyItMatters": "A mesh can carry tints, blend masks or team colors directly in its geometry.",
+  "symptoms": [
+   "Terrain transitions look abrupt",
+   "An imported mesh loses its painted tint",
+   "A material needs a textureless gradient",
+   "Vertex mask detail disappears on sparse triangles"
+  ],
+  "vaguePrompt": "Paint a grass-to-rock fade on the terrain."
+ },
+ "morph-targets-blendshapes": {
+  "term": "Morph Targets / Blendshapes",
+  "subCategory": "Geometry and animation",
+  "shortDef": "Alternate vertex shapes blended into a base mesh using adjustable weights.",
+  "whyItMatters": "Facial poses and shape changes can be combined continuously at runtime.",
+  "symptoms": [
+   "Expressions snap between meshes",
+   "A smile twists the wrong vertices",
+   "Blink and smile interfere",
+   "Breathing needs a small shape change"
+  ],
+  "vaguePrompt": "Give the character a smooth smile and blink."
+ },
+ "skeletal-animation-blending": {
+  "term": "Skeletal Animation Blending",
+  "subCategory": "Geometry and animation",
+  "shortDef": "Combining bone poses from multiple animation clips according to weights and transitions.",
+  "whyItMatters": "A character can change gait or add a gesture while keeping movement continuous.",
+  "symptoms": [
+   "The character pops from walk to run",
+   "Feet slide during a transition",
+   "An aiming pose stops the legs",
+   "Movement changes feel abrupt"
+  ],
+  "vaguePrompt": "Smooth the walk-to-run transition."
+ },
+ "spring-bone-physics": {
+  "term": "Spring Bone Physics",
+  "subCategory": "Geometry and animation",
+  "shortDef": "Secondary bone motion driven by damped springs and optional collision constraints.",
+  "whyItMatters": "Hair, straps or tails can lag behind body motion and settle naturally between gestures.",
+  "symptoms": [
+   "Hair clips through shoulders",
+   "A tail feels welded to the body",
+   "Tassels wobble indefinitely",
+   "Fast turns cause erratic motion"
+  ],
+  "vaguePrompt": "Give the ponytail a soft follow-through."
+ },
+ "cloth-simulation": {
+  "term": "Cloth Simulation",
+  "subCategory": "Geometry and animation",
+  "shortDef": "A solver that updates a textile mesh using forces, stretch and bend constraints, and collisions.",
+  "whyItMatters": "A banner or cape can form folds and respond to wind and nearby objects.",
+  "symptoms": [
+   "A cape looks rigid",
+   "Fabric stretches like rubber",
+   "The flag detaches from its pole",
+   "Folds pass through a character"
+  ],
+  "vaguePrompt": "Make this banner flap in the wind."
+ },
+ "gpu-compute-shader": {
+  "term": "GPU Compute Shader",
+  "subCategory": "Geometry and animation",
+  "shortDef": "A shader that runs parallel work items and can write data for later passes.",
+  "whyItMatters": "Large particle or simulation updates can stay on the GPU between frames.",
+  "symptoms": [
+   "CPU particle updates dominate frame time",
+   "GPU data is copied back each frame",
+   "The mesh deforms from simulation results",
+   "The last dispatch group writes past the array"
+  ],
+  "vaguePrompt": "Speed up the particle simulation."
+ },
+ "tone-mapping-exposure": {
+  "term": "Tone Mapping Exposure",
+  "subCategory": "Post-processing and color",
+  "shortDef": "A multiplier applied to linear scene values before they are mapped into the display range.",
+  "whyItMatters": "Adjusting exposure changes where shadows, midtones and highlights fall on the same display curve.",
+  "symptoms": [
+   "Studio highlights overpower the product",
+   "Daylight images have dark midtones",
+   "Bracketing is inconsistent across renders",
+   "Changing light power shifts material balance"
+  ],
+  "vaguePrompt": "Brighten the product while keeping highlight detail."
+ },
+ "filmic-vs-reinhard-vs-agx": {
+  "term": "Filmic vs Reinhard vs AgX",
+  "subCategory": "Post-processing and color",
+  "shortDef": "Three approaches to compressing scene dynamic range for display, with different highlight contrast and color handling.",
+  "whyItMatters": "The same HDR image can retain very different highlight and color separation depending on the selected transform.",
+  "symptoms": [
+   "Neon colors shift as they approach white",
+   "Window details disappear",
+   "Midtone contrast varies between previews",
+   "Highlights feel abruptly clipped"
+  ],
+  "vaguePrompt": "Give the shot softer highlights."
+ },
+ "gamma-correction-srgb-linear": {
+  "term": "Gamma Correction / sRGB and Linear",
+  "subCategory": "Post-processing and color",
+  "shortDef": "The conversion between display-encoded sRGB values and linear-light values used for lighting and blending.",
+  "whyItMatters": "Correct conversion prevents unintended dark blends, washed colors and corrupted data maps.",
+  "symptoms": [
+   "A gray gradient looks too dark",
+   "Base colors are washed out",
+   "Normal maps look distorted after import",
+   "Output looks different after a post-process pass"
+  ],
+  "vaguePrompt": "Fix the inconsistent colors in my render."
+ },
+ "hdr-bloom-pipeline": {
+  "term": "HDR Bloom Pipeline",
+  "subCategory": "Post-processing and color",
+  "shortDef": "A post-processing chain that extracts and spreads bright scene-referred values before final display conversion.",
+  "whyItMatters": "Using the HDR signal separates true luminous highlights from ordinary light-colored surfaces.",
+  "symptoms": [
+   "White walls glow like neon",
+   "Bright signage clips before bloom",
+   "Halos disappear when tone mapping is enabled",
+   "Glow washes out the whole frame"
+  ],
+  "vaguePrompt": "Make the sign glow and keep the walls clear."
+ },
+ "dof-bokeh-shape": {
+  "term": "Depth-of-Field Bokeh Shape",
+  "subCategory": "Post-processing and color",
+  "shortDef": "The aperture-shaped footprint taken by a bright point when it falls out of focus.",
+  "whyItMatters": "The aperture shape gives a portrait or night shot a recognizable out-of-focus light pattern.",
+  "symptoms": [
+   "Every defocused light turns into the same soft disk",
+   "Hexagonal bokeh is missing",
+   "Background lights smear into foreground edges",
+   "The subject softens with the background"
+  ],
+  "vaguePrompt": "Give the city lights cinematic bokeh."
+ },
+ "lens-flare-anamorphic-streak": {
+  "term": "Lens Flare / Anamorphic Streak",
+  "subCategory": "Post-processing and color",
+  "shortDef": "Lens flare simulates stray light in the lens, with a streak as one possible elongated artifact.",
+  "whyItMatters": "Source-dependent placement and occlusion keep a stylized flare attached to the shot’s lighting.",
+  "symptoms": [
+   "The flare floats independently of lights",
+   "A streak passes through a wall",
+   "Every highlight creates a blue line",
+   "A backlit shot needs a horizontal optical trace"
+  ],
+  "vaguePrompt": "Add a horizontal flare from the headlights."
+ },
+ "motion-vector-blur": {
+  "term": "Motion Vector Blur",
+  "subCategory": "Post-processing and color",
+  "shortDef": "A screen-space blur that samples along per-pixel motion between frames.",
+  "whyItMatters": "Camera movement and independently moving objects can receive different blur lengths and directions.",
+  "symptoms": [
+   "Fast props look stroboscopic",
+   "The whole frame blurs when one object moves",
+   "A secondary animated object stays too sharp",
+   "Silhouettes drag foreground color into the background"
+  ],
+  "vaguePrompt": "Add believable speed blur to the scooter."
+ },
+ "gtao-screen-space": {
+  "term": "Ground-Truth Ambient Occlusion (GTAO)",
+  "subCategory": "Post-processing and color",
+  "shortDef": "A screen-space ambient occlusion method that estimates visibility by searching depth horizons around each pixel.",
+  "whyItMatters": "Local ambient shadows gain shape while the input remains limited to surfaces visible on screen.",
+  "symptoms": [
+   "Wall corners look flat",
+   "Dark halos appear around silhouettes",
+   "Occlusion vanishes near image edges",
+   "Table legs lack contact shading"
+  ],
+  "vaguePrompt": "Add natural shading at room corners."
+ },
+ "taa-history-reprojection": {
+  "term": "TAA History Reprojection",
+  "subCategory": "Post-processing and color",
+  "shortDef": "Reusing samples from earlier frames by reprojecting them into the current frame and rejecting invalid history.",
+  "whyItMatters": "Good reprojection stabilizes fine detail while limiting trails behind moving geometry.",
+  "symptoms": [
+   "Thin railings shimmer as the camera moves",
+   "Moving characters leave ghost trails",
+   "Newly visible surfaces inherit old colors",
+   "The image smears after a cut"
+  ],
+  "vaguePrompt": "Stabilize thin lines without leaving trails."
+ },
+ "fxaa-vs-smaa": {
+  "term": "FXAA vs SMAA",
+  "subCategory": "Post-processing and color",
+  "shortDef": "Two single-frame post-process antialiasing methods, with FXAA using local contrast and SMAA using edge-pattern analysis.",
+  "whyItMatters": "A frame-time and sharpness comparison helps choose a lightweight option for the target device.",
+  "symptoms": [
+   "Slanted edges look jagged",
+   "Post-process antialiasing softens lettering",
+   "A cheap edge pass misses stair steps",
+   "The frame budget rules out a costly effect"
+  ],
+  "vaguePrompt": "Smooth the jagged edges cheaply."
+ }
+}

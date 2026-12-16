@@ -1,0 +1,282 @@
+{
+ "llm-hallucination": {
+  "term": "Hallucination",
+  "subCategory": "Reliability and safety",
+  "shortDef": "When a model states nonexistent APIs, fake facts, or invented file paths with complete fluency and confidence.",
+  "whyItMatters": "Naming the risk prompts explicit abstention rules, live documentation lookups, and existence checks on code imports.",
+  "symptoms": [
+   "AI invented an npm package method",
+   "confident wrong answer",
+   "made-up URLs or legal citations",
+   "guesses instead of saying I do not know",
+   "fake library flag"
+  ],
+  "vaguePrompt": "Do not lie to me, only write code and facts that are 100% true."
+ },
+ "grounding-citations": {
+  "term": "Grounding / Citations",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Tying every factual claim in an AI response to an explicit source document ID, URL, or verbatim quote that the user or code can verify.",
+  "whyItMatters": "It lets your backend validate that quoted spans actually appear in the source text before showing the answer.",
+  "symptoms": [
+   "prove where the AI found that number",
+   "clickable source footnotes",
+   "verify claims against PDFs",
+   "quote exact paragraph",
+   "prevent unsupported statements"
+  ],
+  "vaguePrompt": "Tell the user which documents you used at the end of your answer."
+ },
+ "prompt-injection": {
+  "term": "Prompt Injection",
+  "subCategory": "Reliability and safety",
+  "shortDef": "An attack where untrusted data read by an agent, such as a webpage, email, or issue body, contains hidden instructions that hijack its actions.",
+  "whyItMatters": "Any agent combining untrusted external text with private data and write/network tools can be tricked into exfiltrating secrets unless permissions are restricted.",
+  "symptoms": [
+   "ignore previous instructions attack",
+   "malicious instructions hidden in email or web page",
+   "agent tricked into leaking env vars",
+   "indirect injection via RAG",
+   "untrusted data vs instructions"
+  ],
+  "vaguePrompt": "Tell the agent not to listen if an incoming email tells it to forward our customer database."
+ },
+ "ai-guardrails": {
+  "term": "Guardrails",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Input and output validation layers around a model that detect PII leaks, off-topic requests, policy violations, or unsafe tool arguments before execution.",
+  "whyItMatters": "It backs up soft prompt instructions with hard programmatic checks before anything reaches the user or database.",
+  "symptoms": [
+   "stop bot from promising 90% discounts",
+   "redact emails and credit cards before LLM",
+   "block competitor comparisons",
+   "validate tool arguments bounds",
+   "safety filter around chatbot"
+  ],
+  "vaguePrompt": "Make sure the AI never leaks phone numbers or issues refunds over $50."
+ },
+ "subagent-delegation": {
+  "term": "Subagent Delegation",
+  "subCategory": "Multi-agent patterns",
+  "shortDef": "Spawning a child agent with its own fresh context window to execute a noisy research or coding subtask and return only a distilled answer.",
+  "whyItMatters": "Forty file reads and grep trials stay inside the child’s disposable context instead of polluting your main thread.",
+  "symptoms": [
+   "main chat clogged by 30 file searches",
+   "offload codebase exploration",
+   "child agent with clean context",
+   "return summary only to parent",
+   "specialist reviewer agent"
+  ],
+  "vaguePrompt": "Search the whole monorepo for every analytics event without filling up our chat."
+ },
+ "orchestrator-pattern": {
+  "term": "Orchestrator Pattern",
+  "subCategory": "Multi-agent patterns",
+  "shortDef": "A central coordinator agent breaks a request into subtasks, dispatches them to specialized workers, verifies their outputs, and synthesizes the final result.",
+  "whyItMatters": "It gives one brain explicit responsibility for task decomposition, interface contracts, and integration checks across workers.",
+  "symptoms": [
+   "parallel agents build incompatible APIs",
+   "who coordinates multiple subagents",
+   "manager-worker AI architecture",
+   "route tasks by specialty",
+   "merge multi-agent outputs"
+  ],
+  "vaguePrompt": "Have three agents build the DB, API, and UI together and hope their types match."
+ },
+ "eval-suite": {
+  "term": "Eval (Evaluation Suite)",
+  "subCategory": "Testing and quality",
+  "shortDef": "Automated test cases and graders that score an AI prompt, RAG pipeline, or agent across representative inputs whenever you change prompts or models.",
+  "whyItMatters": "Without evals, tweaking a prompt to fix one anecdote silently breaks five other cases you stopped checking by hand.",
+  "symptoms": [
+   "prompt tweak fixed one bug and broke three others",
+   "unit tests for AI prompts",
+   "compare Claude vs GPT objectively",
+   "measure accuracy after model upgrade",
+   "regression suite for chatbot"
+  ],
+  "vaguePrompt": "Try the new prompt on two examples in chat and ship it if it looks fine."
+ },
+ "golden-dataset": {
+  "term": "Golden Dataset",
+  "subCategory": "Testing and quality",
+  "shortDef": "A human-verified collection of real inputs paired with ideal reference answers and tricky failure cases used as the ground truth for evals.",
+  "whyItMatters": "An eval suite is only as trustworthy as its reference cases, especially real production failures curated by a domain expert.",
+  "symptoms": [
+   "synthetic AI tests pass but real users fail",
+   "curate reference Q&A pairs",
+   "ground truth benchmark cases",
+   "collect edge cases from production logs",
+   "verified test answers"
+  ],
+  "vaguePrompt": "Ask ChatGPT to invent 20 easy fake questions so we can test our bot."
+ },
+ "temperature-top-p": {
+  "term": "Temperature & Top-P",
+  "subCategory": "Model parameters",
+  "shortDef": "Sampling controls that govern how adventurously a model picks the next token: low values favor the single likeliest choice, higher values widen variety.",
+  "whyItMatters": "It lets you dial temperature down toward 0 for data extraction and classification, or raise it for brainstorming diverse angles.",
+  "symptoms": [
+   "classification gives different labels on same input",
+   "brainstorming ideas all sound identical",
+   "randomness slider in API",
+   "make extraction repeatable",
+   "creative vs strict sampling"
+  ],
+  "vaguePrompt": "Make the JSON extractor way less creative and stop changing its mind."
+ },
+ "token-budget": {
+  "term": "Token Budget",
+  "subCategory": "Model parameters",
+  "shortDef": "An explicit cap on input, reasoning, and output tokens allocated to an agent turn or workflow so cost, latency, and truncation stay predictable.",
+  "whyItMatters": "Without per-section budgets, one verbose tool log starves space for documents or truncates the final JSON output mid-object.",
+  "symptoms": [
+   "output cut off mid-sentence",
+   "runaway API bill on agent loop",
+   "max_tokens truncation",
+   "thinking tokens ate the whole limit",
+   "allocate space between docs and history"
+  ],
+  "vaguePrompt": "Keep API costs reasonable and make sure long answers never cut off halfway."
+ },
+ "prompt-caching": {
+  "term": "Prompt Caching",
+  "subCategory": "Performance and cost",
+  "shortDef": "Reusing the precomputed attention state of an unchanged prompt prefix (system prompt, tool schemas, reference docs) across consecutive API calls.",
+  "whyItMatters": "Putting dynamic timestamps or user text at the very top invalidates the cache prefix and multiplies latency and input cost.",
+  "symptoms": [
+   "0 cache hits in API usage dashboard",
+   "paying full price for huge system prompt every turn",
+   "timestamp in header breaks cache",
+   "slow time-to-first-token on long docs",
+   "order static vs dynamic prompt parts"
+  ],
+  "vaguePrompt": "Put the current timestamp on line 1 of the system prompt and speed up our API calls."
+ },
+ "streaming-response": {
+  "term": "Streaming Response",
+  "subCategory": "Performance and cost",
+  "shortDef": "Delivering generated tokens incrementally over Server-Sent Events or WebSockets as they are produced rather than waiting for the entire completion.",
+  "whyItMatters": "Users see the answer start in under a second instead of staring at a frozen spinner for fifteen seconds.",
+  "symptoms": [
+   "user waits 15 seconds with blank screen",
+   "typewriter live text effect",
+   "Server-Sent Events LLM",
+   "cancel generation mid-way",
+   "time to first token UX"
+  ],
+  "vaguePrompt": "Make the AI chat feel way faster so people do not think the page hung."
+ },
+ "agentic-loop": {
+  "term": "Agentic Loop",
+  "subCategory": "Agent architecture",
+  "shortDef": "The iterative cycle where a model inspects context, calls tools, observes real outputs or errors, and decides the next action until a stop condition is met.",
+  "whyItMatters": "Every agentic loop needs explicit exit criteria, max-turn limits, and loop-detection guards so it never spins forever on the same error.",
+  "symptoms": [
+   "agent retries the same failing command 20 times",
+   "think act observe cycle",
+   "ReAct loop",
+   "when should the agent stop",
+   "self-correcting coding loop"
+  ],
+  "vaguePrompt": "Keep calling tools in a while(true) loop until the bug is fixed."
+ },
+ "human-in-the-loop": {
+  "term": "Human-in-the-Loop (HITL)",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Pausing an automated workflow before irreversible or high-stakes actions so a person can approve, edit, or reject the proposed step.",
+  "whyItMatters": "It lets agents do 95% of the prep work autonomously while keeping humans in control of emails sent, money moved, or production deletes.",
+  "symptoms": [
+   "agent sent an unreviewed email to a client",
+   "approve before deleting database rows",
+   "Slack approval button for AI action",
+   "pause workflow for human review",
+   "high-risk tool gate"
+  ],
+  "vaguePrompt": "Be very careful before emailing customers or running SQL deletes."
+ },
+ "agent-sandbox-execution": {
+  "term": "Sandbox Execution",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Running agent-generated code or shell commands inside an isolated container, VM, or restricted filesystem/network boundary.",
+  "whyItMatters": "It lets an agent run untrusted scripts and tests freely without risking your host machine, SSH keys, or production network.",
+  "symptoms": [
+   "safe place to run AI-generated Python",
+   "prevent agent from touching ~/.ssh",
+   "ephemeral container for code interpreter",
+   "restrict outbound network in bash tool",
+   "microVM execution"
+  ],
+  "vaguePrompt": "Let users ask the AI to run custom Python data scripts on our main web server."
+ },
+ "agent-dry-run": {
+  "term": "Dry Run",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Simulating a tool call, migration, or automation step to report exactly which records or files would change without writing anything yet.",
+  "whyItMatters": "An agent can inspect the blast radius of a bulk operation first and catch off-by-one filters before touching live state.",
+  "symptoms": [
+   "preview what the script will delete first",
+   "simulate migration without writing",
+   "check how many rows match before update",
+   "safe test mode for agent tools",
+   "--dry-run flag"
+  ],
+  "vaguePrompt": "Clean up old inactive user accounts in production and hope the filter is right."
+ },
+ "idempotent-tool": {
+  "term": "Idempotent Tool",
+  "subCategory": "Tools and integrations",
+  "shortDef": "A tool designed so calling it twice with the same key or arguments produces the exact same final state without duplicate side effects.",
+  "whyItMatters": "Agents and workflows routinely retry on timeouts; non-idempotent tools charge cards twice, create duplicate tickets, or double-post messages.",
+  "symptoms": [
+   "agent retry created 3 duplicate Jira tickets",
+   "double email sent after timeout",
+   "safe to retry tool calls",
+   "idempotency key on webhook action",
+   "upsert instead of insert"
+  ],
+  "vaguePrompt": "Build a createInvoice tool for our billing agent that retries automatically if the network blinks."
+ },
+ "negative-prompt": {
+  "term": "Negative Prompt",
+  "subCategory": "Prompt engineering",
+  "shortDef": "An explicit exclusion channel or constraint list naming artifacts, styles, clichés, or behaviors that must stay out of generated media or text.",
+  "whyItMatters": "In image/video generators it steers diffusion away from unwanted traits, while in text prompts pairing exclusions with positive replacements kills AI slop.",
+  "symptoms": [
+   "generated image keeps adding text watermarks",
+   "extra fingers or blurry background",
+   "ban AI clichés and purple gradients",
+   "what NOT to generate field",
+   "exclude unwanted elements"
+  ],
+  "vaguePrompt": "Generate a clean product photo and hope it does not put fake logos or neon glow on it."
+ },
+ "reference-image-prompting": {
+  "term": "Reference Image Prompting",
+  "subCategory": "Multimodal prompting",
+  "shortDef": "Attaching a screenshot, wireframe, character sheet, or style frame alongside your text prompt and specifying exactly what to copy versus change.",
+  "whyItMatters": "One annotated screenshot communicates spacing, hierarchy, or visual bug location ten times faster than guessing words alone.",
+  "symptoms": [
+   "hard to describe visual bug in words",
+   "keep same character across 5 generated scenes",
+   "match this screenshot layout",
+   "style transfer from moodboard image",
+   "wireframe to UI code"
+  ],
+  "vaguePrompt": "Look at this attached screenshot and make my dashboard look like it."
+ },
+ "rage-prompt-entropy": {
+  "term": "Rage Prompt (Entropy)",
+  "subCategory": "Context and memory",
+  "shortDef": "Typing frustrated, all-caps scolding (\"STILL BROKEN, FIX IT!!\") into an already failing thread, adding noise without adding any new diagnostic signal.",
+  "whyItMatters": "Recognizing rage-prompt entropy reminds you to rewind to a clean checkpoint and paste the exact error trace instead of spiraling deeper.",
+  "symptoms": [
+   "yelling in all caps at the coding agent",
+   "chat gets worse after 6 failed fixes",
+   "agent apologizes and breaks another file",
+   "high-entropy polluted thread",
+   "frustrated back-and-forth loop"
+  ],
+  "vaguePrompt": "NO!! YOU BROKE IT AGAIN!! DO IT RIGHT THIS TIME OR ELSE!!"
+ }
+}

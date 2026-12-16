@@ -1,0 +1,267 @@
+{
+ "mono-compatibility": {
+  "term": "Mono Compatibility",
+  "subCategory": "Mixing",
+  "shortDef": "A mix that still sounds right when left and right are summed into one speaker.",
+  "whyItMatters": "It catches elements that cancel out on phones and public speakers.",
+  "symptoms": [
+   "instrument vanishes on phone",
+   "sounds hollow on one speaker",
+   "bass disappears in clubs",
+   "phase problem",
+   "bluetooth speaker sounds different"
+  ],
+  "vaguePrompt": "It sounds odd on my phone."
+ },
+ "pitch-shift": {
+  "term": "Pitch Shift",
+  "subCategory": "Audio editing",
+  "shortDef": "Raises or lowers the pitch of a sound, ideally without changing its duration.",
+  "whyItMatters": "It states how many semitones, and that the speed must stay.",
+  "symptoms": [
+   "song is too high to sing",
+   "deeper voice",
+   "chipmunk voice",
+   "match the key",
+   "anonymous voice"
+  ],
+  "vaguePrompt": "Make the voice higher."
+ },
+ "time-stretch": {
+  "term": "Time Stretch",
+  "subCategory": "Audio editing",
+  "shortDef": "Makes audio longer or shorter without changing its pitch.",
+  "whyItMatters": "It fits audio to a duration while keeping voices natural.",
+  "symptoms": [
+   "voiceover is 3 seconds too long",
+   "fit music to the video",
+   "speed up without chipmunk",
+   "slow a loop to tempo",
+   "ad must be exactly 30s"
+  ],
+  "vaguePrompt": "Make the voiceover fit the video."
+ },
+ "fade-in-fade-out": {
+  "term": "Fade-In / Fade-Out",
+  "subCategory": "Transitions",
+  "shortDef": "A gradual rise from silence at the start, or a gradual drop to silence at the end.",
+  "whyItMatters": "It avoids clicks and abrupt endings with a chosen duration.",
+  "symptoms": [
+   "music starts too suddenly",
+   "song ends abruptly",
+   "click at the start of a clip",
+   "smooth intro",
+   "outro music"
+  ],
+  "vaguePrompt": "Do not let the music stop so suddenly."
+ },
+ "soundscape": {
+  "term": "Soundscape",
+  "subCategory": "Ambience",
+  "shortDef": "A designed world of layered sounds that tells where and when you are, sometimes with no picture at all.",
+  "whyItMatters": "It asks for a composed scene with depth, more than one background loop.",
+  "symptoms": [
+   "immersive world with sound",
+   "meditation background",
+   "fantasy forest at night",
+   "game location audio",
+   "audio storytelling"
+  ],
+  "vaguePrompt": "Make a forest sound."
+ },
+ "audio-ducking-curve": {
+  "term": "Audio Ducking Curve",
+  "subCategory": "Mixing",
+  "shortDef": "The shape of the volume dip applied to music while a voice speaks: how fast it drops, how low it goes and how it comes back.",
+  "whyItMatters": "It controls the feel of the dip, so the music does not jump down and pop back up between words.",
+  "symptoms": [
+   "music pumps between words",
+   "volume jumps under my voice",
+   "smooth the music dip",
+   "fade music when narrator talks"
+  ],
+  "vaguePrompt": "Make the music go down smoothly when I talk."
+ },
+ "parametric-eq": {
+  "term": "Parametric EQ",
+  "subCategory": "Equalization",
+  "shortDef": "An equalizer where you choose the exact frequency, the boost or cut amount and the width of the area affected.",
+  "whyItMatters": "It lets you give numbers (frequency, gain, Q) instead of asking for a better sound.",
+  "symptoms": [
+   "voice sounds boxy",
+   "fix one annoying frequency",
+   "precise tone control",
+   "a bit more presence"
+  ],
+  "vaguePrompt": "Make my voice sound better."
+ },
+ "shelf-filter": {
+  "term": "Shelf Filter",
+  "subCategory": "Equalization",
+  "shortDef": "An EQ curve that raises or lowers everything above or below a chosen frequency by the same amount.",
+  "whyItMatters": "It changes brightness or warmth gently without cutting anything off.",
+  "symptoms": [
+   "sound a bit dull",
+   "too much bass overall",
+   "add brightness gently",
+   "tone down all the highs"
+  ],
+  "vaguePrompt": "Make it a bit brighter."
+ },
+ "notch-filter": {
+  "term": "Notch Filter",
+  "subCategory": "Filtering",
+  "shortDef": "A very narrow cut that removes one precise frequency, such as a mains hum or a whistle.",
+  "whyItMatters": "It removes one noise without dulling the rest of the recording.",
+  "symptoms": [
+   "constant buzzing noise",
+   "electrical hum on the mic",
+   "high whistle in the recording",
+   "one tone I want gone"
+  ],
+  "vaguePrompt": "Remove that buzzing noise."
+ },
+ "band-pass-filter": {
+  "term": "Band-Pass Filter",
+  "subCategory": "Filtering",
+  "shortDef": "Keeps only a range of frequencies and removes both the lows and the highs around it.",
+  "whyItMatters": "It creates the small speaker, radio or walkie-talkie color with one instruction.",
+  "symptoms": [
+   "walkie talkie voice",
+   "sound from a tiny speaker",
+   "old radio effect",
+   "keep only the middle"
+  ],
+  "vaguePrompt": "Make it sound like a walkie-talkie."
+ },
+ "telephone-effect": {
+  "term": "Telephone Effect",
+  "subCategory": "Tone and color",
+  "shortDef": "A voice reduced to the narrow range of a phone line, about 300 Hz to 3.4 kHz, so it reads as a call.",
+  "whyItMatters": "It tells the viewer who is on the other end of the line without any on-screen explanation.",
+  "symptoms": [
+   "character talks on the phone",
+   "voice from a call",
+   "lo-fi phone quote",
+   "interview by phone"
+  ],
+  "vaguePrompt": "Make it sound like a phone call."
+ },
+ "radio-compression": {
+  "term": "Radio Compression",
+  "subCategory": "Dynamics",
+  "shortDef": "Heavy, fast compression that makes a voice dense, loud and always at the same level, like a broadcast host.",
+  "whyItMatters": "It asks for a punchy announcer voice, not just a louder file.",
+  "symptoms": [
+   "radio host voice",
+   "voice level goes up and down",
+   "punchy narration",
+   "sounds weak and distant"
+  ],
+  "vaguePrompt": "Make my voice sound like radio."
+ },
+ "multiband-compression": {
+  "term": "Multiband Compression",
+  "subCategory": "Dynamics",
+  "shortDef": "Compression applied separately to lows, mids and highs, so one range can be tamed without squashing the others.",
+  "whyItMatters": "It solves problems that only appear in one part of the spectrum.",
+  "symptoms": [
+   "bass booms on some notes",
+   "harsh only when loud",
+   "mix collapses on kicks",
+   "tame one range only"
+  ],
+  "vaguePrompt": "Fix the mix when the bass gets too loud."
+ },
+ "upward-compression": {
+  "term": "Upward Compression",
+  "subCategory": "Dynamics",
+  "shortDef": "Compression that raises the quiet parts instead of lowering the loud ones, revealing detail.",
+  "whyItMatters": "It brings up whispers and texture without crushing the peaks.",
+  "symptoms": [
+   "quiet parts disappear",
+   "keep the punch but raise details",
+   "whispers too low",
+   "lifeless after heavy compression"
+  ],
+  "vaguePrompt": "I cannot hear the quiet parts."
+ },
+ "expander-dynamics": {
+  "term": "Expander",
+  "subCategory": "Dynamics",
+  "shortDef": "The opposite of a compressor: it makes quiet sounds even quieter, increasing contrast and lowering background noise.",
+  "whyItMatters": "It reduces noise between words more gently than a gate that cuts everything.",
+  "symptoms": [
+   "background noise between sentences",
+   "gate sounds choppy",
+   "room noise in pauses",
+   "more dynamic contrast"
+  ],
+  "vaguePrompt": "Lower the noise when I am not talking."
+ },
+ "de-reverb": {
+  "term": "De-Reverb",
+  "subCategory": "Voice cleanup",
+  "shortDef": "Processing that reduces the echo of a room that was recorded along with the voice.",
+  "whyItMatters": "It names the real problem of a bathroom-sounding take, which noise removal alone does not fix.",
+  "symptoms": [
+   "sounds like a bathroom",
+   "room echo on my voice",
+   "recorded in an empty room",
+   "voice sounds far away"
+  ],
+  "vaguePrompt": "Remove the echo from my recording."
+ },
+ "de-click-mouth-noise": {
+  "term": "De-Click / Mouth Noise Removal",
+  "subCategory": "Voice cleanup",
+  "shortDef": "Repair that removes small clicks, lip smacks and saliva noises from a voice recording.",
+  "whyItMatters": "It asks for targeted repair instead of cutting words by hand.",
+  "symptoms": [
+   "lip smacking sounds",
+   "tiny clicks between words",
+   "wet mouth noises",
+   "close mic sounds gross"
+  ],
+  "vaguePrompt": "Clean the weird mouth sounds."
+ },
+ "breath-control": {
+  "term": "Breath Control",
+  "subCategory": "Voice cleanup",
+  "shortDef": "Lowering the volume of breaths between phrases instead of deleting them.",
+  "whyItMatters": "It keeps a voice human while removing the gasps that distract.",
+  "symptoms": [
+   "loud breathing in narration",
+   "gasps before each sentence",
+   "breaths sound huge after compression",
+   "voice sounds robotic without breaths"
+  ],
+  "vaguePrompt": "Remove all the breathing."
+ },
+ "peak-vs-loudness-normalization": {
+  "term": "Normalization (Peak vs LUFS)",
+  "subCategory": "Mastering",
+  "shortDef": "Automatically adjusting a file level, either so its highest peak hits a target or so its perceived loudness (LUFS) does.",
+  "whyItMatters": "It avoids videos that reach the same peak but still sound far louder or quieter than each other.",
+  "symptoms": [
+   "clips have different volumes",
+   "my video is quieter than others",
+   "normalize did nothing",
+   "level all the episodes"
+  ],
+  "vaguePrompt": "Make all my audio the same volume."
+ },
+ "true-peak-dbtp": {
+  "term": "True Peak (-1 dBTP)",
+  "subCategory": "Mastering",
+  "shortDef": "The real highest level of a signal once rebuilt as sound, which can exceed what the sample meter shows.",
+  "whyItMatters": "It prevents distortion after platforms re-encode your file.",
+  "symptoms": [
+   "crackles after upload",
+   "clean in editor but distorted online",
+   "meter shows no clipping",
+   "delivery spec asks dBTP"
+  ],
+  "vaguePrompt": "Stop the audio from distorting on YouTube."
+ }
+}

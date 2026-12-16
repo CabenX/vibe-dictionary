@@ -1,0 +1,184 @@
+{
+ "architecture-decision-record": {
+  "term": "Architecture Decision Record (ADR)",
+  "subCategory": "작업 흐름",
+  "shortDef": "기술 결정과 그 배경, 검토한 선택지, 결과를 남기는 짧은 파일입니다.",
+  "whyItMatters": "새 에이전트 세션이 결정 이유를 파악해 과거 선택을 무심코 되돌리는 일을 줄입니다.",
+  "symptoms": [
+   "에이전트가 이미 제외한 라이브러리를 다시 제안함",
+   "왜 그렇게 결정했는지 아무도 기억하지 못함",
+   "매달 같은 논쟁을 함",
+   "아키텍처 변경이 기록되지 않음"
+  ],
+  "vaguePrompt": "우리가 Postgres를 쓴다는 점을 기억해 줘."
+ },
+ "golden-output-snapshot": {
+  "term": "Golden Output Snapshot",
+  "subCategory": "운영",
+  "shortDef": "새 실행 결과와 비교할 수 있도록 검토하고 승인한 출력을 저장한 기준 스냅샷입니다.",
+  "whyItMatters": "프롬프트나 모델을 바꿨을 때 출력에서 정확히 무엇이 달라졌는지 보여 줍니다.",
+  "symptoms": [
+   "출력이 바뀌었는데 아무도 알아차리지 못함",
+   "업데이트 후 형식이 깨짐",
+   "기억에 의존해 검토함",
+   "고객이 먼저 알아차림"
+  ],
+  "vaguePrompt": "결과가 그대로 유지되는지 확인해 줘."
+ },
+ "shadow-mode-rollout": {
+  "term": "Shadow Mode Rollout",
+  "subCategory": "운영",
+  "shortDef": "사용자에게 결과를 노출하거나 영향을 주지 않으면서 실제 입력으로 새 에이전트를 실행하는 배포 방식입니다.",
+  "whyItMatters": "사용자에게 영향을 주지 않고 실제 트래픽에서 성능을 측정할 수 있습니다.",
+  "symptoms": [
+   "기능을 켜기 불안함",
+   "시연은 잘했는데 실제 사용에서는 실패함",
+   "비교할 실제 데이터가 없음",
+   "첫날부터 사고가 발생함"
+  ],
+  "vaguePrompt": "새 봇을 조심스럽게 시험해 봐."
+ },
+ "prompt-ab-testing": {
+  "term": "Prompt A/B Testing",
+  "subCategory": "운영",
+  "shortDef": "같은 입력이나 나눈 트래픽에서 정해진 지표로 프롬프트 두 버전을 비교하는 방식입니다.",
+  "whyItMatters": "더 좋아 보이는 프롬프트가 실제 지표에서는 점수가 낮을 수 있습니다.",
+  "symptoms": [
+   "감으로 프롬프트를 바꿈",
+   "끝없이 조금씩 조정함",
+   "개선 여부를 입증하지 못함",
+   "예시 하나로 결론을 냄"
+  ],
+  "vaguePrompt": "어느 프롬프트가 더 좋아?"
+ },
+ "confidence-based-escalation": {
+  "term": "Confidence-Based Escalation",
+  "subCategory": "오케스트레이션",
+  "shortDef": "저렴한 모델을 먼저 사용하고 검증을 통과하지 못하거나 불확실성이 높으면 더 강한 모델에 넘기는 방식입니다.",
+  "whyItMatters": "쉬운 사례의 비용을 낮추면서 어려운 사례에서는 품질을 확보할 수 있습니다.",
+  "symptoms": [
+   "모든 작업에 최상위 모델을 사용함",
+   "저렴한 모델의 실패가 드러나지 않음",
+   "청구 비용이 너무 높음",
+   "어려운 사례에 답을 잘못함"
+  ],
+  "vaguePrompt": "가능하면 더 저렴한 모델을 사용해 줘."
+ },
+ "local-vs-cloud-inference": {
+  "term": "Local vs Cloud Inference",
+  "subCategory": "모델",
+  "shortDef": "자체 하드웨어에서 모델을 실행할지 호스팅 서비스를 통해 실행할지 선택하는 문제입니다.",
+  "whyItMatters": "개인정보 보호와 고정 비용을 모델 품질 및 운영 편의성과 함께 비교해야 합니다.",
+  "symptoms": [
+   "민감한 데이터를 외부로 보낼 수 없음",
+   "API 비용이 늘어남",
+   "GPU 메모리가 너무 작음",
+   "오프라인 사용이 필요함"
+  ],
+  "vaguePrompt": "내 PC에서 AI를 실행하는 게 좋을까?"
+ },
+ "model-quantization": {
+  "term": "Quantization (4-bit / 8-bit)",
+  "subCategory": "모델",
+  "shortDef": "모델 가중치를 더 적은 비트로 저장해 품질을 일부 양보하는 대신 메모리 사용량을 줄이는 기법입니다.",
+  "whyItMatters": "소비자용 그래픽 카드의 메모리에도 모델을 올릴 수 있게 해 줍니다.",
+  "symptoms": [
+   "메모리 부족 오류",
+   "모델이 너무 커서 로드하지 못함",
+   "CPU에서 매우 느림",
+   "압축 뒤 품질이 떨어짐"
+  ],
+  "vaguePrompt": "모델 크기를 줄여 줘."
+ },
+ "model-distillation": {
+  "term": "Distillation",
+  "subCategory": "모델",
+  "shortDef": "선택한 작업에서 작은 모델이 큰 모델의 답변을 모방하도록 훈련하는 기법입니다.",
+  "whyItMatters": "범위가 좁고 요청량이 많은 작업에서 비용과 지연 시간을 줄일 수 있습니다.",
+  "symptoms": [
+   "대규모로 사용하니 큰 모델이 너무 느림",
+   "요청당 비용이 너무 비쌈",
+   "작업 범위가 좁고 반복적임",
+   "온디바이스 모델이 필요함"
+  ],
+  "vaguePrompt": "큰 모델을 저렴하게 쓸 수 있는 작은 버전으로 만들어 줘."
+ },
+ "fine-tuning-vs-rag": {
+  "term": "Fine-Tuning vs RAG vs Prompting",
+  "subCategory": "모델",
+  "shortDef": "프롬프트 작성, 관련 문서 검색, 추가 학습으로 모델을 작업에 맞게 조정하는 세 가지 방식입니다.",
+  "whyItMatters": "문서 검색이나 지시 개선으로 더 빨리 풀 수 있는 문제에도 추가 학습을 선택하는 경우가 많습니다.",
+  "symptoms": [
+   "문서로 모델을 학습시키려 함",
+   "사실관계가 매주 바뀜",
+   "원하는 스타일과 맞지 않음",
+   "학습용 예시가 없음"
+  ],
+  "vaguePrompt": "우리 회사에 맞게 AI를 훈련시켜 줘."
+ },
+ "lora-adapter": {
+  "term": "LoRA Adapter",
+  "subCategory": "모델",
+  "shortDef": "모델 전체를 다시 학습하지 않고 특정 작업에 맞추는 소수의 추가 가중치입니다.",
+  "whyItMatters": "학습 비용이 낮고 교체하기 쉬워 이미지 스타일 적용에 자주 사용합니다.",
+  "symptoms": [
+   "이미지마다 캐릭터가 다르게 보임",
+   "고유한 스타일을 재현하지 못함",
+   "전체 학습 비용이 너무 높음",
+   "한 기본 모델에 여러 스타일 적용"
+  ],
+  "vaguePrompt": "내 스타일로 이미지를 만들어 줘."
+ },
+ "synthetic-preference-data": {
+  "term": "Synthetic Preference Data",
+  "subCategory": "모델",
+  "shortDef": "모델 학습이나 평가에 쓰기 위해 생성한 상대적으로 좋은 답변과 나쁜 답변의 쌍입니다.",
+  "whyItMatters": "답변의 품질 차이가 실제로 존재하고 검증돼야 쌍을 통해 의미 있는 학습을 할 수 있습니다.",
+  "symptoms": [
+   "긴 답변이 무조건 이김",
+   "답변 쌍의 차이가 지나치게 뻔함",
+   "판단 근거가 적혀 있지 않음",
+   "평가 모델이 자기 스타일을 선호함"
+  ],
+  "vaguePrompt": "학습 데이터를 만들어 줘."
+ },
+ "tool-description-design": {
+  "term": "Tool Description Design",
+  "subCategory": "오케스트레이션",
+  "shortDef": "모델이 적절한 도구를 골라 정확하게 사용하도록 도구의 이름, 목적, 매개변수, 한계를 정리하는 작업입니다.",
+  "whyItMatters": "도구 설명은 모델이 행동하기 전에 읽는 프롬프트 역할을 합니다.",
+  "symptoms": [
+   "잘못된 도구가 선택됨",
+   "매개변수에 잘못된 값이 들어감",
+   "두 도구가 똑같아 보임",
+   "도구가 한 번도 쓰이지 않음"
+  ],
+  "vaguePrompt": "검색 도구를 추가해 줘."
+ },
+ "read-before-write-rule": {
+  "term": "Read-Before-Write Rule",
+  "subCategory": "안전",
+  "shortDef": "내용을 변경하거나 덮어쓰기 전에 에이전트가 현재 상태를 먼저 읽어야 한다는 규칙입니다.",
+  "whyItMatters": "추측하거나 오래된 버전을 바탕으로 편집하는 일을 막습니다.",
+  "symptoms": [
+   "기존 파일이 더 짧은 파일로 대체됨",
+   "수동 편집이 사라짐",
+   "함수가 중복으로 생김",
+   "편집 대상이 현재 파일과 일치하지 않음"
+  ],
+  "vaguePrompt": "설정 파일을 업데이트해 줘."
+ },
+ "definition-of-done-contract": {
+  "term": "Definition of Done",
+  "subCategory": "작업 흐름",
+  "shortDef": "작업을 완료로 간주하기 전에 모두 충족해야 하는, 관찰 가능한 검증 항목의 목록입니다.",
+  "whyItMatters": "완료 기준이 없으면 에이전트가 코드가 그럴듯해 보이는 시점에 멈출 수 있습니다.",
+  "symptoms": [
+   "실행도 하지 않고 완료됐다고 함",
+   "모바일 버전이 없음",
+   "문서를 업데이트하지 않음",
+   "사용자가 오류를 찾아냄"
+  ],
+  "vaguePrompt": "기능을 제대로 마무리해 줘."
+ }
+}

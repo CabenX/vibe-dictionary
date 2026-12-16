@@ -1,0 +1,132 @@
+{
+ "stem-separation": {
+  "term": "Stem Separation",
+  "subCategory": "AI music",
+  "shortDef": "Splitting a finished song into vocals, drums, bass and other parts, usually with AI.",
+  "whyItMatters": "It lets you remix or clear the voice range without the original session.",
+  "symptoms": [
+   "remove vocals from a song",
+   "AI music vocals too loud",
+   "need only the drums",
+   "music fights narration"
+  ],
+  "vaguePrompt": "Take the singer out of this song."
+ },
+ "tempo-map-grid": {
+  "term": "Tempo Map / Grid",
+  "subCategory": "Music structure",
+  "shortDef": "The timeline of beats and tempo changes that edits and notes snap to.",
+  "whyItMatters": "It lets cuts land on beats instead of near them.",
+  "symptoms": [
+   "cuts miss the beat",
+   "loop drifts",
+   "song speeds up",
+   "cannot sync edits"
+  ],
+  "vaguePrompt": "Sync my edit with the music."
+ },
+ "swing-groove-quantize": {
+  "term": "Swing / Groove Quantize",
+  "subCategory": "Music structure",
+  "shortDef": "Snapping notes to a grid where offbeats are slightly delayed to create feel.",
+  "whyItMatters": "It separates a human groove from a mechanical loop.",
+  "symptoms": [
+   "beat sounds robotic",
+   "hip-hop feel needed",
+   "too straight",
+   "drums lack bounce"
+  ],
+  "vaguePrompt": "Make the beat feel less robotic."
+ },
+ "call-and-response": {
+  "term": "Call-and-Response Melody",
+  "subCategory": "AI music",
+  "shortDef": "A short musical phrase answered by a second one.",
+  "whyItMatters": "It gives a generator a clear melodic structure instead of wandering notes.",
+  "symptoms": [
+   "melody wanders",
+   "hook not memorable",
+   "need dialogue between instruments",
+   "AI song lacks structure"
+  ],
+  "vaguePrompt": "Write a catchy melody."
+ },
+ "tension-and-release": {
+  "term": "Tension-and-Release Cadence",
+  "subCategory": "Music structure",
+  "shortDef": "Building unstable harmony or energy, then resolving it.",
+  "whyItMatters": "It tells the music where to create suspense and where to relax.",
+  "symptoms": [
+   "music has no payoff",
+   "constant energy",
+   "reveal needs resolution",
+   "score feels flat"
+  ],
+  "vaguePrompt": "Make the music more emotional."
+ },
+ "bridge-pre-chorus": {
+  "term": "Bridge / Pre-Chorus",
+  "subCategory": "AI music",
+  "shortDef": "A pre-chorus builds into the chorus; a bridge is a contrasting section, often late in the song.",
+  "whyItMatters": "Section names steer AI song generators.",
+  "symptoms": [
+   "song repeats too much",
+   "chorus arrives abruptly",
+   "need a change late in the track",
+   "AI lyrics loop"
+  ],
+  "vaguePrompt": "Make the song less repetitive."
+ },
+ "outro-fade-out": {
+  "term": "Outro Fade-Out",
+  "subCategory": "Music structure",
+  "shortDef": "The music gradually lowers to silence during the ending.",
+  "whyItMatters": "It gives a length and a finish instead of an abrupt stop.",
+  "symptoms": [
+   "music stops suddenly",
+   "end screen feels cut",
+   "video ends awkwardly",
+   "track longer than video"
+  ],
+  "vaguePrompt": "End the music nicely."
+ },
+ "foley-footsteps-sync": {
+  "term": "Foley Footsteps Sync",
+  "subCategory": "Sound design",
+  "shortDef": "Placing each footstep sound on the exact frame where a foot lands, matching the surface.",
+  "whyItMatters": "It makes movement believable, especially in generated video.",
+  "symptoms": [
+   "walking feels silent or fake",
+   "steps out of sync",
+   "wrong floor sound",
+   "AI clip has no sound"
+  ],
+  "vaguePrompt": "Add footstep sounds."
+ },
+ "ambience-crossfade-bed": {
+  "term": "Ambience Crossfade Bed",
+  "subCategory": "Sound design",
+  "shortDef": "A continuous background sound that blends smoothly from one location to the next.",
+  "whyItMatters": "It hides picture cuts and keeps silence from feeling broken.",
+  "symptoms": [
+   "background jumps at cuts",
+   "scene change sounds abrupt",
+   "dead silence between clips",
+   "location sound mismatch"
+  ],
+  "vaguePrompt": "Smooth the background between scenes."
+ },
+ "spatial-reverb-distance": {
+  "term": "Spatial Reverb Distance",
+  "subCategory": "Mixing",
+  "shortDef": "Placing a source near or far with reverb amount, pre-delay, level and high-frequency loss.",
+  "whyItMatters": "It describes depth, which panning alone cannot.",
+  "symptoms": [
+   "everything sounds equally close",
+   "distant shout needed",
+   "no depth in the scene",
+   "off-screen voice"
+  ],
+  "vaguePrompt": "Make that voice sound far away."
+ }
+}

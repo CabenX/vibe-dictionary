@@ -1,0 +1,262 @@
+{
+ "split-flap-board-animation": {
+  "term": "Split-Flap Board Animation",
+  "subCategory": "Animated typography",
+  "shortDef": "A character change made by rotating separate upper and lower halves around a central hinge.",
+  "whyItMatters": "A fixed baseline and ordered face swap preserve the mechanical reading of the display.",
+  "symptoms": [
+   "digits should flip instead of roll",
+   "hinge appears at the wrong height",
+   "old and new digits show together",
+   "columns shift when value changes"
+  ],
+  "vaguePrompt": "Make the number board flip like a departure display."
+ },
+ "kinetic-counter-easing": {
+  "term": "Kinetic Counter Easing",
+  "subCategory": "Animated typography",
+  "shortDef": "Applying a timing curve to the interpolated numeric value of a counter.",
+  "whyItMatters": "A decelerating count gets close to its total quickly and leaves the final readings easy to follow.",
+  "symptoms": [
+   "counter races through final digits",
+   "count restarts when updated",
+   "display rounds to the wrong end value",
+   "numbers jump at constant speed"
+  ],
+  "vaguePrompt": "Make the revenue counter land gently on the total."
+ },
+ "chart-bar-grow-stagger": {
+  "term": "Chart Bar Grow Stagger",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A chart entrance where each bar grows from its baseline with a short start offset.",
+  "whyItMatters": "A shared baseline and fixed scale preserve valid comparisons throughout the presentation.",
+  "symptoms": [
+   "bars grow from the middle",
+   "axis scale shifts with animation",
+   "series appears all at once",
+   "last bar stays hidden too long"
+  ],
+  "vaguePrompt": "Grow the chart bars in a quick sequence."
+ },
+ "svg-line-draw-on-scroll": {
+  "term": "SVG Line Draw on Scroll",
+  "subCategory": "Scroll motion",
+  "shortDef": "A stroke reveal whose visible length follows scroll progress.",
+  "whyItMatters": "Normalizing path length keeps the scroll mapping consistent even when the path geometry changes.",
+  "symptoms": [
+   "line draws before it enters view",
+   "stroke jumps between scroll positions",
+   "draw does not rewind",
+   "line ends before the scroll section"
+  ],
+  "vaguePrompt": "Draw the SVG line as I scroll down."
+ },
+ "donut-arc-sweep": {
+  "term": "Donut Arc Sweep",
+  "subCategory": "Micro-interactions",
+  "shortDef": "Animating donut chart arcs to angles proportional to the values of their categories.",
+  "whyItMatters": "Stable segment order and anchors keep categories traceable across updates.",
+  "symptoms": [
+   "donut slices overlap",
+   "arc starts at inconsistent angle",
+   "updating categories swap colors",
+   "arc sweep feels uneven"
+  ],
+  "vaguePrompt": "Animate the donut segments when the data loads."
+ },
+ "pulse-radar-ping": {
+  "term": "Radar Ping Pulse",
+  "subCategory": "Visual effects",
+  "shortDef": "An expanding ring that fades as it moves away from a fixed point.",
+  "whyItMatters": "A short lived outer pulse calls attention while the central marker retains its location.",
+  "symptoms": [
+   "marker needs a live signal",
+   "multiple rings obscure the map",
+   "ping snaps away",
+   "center moves with the effect"
+  ],
+  "vaguePrompt": "Put a subtle radar ping around the live marker."
+ },
+ "live-typing-indicator": {
+  "term": "Live Typing Indicator",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A conversational status that animates while another participant is composing a message.",
+  "whyItMatters": "A state timeout keeps brief disconnects or missing events from displaying stale activity.",
+  "symptoms": [
+   "typing status outlives typing",
+   "indicator flickers between keystrokes",
+   "dots never stop after disconnect",
+   "message announces repeatedly"
+  ],
+  "vaguePrompt": "Show when the other person is typing."
+ },
+ "message-bubble-pop-in": {
+  "term": "Message Bubble Pop-In",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A brief rise or scale change when a new chat bubble enters the transcript.",
+  "whyItMatters": "Animating only new bubbles makes arrival clear without disturbing messages already read.",
+  "symptoms": [
+   "every message replays on update",
+   "new bubble pops abruptly",
+   "chat scroll jumps on incoming message",
+   "history animates as if newly sent"
+  ],
+  "vaguePrompt": "Make new chat messages appear softly."
+ },
+ "reaction-emoji-float": {
+  "term": "Reaction Emoji Float",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A reaction that drifts upward and fades while a persistent reaction state updates separately.",
+  "whyItMatters": "Separating the floating feedback from the reaction count keeps the interface accurate throughout the animation.",
+  "symptoms": [
+   "reaction covers conversation",
+   "emoji floats for too long",
+   "count updates after animation",
+   "multiple emoji overlap the same message"
+  ],
+  "vaguePrompt": "Float a heart when I react to a message."
+ },
+ "notification-badge-bounce": {
+  "term": "Notification Badge Bounce",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A small scale pulse on a badge when its unread count increases.",
+  "whyItMatters": "Triggering on increments makes the motion correspond to genuinely new notices.",
+  "symptoms": [
+   "badge bounces on every redraw",
+   "count change is easy to miss",
+   "badge collides with nearby icon",
+   "repeated notices cause flashing"
+  ],
+  "vaguePrompt": "Give the badge a tiny bounce when something new arrives."
+ },
+ "upload-progress-fluid-fill": {
+  "term": "Upload Progress Fluid Fill",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A progress fill with a small animated surface whose level tracks actual bytes sent.",
+  "whyItMatters": "Keeping the level tied to transfer state preserves an honest completion signal.",
+  "symptoms": [
+   "upload fill leaps forward",
+   "water animation implies false completion",
+   "wave hides actual progress",
+   "progress drops on each update"
+  ],
+  "vaguePrompt": "Make upload progress look like liquid filling a container."
+ },
+ "stepper-progress-line-fill": {
+  "term": "Stepper Progress Line Fill",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A connector fill that advances from one step marker to the next as milestones are completed.",
+  "whyItMatters": "Segment-based progress distinguishes completed steps from the one currently in use.",
+  "symptoms": [
+   "step connectors jump to full",
+   "progress line outruns current step",
+   "back navigation leaves wrong fills",
+   "active step blends with completed steps"
+  ],
+  "vaguePrompt": "Fill the line between steps as I complete them."
+ },
+ "theme-crossfade": {
+  "term": "Light/Dark Theme Crossfade",
+  "subCategory": "Page transitions",
+  "shortDef": "A brief blend between the outgoing and incoming visual states of a theme change.",
+  "whyItMatters": "A coordinated fade prevents backgrounds and controls from switching in visibly separate beats.",
+  "symptoms": [
+   "theme changes with a harsh flash",
+   "controls switch after background",
+   "content becomes briefly unreadable",
+   "toggle waiting for animation to finish"
+  ],
+  "vaguePrompt": "Blend the light and dark themes when I toggle them."
+ },
+ "circular-theme-wipe": {
+  "term": "Circular Theme Wipe",
+  "subCategory": "Page transitions",
+  "shortDef": "A theme transition that reveals new colors through an expanding circle from the toggle’s position.",
+  "whyItMatters": "Tying the mask origin to the initiating control makes the change feel directly connected to the action.",
+  "symptoms": [
+   "theme wipe comes from the screen center",
+   "far corner remains old color",
+   "mask jumps when viewport changes",
+   "circle hides initiating control"
+  ],
+  "vaguePrompt": "Spread the new theme outward from the toggle."
+ },
+ "curtain-loader-exit": {
+  "term": "Curtain Loader Exit",
+  "subCategory": "Page transitions",
+  "shortDef": "A loading overlay that withdraws as one surface once the underlying interface is ready.",
+  "whyItMatters": "An explicit readiness signal prevents the wipe from revealing broken or unfinished content.",
+  "symptoms": [
+   "loader disappears too early",
+   "intro stays long after data ready",
+   "underlying page flashes white",
+   "loader grabs focus after leaving"
+  ],
+  "vaguePrompt": "Pull the loading screen away when the page is ready."
+ },
+ "blur-up-image-reveal": {
+  "term": "Blur-Up Image Reveal",
+  "subCategory": "Visual effects",
+  "shortDef": "A low-detail blurred preview replaced by the sharp asset once it is ready to paint.",
+  "whyItMatters": "Matching dimensions and crop preserves the layout and the viewer’s focal point during the swap.",
+  "symptoms": [
+   "blank image slot until load",
+   "sharp image flashes in",
+   "preview crop does not match",
+   "layout shifts at decode"
+  ],
+  "vaguePrompt": "Show a soft image preview before the full version."
+ },
+ "progressive-svg-placeholder": {
+  "term": "Progressive SVG Placeholder",
+  "subCategory": "Visual effects",
+  "shortDef": "A small vector preview that represents dominant image shapes while the final asset loads.",
+  "whyItMatters": "Shared geometry stabilizes the layout and gives a useful early impression of the image.",
+  "symptoms": [
+   "empty product image on slow networks",
+   "placeholder crop looks wrong",
+   "placeholder too heavy",
+   "image switches with a layout jump"
+  ],
+  "vaguePrompt": "Show a lightweight drawing while the image downloads."
+ },
+ "parallax-mouse-tilt": {
+  "term": "Parallax Mouse Tilt",
+  "subCategory": "Visual effects",
+  "shortDef": "Pointer-driven tilt paired with different offsets for foreground and background layers.",
+  "whyItMatters": "Relative movement between layers conveys depth while a small angle keeps content readable.",
+  "symptoms": [
+   "card tilts but looks flat",
+   "foreground drifts too far",
+   "tilt snaps on pointer exit",
+   "depth reverses when pointer crosses center"
+  ],
+  "vaguePrompt": "Make the layers tilt with the mouse for subtle depth."
+ },
+ "ambient-mesh-drift": {
+  "term": "Ambient Mesh Drift",
+  "subCategory": "Visual effects",
+  "shortDef": "Slow movement of overlapping color fields that form a diffuse mesh background.",
+  "whyItMatters": "Independent phases create gradual variation while keeping bright patches away from text.",
+  "symptoms": [
+   "gradient background feels frozen",
+   "color pools move in lockstep",
+   "bright blob passes under headline",
+   "loop seam visible in mesh"
+  ],
+  "vaguePrompt": "Let the background colors drift slowly."
+ },
+ "noise-grain-shimmer": {
+  "term": "Noise Grain Shimmer",
+  "subCategory": "Visual effects",
+  "shortDef": "Small shifts in a low-opacity grain texture that produce a restrained film-like shimmer.",
+  "whyItMatters": "Limiting opacity and update rate keeps the texture from competing with foreground reading.",
+  "symptoms": [
+   "grain flickers harshly",
+   "texture pattern looks static",
+   "text contrast changes with noise",
+   "grain causes high repaint cost"
+  ],
+  "vaguePrompt": "Give the panel a slightly living film grain."
+ }
+}

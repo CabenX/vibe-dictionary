@@ -1,0 +1,282 @@
+{
+ "hybrid-search-bm25-vector": {
+  "term": "Hybrid Search (BM25 + Vector)",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Combining exact keyword matching (BM25) with semantic vector search and merging both ranked lists via Reciprocal Rank Fusion (RRF).",
+  "whyItMatters": "Pure vector search misses exact error codes, SKUs, and function names (`ERR_SSL_PROTOCOL`), while pure keyword search misses synonyms; hybrid search nails both.",
+  "symptoms": [
+   "vector search fails on exact error codes or SKUs",
+   "searching function name returns vague conceptual docs",
+   "combine full-text FTS and pgvector",
+   "Reciprocal Rank Fusion RRF",
+   "keyword + semantic RAG"
+  ],
+  "vaguePrompt": "Make search find exact product part numbers AND natural language questions equally well."
+ },
+ "rag-metadata-filtering": {
+  "term": "Metadata Filtering (Pre-Filtering)",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Restricting vector retrieval with structured SQL/index filters (`tenant_id`, `doc_version`, `date`, `role`) before ranking semantic similarity.",
+  "whyItMatters": "Without hard pre-filtering, RAG leaks cross-tenant data or mixes v1 deprecated docs into v3 answers because old and new pages look semantically identical.",
+  "symptoms": [
+   "RAG pulls deprecated v1 docs instead of v3",
+   "multi-tenant isolation in vector search",
+   "filter by date or department before similarity",
+   "old 2022 policy beats 2026 policy",
+   "structured WHERE clause + vector index"
+  ],
+  "vaguePrompt": "Stop the AI from answering with outdated docs or files from another workspace."
+ },
+ "query-expansion-rag": {
+  "term": "Query Expansion / Rewriting",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Having a fast model turn a short, ambiguous, or follow-up user message (\"how about on Windows?\") into standalone search queries rich in domain synonyms before retrieval.",
+  "whyItMatters": "Users type pronouns and slang (\"it broke again\"), while docs use formal terminology; rewriting bridges the vocabulary gap before search runs.",
+  "symptoms": [
+   "follow-up question \"what about mobile?\" retrieves garbage",
+   "user slang misses technical terminology in docs",
+   "decontextualize chat query before RAG",
+   "multi-query RAG expansion",
+   "rewrite pronoun references for search"
+  ],
+  "vaguePrompt": "Make RAG understand follow-up questions in a conversation and different ways people phrase things."
+ },
+ "hyde-hypothetical-embeddings": {
+  "term": "HyDE (Hypothetical Document Embeddings)",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Asking an LLM to draft a plausible ideal answer passage first, then embedding that hypothetical passage to find real documents written in the same answer style.",
+  "whyItMatters": "Short 5-word questions live in a different embedding neighborhood than detailed 300-word manual paragraphs; answer-to-answer matching aligns them.",
+  "symptoms": [
+   "short question fails to match detailed technical articles",
+   "question vs answer embedding asymmetry",
+   "zero-shot dense retrieval boost",
+   "search legal or medical clauses from plain question",
+   "embed hypothetical answer passage"
+  ],
+  "vaguePrompt": "Help vector search find detailed engineering docs even when the user asks a super short question."
+ },
+ "contextual-chunk-headers": {
+  "term": "Contextual Retrieval (Chunk Headers)",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "Prepending a short document-level summary header (which entity, period, and section a passage belongs to) onto every chunk before embedding and indexing it.",
+  "whyItMatters": "An isolated chunk saying \"Revenue grew 14% this quarter\" is useless if \"Acme Corp Q3 2025\" was only written on page 1.",
+  "symptoms": [
+   "chunk says \"the company\" without naming which company",
+   "orphan chunk lost document title and section breadcrumb",
+   "pronouns inside retrieved chunk lack context",
+   "Anthropic contextual retrieval technique",
+   "prepend breadcrumb and doc summary to chunk"
+  ],
+  "vaguePrompt": "Fix chunks that make no sense on their own because the product name was only at the top of the PDF."
+ },
+ "abstention-fallback": {
+  "term": "Abstention (\"I Don’t Know\" Policy)",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Explicit instructions, retrieval-score floors, and eval checks that make an AI decline to guess when retrieved evidence does not answer the question.",
+  "whyItMatters": "By default, instruction-tuned models try hard to be helpful even with zero evidence; explicit abstention paths turn dangerous guesses into safe escalations.",
+  "symptoms": [
+   "bot invents refund policy when docs do not mention it",
+   "teach RAG to say I do not know",
+   "low similarity score threshold cutoff",
+   "refuse to guess on missing data",
+   "unanswerable questions in eval set"
+  ],
+  "vaguePrompt": "If the answer is not in our help articles, just say you do not know instead of guessing."
+ },
+ "confidence-calibration": {
+  "term": "Confidence Calibration",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Aligning an AI classifier or extractor’s numeric confidence score with its real empirical accuracy so a 0.90 score truly means right 90% of the time.",
+  "whyItMatters": "Asking a model \"how confident are you 0-100?\" yields 95% even when wrong; calibrated thresholds let you auto-approve easy items and route borderline ones to humans.",
+  "symptoms": [
+   "LLM outputs 98% confidence on wrong extraction",
+   "verbalized confidence score is useless",
+   "logprobs vs self-consistency agreement",
+   "auto-approve above threshold route rest to human review",
+   "calibrate classification threshold on validation set"
+  ],
+  "vaguePrompt": "Have the AI give a confidence percentage on each invoice field so we know which ones a human should check."
+ },
+ "model-routing-tiering": {
+  "term": "Model Routing / Tiering",
+  "subCategory": "Performance and cost",
+  "shortDef": "Sending routine extraction, classification, and formatting calls to small fast models while reserving frontier reasoning models only for hard architectural or ambiguous steps.",
+  "whyItMatters": "Using your heaviest frontier model to classify tags or extract JSON burns 15x the cost and 5x the latency for zero quality gain.",
+  "symptoms": [
+   "API bill exploded using frontier model for every step",
+   "fast flash/haiku model for triage opus/pro for hard bugs",
+   "cascade from small model to large model on low confidence",
+   "right-size model per pipeline stage",
+   "multi-tier LLM architecture"
+  ],
+  "vaguePrompt": "Make our AI pipeline way cheaper and faster without hurting quality on tough questions."
+ },
+ "cost-latency-tradeoff": {
+  "term": "Cost-Latency-Quality Frontier",
+  "subCategory": "Performance and cost",
+  "shortDef": "Benchmarking candidate models and reasoning effort levels on your own eval suite to plot accuracy per cent and per millisecond rather than picking by leaderboard hype.",
+  "whyItMatters": "High reasoning effort can add 18 seconds of thinking latency to an interactive UI button where medium effort gives identical accuracy in 1.5 seconds.",
+  "symptoms": [
+   "reasoning tokens make simple UI action take 20 seconds",
+   "compare models on cost per 1k requests vs eval score",
+   "pareto frontier of accuracy speed and price",
+   "tune thinking budget effort level",
+   "benchmark models on our actual workload"
+  ],
+  "vaguePrompt": "Figure out which AI model gives us the best deal between speed, price, and accuracy for autocomplete."
+ },
+ "time-to-first-token-ttft": {
+  "term": "Time-to-First-Token (TTFT)",
+  "subCategory": "Performance and cost",
+  "shortDef": "The elapsed milliseconds between sending an LLM request and receiving the very first visible streamed token back on screen.",
+  "whyItMatters": "Users judge perceived speed by how fast text starts appearing (TTFT), which balloons when uncached prompts are huge or reasoning runs hidden upfront.",
+  "symptoms": [
+   "spinner hangs for 9 seconds before text starts streaming",
+   "prefill latency on 80k token prompt",
+   "perceived responsiveness in AI chat UI",
+   "TTFT vs tokens per second TPS",
+   "instant first word in voice or chat agent"
+  ],
+  "vaguePrompt": "Make the AI start typing back way faster instead of staring at a loading spinner for 8 seconds."
+ },
+ "context-cache-hit-rate": {
+  "term": "Context Cache Hit Rate",
+  "subCategory": "Performance and cost",
+  "shortDef": "The percentage of input prompt tokens served from the provider’s KV prefix cache instead of being re-tokenized and recomputed from scratch on every turn.",
+  "whyItMatters": "Injecting `new Date().toISOString()` or shuffling tool order at the top of a system prompt silently drops cache hits to 0% and multiplies agent costs by 5x–10x.",
+  "symptoms": [
+   "cached_tokens is always 0 in API usage logs",
+   "timestamp in system prompt busts prefix cache",
+   "tool list order changes between turns",
+   "90% cheaper input tokens on multi-turn agent",
+   "prefix stability for KV cache"
+  ],
+  "vaguePrompt": "Why is prompt caching not saving us any money on our multi-turn coding agent?"
+ },
+ "batch-inference-api": {
+  "term": "Batch API Processing",
+  "subCategory": "Performance and cost",
+  "shortDef": "Submitting thousands of non-urgent LLM requests together as an asynchronous JSONL batch job for ~50% lower token pricing and separate high rate-limit pools.",
+  "whyItMatters": "Nightly catalog tagging, translation overlays, and eval runs do not need a 2-second live response; Batch APIs cut cost in half and stop background jobs from starving live users.",
+  "symptoms": [
+   "backfill 50,000 rows with LLM at half price",
+   "nightly enrichment hits 429 rate limits for live users",
+   "asynchronous JSONL batch endpoint",
+   "offline classification or translation job",
+   "50% discount non-realtime inference"
+  ],
+  "vaguePrompt": "Run AI summaries on all 20,000 old articles overnight as cheaply as possible without hitting rate limits."
+ },
+ "rate-limit-token-queue": {
+  "term": "Token-Aware Rate-Limit Queue (TPM/RPM)",
+  "subCategory": "Automation and pipelines",
+  "shortDef": "A concurrency queue that meters both requests per minute (RPM) and estimated tokens per minute (TPM) upfront, honoring `Retry-After` headers across parallel workers.",
+  "whyItMatters": "Standard web queues only count request count; ten large-context LLM calls easily stay under RPM limits while blowing past TPM quotas and triggering cascading 429 failures.",
+  "symptoms": [
+   "parallel LLM promises all fail with 429 tokens per minute",
+   "RPM is fine but TPM limit keeps tripping",
+   "respect Retry-After and x-ratelimit-remaining-tokens",
+   "token bucket scheduler for AI workers",
+   "prioritize interactive calls over background jobs"
+  ],
+  "vaguePrompt": "Stop my parallel script from hammering the AI API and crashing with 429 token limit errors."
+ },
+ "compensating-agent-action": {
+  "term": "Compensating Action (Saga Undo)",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Pairing every external mutating tool in a multi-step agent workflow (such as creating a calendar event or reserving inventory) with an explicit inverse undo action if a later step fails.",
+  "whyItMatters": "`git reset` cannot undo an external Stripe invoice, DNS record, or Jira ticket created on step 2 when step 4 fails.",
+  "symptoms": [
+   "step 3 failed leaving half-created records in external APIs",
+   "git rollback cannot undo SaaS API calls",
+   "saga pattern for multi-tool agent workflows",
+   "register undo handler for each side-effect tool",
+   "clean up partial external mutations on failure"
+  ],
+  "vaguePrompt": "If creating the Slack channel or GitHub repo fails halfway through onboarding, clean up whatever was already created."
+ },
+ "human-approval-gate": {
+  "term": "Approval Gate (Tool Confirmation)",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Suspending an agent’s execution right before an irreversible or high-impact tool runs, displaying the exact resolved payload for a human approve/reject click.",
+  "whyItMatters": "Letting an agent autonomously read, draft, and test at full speed while pausing strictly on `send_email`, `drop_table`, or `charge_card` gives speed without catastrophe.",
+  "symptoms": [
+   "pause agent before sending real customer email",
+   "confirm destructive bash or SQL command",
+   "tool permission tiers auto vs confirm vs deny",
+   "serialize agent state waiting for Slack approval button",
+   "human sign-off on exact payload"
+  ],
+  "vaguePrompt": "Let the agent prepare everything automatically, just ask me before it actually sends emails or deletes data."
+ },
+ "read-only-agent-mode": {
+  "term": "Read-Only Mode",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Restricting an agent at the tool-registry or OS-sandbox level to non-mutating inspection tools (`read_file`, `grep`, `SELECT`-only DB connections) with write tools completely removed.",
+  "whyItMatters": "Telling an agent \"please do not edit anything\" in text can fail; stripping write tools and using a read-only DB user makes accidental mutation impossible.",
+  "symptoms": [
+   "production debugging agent must never modify data",
+   "codebase Q&A bot accidentally edited files",
+   "postgres read-only role for analytics agent",
+   "strip write tools during audit or review",
+   "safe production log investigator"
+  ],
+  "vaguePrompt": "Connect the AI to our prod database to answer analytics questions, and make sure it can never change or delete rows."
+ },
+ "least-privilege-tooling": {
+  "term": "Least-Privilege Tooling",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Exposing narrow, task-specific typed tools (such as `restart_preview_worker`) instead of handing an agent unrestricted `bash` or a full-admin API token.",
+  "whyItMatters": "Narrow tools both shrink the blast radius of prompt injection and reduce model confusion compared to raw shell or wildcard REST tools.",
+  "symptoms": [
+   "giving customer-facing agent raw bash or raw SQL is scary",
+   "limit blast radius of prompt injection",
+   "scoped API token and narrow tool functions",
+   "enforce row-level tenantId in code not LLM args",
+   "replace generic HTTP tool with domain tools"
+  ],
+  "vaguePrompt": "Make sure a user cannot trick our chatbot into looking at another user’s orders through its database tool."
+ },
+ "prompt-versioning": {
+  "term": "Prompt Versioning",
+  "subCategory": "Testing and quality",
+  "shortDef": "Treating system prompts, templates, model IDs, and schemas as versioned artifacts in Git (or a registry) tagged on every production trace so regressions can be diffed and rolled back.",
+  "whyItMatters": "Editing prompts directly in a dashboard or database without version hashes makes it impossible to know which edit caused Tuesday’s quality drop.",
+  "symptoms": [
+   "someone edited the prompt in admin UI and broke extraction",
+   "which prompt version produced this bad trace",
+   "A/B compare prompt v4 vs v5",
+   "instant rollback of bad prompt edit",
+   "bundle model + temperature + schema with prompt file"
+  ],
+  "vaguePrompt": "Keep track of changes to our AI prompts so we can see who changed what and roll back if quality drops."
+ },
+ "diff-first-editing": {
+  "term": "Diff-First Editing (Search/Replace Patch)",
+  "subCategory": "Tools and integrations",
+  "shortDef": "Modifying existing source files through exact target-and-replacement blocks rather than regenerating and overwriting the entire 600-line file.",
+  "whyItMatters": "Full-file rewrites are 10x slower, burn output tokens, and notoriously drop existing functions behind lazy `// ... rest of code` placeholders.",
+  "symptoms": [
+   "AI deleted half my file with // rest unchanged comment",
+   "rewriting 800-line file takes 45 seconds for a 3-line fix",
+   "exact search and replace edit tool",
+   "unified diff patch vs full file overwrite",
+   "surgical code edits"
+  ],
+  "vaguePrompt": "Only output and apply the few lines that actually change instead of rewriting the whole huge file."
+ },
+ "minimal-reproduction-prompt": {
+  "term": "Minimal Reproduction (Failing Test First)",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Requiring an agent to write or run a minimal failing test or script that reproduces the exact bug before allowing any fix attempt on application code.",
+  "whyItMatters": "When an agent patches code without reproducing the failure first, you have zero proof its change fixed the real bug rather than an imaginary one.",
+  "symptoms": [
+   "agent says fixed! but the bug still happens in browser",
+   "patching blind without reproducing error",
+   "red-green bugfix workflow for coding agent",
+   "isolate bug in standalone failing test first",
+   "prove root cause before editing prod code"
+  ],
+  "vaguePrompt": "Do not guess at fixes—prove you can trigger the bug in a test first, then fix it."
+ }
+}

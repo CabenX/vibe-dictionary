@@ -1,0 +1,267 @@
+{
+ "sticky-scroll-progress": {
+  "term": "Sticky Scroll Progress",
+  "subCategory": "Scroll motion",
+  "shortDef": "A thin 2px bar or compact chapter ring pinned to the sticky header scales from 0 to 1 proportionally to how much of the article body has been read.",
+  "whyItMatters": "It measures the article element itself (excluding giant footers and comments) and animates via transform: scaleX() rather than width: %.",
+  "symptoms": [
+   "reading progress bar at top of blog post",
+   "scroll indicator finishes way too late because of huge footer",
+   "CSS scroll-timeline progress bar",
+   "animating width on scroll lags",
+   "sticky TOC progress ring"
+  ],
+  "vaguePrompt": "Add a thin reading progress line along the top of our documentation articles."
+ },
+ "marquee-infinite-loop": {
+  "term": "Marquee Infinite Loop",
+  "subCategory": "Choreography",
+  "shortDef": "Two identical side-by-side tracks translate continuously by -100% of one track width (including exact gap matching) so logos or tickers loop with zero seam jump.",
+  "whyItMatters": "It fixes the jarring 16px jump at loop reset caused by forgetting trailing gap matching, marks the cloned track aria-hidden, and pauses under reduced motion.",
+  "symptoms": [
+   "logo ticker jumps noticeably when looping back",
+   "seamless infinite horizontal scroll",
+   "pause marquee smoothly on hover",
+   "screen reader reads duplicated marquee items twice",
+   "continuous partner logo strip"
+  ],
+  "vaguePrompt": "Create a smooth endless scrolling strip of customer logos that never jumps at the seam."
+ },
+ "svg-path-drawing": {
+  "term": "Path Drawing (SVG stroke-dashoffset)",
+  "subCategory": "Vector motion",
+  "shortDef": "Normalizing an SVG stroke with pathLength=\"1\" and animating stroke-dashoffset from 1 to 0 so checkmarks, signatures or connector wires draw themselves live.",
+  "whyItMatters": "Setting pathLength=\"1\" in SVG markup avoids fragile JavaScript getTotalLength() calls that break on resize or SSR.",
+  "symptoms": [
+   "animated checkmark draws itself on success",
+   "handwritten SVG signature draw animation",
+   "connecting diagram lines animate along path",
+   "stroke-dasharray getTotalLength SSR bug",
+   "self-drawing vector line"
+  ],
+  "vaguePrompt": "Make the green checkmark icon draw its stroke smoothly from start to finish when payment succeeds."
+ },
+ "damping-and-stiffness": {
+  "term": "Damping & Stiffness",
+  "subCategory": "Physics and curves",
+  "shortDef": "The two core spring tuning knobs: stiffness controls how fast the spring pulls toward target, while damping controls friction to stop endless oscillation (critical vs under-damped).",
+  "whyItMatters": "It lets you dial out wobbly jelly springs (by raising damping near critical damping 2 * sqrt(k * m)) without losing instant initial responsiveness.",
+  "symptoms": [
+   "Framer Motion spring wobbles way too many times",
+   "how to make spring snappy without bouncing",
+   "critically damped vs underdamped UI spring",
+   "spring feels slow and mushy",
+   "tune stiffness and damping values"
+  ],
+  "vaguePrompt": "My spring animation bounces back and forth like jelly 4 times, make it quick and crisp with zero wobble."
+ },
+ "duration-choreography": {
+  "term": "Duration Choreography (150ms-300ms)",
+  "subCategory": "Choreography",
+  "shortDef": "Scaling UI animation durations systematically by travel distance and surface area—100-150ms for micro-toggles, 180-240ms for popovers, 250-320ms for large drawers—with exits ~25% faster than entrances.",
+  "whyItMatters": "It stops agents from slapping a sluggish default 500ms or 1000ms transition onto every hover, tooltip and dropdown across the app.",
+  "symptoms": [
+   "whole app feels sluggish because of 500ms transitions",
+   "tooltips and dropdowns take too long to close",
+   "design system motion duration tokens",
+   "how fast should UI transitions be",
+   "exits should be faster than entrances"
+  ],
+  "vaguePrompt": "Standardize all the animation speeds across our app so buttons, menus and drawers feel crisp and cohesive."
+ },
+ "ease-in-curve": {
+  "term": "Ease-In",
+  "subCategory": "Physics and curves",
+  "shortDef": "A timing curve that starts slowly and picks up speed toward the end.",
+  "whyItMatters": "Acceleration gives a departing element a clear sense of direction.",
+  "symptoms": [
+   "slow start",
+   "exit picks up speed",
+   "linear dismissal feels stiff",
+   "sheet accelerates offscreen"
+  ],
+  "vaguePrompt": "Make the banner move away more naturally."
+ },
+ "ease-out-curve": {
+  "term": "Ease-Out",
+  "subCategory": "Physics and curves",
+  "shortDef": "A timing curve that starts quickly and slows as it approaches its target.",
+  "whyItMatters": "The quick first movement acknowledges input while the slow end makes the resting position legible.",
+  "symptoms": [
+   "slow feedback",
+   "hard stop",
+   "incoming panel feels abrupt",
+   "menu should settle softly"
+  ],
+  "vaguePrompt": "Make the panel land more gently."
+ },
+ "ease-in-out-curve": {
+  "term": "Ease-In-Out",
+  "subCategory": "Physics and curves",
+  "shortDef": "An S-shaped timing curve that puts most of the movement in the middle.",
+  "whyItMatters": "Soft endpoints help when both the start and destination remain visible.",
+  "symptoms": [
+   "abrupt start and stop",
+   "moving handle feels mechanical",
+   "even-paced relocation",
+   "visible start and finish"
+  ],
+  "vaguePrompt": "Make the handle move smoothly between positions."
+ },
+ "custom-cubic-bezier": {
+  "term": "Custom Cubic Bézier",
+  "subCategory": "Physics and curves",
+  "shortDef": "A timing function whose two control points shape progress between the start and end.",
+  "whyItMatters": "Exact coordinates make the feel repeatable across components.",
+  "symptoms": [
+   "standard CSS easing feels wrong",
+   "custom timing token",
+   "fast start with long settle",
+   "inconsistent popover timing"
+  ],
+  "vaguePrompt": "Give the panel a snappier curve."
+ },
+ "spring-mass": {
+  "term": "Spring Mass",
+  "subCategory": "Physics and curves",
+  "shortDef": "The inertia parameter in a spring model, controlling how readily the animated value changes velocity.",
+  "whyItMatters": "Changing mass lets a large surface feel heavier while retaining the same stiffness and damping for comparison.",
+  "symptoms": [
+   "heavy panel feels weightless",
+   "same response for small and large elements",
+   "slow initial acceleration",
+   "tune inertia independently"
+  ],
+  "vaguePrompt": "Make the drawer feel heavier."
+ },
+ "spring-tension": {
+  "term": "Spring Tension",
+  "subCategory": "Physics and curves",
+  "shortDef": "The strength of the restoring force per unit of distance from the spring’s target.",
+  "whyItMatters": "Naming stiffness isolates the speed of the pull toward the target when tuning the other physical parameters.",
+  "symptoms": [
+   "weak pull to target",
+   "sluggish snap",
+   "stiffness tuning",
+   "slow response after release"
+  ],
+  "vaguePrompt": "Make the drawer spring back more firmly."
+ },
+ "spring-friction": {
+  "term": "Spring Friction",
+  "subCategory": "Physics and curves",
+  "shortDef": "Damping that dissipates energy as the animated value moves, limiting repeated oscillation.",
+  "whyItMatters": "More friction can calm a vibrating control while keeping its spring stiffness fixed.",
+  "symptoms": [
+   "too many spring bounces",
+   "control rattles around target",
+   "damping adjustment",
+   "long oscillation tail"
+  ],
+  "vaguePrompt": "Make the control stop wobbling."
+ },
+ "critically-damped-spring": {
+  "term": "Critically Damped Spring",
+  "subCategory": "Physics and curves",
+  "shortDef": "A spring at the boundary between oscillatory and overdamped motion.",
+  "whyItMatters": "Critical damping is a starting point for a quick return with no overshoot when released from rest.",
+  "symptoms": [
+   "bounce unwanted at rest",
+   "fast stable snap",
+   "required no overshoot",
+   "damping ratio one"
+  ],
+  "vaguePrompt": "Make the slider snap back without bouncing."
+ },
+ "underdamped-bounce": {
+  "term": "Underdamped Bounce",
+  "subCategory": "Physics and curves",
+  "shortDef": "A spring response that crosses its target before settling through diminishing oscillations.",
+  "whyItMatters": "A small overshoot can make low-stakes feedback feel responsive without moving the endpoint.",
+  "symptoms": [
+   "target is crossed then revisited",
+   "spring feels too restrained",
+   "small playful overshoot",
+   "bounce needs quicker decay"
+  ],
+  "vaguePrompt": "Give the reward badge a little bounce."
+ },
+ "motion-hierarchy": {
+  "term": "Motion Hierarchy",
+  "subCategory": "Choreography",
+  "shortDef": "The ranking of animated elements by their prominence, start time and movement distance.",
+  "whyItMatters": "A clear hierarchy makes the primary action easy to spot when several elements change together.",
+  "symptoms": [
+   "every element competes",
+   "action animates too late",
+   "secondary cards steal focus",
+   "unclear movement priority"
+  ],
+  "vaguePrompt": "Make everything come alive at once."
+ },
+ "stagger-delay": {
+  "term": "Stagger Delay",
+  "subCategory": "Choreography",
+  "shortDef": "The time separating the start of one animated item from the start of the next.",
+  "whyItMatters": "Specifying the interval and a cap prevents large lists from taking seconds to become readable.",
+  "symptoms": [
+   "cascade drags on",
+   "gap between item starts",
+   "items appear almost together",
+   "late cards stay invisible"
+  ],
+  "vaguePrompt": "Make the card cascade a little tighter."
+ },
+ "asymmetric-enter-exit-duration": {
+  "term": "Asymmetric Enter/Exit Duration",
+  "subCategory": "Choreography",
+  "shortDef": "A transition pair whose entrance and exit use different durations.",
+  "whyItMatters": "Independent timings let state changes reflect their different interaction roles.",
+  "symptoms": [
+   "opening and closing feel identical",
+   "one transition token reused",
+   "warning dismissed too quickly",
+   "entrance steals time"
+  ],
+  "vaguePrompt": "Make the two directions of this transition feel intentional."
+ },
+ "exit-faster-than-enter": {
+  "term": "Exit Faster Than Enter",
+  "subCategory": "Choreography",
+  "shortDef": "A timing rule that gives dismissal less time than presentation.",
+  "whyItMatters": "Quick dismissal returns attention to the task once a surface is no longer needed.",
+  "symptoms": [
+   "dialog lingers after closing",
+   "exit feels slow",
+   "open needs a softer arrival",
+   "dismissal delays next click"
+  ],
+  "vaguePrompt": "Make closing the menu feel instant."
+ },
+ "scale-and-fade-popover": {
+  "term": "Scale-and-Fade Popover",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A floating panel that appears through a small scale change paired with an opacity ramp.",
+  "whyItMatters": "Small amplitude presents the panel without making dense controls shift around it.",
+  "symptoms": [
+   "popover blinks into existence",
+   "floating panel feels abrupt",
+   "large zoom is distracting",
+   "opacity only feels flat"
+  ],
+  "vaguePrompt": "Make the filter popover show up gently."
+ },
+ "directional-slide-transition": {
+  "term": "Directional Slide Transition",
+  "subCategory": "Page transitions",
+  "shortDef": "A slide whose direction reflects movement through a sequence or navigation stack.",
+  "whyItMatters": "Opposite directions make forward and backward navigation easier to distinguish.",
+  "symptoms": [
+   "back looks like forward",
+   "step direction unclear",
+   "routes slide the same way",
+   "wizard loses spatial context"
+  ],
+  "vaguePrompt": "Make the steps slide the right way."
+ }
+}

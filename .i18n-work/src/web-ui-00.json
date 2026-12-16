@@ -1,0 +1,267 @@
+{
+ "glassmorphism": {
+  "term": "Glassmorphism",
+  "subCategory": "Visual effects",
+  "shortDef": "A translucent panel blurs whatever sits behind it, like frosted glass. The content on top stays sharp.",
+  "whyItMatters": "It tells the agent to blur the background itself, not just lower the card’s opacity.",
+  "symptoms": [
+   "Apple glass effect",
+   "frosted glass",
+   "blurred see-through card",
+   "transparent navbar",
+   "website"
+  ]
+ },
+ "skeleton-loader": {
+  "term": "Skeleton Loader",
+  "subCategory": "Loading states",
+  "shortDef": "Gray placeholder shapes show the layout of a page while its content is still loading.",
+  "whyItMatters": "It asks for placeholders shaped like the final content instead of a generic spinner.",
+  "symptoms": [
+   "gray boxes while loading",
+   "blank page before content",
+   "spinner feels slow",
+   "layout jumps when loaded",
+   "web app"
+  ]
+ },
+ "bento-grid": {
+  "term": "Bento Grid",
+  "subCategory": "Layout",
+  "shortDef": "A grid of rectangular tiles in different sizes, packed like the compartments of a Japanese lunch box.",
+  "whyItMatters": "It describes an uneven but aligned layout where tile size shows what matters most.",
+  "symptoms": [
+   "Apple feature tiles",
+   "boxes of different sizes",
+   "dashboard cards",
+   "landing page features",
+   "website"
+  ]
+ },
+ "micro-interaction": {
+  "term": "Micro-interaction",
+  "subCategory": "Motion and feedback",
+  "shortDef": "A tiny animation that answers one action, such as a button that sinks when pressed or a heart that pops when liked.",
+  "whyItMatters": "It focuses the agent on the response to one gesture, without animating the whole page.",
+  "symptoms": [
+   "button feels dead",
+   "no feedback on click",
+   "interface feels flat",
+   "like button animation",
+   "app"
+  ]
+ },
+ "sticky-header": {
+  "term": "Sticky Header",
+  "subCategory": "Navigation",
+  "shortDef": "The top bar scrolls with the page, then stays pinned to the top of the screen.",
+  "whyItMatters": "It specifies that navigation must stay reachable while the visitor scrolls.",
+  "symptoms": [
+   "menu disappears on scroll",
+   "navbar stays on top",
+   "keep the menu visible",
+   "fixed top bar",
+   "website"
+  ]
+ },
+ "drawer-vs-modal": {
+  "term": "Drawer vs Modal",
+  "subCategory": "Overlays",
+  "shortDef": "A drawer slides in from an edge of the screen. A modal pops up in the center and blocks the page until you answer or close it.",
+  "whyItMatters": "It settles which overlay to build: a drawer for side tasks and filters, a modal for a decision that cannot wait.",
+  "symptoms": [
+   "popup in the middle",
+   "panel sliding from the side",
+   "bottom sheet on mobile",
+   "confirm before delete",
+   "filters panel"
+  ]
+ },
+ "toast-notification": {
+  "term": "Toast Notification",
+  "subCategory": "Feedback messages",
+  "shortDef": "A small message that appears in a corner of the screen, then goes away on its own after a few seconds.",
+  "whyItMatters": "It asks for a confirmation that does not interrupt what the user is doing.",
+  "symptoms": [
+   "saved message in the corner",
+   "popup that disappears",
+   "did my click work",
+   "small alert bottom right",
+   "app"
+  ]
+ },
+ "accordion-disclosure": {
+  "term": "Accordion / Disclosure",
+  "subCategory": "Content organization",
+  "shortDef": "A title you click to unfold or hide the content below it. An accordion is a stack of these sections.",
+  "whyItMatters": "It lets you hide details without removing them, and say whether several sections can stay open.",
+  "symptoms": [
+   "FAQ that opens",
+   "click to expand",
+   "show more section",
+   "page too long",
+   "website"
+  ]
+ },
+ "breadcrumbs": {
+  "term": "Breadcrumbs",
+  "subCategory": "Navigation",
+  "shortDef": "A short trail of links, such as Home > Shop > Shoes, showing where you are and letting you go back up.",
+  "whyItMatters": "It asks for a navigation path based on the site hierarchy, not on browsing history.",
+  "symptoms": [
+   "where am I on the site",
+   "path at the top of the page",
+   "go back to parent category",
+   "lost in pages",
+   "website"
+  ]
+ },
+ "empty-state": {
+  "term": "Empty State",
+  "subCategory": "Interface states",
+  "shortDef": "The screen shown when there is nothing to display yet, ideally explaining why and what to do next.",
+  "whyItMatters": "It reminds the agent to design the zero-data case instead of leaving a blank area.",
+  "symptoms": [
+   "blank screen for new users",
+   "no results found",
+   "empty list looks broken",
+   "first time in the app",
+   "dashboard with no data"
+  ]
+ },
+ "optimistic-ui": {
+  "term": "Optimistic UI",
+  "subCategory": "Perceived speed",
+  "shortDef": "The screen updates as soon as you act, before the server confirms, and rolls back if the request fails.",
+  "whyItMatters": "It asks for an instant response and also a rollback plan for errors.",
+  "symptoms": [
+   "like button is laggy",
+   "waiting after every click",
+   "app feels slow",
+   "instant update",
+   "web app"
+  ]
+ },
+ "visual-hierarchy": {
+  "term": "Visual Hierarchy",
+  "subCategory": "Composition",
+  "shortDef": "Size, weight, color and spacing make the eye read the most important element first, then the next.",
+  "whyItMatters": "It lets you name the one thing that must stand out instead of asking for a \"nicer\" page.",
+  "symptoms": [
+   "everything looks the same",
+   "do not know where to look",
+   "main button gets lost",
+   "page feels messy",
+   "website"
+  ]
+ },
+ "focus-ring": {
+  "term": "Focus Ring",
+  "subCategory": "Accessibility",
+  "shortDef": "The outline around the button or field currently selected, visible when you move with the Tab key.",
+  "whyItMatters": "It stops the agent from removing outlines without providing a visible replacement.",
+  "symptoms": [
+   "blue outline around button",
+   "keyboard navigation invisible",
+   "ugly border on click",
+   "tab key shows nothing",
+   "accessible website"
+  ]
+ },
+ "whitespace-breathing": {
+  "term": "Whitespace",
+  "subCategory": "Composition",
+  "shortDef": "The empty space around and between elements, which groups what belongs together and lets the content breathe.",
+  "whyItMatters": "It asks for more room and consistent spacing without changing the colors or the content.",
+  "symptoms": [
+   "design feels cramped",
+   "needs to breathe",
+   "too much stuff packed together",
+   "make it feel premium",
+   "website"
+  ]
+ },
+ "responsive-breakpoints": {
+  "term": "Responsive Breakpoints",
+  "subCategory": "Responsive design",
+  "shortDef": "The screen widths at which the layout rearranges itself, for example from three columns to one on a phone.",
+  "whyItMatters": "It gives the agent exact widths and the expected layout at each one.",
+  "symptoms": [
+   "broken on mobile",
+   "horizontal scroll on phone",
+   "text too small on iPhone",
+   "works only on desktop",
+   "website"
+  ]
+ },
+ "neobrutalism": {
+  "term": "Neobrutalism",
+  "subCategory": "Visual styles",
+  "shortDef": "A raw style with thick black borders, flat bright colors and hard offset shadows without blur.",
+  "whyItMatters": "It names a whole set of visual rules instead of asking for something \"bold\".",
+  "symptoms": [
+   "thick black outlines",
+   "hard shadow under buttons",
+   "loud flat colors",
+   "Gumroad style",
+   "retro poster look"
+  ],
+  "vaguePrompt": "Make my cards bolder and more fun."
+ },
+ "neumorphism": {
+  "term": "Neumorphism",
+  "subCategory": "Visual styles",
+  "shortDef": "Elements look extruded from the background, using one light and one dark soft shadow on the same color.",
+  "whyItMatters": "It specifies a double soft shadow and warns that contrast needs extra care.",
+  "symptoms": [
+   "soft plastic buttons",
+   "embossed interface",
+   "two shadows same color",
+   "pushed-in toggle",
+   "soft UI"
+  ],
+  "vaguePrompt": "Make the buttons look soft and 3D."
+ },
+ "claymorphism": {
+  "term": "Claymorphism",
+  "subCategory": "Visual styles",
+  "shortDef": "Puffy, rounded shapes with inner shadows that look molded from soft clay.",
+  "whyItMatters": "It asks for volume through inner shadows and large radii, not through images.",
+  "symptoms": [
+   "puffy 3D cards",
+   "toy-like interface",
+   "plasticine buttons",
+   "very round bubbly shapes",
+   "playful kids app"
+  ],
+  "vaguePrompt": "Give it a cute 3D look."
+ },
+ "liquid-glass": {
+  "term": "Liquid Glass",
+  "subCategory": "Visual effects",
+  "shortDef": "A glass material that bends and reflects the content behind it, with bright edges that react to movement. Popularized by Apple in 2025.",
+  "whyItMatters": "It asks for refraction and edge highlights, beyond the simple blur of glassmorphism.",
+  "symptoms": [
+   "new iPhone glass",
+   "glass that distorts",
+   "lens effect on menu",
+   "shiny floating tab bar",
+   "wet glass look"
+  ],
+  "vaguePrompt": "Make the navbar look like the new iPhone."
+ },
+ "mesh-gradient": {
+  "term": "Mesh Gradient",
+  "subCategory": "Color",
+  "shortDef": "Several colors spread from different points and blend into soft organic blobs.",
+  "whyItMatters": "It asks for a multi-point blend instead of a flat two-color linear gradient.",
+  "symptoms": [
+   "blurry color blobs",
+   "Stripe style background",
+   "aurora background",
+   "colors melting together",
+   "hero background"
+  ],
+  "vaguePrompt": "Add a nice colorful background."
+ }
+}

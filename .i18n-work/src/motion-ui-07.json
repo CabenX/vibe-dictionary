@@ -1,0 +1,132 @@
+{
+ "kinetic-underline-slide": {
+  "term": "Kinetic Underline Slide",
+  "subCategory": "Animated typography",
+  "shortDef": "An underline that grows or slides across text in response to hover or keyboard focus.",
+  "whyItMatters": "A separate decorative line moves without changing baseline or line height.",
+  "symptoms": [
+   "link underline jumps into place",
+   "hover moves text",
+   "underline grows from the wrong edge",
+   "keyboard focus has no equivalent cue"
+  ],
+  "vaguePrompt": "Slide the line under links when I hover."
+ },
+ "button-arrow-nudge": {
+  "term": "Button Arrow Nudge",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A short directional movement of the arrow icon inside a control.",
+  "whyItMatters": "Moving the icon within reserved space suggests direction while preserving button dimensions.",
+  "symptoms": [
+   "arrow feels static",
+   "button label shifts on hover",
+   "arrow movement too large",
+   "nudge direction wrong for reading direction"
+  ],
+  "vaguePrompt": "Make the arrow move forward a little on hover."
+ },
+ "refresh-icon-spin": {
+  "term": "Refresh Icon Spin",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A refresh icon rotation driven by the pending state of an update operation.",
+  "whyItMatters": "Binding the rotation to the operation keeps it from implying that a completed task is still running.",
+  "symptoms": [
+   "refresh icon stops before data arrives",
+   "icon keeps spinning after failure",
+   "rotation hesitates at loop seam",
+   "refresh status hard to distinguish"
+  ],
+  "vaguePrompt": "Spin the refresh icon while the data updates."
+ },
+ "destructive-hold-to-confirm": {
+  "term": "Destructive Hold-to-Confirm",
+  "subCategory": "Gestures",
+  "shortDef": "A confirmation gesture that requires holding a destructive action until visible progress reaches a threshold.",
+  "whyItMatters": "A reversible buildup gives users time to change their mind before committing.",
+  "symptoms": [
+   "destructive click triggers immediately",
+   "hold progress unclear",
+   "drag out still commits",
+   "no equivalent for keyboard users"
+  ],
+  "vaguePrompt": "Require a deliberate hold before the account is removed."
+ },
+ "context-menu-pop-at-cursor": {
+  "term": "Context Menu Pop at Cursor",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A context menu that appears beside the invocation point and grows from its nearest corner.",
+  "whyItMatters": "Clamping placement before choosing the origin preserves a coherent entrance near screen edges.",
+  "symptoms": [
+   "context menu clipped by screen edge",
+   "popup origin detached from click",
+   "keyboard invocation appears at last pointer",
+   "menu appears too slowly"
+  ],
+  "vaguePrompt": "Make the right-click menu appear right under the pointer."
+ },
+ "modal-scale-down-background": {
+  "term": "Modal Scale-Down Background",
+  "subCategory": "Page transitions",
+  "shortDef": "A modal entrance that reduces the background surface slightly while presenting the foreground dialog.",
+  "whyItMatters": "A restrained scale difference makes the modal hierarchy apparent while keeping the underlying scene recognizable.",
+  "symptoms": [
+   "dialog has little depth",
+   "whole page zooms too far",
+   "background layout jumps on close",
+   "background controls remain active"
+  ],
+  "vaguePrompt": "Push the background back slightly when the modal opens."
+ },
+ "reduced-motion-fade-fallback": {
+  "term": "Reduced-Motion Fade Fallback",
+  "subCategory": "Performance and accessibility",
+  "shortDef": "A restrained opacity transition substituted for spatial motion when the reduced-motion preference is active.",
+  "whyItMatters": "It preserves the state cue with less large-scale movement and leaves room for an instant change when needed.",
+  "symptoms": [
+   "slide feels uncomfortable",
+   "reduced motion still moves the whole panel",
+   "state change hard to perceive",
+   "motion settings ignored during updates"
+  ],
+  "vaguePrompt": "Use less motion for the panel on request."
+ },
+ "offscreen-animation-pause": {
+  "term": "Offscreen Animation Pause",
+  "subCategory": "Performance and accessibility",
+  "shortDef": "Suspending an animation’s work while its element is outside the visible area.",
+  "whyItMatters": "Pausing decorative loops frees work for interactions the user can see.",
+  "symptoms": [
+   "hidden animations use CPU",
+   "loop restarts from scratch when shown",
+   "page drains battery while idle",
+   "animation remains active in hidden tabs"
+  ],
+  "vaguePrompt": "Stop spending resources on animations I cannot see."
+ },
+ "raf-delta-sync": {
+  "term": "RequestAnimationFrame Delta Sync",
+  "subCategory": "Performance and accessibility",
+  "shortDef": "Updating motion from elapsed time between animation callbacks instead of assuming a fixed amount per callback.",
+  "whyItMatters": "Elapsed-time updates keep movement speed consistent across different display refresh rates.",
+  "symptoms": [
+   "animation runs faster at 120Hz",
+   "long task causes a huge jump",
+   "speed depends on callback count",
+   "after tab restore motion leaps"
+  ],
+  "vaguePrompt": "Keep this animation the same speed on 60Hz and 120Hz displays."
+ },
+ "composite-only-transform-rule": {
+  "term": "Composite-Only Transform Rule",
+  "subCategory": "Performance and accessibility",
+  "shortDef": "Choosing transform and opacity for suitable motion so frames can often be recomposed without rerunning layout or paint.",
+  "whyItMatters": "Profiling the actual effect verifies whether it stays within the compositing stage on the target device.",
+  "symptoms": [
+   "top and left trigger repeated layout",
+   "fade repaints a large area",
+   "motion misses 120Hz frame deadlines",
+   "moving item pushes nearby elements"
+  ],
+  "vaguePrompt": "Keep the panel slide under the frame budget."
+ }
+}

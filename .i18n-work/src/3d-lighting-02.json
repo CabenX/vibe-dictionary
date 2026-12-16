@@ -1,0 +1,272 @@
+{
+ "skybox-3d": {
+  "term": "Skybox",
+  "subCategory": "Atmosphere and effects",
+  "shortDef": "An infinitely distant background cube, equirectangular sphere, or procedural atmospheric shader surrounding the world so the horizon and sky never show an empty void.",
+  "whyItMatters": "Syncing your skybox sun direction and horizon color with directional shadows and distance fog binds foreground geometry seamlessly into the world.",
+  "symptoms": [
+   "empty black void around outdoor 3D terrain",
+   "procedural sky shader with moving sun",
+   "6-sided cubemap background",
+   "horizon seam between ground plane and sky",
+   "day-to-night sky transition"
+  ],
+  "vaguePrompt": "Add a realistic sky behind our 3D island that changes smoothly from noon to sunset."
+ },
+ "reflection-probe": {
+  "term": "Reflection Probe",
+  "subCategory": "Real-time optimization",
+  "shortDef": "A local 360-degree cubemap camera placed inside a specific room or corridor so mirrors, tiles, and metals reflect that actual room instead of the outdoor sky HDRI.",
+  "whyItMatters": "Without local box-projected reflection probes, a chrome faucet inside a windowless bathroom awkwardly reflects blue outdoor clouds.",
+  "symptoms": [
+   "indoor chrome reflects outdoor blue sky through walls",
+   "marble floor reflection misaligned with room walls",
+   "box-projected cubemap parallax correction",
+   "CubeCamera local capture in Three.js",
+   "room-by-room specular reflections"
+  ],
+  "vaguePrompt": "Stop the shiny kitchen counter from reflecting the outdoor sunny sky."
+ },
+ "wireframe-mesh": {
+  "term": "Wireframe",
+  "subCategory": "Geometry and UVs",
+  "shortDef": "Rendering only the edges connecting a 3D model’s polygons as visible lines, used both to inspect mesh topology and for technical blueprint aesthetics.",
+  "whyItMatters": "Standard `material.wireframe = true` draws messy diagonal triangle splits and stuck 1px lines; naming `EdgesGeometry` or barycentric wireframes yields clean quad/CAD lines with controllable thickness.",
+  "symptoms": [
+   "wireframe shows ugly diagonal lines across flat squares",
+   "WebGL lineWidth above 1px does not work",
+   "CAD blueprint technical line overlay",
+   "inspect polygon density debug toggle",
+   "EdgesGeometry threshold angle"
+  ],
+  "vaguePrompt": "Draw clean 2px technical blueprint lines along the outer edges of our 3D machine part without messy triangles."
+ },
+ "polygon-budget-low-poly": {
+  "term": "Polygon Budget / Low-Poly",
+  "subCategory": "Geometry and UVs",
+  "shortDef": "A target triangle ceiling set for an asset or full scene (for performance), or an intentional faceted aesthetic built from clean, sparse geometric planes.",
+  "whyItMatters": "An unoptimized CAD export or AI-generated 3D scan often packs 1.8 million triangles into one chair, freezing mobile browsers instantly without a polygon budget.",
+  "symptoms": [
+   "85 MB glb file crashes iPhone Safari",
+   "how many triangles for Three.js landing page",
+   "faceted stylized low-poly island art",
+   "decimate CAD or AI-generated 3D mesh",
+   "gltf-transform simplify"
+  ],
+  "vaguePrompt": "Put this raw 90 MB CAD machine model onto our marketing homepage so it loads instantly on phones."
+ },
+ "subdivision-surface": {
+  "term": "Subdivision Surface",
+  "subCategory": "Geometry and UVs",
+  "shortDef": "A non-destructive modifier (Catmull-Clark) that recursively splits and smooths a coarse quad cage into sleek, continuous organic or industrial curves.",
+  "whyItMatters": "Clean quad topology with holding support loops (or edge creases) lets you edit 200 control points easily while rendering seamless automotive-grade curvature.",
+  "symptoms": [
+   "curved 3D bottle shows flat segmented polygon edges",
+   "Catmull-Clark melted my sharp cube into a blob",
+   "pinching artifacts from triangles and n-gons",
+   "holding support edge loops",
+   "Blender Subdivision Surface modifier"
+  ],
+  "vaguePrompt": "Smooth out the faceted edges of this 3D phone body without melting the sharp screen bezel."
+ },
+ "rigging-and-skinning": {
+  "term": "Rigging & Skinning",
+  "subCategory": "Animation and deformation",
+  "shortDef": "Rigging builds an articulated skeleton of bones and control handles inside a model; skinning (weight painting) assigns how strongly each mesh vertex follows up to four nearby bones.",
+  "whyItMatters": "Collapsed candy-wrapper elbows, shoulders clipping into chests, and stray vertices pinned to the floor during glTF playback are all skinning weight problems.",
+  "symptoms": [
+   "character elbow collapses flat like a bent straw",
+   "one stray vertex stretches back to world origin (0,0,0)",
+   "animate static 3D character mesh",
+   "weight painting bone influences",
+   "SkinnedMesh glTF export"
+  ],
+  "vaguePrompt": "Fix why my animated glTF character’s jacket tears and stretches to the floor when walking."
+ },
+ "inverse-kinematics-ik": {
+  "term": "Inverse Kinematics (IK)",
+  "subCategory": "Animation and deformation",
+  "shortDef": "Solving joint angles backward from a target hand or foot goal (place the hand on a doorknob and the solver bends wrist, elbow, and shoulder automatically) as opposed to rotating parent-to-child (Forward Kinematics).",
+  "whyItMatters": "Without IK, feet slide across uneven stairs and robot arms cannot reach dynamic world targets smoothly at runtime.",
+  "symptoms": [
+   "character feet slide and clip through uneven stairs",
+   "robot arm needs to grab mouse-clicked 3D point",
+   "elbow bends backward the wrong way",
+   "CCDIKSolver or FABRIK",
+   "foot locking on terrain"
+  ],
+  "vaguePrompt": "Make the 3D robot arm smoothly reach whatever part the user clicks in the configurator."
+ },
+ "gpu-particle-system": {
+  "term": "Particle System (GPU)",
+  "subCategory": "Atmosphere and effects",
+  "shortDef": "Simulating and rendering tens of thousands of tiny sprites or instanced quads (sparks, dust motes, rain, fireflies, curl-noise trails) entirely on the GPU via ping-pong textures or WebGPU compute shaders.",
+  "whyItMatters": "Updating 100,000 particle positions in JavaScript stalls the main thread, whereas a GPU curl-noise compute/GPGPU pass animates a quarter-million particles effortlessly.",
+  "symptoms": [
+   "50,000 flowing particles lag JavaScript main thread",
+   "swirling curl-noise particle galaxy hero effect",
+   "floating atmospheric dust motes in light beam",
+   "WebGPU compute shader particles",
+   "FBO ping-pong simulation"
+  ],
+  "vaguePrompt": "Animate 150,000 swirling glowing particles reacting to the mouse cursor at 60 FPS."
+ },
+ "light-caustics": {
+  "term": "Caustics",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "The bright, shimmering ribbons and arcs of focused light cast onto a floor or table when rays refract through undulating water, curved glass, or wine goblets.",
+  "whyItMatters": "Standard shadow maps and basic path tracers treat glass shadows as dark gray; naming caustics tells the artist/agent to project animated water caustic textures in real time or enable caustic solvers offline.",
+  "symptoms": [
+   "swimming pool floor lacks shimmering water light patterns",
+   "wine glass casts a solid dark gray shadow on tablecloth",
+   "underwater sunlight ripples on sand",
+   "Cycles Manifold Next Event Estimation caustics",
+   "real-time projected water caustics"
+  ],
+  "vaguePrompt": "Add those pretty dancing underwater light lines on the bottom of our 3D swimming pool."
+ },
+ "atmospheric-perspective-fog": {
+  "term": "Fog / Atmospheric Perspective",
+  "subCategory": "Atmosphere and effects",
+  "shortDef": "The progressive loss of contrast and shift toward cool horizon haze as mountains and buildings recede kilometers away through miles of air.",
+  "whyItMatters": "Without distance fog matched to the sky horizon, distant terrain clips abruptly at the camera far plane and huge landscapes lose all sense of vast scale.",
+  "symptoms": [
+   "distant mountains look just as dark and sharp as rocks 2m away",
+   "terrain cuts off abruptly at far clipping plane",
+   "sense of vast scale missing in landscape",
+   "THREE.FogExp2 height fog",
+   "aerial perspective depth cues"
+  ],
+  "vaguePrompt": "Make the distant mountain ranges feel miles away and hide the edge of the 3D terrain."
+ },
+ "hemisphere-light": {
+  "term": "Hemisphere Light",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "An ambient two-color light source that blends a sky color from above into a ground bounce color from below across surface normals.",
+  "whyItMatters": "Unlike flat single-color AmbientLight that washes out all 3D form, HemisphereLight preserves top-vs-bottom volume at almost zero GPU cost.",
+  "symptoms": [
+   "AmbientLight makes 3D model look completely flat",
+   "cheap outdoor sky and ground fill in Three.js",
+   "underside of mesh looks identical to top",
+   "lightweight mobile ambient fill"
+  ],
+  "vaguePrompt": "Add soft outdoor ambient light so shadows are not black without making the 3D object look flat."
+ },
+ "area-light-softbox": {
+  "term": "Area Light / Softbox",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "A rectangular or disc emitter with real physical width and height that wraps soft specular gradients and feathered shadows around a subject.",
+  "whyItMatters": "Point lights create tiny pinprick glare and razor-harsh shadows; large area lights are the secret behind luxury product photography and studio portraits.",
+  "symptoms": [
+   "tiny harsh white dot reflection on glossy product",
+   "luxury studio packshot soft reflection strip",
+   "RectAreaLight in Three.js",
+   "shadows are too sharp for indoor portrait"
+  ],
+  "vaguePrompt": "Give this 3D phone render smooth studio reflections like an Apple product commercial."
+ },
+ "spot-light-cone-penumbra": {
+  "term": "Spot Light Cone & Penumbra",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "A directional cone beam defined by its outer cutoff angle and a penumbra percentage that feathers the rim from bright center to darkness.",
+  "whyItMatters": "Leaving penumbra at 0 produces a cartoonish cookie-cutter circle on the floor instead of a believable theatrical or architectural fixture.",
+  "symptoms": [
+   "spotlight makes an ugly hard circle on the floor",
+   "flashlight beam edge looks fake",
+   "museum artwork accent spotlight",
+   "stage lighting pool falloff"
+  ],
+  "vaguePrompt": "Put a nice soft spotlight over the hero car on the showroom floor."
+ },
+ "point-light-attenuation": {
+  "term": "Point Light Attenuation (Inverse-Square)",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "Omnidirectional light radiating from a single point whose intensity drops with the square of distance (`decay = 2`), brightly lighting nearby objects while fading fast afar.",
+  "whyItMatters": "Linear or zero decay makes a small candle illuminate walls 50 meters away, destroying spatial depth and local intimacy.",
+  "symptoms": [
+   "candle lights up the entire huge room",
+   "lamp burns objects close to it or fails to fade out",
+   "Three.js physical light decay 2 candela",
+   "cozy localized lantern falloff"
+  ],
+  "vaguePrompt": "Make the bedside lamp only light up the nightstand area naturally instead of the whole bedroom."
+ },
+ "directional-sun-light": {
+  "term": "Directional Sun Light",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "Parallel light rays arriving from an infinitely distant source so every object across the entire world casts shadows at the exact same angle without distance falloff.",
+  "whyItMatters": "Using a PointLight for sun or moonlight causes diverging radial shadows and clipped illumination across large landscapes.",
+  "symptoms": [
+   "building shadows point in different directions outdoors",
+   "sunlight gets dimmer on one side of terrain",
+   "orthographic shadow camera frustum",
+   "sun elevation and azimuth angle"
+  ],
+  "vaguePrompt": "Light the whole city block evenly with crisp afternoon sunlight."
+ },
+ "volumetric-light-shafts": {
+  "term": "Volumetric Light Shafts",
+  "subCategory": "Atmosphere and effects",
+  "shortDef": "Raymarched 3D cones or shadow-tested fog volumes where occluders slice visible beams of light and dark shadow lanes through dusty or misty air.",
+  "whyItMatters": "Unlike 2D screen-space blur streaks, true 3D volumetric shafts stay visible even when you look perpendicular to the window or lamp.",
+  "symptoms": [
+   "light beams vanish when camera turns away from window",
+   "visible stage concert searchlight cones in 3D",
+   "froxel volumetric scattering",
+   "shadowed stripes inside misty air"
+  ],
+  "vaguePrompt": "Keep the dramatic stage spotlight beams visible in the smoky air from every camera angle."
+ },
+ "rim-separation": {
+  "term": "Rim Separation (Kicker Light)",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "Positioning a rear three-quarter accent light to graze cheek, shoulder, or chassis bevels so dark foreground materials never merge into dark scenery.",
+  "whyItMatters": "In low-key or night renders, tonal separation comes from grazing specular kickers rather than raising overall exposure.",
+  "symptoms": [
+   "matte black product disappears on charcoal backdrop",
+   "night scene character merges into shadows",
+   "three-quarter rear kicker highlight",
+   "bevel edge gleam on dark armor"
+  ],
+  "vaguePrompt": "Keep the dark carbon-fiber drone dark and moody, just make its shape readable against the night sky."
+ },
+ "backlit-silhouette": {
+  "term": "Backlit Silhouette",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "Exposing purely for a bright background, fog wall, or sunset behind the subject while killing front fill so the figure reads as a stark graphic cutout.",
+  "whyItMatters": "AI image generators and 3D lighting setups add automatic front fill unless you explicitly forbid front key/fill lights and expose for the backlight.",
+  "symptoms": [
+   "AI keeps lighting the character face when I want a dark silhouette",
+   "dramatic doorway fog cutout shot",
+   "zero front fill exposure for background",
+   "graphic shadow figure against bright sky"
+  ],
+  "vaguePrompt": "Show a mysterious warrior standing in front of a bright portal completely in shadow."
+ },
+ "split-lighting": {
+  "term": "Split Lighting",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "Placing the key light exactly 90 degrees to the side of the face or object so one half is brightly lit and the other half plunges into deep shadow.",
+  "whyItMatters": "It instantly signals inner conflict, duality, or thriller tension far more reliably than asking for \"dramatic portrait lighting\".",
+  "symptoms": [
+   "half face in light half face in shadow",
+   "90 degree side key light portrait",
+   "moral duality thriller lighting",
+   "harsh centerline shadow down nose"
+  ],
+  "vaguePrompt": "Light the detective’s face dramatically to show he has a dark side."
+ },
+ "rembrandt-lighting": {
+  "term": "Rembrandt Lighting",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "Classic 45-degree side-and-above portrait placement identified by a small inverted triangle of light falling on the shadowed cheek right below the eye.",
+  "whyItMatters": "Named directly in cinema, Blender setups, and AI image models, it sculpts cheekbone depth while keeping both eyes alive with catchlights.",
+  "symptoms": [
+   "triangle of light under eye on shadow cheek",
+   "painterly classical 3D character portrait",
+   "45 degree high key light sculpting face",
+   "cinematic interview lighting"
+  ],
+  "vaguePrompt": "Light this character portrait like an expressive oil painting with nice shadow depth."
+ }
+}

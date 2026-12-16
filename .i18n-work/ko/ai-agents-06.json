@@ -1,0 +1,262 @@
+{
+ "citation-verification-pass": {
+  "term": "Citation Verification Pass",
+  "subCategory": "안전",
+  "shortDef": "인용한 출처가 실제 존재하고 해당 주장을 뒷받침하는지 하나씩 확인하는 두 번째 단계입니다.",
+  "whyItMatters": "모델은 어떤 주장에 그럴듯한 출처를 붙여도 실제로는 그 출처가 주장을 뒷받침하지 않을 수 있습니다.",
+  "symptoms": [
+   "링크가 404를 반환함",
+   "출처에 인용문이 없음",
+   "저자나 연도가 잘못됨",
+   "출처에 반대 내용이 적혀 있음"
+  ],
+  "vaguePrompt": "출처를 확인해 줘."
+ },
+ "hallucination-red-teaming": {
+  "term": "Hallucination Red-Teaming",
+  "subCategory": "안전",
+  "shortDef": "함정 질문을 던져 모델이 모른다고 답하는 대신 사실을 지어내는 상황을 의도적으로 찾아보는 테스트입니다.",
+  "whyItMatters": "사용자가 접하기 전에 실패 사례를 발견할 수 있습니다.",
+  "symptoms": [
+   "봇이 없는 기능을 설명함",
+   "가격을 지어냄",
+   "가짜 이름에도 확신에 차서 답함",
+   "까다로운 질문을 아무도 시험하지 않음"
+  ],
+  "vaguePrompt": "봇이 사실을 지어내는지 시험해 줘."
+ },
+ "jailbreak-defense": {
+  "term": "Jailbreak Defense",
+  "subCategory": "안전",
+  "shortDef": "사용자가 역할극이나 속임수로 모델의 규칙을 무력화하려는 시도에 대응하는 방어 계층입니다.",
+  "whyItMatters": "시스템 프롬프트 외에도 권한 제한과 출력 검사가 실제로 작동해야 합니다.",
+  "symptoms": [
+   "봇이 가상의 역할을 연기하라는 지시를 따름",
+   "긴 대화 뒤 규칙이 무시됨",
+   "스크린샷에 금지된 내용이 표시됨",
+   "인코딩한 요청이 필터를 통과함"
+  ],
+  "vaguePrompt": "사용자가 모델의 규칙을 우회하지 못하게 해 줘."
+ },
+ "pii-redaction-layer": {
+  "term": "PII Redaction Layer",
+  "subCategory": "안전",
+  "shortDef": "텍스트가 모델이나 로그에 도달하기 전에 이름, 이메일, 카드 번호 등의 개인정보를 다른 값으로 치환하는 필터입니다.",
+  "whyItMatters": "제3자나 유출된 로그가 드러낼 수 있는 개인정보를 줄입니다.",
+  "symptoms": [
+   "추적 로그에서 이메일 주소가 보임",
+   "API에 카드 번호를 전송함",
+   "개인정보 검토에 실패함",
+   "고객 지원 로그에 주소가 가득함"
+  ],
+  "vaguePrompt": "사용자 개인정보를 보호해 줘."
+ },
+ "max-turns-cost-cap": {
+  "term": "Cost Cap / Max-Turns Guard",
+  "subCategory": "운영",
+  "shortDef": "에이전트의 단계, 토큰, 시간 또는 비용에 강제 상한을 두고 도달 시 실행을 종료하는 장치입니다.",
+  "whyItMatters": "막힌 에이전트가 밤새 실행될 수도 있으므로 코드가 실행을 멈출 수 있어야 합니다.",
+  "symptoms": [
+   "예상 못 한 API 청구서",
+   "아침에도 에이전트가 실행 중임",
+   "도구 호출이 수백 번 발생함",
+   "종료 조건이 없음"
+  ],
+  "vaguePrompt": "비용이 너무 많이 들지 않게 해 줘."
+ },
+ "agent-loop-detection": {
+  "term": "Loop Detection / Circuit Breaker",
+  "subCategory": "신뢰성",
+  "shortDef": "같은 호출이나 오류가 반복되는 것을 탐지해 반복을 중단하는 검사입니다.",
+  "whyItMatters": "에이전트가 실패한 동작을 계속 반복할 때 새 방법을 시도하게 하거나 실행을 멈춥니다.",
+  "symptoms": [
+   "같은 명령을 열 번 실행함",
+   "편집을 취소했다가 다시 적용함",
+   "로그에 같은 오류가 반복됨",
+   "진행은 없는데 토큰만 늘어남"
+  ],
+  "vaguePrompt": "같은 시도를 계속 반복하지 마."
+ },
+ "tool-result-offloading": {
+  "term": "Tool Result Offloading",
+  "subCategory": "컨텍스트",
+  "shortDef": "큰 도구 결과를 파일에 저장하고 모델에는 짧은 요약과 파일 경로만 전달하는 방식입니다.",
+  "whyItMatters": "컨텍스트 크기를 작게 유지하면서 필요할 때 원본 데이터를 다시 확인할 수 있습니다.",
+  "symptoms": [
+   "로그 하나가 컨텍스트를 가득 채움",
+   "큰 파일을 읽은 뒤 모델이 작업을 잊음",
+   "검색 뒤에 비용이 급증함",
+   "같은 파일을 대화에 다시 붙여 넣음"
+  ],
+  "vaguePrompt": "컨텍스트에 데이터를 한꺼번에 너무 많이 넣지 마."
+ },
+ "embedding-drift": {
+  "term": "Embedding Drift",
+  "subCategory": "운영",
+  "shortDef": "저장된 임베딩이 새 콘텐츠나 새 임베딩 모델과 점차 맞지 않게 되는 현상입니다.",
+  "whyItMatters": "오류 메시지가 없어도 검색 품질이 떨어질 수 있습니다.",
+  "symptoms": [
+   "모델 업데이트 후 검색 품질이 떨어짐",
+   "새 문서가 거의 검색되지 않음",
+   "차원이 다른 벡터가 섞임",
+   "검색 관련성이 서서히 낮아짐"
+  ],
+  "vaguePrompt": "검색 품질이 떨어졌어. 고쳐 줘."
+ },
+ "context-window-budget": {
+  "term": "Context Window Budget",
+  "subCategory": "컨텍스트",
+  "shortDef": "지시, 문서, 대화 기록, 답변에 컨텍스트 공간을 미리 배정하는 방식입니다.",
+  "whyItMatters": "분량을 배정하지 않으면 과거 기록이나 큰 문서 하나가 지침이 들어갈 공간을 밀어낼 수 있습니다.",
+  "symptoms": [
+   "문장 중간에서 답변이 잘림",
+   "오래된 메시지 때문에 문서를 넣을 공간이 부족함",
+   "대화 후반에 지침이 무시됨",
+   "컨텍스트 한도 오류"
+  ],
+  "vaguePrompt": "모든 내용을 프롬프트에 담아 줘."
+ },
+ "lost-in-the-middle": {
+  "term": "Lost-in-the-Middle Effect",
+  "subCategory": "컨텍스트",
+  "shortDef": "모델이 긴 프롬프트의 중간보다 시작과 끝에 있는 정보를 더 잘 활용하는 경향입니다.",
+  "whyItMatters": "핵심 지침을 어디에 놓는지에 따라 모델이 그 지침을 따를 가능성이 달라집니다.",
+  "symptoms": [
+   "긴 프롬프트의 핵심 규칙을 무시함",
+   "사실이 들어 있는데도 쓰지 않음",
+   "처음에 있는 문서만 인용함",
+   "짧은 입력에서만 제대로 작동함"
+  ],
+  "vaguePrompt": "내 문서의 일부를 무시해."
+ },
+ "message-role-hierarchy": {
+  "term": "System vs Developer vs User Role",
+  "subCategory": "프롬프트 작성",
+  "shortDef": "채팅 API 메시지의 권한 계층입니다. 위에 있는 역할의 메시지가 모델에 더 높은 지시 권한을 가집니다.",
+  "whyItMatters": "규칙을 적합한 역할에 두면 사용자 메시지가 덮어쓰기가 어려워집니다.",
+  "symptoms": [
+   "사용자가 규칙을 덮어씀",
+   "지시와 사용자 텍스트가 섞임",
+   "대화 도중 말투가 바뀜",
+   "사용자 메시지에 비밀 정보를 넣음"
+  ],
+  "vaguePrompt": "내 규칙을 프롬프트에 넣어 줘."
+ },
+ "assistant-prefill": {
+  "term": "Prefill / Assistant Priming",
+  "subCategory": "프롬프트 작성",
+  "shortDef": "API가 지원할 때 모델 응답의 첫 몇 글자를 미리 지정해 모델이 그 형태로 답변을 이어 쓰도록 하는 방식입니다.",
+  "whyItMatters": "형식을 지정하거나 사족이 붙는 도입부를 줄일 수 있습니다. 일부 모델은 지원하지 않으므로 먼저 확인해야 합니다.",
+  "symptoms": [
+   "답변이 ‘물론이죠’로 시작함",
+   "JSON 앞에 설명문이 붙음",
+   "출력 형식이 달라짐",
+   "갑자기 다른 언어로 바뀜"
+  ],
+  "vaguePrompt": "JSON으로만 답해 줘."
+ },
+ "stop-sequences": {
+  "term": "Stop Sequences",
+  "subCategory": "프롬프트 작성",
+  "shortDef": "모델이 생성 중 특정 문자열을 만나면 즉시 멈추도록 하는 설정입니다.",
+  "whyItMatters": "쓸모없는 후속 생성을 줄이고 토큰을 절약합니다.",
+  "symptoms": [
+   "모델이 대화 양쪽의 발화를 모두 씀",
+   "목록이 끝나도 답변을 계속 생성함",
+   "코드 다음에 불필요한 설명이 붙음",
+   "필요 없는 토큰에 비용을 냄"
+  ],
+  "vaguePrompt": "답변이 끝나면 바로 멈춰 줘."
+ },
+ "logprobs-token-confidence": {
+  "term": "Logprobs / Token Confidence",
+  "subCategory": "모델",
+  "shortDef": "일부 API가 생성 토큰마다 반환하는 로그 확률 점수입니다.",
+  "whyItMatters": "불확실한 분류를 사람에게 넘길 때 참고할 수 있는 대략적인 신호입니다.",
+  "symptoms": [
+   "모델이 추측했는지 확인할 방법이 없음",
+   "잘못 분류한 결과가 조용히 통과함",
+   "모든 사례를 확실하다고 처리함",
+   "모든 답을 사람이 검토함"
+  ],
+  "vaguePrompt": "얼마나 확신하는지 알려 줘."
+ },
+ "vision-language-prompting": {
+  "term": "Vision-Language Prompting",
+  "subCategory": "멀티모달",
+  "shortDef": "이미지와 텍스트를 읽는 모델에 어디를 보고 어떤 형식으로 보고할지 구체적으로 지시하는 방식입니다.",
+  "whyItMatters": "질문 없이 스크린샷만 주면 모델은 대개 일반적인 이미지 설명을 반환합니다.",
+  "symptoms": [
+   "전체 이미지를 막연하게 설명함",
+   "작은 버그를 놓침",
+   "숫자를 잘못 읽음",
+   "스크린샷 두 장을 혼동함"
+  ],
+  "vaguePrompt": "이 스크린샷 좀 봐 줘."
+ },
+ "audio-native-multimodal": {
+  "term": "Audio-Native Multimodal",
+  "subCategory": "멀티모달",
+  "shortDef": "별도의 음성 전사 단계 없이 직접 듣고 말하는 모델입니다.",
+  "whyItMatters": "말투와 머뭇거림을 유지하면서 음성 에이전트의 지연을 줄입니다.",
+  "symptoms": [
+   "음성 봇이 느리게 느껴짐",
+   "텍스트 전사에서 비꼬는 말투가 사라짐",
+   "어색한 침묵이 생김",
+   "사용자가 말을 끊고 끼어들 수 없음"
+  ],
+  "vaguePrompt": "내 봇이 말하게 해 줘."
+ },
+ "screenshot-to-code-loop": {
+  "term": "Screenshot-to-Code Loop",
+  "subCategory": "멀티모달",
+  "shortDef": "이미지에서 인터페이스 코드를 생성하고, 렌더링한 뒤, 새 스크린샷을 보고 수정하는 반복 방식입니다.",
+  "whyItMatters": "에이전트가 결과를 머릿속으로 추측하는 대신 실제 화면을 보고 판단합니다.",
+  "symptoms": [
+   "코드로만 보면 맞아 보임",
+   "레이아웃이 목업과 크게 다름",
+   "스크린샷을 사용자가 직접 보내야 함",
+   "모바일 화면이 깨짐"
+  ],
+  "vaguePrompt": "이 디자인을 재현해 줘."
+ },
+ "visual-diff-verification": {
+  "term": "Visual Diff Verification",
+  "subCategory": "멀티모달",
+  "shortDef": "변경 전후의 스크린샷을 비교해 의도하지 않은 시각적 차이를 찾아내는 검사입니다.",
+  "whyItMatters": "페이지가 눈에 띄게 깨져도 코드 테스트는 통과할 수 있습니다.",
+  "symptoms": [
+   "CSS 변경 때문에 다른 페이지가 깨짐",
+   "모바일에서 버튼이 가려짐",
+   "테스트는 통과했지만 레이아웃이 잘못됨",
+   "사용자가 먼저 버그를 발견함"
+  ],
+  "vaguePrompt": "깨진 곳이 없는지 확인해 줘."
+ },
+ "test-driven-agent-prompting": {
+  "term": "Test-Driven Agent Prompting",
+  "subCategory": "작업 흐름",
+  "shortDef": "실패하는 테스트를 에이전트의 목표로 주고 테스트 자체를 바꾸지 않은 채 통과시키도록 요청하는 방식입니다.",
+  "whyItMatters": "테스트는 에이전트가 직접 확인할 수 있는 성공 기준입니다.",
+  "symptoms": [
+   "완료라고 했지만 여전히 고장 남",
+   "에이전트가 성공 기준을 임의로 정함",
+   "같은 버그가 다시 나타남",
+   "여러 번 요청을 주고받아야 함"
+  ],
+  "vaguePrompt": "할인 기능을 추가해 줘."
+ },
+ "spec-first-workflow": {
+  "term": "Spec-First Workflow",
+  "subCategory": "작업 흐름",
+  "shortDef": "코드를 작성하기 전에 짧은 명세를 문서로 합의하는 방식입니다.",
+  "whyItMatters": "이미 완성한 기능을 고치는 것보다 명세의 문장 하나를 고치는 편이 비용이 적게 듭니다.",
+  "symptoms": [
+   "원하는 것과 다른 기능을 만듦",
+   "작업 범위가 계속 넓어짐",
+   "에이전트가 경계 사례를 추측함",
+   "대규모 재작성이 필요함"
+  ],
+  "vaguePrompt": "예약 페이지를 만들어 줘."
+ }
+}

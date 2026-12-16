@@ -1,0 +1,132 @@
+{
+ "mipmapping-anisotropic-filtering": {
+  "term": "Mipmapping / Anisotropic Filtering",
+  "subCategory": "에셋과 성능",
+  "shortDef": "밉매핑은 해상도를 줄인 여러 텍스처 레벨을 샘플링합니다. 이방성 필터링은 비스듬히 볼 때 길게 늘어나는 표본 영역의 샘플링 품질을 개선합니다.",
+  "whyItMatters": "텍스처가 입혀진 바닥을 비스듬히 봐도 더 선명하고 멀리서 덜 깜빡입니다.",
+  "symptoms": [
+   "낮은 각도에서 바닥 텍스처가 뭉개짐",
+   "멀리 있는 벽돌 무늬가 반짝거림",
+   "카메라를 옆으로 움직이면 바닥 디테일이 깜빡임",
+   "가까이서 선명한 텍스처가 멀리서 불안정해 보임"
+  ],
+  "vaguePrompt": "카메라가 아래로 기울어질 때도 포장 바닥이 선명하게 보이게 해 줘."
+ },
+ "texture-compression-ktx2-basis": {
+  "term": "Texture Compression (KTX2 / Basis)",
+  "subCategory": "에셋과 성능",
+  "shortDef": "KTX2에는 Basis Universal 텍스처 데이터를 담을 수 있으며, 이를 기기가 지원하는 GPU 포맷으로 변환할 수 있습니다.",
+  "whyItMatters": "압축 텍스처는 색상과 데이터 맵의 처리 방식을 구분하면서 다운로드 크기와 GPU 메모리 사용량을 줄일 수 있습니다.",
+  "symptoms": [
+   "다운로드 용량 대부분이 텍스처임",
+   "뷰어에서 GPU 메모리가 부족함",
+   "노멀 맵에 압축 자국이 보임",
+   "압축된 색상이 잘못 인코딩된 것처럼 보임"
+  ],
+  "vaguePrompt": "모바일에서 모델 텍스처를 더 가볍게 만들어 줘."
+ },
+ "draco-mesh-compression": {
+  "term": "Draco Mesh Compression",
+  "subCategory": "에셋과 성능",
+  "shortDef": "메시의 인덱스와 정점 속성을 압축하는 지오메트리 압축 방식으로, glTF 확장에서 지원합니다.",
+  "whyItMatters": "전송 크기를 줄이는 대신 디코딩 시간이 들고 양자화 자국이 생길 수 있습니다.",
+  "symptoms": [
+   "밀도 높은 지오메트리가 모델 다운로드 용량 대부분을 차지함",
+   "디코더 때문에 로딩이 잠깐 멈춤",
+   "압축된 모델의 윤곽이 각져 보임",
+   "양자화된 UV가 이음새에서 어긋남"
+  ],
+  "vaguePrompt": "배포용 3D 모델을 더 빨리 다운로드할 수 있게 해 줘."
+ },
+ "gltf-glb-asset-pipeline": {
+  "term": "glTF / GLB Asset Pipeline",
+  "subCategory": "에셋과 성능",
+  "shortDef": "별도 리소스를 참조하는 glTF JSON 또는 바이너리 컨테이너인 GLB를 사용해 실행용 3D 에셋을 내보내고 검증하는 작업 흐름입니다.",
+  "whyItMatters": "내보낸 파일을 검증하면 여러 도구를 거쳐도 단위, 색상, UV, 애니메이션을 유지하기 쉽습니다.",
+  "symptoms": [
+   "배포 후 텍스처가 사라짐",
+   "내보낸 애니메이션 이름이 바뀜",
+   "에셋을 가져오면 크기가 맞지 않음",
+   "바이너리 에셋이 여전히 외부 파일을 참조함"
+  ],
+  "vaguePrompt": "이 Blender 장면을 웹에 배포할 수 있게 준비해 줘."
+ },
+ "draw-call-batching": {
+  "term": "Draw Call Batching",
+  "subCategory": "에셋과 성능",
+  "shortDef": "렌더링 상태가 호환되는 지오메트리를 묶어 개별 그리기 요청을 줄이는 기법입니다.",
+  "whyItMatters": "작은 물체가 대부분 같은 머티리얼과 그리기 상태를 사용할 경우 CPU의 명령 제출 부담을 줄일 수 있습니다.",
+  "symptoms": [
+   "삼각형 수가 적어도 프레임 처리 시간이 김",
+   "정적 소품 수천 개가 머티리얼 하나를 공유함",
+   "합친 메시는 컬링이 잘되지 않음",
+   "머티리얼 전환이 프레임 시간의 대부분을 차지함"
+  ],
+  "vaguePrompt": "창고에 흩어진 소품의 렌더링을 최적화해 줘."
+ },
+ "frustum-vs-occlusion-culling": {
+  "term": "Frustum vs Occlusion Culling",
+  "subCategory": "에셋과 성능",
+  "shortDef": "프러스텀 컬링은 카메라의 시야 영역 바깥에 있는 오브젝트를 건너뜁니다. 오클루전 컬링은 시야 영역 안에서도 다른 지오메트리에 가린 오브젝트를 건너뜁니다.",
+  "whyItMatters": "대형 실내 장면에서 시야 안에 있더라도 벽 뒤에 가려진 오브젝트는 렌더링 작업을 줄일 수 있습니다.",
+  "symptoms": [
+   "닫힌 방도 렌더링 시간을 차지함",
+   "막힌 벽을 향하면 장면이 느려짐",
+   "가시성이 바뀔 때 오브젝트가 갑자기 나타나거나 사라짐",
+   "화면 밖 오브젝트만 드로 콜 통계에서 빠짐"
+  ],
+  "vaguePrompt": "벽 뒤에 가려진 방은 렌더링에서 건너뛰어 줘."
+ },
+ "webgpu-compute-pipeline": {
+  "term": "WebGPU Compute Pipeline",
+  "subCategory": "에셋과 성능",
+  "shortDef": "컴퓨트 진입점과 리소스 레이아웃을 연결해 워크그룹을 실행하는 WebGPU 파이프라인입니다.",
+  "whyItMatters": "입력과 출력 버퍼를 명시하면 후속 패스가 병렬 계산 결과를 직접 사용할 수 있습니다.",
+  "symptoms": [
+   "디스패치가 바인딩 검증에 실패함",
+   "컴퓨트 결과가 불필요하게 복사됨",
+   "마지막 워크그룹이 범위 밖에 기록함",
+   "애플리케이션이 매 프레임 파이프라인을 다시 컴파일함"
+  ],
+  "vaguePrompt": "변형 계산을 그래픽 카드에서 실행해 줘."
+ },
+ "studio-cyclorama-backdrop": {
+  "term": "Studio Cyclorama Backdrop",
+  "subCategory": "스튜디오 조명",
+  "shortDef": "바닥에서 벽까지 곡면으로 이어져 카메라 화면에 뚜렷한 경계가 보이지 않는 스튜디오 배경입니다.",
+  "whyItMatters": "피사체 뒤의 색조가 연속적으로 이어지므로 제품 사진의 조명과 색 보정이 쉬워집니다.",
+  "symptoms": [
+   "바닥과 벽의 경계선이 피사체에서 시선을 뺏음",
+   "말아 놓은 배경지에 뚜렷한 접힌 자국이 있음",
+   "배경이 얼룩덜룩해 보임",
+   "이음새 없는 배경에서도 물체의 접지감이 필요함"
+  ],
+  "vaguePrompt": "제품 사진에 이음새 없는 스튜디오 배경을 넣어 줘."
+ },
+ "gobo-light-pattern": {
+  "term": "Gobo Light Pattern",
+  "subCategory": "스튜디오 조명",
+  "shortDef": "창문이나 잎사귀 모양 스텐실처럼 광선을 마스크나 텍스처로 가려 만드는 조명 무늬입니다.",
+  "whyItMatters": "투영한 하이라이트와 그림자가 화면 밖 광원의 존재를 암시하고 구도를 잡아 줍니다.",
+  "symptoms": [
+   "주광을 받은 벽이 밋밋해 보임",
+   "화면에 창문을 보여 주지 않고 창문 그림자를 만들어야 함",
+   "투영한 나뭇잎 그림자의 경계가 너무 날카로움",
+   "무늬가 너무 밝아 피사체에서 시선이 벗어남"
+  ],
+  "vaguePrompt": "벽에 늦은 오후 햇빛이 창문을 통과하며 만드는 무늬를 넣어 줘."
+ },
+ "practical-color-contrast-warm-cool": {
+  "term": "Practical Color Contrast (Warm / Cool)",
+  "subCategory": "스튜디오 조명",
+  "shortDef": "화면에 보이는 광원을 따뜻한 색과 차가운 색으로 대비시키는 조명 설계입니다.",
+  "whyItMatters": "색온도 차이로 세트의 공간을 나누고 어떤 조명 기구가 각 표면을 비추는지 보여 줄 수 있습니다.",
+  "symptoms": [
+   "세트 전체에 같은 색이 단조롭게 깔림",
+   "탁상등이 눈에 띄지 않음",
+   "푸른 그림자 때문에 피부색이 탁해짐",
+   "따뜻한 광원과 차가운 광원이 서로의 색을 상쇄함"
+  ],
+  "vaguePrompt": "방 안은 따뜻하고 창가 쪽은 서늘하게 느껴지도록 해 줘."
+ }
+}

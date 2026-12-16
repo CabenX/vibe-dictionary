@@ -1,0 +1,262 @@
+{
+ "speed-graph-vs-value-graph": {
+  "term": "Speed Graph vs Value Graph",
+  "subCategory": "Animation",
+  "shortDef": "The value graph plots the property itself over time; the speed graph plots how fast it changes.",
+  "whyItMatters": "Choosing the right view makes easing fixes predictable.",
+  "symptoms": [
+   "curve editor is confusing",
+   "overshoot hard to create",
+   "motion peaks oddly",
+   "cannot read the graph"
+  ],
+  "vaguePrompt": "Fix the weird movement curve."
+ },
+ "motion-path-bezier": {
+  "term": "Motion Path Bezier",
+  "subCategory": "Animation",
+  "shortDef": "The editable curved route an element follows across the frame.",
+  "whyItMatters": "It asks for arcs instead of straight robotic lines.",
+  "symptoms": [
+   "object moves in straight lines",
+   "corners are sharp",
+   "path looks unnatural",
+   "icon should arc"
+  ],
+  "vaguePrompt": "Move it in a nicer way."
+ },
+ "alpha-matte-track-matte": {
+  "term": "Alpha Matte / Track Matte",
+  "subCategory": "Compositing",
+  "shortDef": "One layer's transparency defines where another layer is visible.",
+  "whyItMatters": "It lets video appear inside a shape or letters.",
+  "symptoms": [
+   "video inside text",
+   "custom shaped window",
+   "layer bleeds outside",
+   "cut out a shape"
+  ],
+  "vaguePrompt": "Put the video inside the letters."
+ },
+ "luma-matte-reveal": {
+  "term": "Luma Matte Reveal",
+  "subCategory": "Compositing",
+  "shortDef": "A black-and-white image controls visibility: white shows, black hides, so the reveal follows its shapes.",
+  "whyItMatters": "It creates organic transitions such as ink or smoke.",
+  "symptoms": [
+   "wipe looks cheap",
+   "want ink reveal",
+   "organic transition needed",
+   "hard edges"
+  ],
+  "vaguePrompt": "Reveal the image like spreading ink."
+ },
+ "blend-mode-screen-multiply-overlay": {
+  "term": "Blend Mode (Screen / Multiply / Overlay)",
+  "subCategory": "Compositing",
+  "shortDef": "The rule mixing a layer with those below: Screen brightens, Multiply darkens, Overlay boosts contrast.",
+  "whyItMatters": "It removes black or white backgrounds without keying.",
+  "symptoms": [
+   "black background on an effect",
+   "texture too opaque",
+   "paper texture needed",
+   "light effect looks pasted"
+  ],
+  "vaguePrompt": "Blend this effect into my video."
+ },
+ "glow-halation-pass": {
+  "term": "Glow / Halation Pass",
+  "subCategory": "Light VFX",
+  "shortDef": "An added layer that blurs bright areas and tints their edges, like light bleeding in film.",
+  "whyItMatters": "It softens a sharp digital look in a controlled way.",
+  "symptoms": [
+   "footage looks too digital",
+   "neon feels flat",
+   "highlights harsh",
+   "want a dreamy film feel"
+  ],
+  "vaguePrompt": "Add a glow to the lights."
+ },
+ "film-burn-overlay": {
+  "term": "Film Burn Overlay",
+  "subCategory": "Light VFX",
+  "shortDef": "An orange or white burning-film clip laid over footage, usually at a transition.",
+  "whyItMatters": "It gives an archival, analog break between sections.",
+  "symptoms": [
+   "archive feel needed",
+   "plain cut between eras",
+   "want analog energy",
+   "documentary transition"
+  ],
+  "vaguePrompt": "Add an old film transition."
+ },
+ "light-leak-transition": {
+  "term": "Light Leak Transition",
+  "subCategory": "Light VFX",
+  "shortDef": "A soft colored flare sweeping the frame to hide a cut.",
+  "whyItMatters": "It asks for a warm transition without a hard flash.",
+  "symptoms": [
+   "cuts feel harsh",
+   "want a summer memory mood",
+   "transition too technical",
+   "soft scene change"
+  ],
+  "vaguePrompt": "Make the transition warm and soft."
+ },
+ "paper-rip-collage-cutout": {
+  "term": "Paper Rip / Collage Cutout",
+  "subCategory": "Motion design",
+  "shortDef": "Photos and texts treated as torn or cut paper layers on a board.",
+  "whyItMatters": "It defines a whole documentary graphic style in a few words.",
+  "symptoms": [
+   "stills feel lifeless",
+   "slideshow look",
+   "need a handmade style",
+   "portraits on plain background"
+  ],
+  "vaguePrompt": "Make my photos look more creative."
+ },
+ "kinetic-map-pin": {
+  "term": "Kinetic Map Pin",
+  "subCategory": "Motion design",
+  "shortDef": "An animated marker that drops onto a location with a label.",
+  "whyItMatters": "It anchors viewers geographically in seconds.",
+  "symptoms": [
+   "where did this happen",
+   "map is static",
+   "location named but not shown",
+   "place gets lost"
+  ],
+  "vaguePrompt": "Show the city on a map."
+ },
+ "data-chart-animation": {
+  "term": "Data Chart Animation",
+  "subCategory": "Motion design",
+  "shortDef": "A chart whose bars or line build progressively in step with the narration.",
+  "whyItMatters": "It guides the eye to one number at a time.",
+  "symptoms": [
+   "chart appears all at once",
+   "numbers overwhelm",
+   "viewer misses the point",
+   "static screenshot"
+  ],
+  "vaguePrompt": "Animate this graph."
+ },
+ "timeline-scrubber-graphic": {
+  "term": "Timeline Scrubber Graphic",
+  "subCategory": "Motion design",
+  "shortDef": "An on-screen timeline with a cursor that travels between dates.",
+  "whyItMatters": "It keeps chronology clear in stories that jump in time.",
+  "symptoms": [
+   "dates get confusing",
+   "story jumps back and forth",
+   "viewer loses the order",
+   "need a history recap"
+  ],
+  "vaguePrompt": "Show when this happens."
+ },
+ "picture-frame-border": {
+  "term": "Picture-Frame Border",
+  "subCategory": "Framing",
+  "shortDef": "A visible border around footage that sets it apart from the background.",
+  "whyItMatters": "It makes mixed or low-quality archive material look intentional.",
+  "symptoms": [
+   "old footage too small",
+   "mismatched formats",
+   "archive looks blurry full screen",
+   "sources need labeling"
+  ],
+  "vaguePrompt": "Put a nice frame around this clip."
+ },
+ "split-tone-shadows-highlights": {
+  "term": "Split-Tone Shadows/Highlights",
+  "subCategory": "Color",
+  "shortDef": "Tinting shadows with one color and highlights with another.",
+  "whyItMatters": "It builds a mood while keeping midtones believable.",
+  "symptoms": [
+   "colors feel neutral and dull",
+   "want a cinematic mood",
+   "no contrast of temperature",
+   "series needs a signature"
+  ],
+  "vaguePrompt": "Give it cinematic colors."
+ },
+ "skin-tone-line-vectorscope": {
+  "term": "Skin Tone Line (Vectorscope)",
+  "subCategory": "Color",
+  "shortDef": "A reference diagonal on the vectorscope where natural skin hues cluster.",
+  "whyItMatters": "It checks faces objectively, whatever the monitor.",
+  "symptoms": [
+   "faces look green",
+   "skin too orange",
+   "monitor cannot be trusted",
+   "two cameras differ"
+  ],
+  "vaguePrompt": "Fix the skin color."
+ },
+ "waveform-monitor-exposure": {
+  "term": "Waveform Monitor (Exposure)",
+  "subCategory": "Color",
+  "shortDef": "A graph of brightness across the frame, from black at the bottom to white at the top.",
+  "whyItMatters": "It reveals crushed blacks and clipped whites that eyes miss.",
+  "symptoms": [
+   "exposure differs between shots",
+   "looks dark on phones",
+   "washed out export",
+   "cannot judge brightness"
+  ],
+  "vaguePrompt": "Make the exposure consistent."
+ },
+ "false-color-exposure": {
+  "term": "False Color Exposure",
+  "subCategory": "Color",
+  "shortDef": "A monitoring view that paints each brightness range a distinct color.",
+  "whyItMatters": "It shows at a glance whether faces are well exposed.",
+  "symptoms": [
+   "exposure guesswork",
+   "face too dark after shoot",
+   "bright room fools the eye",
+   "need quick check"
+  ],
+  "vaguePrompt": "Help me expose my face correctly."
+ },
+ "zebra-stripes-clipping": {
+  "term": "Zebra Stripes Clipping",
+  "subCategory": "Color",
+  "shortDef": "Striped warnings over areas brighter than a chosen level while filming.",
+  "whyItMatters": "It catches burnt highlights before they are unrecoverable.",
+  "symptoms": [
+   "window is pure white",
+   "forehead shines out",
+   "sky lost detail",
+   "no time to check scopes"
+  ],
+  "vaguePrompt": "Avoid overexposed spots."
+ },
+ "bitrate-cbr-vs-vbr": {
+  "term": "Bitrate (CBR vs VBR)",
+  "subCategory": "Export",
+  "shortDef": "Data per second: constant bitrate stays fixed, variable bitrate spends more on complex scenes.",
+  "whyItMatters": "It controls the balance between quality and file size.",
+  "symptoms": [
+   "blocky dark scenes",
+   "file too large",
+   "upload takes hours",
+   "which export preset"
+  ],
+  "vaguePrompt": "Export with good quality but not too heavy."
+ },
+ "codec-h264-h265-prores": {
+  "term": "Codec (H.264 vs H.265 vs ProRes)",
+  "subCategory": "Export",
+  "shortDef": "The compression method: H.264 plays everywhere, H.265 is smaller, ProRes is large but edit-friendly.",
+  "whyItMatters": "Each stage needs a different codec.",
+  "symptoms": [
+   "file will not play",
+   "timeline stutters",
+   "quality lost between tools",
+   "which format to deliver"
+  ],
+  "vaguePrompt": "Which video format should I use?"
+ }
+}

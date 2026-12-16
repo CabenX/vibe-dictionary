@@ -1,0 +1,262 @@
+{
+ "crossfade-swap": {
+  "term": "Crossfade Swap",
+  "subCategory": "Page transitions",
+  "shortDef": "Replacing one visual with another by overlapping the outgoing and incoming opacity changes.",
+  "whyItMatters": "Overlapping the layers removes a blank flash between states.",
+  "symptoms": [
+   "image disappears before next loads",
+   "blank flash",
+   "abrupt thumbnail swap",
+   "content replacement flicker"
+  ],
+  "vaguePrompt": "Switch the preview image smoothly."
+ },
+ "height-auto-animation": {
+  "term": "Height Auto-Animation",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A transition between actual content heights when at least one endpoint is set by the contents.",
+  "whyItMatters": "Measuring the destination gives the transition a predictable finish when text wraps or content changes.",
+  "symptoms": [
+   "dynamic panel jumps",
+   "unknown final height",
+   "max-height transition trails",
+   "wrapped text gets clipped"
+  ],
+  "vaguePrompt": "Make the panel resize smoothly when its contents change."
+ },
+ "list-reorder-flip": {
+  "term": "List Reorder FLIP",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A reorder transition that measures list positions before and after the sort, inverts the shift and plays it back.",
+  "whyItMatters": "The movement shows where stable items went when their sort order changed.",
+  "symptoms": [
+   "rows teleport after sort",
+   "same item hard to track",
+   "list reorders by jump cuts",
+   "stable keys with moving rows"
+  ],
+  "vaguePrompt": "Make the sorted rows move into their new places."
+ },
+ "drag-to-reorder-ghost": {
+  "term": "Drag-to-Reorder Ghost",
+  "subCategory": "Gestures",
+  "shortDef": "A floating copy of the dragged row while a placeholder reserves its position in the list.",
+  "whyItMatters": "Separating the preview from list layout keeps insertion feedback stable during dragging.",
+  "symptoms": [
+   "row clipped during drag",
+   "unclear drop slot",
+   "list collapses while dragging",
+   "drag proxy offset is wrong"
+  ],
+  "vaguePrompt": "Show a row floating in my hand while I reorder it."
+ },
+ "velocity-flick-dismiss": {
+  "term": "Velocity Flick Dismiss",
+  "subCategory": "Gestures",
+  "shortDef": "Dismissal triggered by sufficient release velocity in the exit direction.",
+  "whyItMatters": "Fast short gestures can close reliably while slow adjustments stay reversible.",
+  "symptoms": [
+   "short flick fails to close",
+   "slow drag dismisses by accident",
+   "release velocity ignored",
+   "swipe direction feels ambiguous"
+  ],
+  "vaguePrompt": "Close the sheet when I flick it down."
+ },
+ "pull-to-refresh-elastic": {
+  "term": "Elastic Pull-to-Refresh",
+  "subCategory": "Gestures",
+  "shortDef": "A refresh gesture whose visible pull grows more slowly than the finger’s drag.",
+  "whyItMatters": "Resistance and a distinct threshold communicate when releasing will start a refresh.",
+  "symptoms": [
+   "refresh triggers too easily",
+   "pull feels rigid",
+   "activation threshold unclear",
+   "indicator snaps back abruptly"
+  ],
+  "vaguePrompt": "Let me pull the feed down to update it."
+ },
+ "scroll-triggered-sticky-stack": {
+  "term": "Scroll-Triggered Sticky Stack",
+  "subCategory": "Scroll motion",
+  "shortDef": "A series of sticky cards that overlap in order as each reaches its pin position.",
+  "whyItMatters": "Defined offsets keep the stack readable and let the page advance at its native pace.",
+  "symptoms": [
+   "cards cover each other completely",
+   "sticky offsets inconsistent",
+   "stack jumps into place",
+   "scroll story needs visible layers"
+  ],
+  "vaguePrompt": "Make the cards stack as I scroll down."
+ },
+ "horizontal-scroll-hijack": {
+  "term": "Horizontal Scroll Hijack",
+  "subCategory": "Scroll motion",
+  "shortDef": "Intercepting a vertical scroll input and remapping it to horizontal movement.",
+  "whyItMatters": "Naming the interception makes its effect on navigation and exit behavior explicit.",
+  "symptoms": [
+   "wheel moves sideways",
+   "vertical scrolling trapped",
+   "trackpad gestures fight",
+   "cannot leave horizontal section"
+  ],
+  "vaguePrompt": "Make the mouse wheel run the gallery sideways."
+ },
+ "progress-ring-sweep": {
+  "term": "Progress Ring Sweep",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A circular stroke that grows around its track as a known task advances.",
+  "whyItMatters": "A fixed start angle and mapping make the ring readable at a glance.",
+  "symptoms": [
+   "circle fills from wrong angle",
+   "ring jumps between updates",
+   "arc does not match percent",
+   "progress turns backward"
+  ],
+  "vaguePrompt": "Show upload progress as a smooth circle."
+ },
+ "typewriter-reveal": {
+  "term": "Typewriter Reveal",
+  "subCategory": "Animated typography",
+  "shortDef": "Showing text one character cluster at a time to imitate typing.",
+  "whyItMatters": "Defining the unit of reveal keeps accents and combined symbols intact.",
+  "symptoms": [
+   "headline types itself",
+   "emoji splits mid-reveal",
+   "cursor keeps blinking forever",
+   "line wraps while typing"
+  ],
+  "vaguePrompt": "Make this label type itself out."
+ },
+ "word-by-word-blur-reveal": {
+  "term": "Word-by-Word Blur Reveal",
+  "subCategory": "Animated typography",
+  "shortDef": "A text entrance in which individual words sharpen and gain opacity in sequence.",
+  "whyItMatters": "Grouping by word preserves reading rhythm and gives each unit a short reveal.",
+  "symptoms": [
+   "whole headline snaps into view",
+   "words should sharpen in order",
+   "too much text blur",
+   "reading blocked by a long reveal"
+  ],
+  "vaguePrompt": "Make the headline come into focus word by word."
+ },
+ "split-text-line-mask": {
+  "term": "Split-Text Line Mask",
+  "subCategory": "Animated typography",
+  "shortDef": "An entrance that translates each line of a heading through its own clipping region.",
+  "whyItMatters": "Per-line clipping prevents lower lines from bleeding through the line above during motion.",
+  "symptoms": [
+   "lines overlap while entering",
+   "text rises from invisible slots",
+   "descenders are clipped",
+   "wrapped title mask breaks on resize"
+  ],
+  "vaguePrompt": "Make each title line rise out of a mask."
+ },
+ "gradient-border-beam": {
+  "term": "Gradient Border Beam",
+  "subCategory": "Visual effects",
+  "shortDef": "A moving highlight confined to a narrow outline around a surface.",
+  "whyItMatters": "Confining the motion to the outline keeps text and fill stable.",
+  "symptoms": [
+   "gradient leaks into the card",
+   "outline looks static",
+   "border glow overwhelms text",
+   "highlight seam is visible"
+  ],
+  "vaguePrompt": "Make a thin light travel around the card edge."
+ },
+ "glass-refraction-hover": {
+  "term": "Glass Refraction Hover",
+  "subCategory": "Visual effects",
+  "shortDef": "A hover effect that shifts the image seen through a glass-like surface to suggest refraction.",
+  "whyItMatters": "Keeping displacement beneath the label preserves legibility while giving the glass a spatial cue.",
+  "symptoms": [
+   "glass feels flat",
+   "background warps on hover",
+   "text bends with backdrop",
+   "pointer movement too strong"
+  ],
+  "vaguePrompt": "Make the glass card react to the pointer."
+ },
+ "magnetic-cursor-snapping": {
+  "term": "Magnetic Cursor Snapping",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A decorative cursor indicator that settles toward a nearby target within a capture radius.",
+  "whyItMatters": "A threshold and release rule avoid jitter at the boundary while keeping hit testing predictable.",
+  "symptoms": [
+   "cursor ring trembles near target",
+   "snap starts too far away",
+   "pointer stays stuck",
+   "visual cursor and click target disagree"
+  ],
+  "vaguePrompt": "Make the pointer indicator snap to nearby controls."
+ },
+ "comet-cursor-trail": {
+  "term": "Comet Cursor Trail",
+  "subCategory": "Visual effects",
+  "shortDef": "A short sequence of fading marks that follows recent pointer positions.",
+  "whyItMatters": "A fixed lifetime and emitter cap keep the effect brief even during fast movement.",
+  "symptoms": [
+   "cursor tail too long",
+   "old points never fade",
+   "pointer trail stutters",
+   "many particles pile up"
+  ],
+  "vaguePrompt": "Give my cursor a short comet trail."
+ },
+ "gooey-svg-filter": {
+  "term": "Gooey SVG Filter",
+  "subCategory": "Visual effects",
+  "shortDef": "A filter that blurs nearby shapes and boosts alpha contrast so their softened edges appear to merge.",
+  "whyItMatters": "Defining the filter region and alpha treatment keeps the joining shapes crisp at their outer edges.",
+  "symptoms": [
+   "dots should merge when close",
+   "blobs stay fuzzy",
+   "merged shape clips at the edge",
+   "goo deforms labels"
+  ],
+  "vaguePrompt": "Make the dots join like drops of liquid."
+ },
+ "liquid-morph-button": {
+  "term": "Liquid Morph Button",
+  "subCategory": "Visual effects",
+  "shortDef": "A button with a decorative silhouette that deforms and settles like a drop while its input state remains stable.",
+  "whyItMatters": "A fixed hit area keeps the control reliable while the visual layer changes shape.",
+  "symptoms": [
+   "button outline should deform",
+   "click area shrinks mid-press",
+   "label warps with the shape",
+   "surface feels too rigid"
+  ],
+  "vaguePrompt": "Make this button feel like liquid when pressed."
+ },
+ "floating-ambient-drift": {
+  "term": "Floating Ambient Drift",
+  "subCategory": "Visual effects",
+  "shortDef": "Low-amplitude movement that slowly shifts decorative elements in the background.",
+  "whyItMatters": "An eased return hides loop seams while keeping foreground content easy to track.",
+  "symptoms": [
+   "background feels static",
+   "floating element jerks at loop point",
+   "decoration moves too far",
+   "motion competes with reading"
+  ],
+  "vaguePrompt": "Make the background shapes drift a little."
+ },
+ "breathing-glow": {
+  "term": "Breathing Glow",
+  "subCategory": "Visual effects",
+  "shortDef": "A soft halo whose brightness rises and falls slowly around a stationary element.",
+  "whyItMatters": "A narrow opacity range conveys activity without making the underlying control pulse or shift.",
+  "symptoms": [
+   "glow pulses too harshly",
+   "indicator needs quiet activity",
+   "halo blinks at its endpoints",
+   "whole button keeps growing"
+  ],
+  "vaguePrompt": "Give the active control a very soft glow."
+ }
+}

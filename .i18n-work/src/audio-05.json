@@ -1,0 +1,262 @@
+{
+ "subtractive-eq": {
+  "term": "Subtractive EQ",
+  "subCategory": "Equalization",
+  "shortDef": "Fixing a sound by cutting problem frequencies before boosting anything.",
+  "whyItMatters": "It keeps headroom and avoids piling up boosts.",
+  "symptoms": [
+   "mix feels crowded",
+   "boosting makes it worse",
+   "harsh or boxy spots",
+   "everything gets louder but not clearer"
+  ],
+  "vaguePrompt": "Clean up the sound with EQ."
+ },
+ "additive-eq": {
+  "term": "Additive EQ",
+  "subCategory": "Equalization",
+  "shortDef": "Boosting chosen frequencies to bring out character such as presence, warmth or air.",
+  "whyItMatters": "It asks for enhancement, with a risk of extra level to compensate.",
+  "symptoms": [
+   "sound lacks sparkle",
+   "voice needs more body",
+   "instrument disappears",
+   "tone feels flat"
+  ],
+  "vaguePrompt": "Make it shine more."
+ },
+ "dynamic-eq": {
+  "term": "Dynamic EQ",
+  "subCategory": "Equalization",
+  "shortDef": "An EQ band that only cuts or boosts when the signal crosses a level at that frequency.",
+  "whyItMatters": "It fixes occasional harshness without dulling the whole take.",
+  "symptoms": [
+   "harsh only on loud words",
+   "boom on some syllables",
+   "static EQ dulls everything",
+   "resonance comes and goes"
+  ],
+  "vaguePrompt": "Fix the harsh parts only."
+ },
+ "tilt-eq": {
+  "term": "Tilt EQ",
+  "subCategory": "Equalization",
+  "shortDef": "One control that tilts the whole spectrum around a pivot, raising highs as lows drop, or the reverse.",
+  "whyItMatters": "It is the simplest way to ask for a darker or brighter balance.",
+  "symptoms": [
+   "overall too dark",
+   "overall too thin",
+   "quick tone match",
+   "two clips sound different"
+  ],
+  "vaguePrompt": "Make the whole thing a bit brighter."
+ },
+ "high-shelf-air-boost": {
+  "term": "High-Shelf Air Boost",
+  "subCategory": "Equalization",
+  "shortDef": "A gentle high shelf from about 10 kHz that adds openness and breathiness.",
+  "whyItMatters": "It asks for airiness without boosting the harsh presence zone.",
+  "symptoms": [
+   "voice lacks sheen",
+   "dull condenser take",
+   "not premium enough",
+   "highs feel closed"
+  ],
+  "vaguePrompt": "Give it that airy sound."
+ },
+ "low-shelf-warmth": {
+  "term": "Low-Shelf Warmth",
+  "subCategory": "Equalization",
+  "shortDef": "A broad low-frequency shelf boost that makes a thin source feel fuller.",
+  "whyItMatters": "It adds body on purpose while keeping an eye on mud.",
+  "symptoms": [
+   "voice sounds thin",
+   "cold narration",
+   "laptop mic feel",
+   "no body"
+  ],
+  "vaguePrompt": "Make my voice warmer."
+ },
+ "bell-curve-q-factor": {
+  "term": "Bell Curve / Q Factor",
+  "subCategory": "Equalization",
+  "shortDef": "A bell band boosts or cuts around one frequency; Q sets how narrow that area is.",
+  "whyItMatters": "Giving Q prevents a fix that is far wider or thinner than intended.",
+  "symptoms": [
+   "EQ affects too much",
+   "surgical cut needed",
+   "boost sounds unnatural",
+   "what is Q"
+  ],
+  "vaguePrompt": "Cut that frequency but not the rest."
+ },
+ "resonance-peak": {
+  "term": "Resonance Peak",
+  "subCategory": "Equalization",
+  "shortDef": "A narrow frequency that sticks out because a room, mic or instrument reinforces it.",
+  "whyItMatters": "It names a single target for a narrow cut.",
+  "symptoms": [
+   "one note rings",
+   "whistling tone",
+   "same pitch hurts",
+   "booming on one frequency"
+  ],
+  "vaguePrompt": "There is an annoying ringing sound."
+ },
+ "brickwall-limiter": {
+  "term": "Brickwall Limiter",
+  "subCategory": "Dynamics",
+  "shortDef": "A limiter with a ceiling the signal never passes, used as the last safety stage.",
+  "whyItMatters": "It sets a hard ceiling in the export request.",
+  "symptoms": [
+   "peaks clip on export",
+   "random loud hits",
+   "need a safety ceiling",
+   "upload distorts"
+  ],
+  "vaguePrompt": "Stop my audio from peaking."
+ },
+ "soft-clipping": {
+  "term": "Soft Clipping",
+  "subCategory": "Dynamics",
+  "shortDef": "Peaks are rounded off gradually, adding mild harmonics instead of harsh breaks.",
+  "whyItMatters": "It tames short peaks while keeping perceived punch.",
+  "symptoms": [
+   "drums peak too high",
+   "limiter kills punch",
+   "want loud but not harsh",
+   "warm edge needed"
+  ],
+  "vaguePrompt": "Make drums louder without distortion."
+ },
+ "hard-clipping": {
+  "term": "Hard Clipping",
+  "subCategory": "Dynamics",
+  "shortDef": "Everything above the ceiling is chopped flat, producing harsh distortion.",
+  "whyItMatters": "It distinguishes a damaged recording from a deliberate aggressive effect.",
+  "symptoms": [
+   "crackly loud words",
+   "flat-topped waveform",
+   "recording distorted",
+   "digital crunch"
+  ],
+  "vaguePrompt": "My audio is crackling on loud parts."
+ },
+ "gain-staging": {
+  "term": "Gain Staging",
+  "subCategory": "Dynamics",
+  "shortDef": "Setting a sensible level at each step of the chain so nothing clips or drowns in noise.",
+  "whyItMatters": "It fixes plugin behaviour that depends on input level.",
+  "symptoms": [
+   "compressor reacts wildly",
+   "master clips",
+   "levels jump between plugins",
+   "faders near the bottom"
+  ],
+  "vaguePrompt": "My mix levels are a mess."
+ },
+ "headroom-minus-6-dbfs": {
+  "term": "Headroom (-6 dBFS)",
+  "subCategory": "Loudness",
+  "shortDef": "The space left between the loudest peak and digital maximum, often about 6 dB before mastering.",
+  "whyItMatters": "It gives a measurable export target.",
+  "symptoms": [
+   "no room for mastering",
+   "peaks hit zero",
+   "mix clips when summed",
+   "engineer asks for headroom"
+  ],
+  "vaguePrompt": "Leave some room in the export."
+ },
+ "noise-floor": {
+  "term": "Noise Floor",
+  "subCategory": "Audio repair",
+  "shortDef": "The level of constant background noise heard when nobody speaks.",
+  "whyItMatters": "It gives a number to judge whether a recording is usable.",
+  "symptoms": [
+   "hiss in silences",
+   "compression raises noise",
+   "fan audible",
+   "quiet parts are dirty"
+  ],
+  "vaguePrompt": "There is noise behind my voice."
+ },
+ "hum-removal-50-60-hz": {
+  "term": "Hum Removal (50/60 Hz)",
+  "subCategory": "Audio repair",
+  "shortDef": "Removing mains hum at 50 Hz (Europe) or 60 Hz (US) and its multiples.",
+  "whyItMatters": "The exact frequency and harmonics matter more than general noise reduction.",
+  "symptoms": [
+   "low constant buzz",
+   "electrical drone",
+   "ground loop noise",
+   "humming under dialogue"
+  ],
+  "vaguePrompt": "Remove the buzzing noise."
+ },
+ "auto-leveler-rider": {
+  "term": "Auto-Leveler / Vocal Rider",
+  "subCategory": "Dynamics",
+  "shortDef": "A tool that rides the fader for you, keeping speech at a steady level before compression.",
+  "whyItMatters": "It evens out a voice without the squashed sound of heavy compression.",
+  "symptoms": [
+   "I move away from the mic",
+   "guest is quieter",
+   "some sentences disappear",
+   "manual volume automation takes forever"
+  ],
+  "vaguePrompt": "Keep my volume consistent."
+ },
+ "vocal-compression-ratio": {
+  "term": "Vocal Compression Ratio (3:1)",
+  "subCategory": "Dynamics",
+  "shortDef": "At 3:1, every 3 dB above the threshold comes out as only 1 dB above it.",
+  "whyItMatters": "It sets how firmly the compressor holds a voice.",
+  "symptoms": [
+   "voice too dynamic",
+   "what ratio should I use",
+   "sounds squashed",
+   "shouting jumps out"
+  ],
+  "vaguePrompt": "Compress my voice properly."
+ },
+ "fast-vs-slow-attack": {
+  "term": "Fast Attack vs Slow Attack",
+  "subCategory": "Dynamics",
+  "shortDef": "Fast attack catches transients immediately; slow attack lets the initial hit through before compressing.",
+  "whyItMatters": "It decides whether punch is kept or smoothed.",
+  "symptoms": [
+   "drums lost punch",
+   "peaks still spike",
+   "consonants too sharp",
+   "compressor dulls attacks"
+  ],
+  "vaguePrompt": "Keep the punch when compressing."
+ },
+ "auto-release": {
+  "term": "Auto-Release",
+  "subCategory": "Dynamics",
+  "shortDef": "A release time the compressor adapts to the material: quick after short peaks, slower after sustained ones.",
+  "whyItMatters": "It reduces pumping when the material changes a lot.",
+  "symptoms": [
+   "compressor pumps",
+   "release is hard to set",
+   "mix breathes oddly",
+   "fast parts sound choppy"
+  ],
+  "vaguePrompt": "Stop the compressor from pumping."
+ },
+ "bus-compression-glue": {
+  "term": "Bus Compression / Glue",
+  "subCategory": "Mixing",
+  "shortDef": "Light compression on a group of tracks so they move together and feel like one.",
+  "whyItMatters": "It asks for cohesion, not loudness.",
+  "symptoms": [
+   "elements feel separate",
+   "mix lacks unity",
+   "drums sound like samples",
+   "layers do not blend"
+  ],
+  "vaguePrompt": "Make the mix feel glued."
+ }
+}

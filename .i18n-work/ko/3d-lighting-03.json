@@ -1,0 +1,262 @@
+{
+ "butterfly-paramount-lighting": {
+  "term": "Butterfly / Paramount Lighting",
+  "subCategory": "영화 조명",
+  "shortDef": "얼굴 정면 위쪽 중앙에서 비추는 뷰티 주광입니다. 코 바로 아래에 대칭인 나비 모양 그림자를 만들고 광대 아래를 음영으로 강조합니다.",
+  "whyItMatters": "한쪽에 치우친 그림자 없이 대칭적이고 화려한 조명을 연출할 수 있어 패션, 화장품, 스타일화한 3D 아바타에 적합합니다.",
+  "symptoms": [
+   "대칭적인 패션 뷰티 인물 조명",
+   "코 바로 아래의 작은 나비 모양 그림자",
+   "광대 윤곽이 도드라지는 화보 스타일",
+   "턱 아래에 반사판을 두는 클램셸 보조광"
+  ],
+  "vaguePrompt": "고급 향수 광고처럼 모델 얼굴을 깔끔하고 대칭적으로 비춰 줘."
+ },
+ "bounce-light-color-bleed": {
+  "term": "Bounce Light / Color Bleed",
+  "subCategory": "조명 기초",
+  "shortDef": "표면에 닿은 확산광이 그 표면의 색을 띠면서 주변의 그림자 영역으로 반사되는 현상입니다. 테라코타 바닥의 따뜻한 빛이 흰 회벽을 물들이는 경우가 대표적입니다.",
+  "whyItMatters": "컬러 블리드를 적용하면 개별 3D 소품이 따로 렌더링해 붙인 것처럼 보이지 않고 한 공간에 있는 것처럼 어울립니다.",
+  "symptoms": [
+   "따뜻한 목재 바닥 옆의 흰 벽이 차가운 회색으로 보임",
+   "소품 색이 방과 어울리지 않아 붙여 넣은 것처럼 보임",
+   "라디오시티를 통한 간접광 색 전달",
+   "반사판으로 보조광 만들기"
+  ],
+  "vaguePrompt": "흰 소파에 테라코타 안뜰의 따뜻한 색이 자연스럽게 비치게 해 줘."
+ },
+ "high-key-vs-low-key-lighting": {
+  "term": "High-Key vs Low-Key Lighting",
+  "subCategory": "영화 조명",
+  "shortDef": "하이키는 밝은 톤과 낮은 대비(1.5:1)로 가볍고 낙관적인 느낌을 줍니다. 로우키는 화면 대부분을 깊은 그림자로 두고 대비를 높여(8:1+) 신비롭고 고급스러운 느낌을 줍니다.",
+  "whyItMatters": "하이키나 로우키를 먼저 지정하면 개별 조명의 색을 고르기 전에 히스토그램 분포와 주광 대비 보조광 비율을 잡을 수 있습니다.",
+  "symptoms": [
+   "밝고 깨끗한 의료 또는 SaaS 메인 3D 장면",
+   "차분하고 어두운 고급 시계 광고 분위기",
+   "주광과 보조광 대비 비율 2:1과 8:1 비교",
+   "밝은 쪽이나 어두운 쪽에 치우친 히스토그램"
+  ],
+  "vaguePrompt": "세라믹 스킨케어 용기 렌더를 밝고 깨끗하면서 산뜻하게 만들어 줘."
+ },
+ "motivated-lighting": {
+  "term": "Motivated Lighting",
+  "subCategory": "영화 조명",
+  "shortDef": "화면 밖 스튜디오 조명이나 3D 조명의 방향, 색온도, 부드러움을 조절해 창문, 불, 가로등처럼 장면 속에 있을 법한 광원에서 빛이 오는 것처럼 연출하는 기법입니다.",
+  "whyItMatters": "출처가 불분명한 조명은 빈 벽 쪽으로 뻗는 그림자처럼 관객이 무의식적으로 알아차리는 단서를 만들어 몰입을 깨뜨립니다.",
+  "symptoms": [
+   "조명이 인공적이고 게임 화면처럼 보임",
+   "그림자가 창문 반대편 대신 창문을 향함",
+   "화면 속 조명 기구의 빛이 티 나지 않게 더 멀리 퍼지도록 보강",
+   "3D 실내를 영화처럼 자연스럽게 조명"
+  ],
+  "vaguePrompt": "밤에 벽난로를 켠 오두막 내부가 아늑하고 자연스럽게 보이도록 조명을 잡아 줘."
+ },
+ "practical-neon-glow": {
+  "term": "Practical Neon Glow",
+  "subCategory": "영화 조명",
+  "shortDef": "화면에 보이는 자체 발광 유리관 메시를 같은 색의 사각 면광원과 젖은 표면의 정반사와 조합해 사이버펑크나 매장 네온사인이 주변 얼굴과 벽을 실제로 비추도록 하는 기법입니다.",
+  "whyItMatters": "Three.js 같은 래스터 렌더러에서 `emissive` 머티리얼은 픽셀을 밝게 표시하고 블룸을 일으킵니다. 주변 지오메트리까지 비추려면 별도 광원이나 GI를 함께 써야 합니다.",
+  "symptoms": [
+   "자체 발광 네온사인에 블룸은 생기는데 뒤 벽은 여전히 검음",
+   "젖은 사이버펑크 골목에 네온 반사",
+   "Three.js의 자체 발광 메시가 주변을 비추지 않음",
+   "젖은 아스팔트 위로 색색의 네온관 불빛이 퍼짐"
+  ],
+  "vaguePrompt": "벽돌 벽의 분홍색 네온사인이 골목과 젖은 포장도로까지 비추게 해 줘."
+ },
+ "emissive-material": {
+  "term": "Emissive Material",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "외부 조명과 무관하게 자체 발광하는 빛을 출력하는 셰이더 채널(`emissive` + `emissiveMap` + `emissiveIntensity`)입니다. 화면, 용암 줄기, LED, SF 장식에 쓰입니다.",
+  "whyItMatters": "발광 마스크를 사용하면 칠흑 같은 어둠 속에서도 작은 표시 LED나 OLED 화면은 뚜렷하고 밝게 유지되고, 주변 플라스틱 케이스에는 그림자가 자연스럽게 드리워집니다.",
+  "symptoms": [
+   "방 조명을 낮추면 노트북 화면도 어두워짐",
+   "빛나는 SF 갑옷 균열과 상태 표시 LED",
+   "emissiveMap의 sRGB 색 공간",
+   "PBR 메시에서 주변 조명과 무관하게 빛나는 부분"
+  ],
+  "vaguePrompt": "스마트워치가 회전해 그림자 속에 들어가도 화면과 전원 LED는 밝게 유지해 줘."
+ },
+ "clearcoat-layer": {
+  "term": "Clearcoat Layer",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "거친 기본 머티리얼 위에 얹는 투명한 광택 코팅의 반사층입니다. 자동차 도장의 금속 입자, 카본 파이버, 바니시를 칠한 목재 위에 거울처럼 선명한 하이라이트를 만듭니다.",
+  "whyItMatters": "거칠기 값 하나로는 금속 입자의 넓은 반짝임과 코팅의 날카로운 반사를 동시에 표현하기 어렵습니다. `MeshPhysicalMaterial`의 클리어코트가 이 두 반사층을 표현합니다.",
+  "symptoms": [
+   "자동차 도장이 깊이 있는 광택 없이 금속 스프레이를 뿌린 것처럼 보임",
+   "직조 카본 파이버 위의 광택 수지",
+   "거친 돌 바닥의 젖은 막",
+   "MeshPhysicalMaterial clearcoatRoughness"
+  ],
+  "vaguePrompt": "스포츠카 차체에 금속 입자가 살아 있는 깊고 광택 있는 자동차 도장을 적용해 줘."
+ },
+ "anisotropic-reflection": {
+  "term": "Anisotropic Reflection",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "방향성을 가진 미세한 홈이 정반사 하이라이트를 가공 결에 수직인 긴 띠 형태로 늘이는 현상입니다. 브러시 가공한 강철 다이얼, 바이닐 레코드, 머리카락, 실크에서 볼 수 있습니다.",
+  "whyItMatters": "방향에 따라 거칠기가 달라지지 않으면 하이라이트가 둥글게 나타납니다. 방사형으로 가공한 시계 베젤이나 스테인리스 가전의 결을 살리려면 이방성이 필요합니다.",
+  "symptoms": [
+   "브러시 가공 스테인리스 손잡이에 방사형 빛줄기가 보이지 않음",
+   "시계 다이얼의 선버스트 반사",
+   "실크 원단이나 머리카락을 가로지르는 띠 모양 하이라이트",
+   "MeshPhysicalMaterial의 anisotropy 회전"
+  ],
+  "vaguePrompt": "볼륨 노브를 방사형 브러시 알루미늄으로 만들고 X자 모양의 빛줄기가 반사되게 해 줘."
+ },
+ "iridescence-thin-film": {
+  "term": "Iridescence / Thin-Film Interference",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "나노미터 두께의 얇은 막에서 빛이 간섭해 무지갯빛이 달라지는 현상입니다. 비눗방울, 기름막, 카메라 렌즈 코팅, 티타늄 배기구, 딱정벌레 껍질에서 볼 수 있습니다.",
+  "whyItMatters": "baseColor에 고정된 무지개 그라데이션을 칠하면 카메라가 돌아가도 색이 그대로입니다. 물리적인 박막 두께를 사용하면 보는 각도에 따라 색이 달라집니다.",
+  "symptoms": [
+   "비눗방울 또는 홀로그램 포일 셰이더",
+   "열로 푸르게 변색된 티타늄 배기구",
+   "반사 방지 렌즈 코팅의 보라색과 녹색 빛",
+   "glTF KHR_materials_iridescence"
+  ],
+  "vaguePrompt": "운동화의 바이저를 돌릴 때 기름막처럼 진줏빛 색상이 달라지게 해 줘."
+ },
+ "transmission-glass-ior": {
+  "term": "Transmission & Glass IOR",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "고체 유전체를 통과하는 빛의 물리적 굴절(`transmission: 1`)입니다. 단순 알파 불투명도 대신 굴절률(물 1.33, 유리 1.5, 크리스털 2.0, 다이아몬드 2.42)과 부피의 `thickness`를 사용합니다.",
+  "whyItMatters": "`opacity: 0.3`으로 낮추면 정반사 하이라이트까지 희미해집니다. 실제 유리처럼 표현하려면 밝은 흰 반사를 살리면서 뒤쪽 사물이 굴절되도록 해야 합니다.",
+  "symptoms": [
+   "Three.js에서 opacity 0.2를 적용한 유리가 유령처럼 희미함",
+   "유리 카드 뒤에 반투명 아크릴처럼 퍼지는 흐림",
+   "향수병 너머의 배경이 굴절됨",
+   "attenuationColor로 두꺼운 유리에 색 넣기"
+  ],
+  "vaguePrompt": "위스키 잔이 투명한 회색 원통처럼 보이는데, 묵직한 크리스털 유리잔처럼 만들어 줘."
+ },
+ "roughness-map": {
+  "term": "Roughness Map",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "픽셀마다 미세 표면의 빛 산란을 조절하는 선형 회색조 텍스처입니다. 검정 0.0은 젖은 거울처럼 매끈하고 흰색 1.0은 분필처럼 무광입니다. 손자국, 가장자리 마모, 물웅덩이 표현에 쓰입니다.",
+  "whyItMatters": "거칠기 값 하나만 적용하면 AI 이미지나 초보자의 3D 표면처럼 지나치게 균일해 보입니다. 단색 메시에도 거칠기에 미묘한 변화를 주면 사실감이 높아집니다.",
+  "symptoms": [
+   "3D 테이블이 너무 깨끗하고 CG처럼 보임",
+   "빛을 받을 때만 손자국과 얼룩이 나타남",
+   "마른 콘크리트 위의 물웅덩이 셰이더",
+   "sRGB 설정 때문에 거칠기 텍스처가 이상하게 보임"
+  ],
+  "vaguePrompt": "검은 무광 노트북 덮개에 빛이 닿을 때만 옅은 손자국이 보여 조금 사용한 것처럼 만들어 줘."
+ },
+ "specular-map": {
+  "term": "Specular Map (Dielectric F0)",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "비금속 표면의 기본 반사율(`F0`, 유전체에서 일반적으로 2%~8%)을 조절하는 마스크입니다. 깊은 모공이나 직물의 골, 분필 같은 먼지에서 색을 검게 만들지 않고 하이라이트를 억제합니다.",
+  "whyItMatters": "표준 PBR 유전체는 `roughness: 1.0`에서도 F0 4%의 프레넬 광택을 유지합니다. 미세한 홈에서 정반사를 차단하면 천, 피부 모공, 먼지 낀 고무의 왁스 같은 흰 광택을 막을 수 있습니다.",
+  "symptoms": [
+   "무광 면직물 가장자리에 왁스 바른 플라스틱 같은 광택이 남음",
+   "빛이 차단돼야 할 모공 안쪽이 반짝임",
+   "기존 Specular/Glossiness 에셋 변환",
+   "MeshPhysicalMaterial의 specularIntensityMap"
+  ],
+  "vaguePrompt": "먼지 낀 무광 고무 타이어의 가장자리에서 이상한 플라스틱 광택이 나지 않게 해 줘."
+ },
+ "occlusion-roughness-metallic-orm": {
+  "term": "Occlusion-Roughness-Metallic (ORM)",
+  "subCategory": "머티리얼과 텍스처",
+  "shortDef": "선형 RGB 이미지 한 장의 빨간색 채널에 앰비언트 오클루전, 녹색에 거칠기, 파란색에 금속성을 담는 표준 glTF 텍스처입니다.",
+  "whyItMatters": "회색조 맵 세 장을 선형 텍스처 한 장에 넣으면 WebGL과 게임 엔진에서 VRAM 사용량과 텍스처 샘플러 조회 횟수를 3분의 2 줄일 수 있습니다.",
+  "symptoms": [
+   "텍스처 파일이 너무 많아서 WebGL 로딩이 느림",
+   "glTF metallicRoughnessTexture의 녹색과 파란색 채널",
+   "분홍색, 녹색, 노란색이 뒤섞인 PBR 데이터 맵",
+   "채널 패킹으로 VRAM 최적화"
+  ],
+  "vaguePrompt": "화질을 떨어뜨리지 않고 3D 가구 카탈로그의 텍스처 메모리 사용량을 줄여 줘."
+ },
+ "alpha-cutout-vs-alpha-blend": {
+  "term": "Alpha Cutout vs Alpha Blend",
+  "subCategory": "렌더링 파이프라인",
+  "shortDef": "알파 컷아웃(`alphaTest: 0.5`)은 임계값에 따라 픽셀을 버리거나 그리며 깊이 버퍼에 기록합니다. 알파 블렌드(`transparent: true`)는 반투명도를 부드럽게 합성하지만 깊이 쓰기가 꺼져 그리기 순서가 틀어질 수 있습니다.",
+  "whyItMatters": "나뭇잎, 풀, 울타리, 속눈썹에 `transparent: true`를 사용하면 카메라가 돌 때 뒤쪽 가지가 앞쪽 가지보다 앞으로 튀어나와 그려질 수 있습니다.",
+  "symptoms": [
+   "나뭇잎의 앞뒤 그리기 순서가 뒤바뀜",
+   "카메라 회전 시 철망이나 풀 카드가 깜빡임",
+   "잎 모양을 따라 그림자가 드리워지지 않음",
+   "Three.js의 alphaTest 0.5와 transparent true 비교"
+  ],
+  "vaguePrompt": "3D 나무의 뒤쪽 잎이 앞쪽 잎 위에 그려지는 문제를 고쳐 줘."
+ },
+ "backface-culling": {
+  "term": "Backface Culling",
+  "subCategory": "렌더링 파이프라인",
+  "shortDef": "정점이 나열된 방향을 기준으로 카메라 반대편을 향하는 삼각형을 생략하는 기법(`FrontSide`)입니다. 닫힌 입체의 프래그먼트 처리량을 절반가량 줄이며 법선이 뒤집힌 벽은 보이지 않게 됩니다.",
+  "whyItMatters": "Blender에서 내보낸 메시가 뒤집혀 안쪽이 비쳐 보이면 법선을 바깥쪽으로 다시 계산합니다. 한 겹짜리 천이나 잎처럼 양쪽 면이 보여야 할 때는 `DoubleSide`가 필요합니다.",
+  "symptoms": [
+   "Blender에서 가져온 메시의 안팎이 뒤집히거나 한쪽에서 보이지 않음",
+   "망토나 잎을 뒤에서 보면 사라짐",
+   "Three.js의 DoubleSide와 FrontSide 성능 비교",
+   "폴리곤 정점 순서가 뒤집힘"
+  ],
+  "vaguePrompt": "내보낸 3D 건물 벽의 일부가 카메라를 안쪽으로 옮겨야 보이는 문제를 고쳐 줘."
+ },
+ "z-fighting": {
+  "term": "Z-Fighting",
+  "subCategory": "렌더링 파이프라인",
+  "shortDef": "같은 평면의 두 삼각형이 깊이 버퍼의 부동소수점 정밀도로 구분할 수 없는 깊이에 놓여 어느 면이 앞인지 번갈아 바뀌면서 얼룩무늬나 깜빡임이 생기는 현상입니다.",
+  "whyItMatters": "바닥 데칼, 도로 표지, 겹친 CAD 표면에서 자주 발생합니다. 카메라의 `near` 클리핑 평면을 지나치게 작게(`0.0001`) 설정해도 생깁니다.",
+  "symptoms": [
+   "벽이나 데칼이 겹치는 곳에서 얼룩말 무늬가 깜빡임",
+   "카메라가 움직일 때 차선 표시가 심하게 떨림",
+   "카메라 근거리 평면 0.001 때문에 멀리서 깊이 정밀도가 떨어짐",
+   "polygonOffset으로 데칼 문제 해결"
+  ],
+  "vaguePrompt": "카메라를 돌릴 때 깔개와 바닥 선이 서로 뚫고 나오면서 깜빡이는 현상을 없애 줘."
+ },
+ "depth-buffer-z-buffer": {
+  "term": "Depth Buffer / Z-Buffer",
+  "subCategory": "렌더링 파이프라인",
+  "shortDef": "지금까지 그린 표면 중 카메라에 가장 가까운 깊이를 픽셀마다 저장하는 회색조 텍스처입니다. 가려진 표면을 버리고, 교차부의 거품, 부드러운 입자, 후처리 안개와 DoF를 구현하는 데 쓰입니다.",
+  "whyItMatters": "커스텀 셰이더에서 장면의 `DepthTexture`를 읽으면 바위 주위에 물거품을 자동으로 만들고 연기 입자가 바닥과 만나는 경계를 자연스럽게 처리할 수 있습니다.",
+  "symptoms": [
+   "수면이 바위를 가로지르는 부분에 날카로운 직선이 보임",
+   "연기 스프라이트가 벽에 닿는 지점에서 뚝 잘림",
+   "행성 규모 장면에 logarithmicDepthBuffer 사용",
+   "깊이 텍스처에서 월드 좌표 복원"
+  ],
+  "vaguePrompt": "바위나 배의 선체가 수면에 닿는 곳마다 흰 물거품이 자동으로 생기게 해 줘."
+ },
+ "stencil-buffer": {
+  "term": "Stencil Buffer",
+  "subCategory": "렌더링 파이프라인",
+  "shortDef": "GPU에서 픽셀마다 8비트 정수를 저장하는 마스크입니다. 한 렌더 패스에서 영역을 기록하면 후속 패스는 지정한 화면 윤곽 안쪽이나 바깥쪽에만 그릴 수 있습니다.",
+  "whyItMatters": "흐림 없이 다른 세계를 비추는 포털, 엑스레이 검사 렌즈, CAD 단면 채우기, 겹치지 않는 UI 마스크를 구현할 수 있습니다.",
+  "symptoms": [
+   "포털 출입구를 통해서만 보이는 별도의 3D 세계 렌더링",
+   "잘린 CAD 단면을 솔리드 면으로 채우기",
+   "Three.js에서 엑스레이 스캐너 창 효과",
+   "stencilWrite stencilRef EqualStencilFunc"
+  ],
+  "vaguePrompt": "방에 아치형 통로를 만들고 그 너머로 완전히 다른 사막 세계가 보이게 해 줘."
+ },
+ "render-pass-framebuffer": {
+  "term": "Render Pass / Framebuffer (FBO)",
+  "subCategory": "렌더링 파이프라인",
+  "shortDef": "장면을 캔버스에 직접 그리는 대신 화면 밖 GPU 텍스처(`WebGLRenderTarget`)에 그려 후속 셰이더 패스가 색상, 법선, 깊이를 샘플링할 수 있게 하는 방식입니다.",
+  "whyItMatters": "3D 공간의 보안 카메라 모니터, 굴절 유리 뒤의 배경, 핑퐁 유체 시뮬레이션, 후처리 파이프라인에는 화면 밖 FBO 패스가 필요합니다.",
+  "symptoms": [
+   "3D 장면 안의 CCTV 모니터에 실시간 영상 표시",
+   "WebGLRenderTarget HalfFloatType HDR",
+   "핑퐁 FBO를 이용한 GPU 시뮬레이션",
+   "같은 텍스처를 읽으면서 써서 발생하는 피드백 루프 오류"
+  ],
+  "vaguePrompt": "관제실 TV에 B 카메라의 보안 영상을 실시간으로 보여 줘."
+ },
+ "screen-space-reflections-ssr": {
+  "term": "Screen-Space Reflections (SSR)",
+  "subCategory": "후처리",
+  "shortDef": "이미 렌더링된 깊이와 색상 버퍼를 따라 광선을 추적해 광택 바닥이나 물웅덩이의 반사를 하드웨어 레이 트레이싱 없이 실시간으로 만드는 후처리 패스입니다.",
+  "whyItMatters": "SSR은 WebGL과 게임 엔진에서 움직이는 물체의 근거리 반사를 표현할 수 있습니다. 화면 밖 데이터가 없는 곳에서는 화면 가장자리의 반사를 HDRI나 큐브맵으로 부드럽게 전환합니다.",
+  "symptoms": [
+   "Three.js에서 젖은 바닥에 걷는 캐릭터가 반사되지 않음",
+   "화면 위쪽 가장자리에서 SSR 반사가 갑자기 끊김",
+   "RT 없이 광택 바닥에 실시간 반사 구현",
+   "SSR을 envMap 대체 반사로 부드럽게 전환"
+  ],
+  "vaguePrompt": "박물관의 광택 대리석 바닥에 조각상과 걸어 다니는 관람객이 실시간으로 반사되게 해 줘."
+ }
+}

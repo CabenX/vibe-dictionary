@@ -1,0 +1,282 @@
+{
+ "global-illumination": {
+  "term": "Global Illumination (GI)",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "Simulating how light bounces off walls, floors, and objects to softly illuminate shadowed areas and tint nearby surfaces.",
+  "whyItMatters": "Without bounced indirect light, every surface not hit directly by a lamp turns pitch-black and looks like early-2000s CGI.",
+  "symptoms": [
+   "shadows are pitch black",
+   "room looks fake and unlit inside",
+   "sunlight hits floor but ceiling stays dark",
+   "color bleeding from red wall",
+   "indirect bounce light"
+  ],
+  "vaguePrompt": "Make the shadows inside the 3D living room look bright and natural like a real photo."
+ },
+ "rim-light-backlight": {
+  "term": "Rim Light (Backlight)",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "A light placed behind the subject that traces a bright glowing outline along its edges, separating it cleanly from a dark background.",
+  "whyItMatters": "It pops a dark character or product out from the background instantly without flooding the front face with flat light.",
+  "symptoms": [
+   "dark character blends into dark background",
+   "glowing edge outline around silhouette",
+   "cinematic separation from backdrop",
+   "hair light behind actor",
+   "product shot edge highlight"
+  ],
+  "vaguePrompt": "Make the black headphones stand out better against the dark studio background."
+ },
+ "volumetric-fog-god-rays": {
+  "term": "Volumetric Fog / God Rays",
+  "subCategory": "Atmosphere and effects",
+  "shortDef": "Suspended dust or mist in 3D space that scatters directional light beams, making visible shafts of sunlight cut through windows or trees.",
+  "whyItMatters": "Light beams are invisible in empty vacuum; asking for volumetric scattering creates tangible air, scale, and shafts of light.",
+  "symptoms": [
+   "sunbeams coming through cathedral window",
+   "spotlight cone is invisible in air",
+   "dusty cinema projector beam",
+   "forest light shafts",
+   "crepuscular rays"
+  ],
+  "vaguePrompt": "Show dramatic beams of morning sun shining through the warehouse windows."
+ },
+ "ambient-occlusion-ssao": {
+  "term": "Ambient Occlusion (AO / SSAO)",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "Soft contact darkening inside corners, crevices, and where objects touch the floor because surrounding geometry blocks ambient sky light.",
+  "whyItMatters": "Without contact occlusion, furniture and characters look like they are hovering a centimeter above the floor.",
+  "symptoms": [
+   "objects look like they float above the floor",
+   "corners of walls look flat and seamless",
+   "no depth in crevices and folds",
+   "contact shadows missing",
+   "Three.js scene looks weightless"
+  ],
+  "vaguePrompt": "Make the chair feet actually look planted on the wooden floor instead of pasted on top."
+ },
+ "lightmaps-baked-lighting": {
+  "term": "Lightmaps (Baked Lighting)",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Precomputing expensive bounces and soft shadows offline into textures stored on static walls and floors so mobile or WebGL scenes run at 60 FPS.",
+  "whyItMatters": "It gives browser and VR scenes offline-quality global illumination with near-zero per-frame GPU lighting cost.",
+  "symptoms": [
+   "real-time shadows kill WebGL framerate",
+   "photoreal architectural walkthrough on mobile",
+   "precompute Blender Cycles lighting for Three.js",
+   "UV2 lightmap channel",
+   "static room lighting fast"
+  ],
+  "vaguePrompt": "Make this Three.js apartment look photorealistic like Blender Cycles and run smoothly on phones."
+ },
+ "light-probes": {
+  "term": "Light Probes",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Sample points scattered through a 3D space that record incoming light from all directions so moving characters match the baked lighting of the room.",
+  "whyItMatters": "Baked lightmaps only work on static geometry; light probes stop moving players from glowing brightly inside dark hallways.",
+  "symptoms": [
+   "moving character looks pasted onto baked room",
+   "player stays bright inside dark tunnel",
+   "match dynamic objects to baked GI",
+   "spherical harmonics lighting grid",
+   "irradiance volume"
+  ],
+  "vaguePrompt": "Fix why the walking character looks way too bright when entering the shadowed room."
+ },
+ "pbr-rendering": {
+  "term": "PBR (Physically Based Rendering)",
+  "subCategory": "Materials and textures",
+  "shortDef": "A shading model rooted in energy conservation where materials react plausibly under any lighting condition, from noon sun to candlelit interiors.",
+  "whyItMatters": "Asking for PBR materials ensures assets look believable across daytime, night, and HDRI swaps instead of breaking whenever you move a lamp.",
+  "symptoms": [
+   "3D model looks like shiny 1990s plastic",
+   "material looks okay in one room and broken outside",
+   "MeshStandardMaterial vs MeshPhongMaterial",
+   "energy-conserving shader",
+   "realistic metal wood leather"
+  ],
+  "vaguePrompt": "Make the 3D watch materials look realistic instead of cheap shiny plastic."
+ },
+ "metallic-roughness-workflow": {
+  "term": "Metallic / Roughness Workflow",
+  "subCategory": "Materials and textures",
+  "shortDef": "The standard two-slider PBR setup: Metallic sets whether a surface is dielectric (0: wood, plastic, skin) or raw metal (1), and Roughness sets mirror-smooth (0) to chalk-matte (1).",
+  "whyItMatters": "Setting fractional metallic values like 0.4 or forgetting linear color space on roughness maps is the #1 cause of muddy, fake-looking 3D assets.",
+  "symptoms": [
+   "gold metal looks gray and dull",
+   "painted metal looks weird at metallic 0.5",
+   "wet vs dry cobblestone look",
+   "smudges and fingerprints breakup",
+   "glTF ORM packed texture"
+  ],
+  "vaguePrompt": "Make the brass brushed and slightly worn, not a perfect chrome mirror."
+ },
+ "bloom-glow-3d": {
+  "term": "Bloom / Glow",
+  "subCategory": "Post-processing",
+  "shortDef": "A post-processing halo that bleeds light softly around pixels brighter than an HDR threshold, making neon signs, sparks, and sun glints feel blindingly bright.",
+  "whyItMatters": "Standard monitors cap out at pure white (#FFFFFF); selective HDR bloom is how bright emitters read as glowing instead of flat white paint.",
+  "symptoms": [
+   "neon sign looks like flat colored paint",
+   "whole screen looks blurry and dreamy from bloom",
+   "glowing lightsaber or LED strip",
+   "Unreal Engine HDR emissive glow",
+   "selective luminance threshold"
+  ],
+  "vaguePrompt": "Make the cyber-dashboard status LEDs actually glow without blurring all the white text."
+ },
+ "ray-tracing": {
+  "term": "Ray Tracing",
+  "subCategory": "Rendering pipelines",
+  "shortDef": "Tracing mathematical rays through a 3D scene to compute exact mirror reflections, refractions through glass, and sharp-to-soft area shadows.",
+  "whyItMatters": "It solves off-screen reflections and accurate glass refraction where screen-space raster tricks break down.",
+  "symptoms": [
+   "mirror disappears when object leaves camera view",
+   "accurate glass refraction and chrome reflections",
+   "hybrid raster + RT reflections",
+   "shadows sharpen near contact and soften far away",
+   "hardware RT cores"
+  ],
+  "vaguePrompt": "Make the puddle reflections show the neon sign behind the camera accurately."
+ },
+ "path-tracing": {
+  "term": "Path Tracing",
+  "subCategory": "Rendering pipelines",
+  "shortDef": "An unbiased rendering method that fires hundreds of random bouncing light paths per pixel until noise converges into photograph-grade realism.",
+  "whyItMatters": "It is the gold standard for offline product shots (Blender Cycles, Arnold, Three.js GPU path tracer), trading render seconds for effortless physical truth.",
+  "symptoms": [
+   "grainy fireflies in Blender Cycles render",
+   "photoreal jewelry or bottle packshot",
+   "progressive accumulation render when camera stops",
+   "Eevee vs Cycles choice",
+   "Monte Carlo denoising"
+  ],
+  "vaguePrompt": "Render our perfume bottle packshot with perfect glass, liquid, and studio bounces."
+ },
+ "subsurface-scattering": {
+  "term": "Subsurface Scattering (SSS)",
+  "subCategory": "Materials and textures",
+  "shortDef": "Light penetrating a translucent material (human skin, wax, jade, leaves, milk), scattering inside it, and exiting nearby with a warm internal glow.",
+  "whyItMatters": "Without subsurface scattering, human ears, noses, candles, and fruit look like dead painted plaster or mannequin plastic.",
+  "symptoms": [
+   "3D human skin looks like wax mannequin or clay",
+   "red glow through backlit ears and fingers",
+   "candle wax looks opaque like chalk",
+   "translucent jade or marble",
+   "soft shadow terminator on face"
+  ],
+  "vaguePrompt": "Make the character’s skin look alive and warm instead of gray plastic."
+ },
+ "normal-map": {
+  "term": "Normal Map",
+  "subCategory": "Materials and textures",
+  "shortDef": "A purple-blue RGB texture encoding per-pixel X/Y/Z surface tilt angles so a low-polygon mesh catches directional light like fine pores, fabric weave, or rivets.",
+  "whyItMatters": "It fakes millions of fine lighting details at zero extra triangle cost, provided you load it in linear space and match OpenGL (+Y) vs DirectX (-Y) handedness.",
+  "symptoms": [
+   "surface details look lit from the wrong upside-down direction",
+   "purple-blue relief texture",
+   "add leather grain without adding polygons",
+   "OpenGL vs DirectX green channel flip",
+   "bake high-poly sculpt onto low-poly"
+  ],
+  "vaguePrompt": "Add tiny fabric threads and scratches to the jacket without making the 3D file 200 MB."
+ },
+ "bump-vs-displacement-map": {
+  "term": "Bump Map vs Displacement Map",
+  "subCategory": "Materials and textures",
+  "shortDef": "A bump (or normal) map only fakes shading inside a flat silhouette; a displacement map physically pushes vertices outward along a heightmap, changing the outer silhouette.",
+  "whyItMatters": "Close-up brick walls or rocky cliffs give themselves away instantly at grazing angles if their outer profile stays razor-straight.",
+  "symptoms": [
+   "brick wall looks flat along the corner edge",
+   "heightmap does not change object outline",
+   "real 3D terrain elevation from grayscale texture",
+   "displacement tore holes at UV seams",
+   "when to use normal vs displacement"
+  ],
+  "vaguePrompt": "Make the stone pillar rough so the stones actually stick out along the sides."
+ },
+ "cel-shading-toon": {
+  "term": "Cel Shading (Toon Shader)",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "A non-photorealistic shader that snaps smooth lighting gradients into two or three crisp color bands, often paired with an ink outline.",
+  "whyItMatters": "Naming cel shading with stepped ramp thresholds and inverted-hull outlines prevents muddy grey shadows that ruin anime or comic aesthetics.",
+  "symptoms": [
+   "Zelda Breath of the Wild or anime 3D look",
+   "stepped flat shadow bands instead of gradient",
+   "comic book ink outline on 3D mesh",
+   "3D toon shadows look dirty gray",
+   "stylized NPR rendering"
+  ],
+  "vaguePrompt": "Make this 3D character look like a hand-drawn 2D anime illustration."
+ },
+ "fresnel-effect": {
+  "term": "Fresnel Effect",
+  "subCategory": "Materials and textures",
+  "shortDef": "The physical rule that surfaces reflect little when viewed straight-on (like looking straight down into clear water) and become mirror-like at grazing edge angles.",
+  "whyItMatters": "Both realistic glass/water/car-paint shaders and stylized hologram/energy-shield edge glows rely directly on `pow(1.0 - dot(N, V), p)`.",
+  "symptoms": [
+   "glass sphere looks like a flat transparent circle",
+   "hologram or force-field glowing edges shader",
+   "lake reflects sky at horizon but is clear near shore",
+   "car paint edge sheen",
+   "grazing angle reflectivity"
+  ],
+  "vaguePrompt": "Make the sci-fi energy sphere transparent in the middle and glowing bright cyan on its outer edges."
+ },
+ "specular-highlight": {
+  "term": "Specular Highlight",
+  "subCategory": "Materials and textures",
+  "shortDef": "The bright direct reflection of a light source bouncing off a glossy or wet surface into the camera lens, such as the catchlight in an eye.",
+  "whyItMatters": "Controlling the size, softness, and shape of specular highlights is what tells the human eye whether an object is wet ceramic, satin aluminum, or dry clay.",
+  "symptoms": [
+   "character eyes look dead and lifeless",
+   "ceramic mug looks chalky and dry",
+   "harsh tiny white dot from point light",
+   "softbox reflection strip on product bottle",
+   "catchlight in eyes"
+  ],
+  "vaguePrompt": "Make the ceramic vase look glossy like a studio photo without an ugly tiny white dot."
+ },
+ "golden-hour-lighting": {
+  "term": "Golden Hour Lighting",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "Low-angle sun near sunrise or sunset (around 5 to 12 degrees elevation, 3000K-3500K) casting long shadows filled by a cool blue sky dome.",
+  "whyItMatters": "It gives exterior scenes instant warmth, long architectural shadow geometry, and natural warm-vs-cool color contrast.",
+  "symptoms": [
+   "noon outdoor render looks harsh flat and clinical",
+   "warm sunset movie mood",
+   "long dramatic building shadows",
+   "amber sunlight with blue shadows",
+   "magic hour exterior"
+  ],
+  "vaguePrompt": "Make the 3D house exterior look warm, cozy, and cinematic instead of harsh midday white."
+ },
+ "chiaroscuro-lighting": {
+  "term": "Chiaroscuro",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "Bold high-contrast lighting inspired by Caravaggio and Rembrandt where a single directional pool of light sculpts the subject out of deep surrounding darkness.",
+  "whyItMatters": "Generative models and default 3D scenes flood everything evenly unless you explicitly demand high key-to-fill ratio and negative fill.",
+  "symptoms": [
+   "everything in the scene is evenly lit and boring",
+   "Caravaggio or Rembrandt dramatic portrait",
+   "high contrast moody dark studio",
+   "single shaft of light in dark room",
+   "film noir shadow ratio"
+  ],
+  "vaguePrompt": "Make the portrait lighting super dramatic, moody, and artistic."
+ },
+ "three-point-lighting": {
+  "term": "Three-Point Lighting (Key / Fill / Back)",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "The classic studio rig of three complementary lights: a strong Key to shape form, a softer opposite Fill to control shadow darkness, and a Back/Rim light for edge separation.",
+  "whyItMatters": "It replaces random floating lamps or flat default ambient light with a clean, controllable hierarchy for any 3D product or character showcase.",
+  "symptoms": [
+   "Three.js model looks flat under AmbientLight",
+   "standard studio product lighting setup",
+   "interview or character showcase rig",
+   "multiple shadows crossing everywhere",
+   "clean 3D viewer lighting"
+  ],
+  "vaguePrompt": "Light this 3D sneaker viewer nicely like a professional studio."
+ }
+}

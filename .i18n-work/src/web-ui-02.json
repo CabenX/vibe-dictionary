@@ -1,0 +1,282 @@
+{
+ "dark-mode-elevation": {
+  "term": "Dark Mode Surface Elevation",
+  "subCategory": "Color",
+  "shortDef": "In dark themes, higher surfaces are shown with lighter grays, since shadows barely show.",
+  "whyItMatters": "It asks for layered grays instead of inverting the light theme.",
+  "symptoms": [
+   "dark mode looks flat",
+   "cards vanish on black",
+   "pure black is harsh",
+   "modal blends into page",
+   "bad night theme"
+  ],
+  "vaguePrompt": "Fix my dark mode."
+ },
+ "aspect-ratio-container": {
+  "term": "Aspect Ratio Container",
+  "subCategory": "Layout",
+  "shortDef": "A box that keeps a fixed width to height ratio, such as 16:9, at any size.",
+  "whyItMatters": "It reserves the space before media loads, so nothing jumps.",
+  "symptoms": [
+   "stretched images",
+   "video not the right shape",
+   "cards of uneven height",
+   "layout shifts on load",
+   "squashed thumbnails"
+  ],
+  "vaguePrompt": "Stop images from stretching."
+ },
+ "scroll-snap": {
+  "term": "Scroll Snap",
+  "subCategory": "Scrolling",
+  "shortDef": "Scrolling stops neatly aligned on an item instead of halfway.",
+  "whyItMatters": "It asks for native CSS snapping rather than a fragile scroll script.",
+  "symptoms": [
+   "carousel stops between slides",
+   "snap to each card",
+   "full screen sections",
+   "TikTok style swipe",
+   "half visible slide"
+  ],
+  "vaguePrompt": "Make the carousel stop properly."
+ },
+ "drag-drop-reorder": {
+  "term": "Drag & Drop Reorder",
+  "subCategory": "Gestures",
+  "shortDef": "Users change the order of items by dragging them to a new position.",
+  "whyItMatters": "It asks for a drop indicator, saved order and a non-drag alternative.",
+  "symptoms": [
+   "move items around",
+   "Trello cards",
+   "sort my list by hand",
+   "change the order",
+   "drag handle"
+  ],
+  "vaguePrompt": "Let users move the tasks."
+ },
+ "keyboard-navigation": {
+  "term": "Keyboard Navigation",
+  "subCategory": "Accessibility",
+  "shortDef": "Every action can be done with Tab, arrows, Enter and Escape, in a logical order.",
+  "whyItMatters": "It asks for native controls and managed focus, not clickable divs.",
+  "symptoms": [
+   "cannot use without a mouse",
+   "tab jumps everywhere",
+   "menu stuck open",
+   "clickable div ignored",
+   "accessibility audit fails"
+  ],
+  "vaguePrompt": "Make it work without a mouse."
+ },
+ "aria-landmark": {
+  "term": "ARIA Landmark",
+  "subCategory": "Accessibility",
+  "shortDef": "A labelled page region, such as header, nav, main or footer, that screen readers can jump to.",
+  "whyItMatters": "It asks for semantic HTML structure instead of a pile of divs.",
+  "symptoms": [
+   "divs everywhere",
+   "screen reader reads everything",
+   "no page structure",
+   "semantic HTML",
+   "jump to main content"
+  ],
+  "vaguePrompt": "Make the page readable by screen readers."
+ },
+ "color-contrast-wcag": {
+  "term": "Color Contrast WCAG",
+  "subCategory": "Accessibility",
+  "shortDef": "The measured difference between text and background. WCAG AA asks at least 4.5:1, or 3:1 for large text.",
+  "whyItMatters": "It turns \"hard to read\" into a number that can be checked.",
+  "symptoms": [
+   "light gray text unreadable",
+   "washed out buttons",
+   "cannot read in sunlight",
+   "contrast warning",
+   "faded placeholder"
+  ],
+  "vaguePrompt": "The text is hard to read."
+ },
+ "reduced-motion": {
+  "term": "Reduced Motion Support",
+  "subCategory": "Accessibility",
+  "shortDef": "Large movements are removed or softened when the user asks their system for less motion.",
+  "whyItMatters": "It names the media query that protects people who get dizzy from motion.",
+  "symptoms": [
+   "animations make me dizzy",
+   "too much parallax",
+   "respect system settings",
+   "motion sickness",
+   "turn off animations"
+  ],
+  "vaguePrompt": "Some people hate the animations."
+ },
+ "adaptive-vs-responsive": {
+  "term": "Adaptive vs Responsive",
+  "subCategory": "Responsive design",
+  "shortDef": "Responsive layouts flow fluidly with the width. Adaptive layouts switch between distinct versions built for set sizes or devices.",
+  "whyItMatters": "It says whether one layout should stretch or several should be designed.",
+  "symptoms": [
+   "different mobile version",
+   "same page everywhere",
+   "tablet looks like a big phone",
+   "separate desktop layout",
+   "site does not fit"
+  ],
+  "vaguePrompt": "Make a mobile version."
+ },
+ "container-queries": {
+  "term": "Container Queries",
+  "subCategory": "Responsive design",
+  "shortDef": "CSS rules that react to the width of a parent box instead of the whole screen.",
+  "whyItMatters": "It lets one component adapt in a sidebar and in the main column.",
+  "symptoms": [
+   "card breaks in sidebar",
+   "component depends on screen size",
+   "reuse card anywhere",
+   "@container",
+   "media query not enough"
+  ],
+  "vaguePrompt": "The card breaks in the sidebar."
+ },
+ "fluid-grid": {
+  "term": "Fluid Grid",
+  "subCategory": "Layout",
+  "shortDef": "Columns sized in proportions, not fixed pixels, so they stretch and wrap on their own.",
+  "whyItMatters": "It asks for a grid that adapts without a breakpoint for every screen.",
+  "symptoms": [
+   "empty space on wide screens",
+   "columns too squeezed",
+   "auto-fit cards",
+   "fixed width layout",
+   "resize breaks the grid"
+  ],
+  "vaguePrompt": "Make the columns adjust automatically."
+ },
+ "truncation-ellipsis": {
+  "term": "Truncation / Ellipsis",
+  "subCategory": "Content fitting",
+  "shortDef": "Text that is too long gets cut and ends with \"…\", on one line or after a set number of lines.",
+  "whyItMatters": "It protects the layout while keeping the full text reachable.",
+  "symptoms": [
+   "long title breaks the card",
+   "text overflows",
+   "three dots",
+   "uneven card heights",
+   "long file names"
+  ],
+  "vaguePrompt": "Stop long titles from breaking things."
+ },
+ "input-masking": {
+  "term": "Input Masking",
+  "subCategory": "Forms and input",
+  "shortDef": "A field formats the value while you type, such as spaces in a card number.",
+  "whyItMatters": "It asks for automatic formatting that still allows pasting and editing.",
+  "symptoms": [
+   "format phone number",
+   "card number spaces",
+   "date with slashes",
+   "users type it wrong",
+   "auto format field"
+  ],
+  "vaguePrompt": "Format the phone field nicely."
+ },
+ "inline-validation": {
+  "term": "Inline Validation",
+  "subCategory": "Forms and input",
+  "shortDef": "Errors appear next to each field while filling the form, not only after submitting.",
+  "whyItMatters": "It sets when to check and where to show the message.",
+  "symptoms": [
+   "errors only after submit",
+   "which field is wrong",
+   "red message under field",
+   "form rejected without reason",
+   "check email while typing"
+  ],
+  "vaguePrompt": "Show form errors better."
+ },
+ "confirmation-dialog": {
+  "term": "Confirmation Dialog",
+  "subCategory": "Overlays",
+  "shortDef": "A small modal that asks to confirm an important action before it happens.",
+  "whyItMatters": "It asks for a clear consequence and button labels that name the action.",
+  "symptoms": [
+   "are you sure popup",
+   "deleted by mistake",
+   "ask before sending",
+   "OK Cancel window",
+   "confirm the action"
+  ],
+  "vaguePrompt": "Ask before deleting."
+ },
+ "destructive-action-guard": {
+  "term": "Destructive Action Guard",
+  "subCategory": "Actions",
+  "shortDef": "A protection proportional to the risk: undo, typing the name to confirm, or a delayed deletion.",
+  "whyItMatters": "It asks for more than a popup everyone clicks through.",
+  "symptoms": [
+   "user lost all data",
+   "type DELETE to confirm",
+   "undo after delete",
+   "delete button next to save",
+   "dangerous red button"
+  ],
+  "vaguePrompt": "Make deleting safer."
+ },
+ "bulk-actions": {
+  "term": "Bulk Actions",
+  "subCategory": "Actions",
+  "shortDef": "Select several items and apply one action to all of them.",
+  "whyItMatters": "It asks for selection, a count and a toolbar instead of repeating clicks.",
+  "symptoms": [
+   "delete many at once",
+   "select all checkbox",
+   "one by one is painful",
+   "multi select",
+   "batch edit"
+  ],
+  "vaguePrompt": "Let me delete several at once."
+ },
+ "status-badge": {
+  "term": "Status Badge",
+  "subCategory": "Feedback messages",
+  "shortDef": "A small colored label showing a state, such as Paid, Pending or Failed.",
+  "whyItMatters": "It asks for a fixed set of states that never rely on color alone.",
+  "symptoms": [
+   "green or red label",
+   "order state pill",
+   "show if active",
+   "colored tag",
+   "see status at a glance"
+  ],
+  "vaguePrompt": "Show the order state with colors."
+ },
+ "avatar-stack": {
+  "term": "Avatar Stack",
+  "subCategory": "Content organization",
+  "shortDef": "Overlapping round profile pictures with a \"+N\" counter for the rest.",
+  "whyItMatters": "It shows a group compactly and defines what happens past the limit.",
+  "symptoms": [
+   "overlapping profile pictures",
+   "who is in this project",
+   "plus 5 circle",
+   "social proof faces",
+   "team members bubbles"
+  ],
+  "vaguePrompt": "Show the team faces together."
+ },
+ "command-bar": {
+  "term": "Command Bar",
+  "subCategory": "Controls",
+  "shortDef": "A visible toolbar with the main actions for the current screen, with extras in an overflow menu.",
+  "whyItMatters": "It differs from the hidden Cmd+K palette: actions stay on screen.",
+  "symptoms": [
+   "toolbar with actions",
+   "buttons scattered everywhere",
+   "editor top bar",
+   "three dots for more",
+   "Office style ribbon"
+  ],
+  "vaguePrompt": "Put the buttons in one place."
+ }
+}

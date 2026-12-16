@@ -218,7 +218,8 @@ await Promise.all([
   writeCatalogs(),
   write('llms.txt', index),
   write('skills/vibe-translator.SKILL.md',
-    vibeTranslatorSkill({ terms: ALL_TERMS, domains: DOMAINS, site: process.env.SITE_URL })),
+    vibeTranslatorSkill({ terms: ALL_TERMS, domains: DOMAINS, site: process.env.SITE_URL
+      ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) })),
   write('api/terms.json', JSON.stringify({ domains: DOMAINS, terms: ALL_TERMS }, null, 2)),
   write('skills/vibe-dictionary-all.SKILL.md',
     skill('vibe-dictionary-all', `Find precise vocabulary and sample prompts for ${coverage}.`, DOMAINS)),

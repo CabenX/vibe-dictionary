@@ -1,0 +1,282 @@
+{
+ "global-illumination": {
+  "term": "Global Illumination (GI)",
+  "subCategory": "Grundlagen der Beleuchtung",
+  "shortDef": "Simuliert, wie Licht von Wänden, Böden und Objekten zurückgeworfen wird, um schattige Bereiche sanft aufzuhellen und benachbarte Flächen einzufärben.",
+  "whyItMatters": "Ohne indirektes Bounce-Licht wird jede Fläche, die keine Lampe direkt trifft, pechschwarz und wirkt wie CGI aus den frühen 2000ern.",
+  "symptoms": [
+   "Schatten sind pechschwarz",
+   "Raum wirkt im Innenbereich künstlich und unbeleuchtet",
+   "Sonnenlicht trifft den Boden, die Decke bleibt dunkel",
+   "Farbabstrahlung von der roten Wand",
+   "indirektes Bounce-Licht"
+  ],
+  "vaguePrompt": "Mach die Schatten im 3D-Wohnzimmer hell und natürlich, wie auf einem echten Foto."
+ },
+ "rim-light-backlight": {
+  "term": "Rim Light (Backlight)",
+  "subCategory": "Filmisches Licht",
+  "shortDef": "Ein hinter dem Motiv platziertes Licht, das seine Kanten als leuchtende Umrisslinie nachzeichnet und es so sauber vom dunklen Hintergrund trennt.",
+  "whyItMatters": "Es hebt einen dunklen Charakter oder ein Produkt sofort vom Hintergrund ab, ohne die Vorderseite mit flachem Licht zu überfluten.",
+  "symptoms": [
+   "dunkle Figur verschwimmt mit dunklem Hintergrund",
+   "leuchtender Kantenumriss um die Silhouette",
+   "filmische Trennung vom Hintergrund",
+   "Haarlicht hinter dem Darsteller",
+   "Kantenlicht bei der Produktaufnahme"
+  ],
+  "vaguePrompt": "Lass die schwarzen Kopfhörer vor dem dunklen Studiohintergrund besser hervortreten."
+ },
+ "volumetric-fog-god-rays": {
+  "term": "Volumetric Fog / God Rays",
+  "subCategory": "Atmosphäre und Effekte",
+  "shortDef": "Schwebender Staub oder Nebel im 3D-Raum, der gerichtetes Licht streut und so sichtbare Lichtbalken zeigt, die durch Fenster oder Bäume fallen.",
+  "whyItMatters": "Lichtstrahlen sind im leeren Raum unsichtbar; volumetrische Streuung erzeugt greifbare Luft, Maßstab und sichtbare Lichtschächte.",
+  "symptoms": [
+   "Sonnenstrahlen fallen durch das Kathedralenfenster",
+   "Spotlichtkegel ist in der Luft unsichtbar",
+   "staubiger Kinoprojektorstrahl",
+   "Lichtschächte im Wald",
+   "Crepuscular Rays"
+  ],
+  "vaguePrompt": "Zeig dramatische Strahlen der Morgensonne, die durch die Fenster der Lagerhalle fallen."
+ },
+ "ambient-occlusion-ssao": {
+  "term": "Ambient Occlusion (AO / SSAO)",
+  "subCategory": "Grundlagen der Beleuchtung",
+  "shortDef": "Weiche Kontaktverdunklung in Ecken, Spalten und dort, wo Objekte den Boden berühren, weil umgebende Geometrie das diffuse Himmelslicht abschirmt.",
+  "whyItMatters": "Ohne Kontaktverschattung schweben Möbel und Figuren einen Zentimeter über dem Boden.",
+  "symptoms": [
+   "Objekte wirken, als würden sie über dem Boden schweben",
+   "Wandecken wirken flach und nahtlos",
+   "keine Tiefe in Spalten und Falten",
+   "Kontaktschatten fehlen",
+   "Three.js-Szene wirkt schwerelos"
+  ],
+  "vaguePrompt": "Lass die Stuhlbeine wirklich auf dem Holzboden stehen, statt nur draufgeklebt zu wirken."
+ },
+ "lightmaps-baked-lighting": {
+  "term": "Lightmaps (Baked Lighting)",
+  "subCategory": "Echtzeit-Optimierung",
+  "shortDef": "Vorab offline berechnete Lichtreflexionen und weiche Schatten werden in Texturen auf statischen Wänden und Böden gespeichert, damit Mobil- oder WebGL-Szenen mit 60 FPS laufen.",
+  "whyItMatters": "Browser- und VR-Szenen erhalten so eine globale Beleuchtung in Offline-Qualität bei nahezu null Licht-Kosten pro Bild auf der GPU.",
+  "symptoms": [
+   "Echtzeitschatten drücken die WebGL-Bildrate",
+   "fotorealistischer Architektur-Rundgang auf dem Handy",
+   "Blender-Cycles-Licht für Three.js vorberechnen",
+   "UV2-Lightmap-Kanal",
+   "statische Raumbeleuchtung schnell"
+  ],
+  "vaguePrompt": "Mach diese Three.js-Wohnung fotorealistisch wie in Blender Cycles und lass sie flüssig auf Handys laufen."
+ },
+ "light-probes": {
+  "term": "Light Probes",
+  "subCategory": "Echtzeit-Optimierung",
+  "shortDef": "Im 3D-Raum verteilte Messpunkte, die das einfallende Licht aus allen Richtungen erfassen, damit sich bewegte Figuren an die eingebackene Beleuchtung des Raums anpassen.",
+  "whyItMatters": "Eingebackene Lightmaps funktionieren nur bei statischer Geometrie; Light Probes verhindern, dass sich bewegende Spieler in dunklen Gängen unnatürlich hell leuchten.",
+  "symptoms": [
+   "bewegte Figur wirkt auf den eingebackenen Raum geklebt",
+   "Spieler bleibt im dunklen Tunnel hell",
+   "dynamische Objekte an die GI anpassen",
+   "Gitter aus sphärischen Harmonischen",
+   "Irradiance Volume"
+  ],
+  "vaguePrompt": "Behebe, warum die gehende Figur im Schattenraum viel zu hell wirkt."
+ },
+ "pbr-rendering": {
+  "term": "PBR (Physically Based Rendering)",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Ein Shading-Modell auf Basis der Energieerhaltung, in dem Materialien unter jedem Licht glaubwürdig reagieren, vom Mittagssonnenlicht bis zum Kerzenschein im Innenraum.",
+  "whyItMatters": "PBR-Materialien sorgen dafür, dass Assets bei Tag, Nacht und HDRI-Wechseln überzeugend bleiben, statt zu brechen, sobald man eine Lampe verschiebt.",
+  "symptoms": [
+   "3D-Modell sieht aus wie glänzender Plastik aus den 90ern",
+   "Material sieht im einen Raum gut, draußen kaputt aus",
+   "MeshStandardMaterial vs. MeshPhongMaterial",
+   "energieerhaltender Shader",
+   "realistisches Metall, Holz und Leder"
+  ],
+  "vaguePrompt": "Mach die 3D-Uhrmaterialien realistisch statt billig glänzend wie Plastik."
+ },
+ "metallic-roughness-workflow": {
+  "term": "Metallic / Roughness Workflow",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Das übliche PBR-Setup mit zwei Reglern: Metallic legt fest, ob eine Fläche dielektrisch ist (0: Holz, Kunststoff, Haut) oder reines Metall (1), und Roughness reicht von spiegelglatt (0) bis kreidematt (1).",
+  "whyItMatters": "Zwischenwerte für Metallic wie 0,4 oder vergessener Linearfarbraum bei Roughness-Maps sind die häufigste Ursache für trübe, unecht wirkende 3D-Assets.",
+  "symptoms": [
+   "Goldmetall wirkt grau und stumpf",
+   "lackiertes Metall sieht bei Metallic 0,5 seltsam aus",
+   "nasses vs. trockenes Kopfsteinpflaster",
+   "Schmutz- und Fingerabdruck-Breakup",
+   "gepackte glTF-ORM-Textur"
+  ],
+  "vaguePrompt": "Mach das Messing gebürstet und leicht abgenutzt, kein perfekter Chromspiegel."
+ },
+ "bloom-glow-3d": {
+  "term": "Bloom / Glow",
+  "subCategory": "Nachbearbeitung",
+  "shortDef": "Ein Nachbearbeitungs-Leuchten, das Licht weich über Pixel streut, die einen HDR-Schwellenwert überschreiten, und so Neonschilder, Funken und Sonnenreflexe blendend hell wirken lässt.",
+  "whyItMatters": "Normale Monitore zeigen maximal reines Weiß (#FFFFFF); selektives HDR-Bloom sorgt dafür, dass helle Lichtquellen leuchten statt wie flache weiße Farbe aussehen.",
+  "symptoms": [
+   "Neonschild wirkt wie flache Farbe",
+   "ganzer Bildschirm wirkt durch Bloom verschwommen und verträumt",
+   "leuchtendes Lichtschwert oder LED-Streifen",
+   "HDR-Emissive-Glow in Unreal Engine",
+   "selektiver Luminanz-Schwellenwert"
+  ],
+  "vaguePrompt": "Lass die Status-LEDs des Cyber-Dashboards wirklich leuchten, ohne den ganzen weißen Text zu verwischen."
+ },
+ "ray-tracing": {
+  "term": "Ray Tracing",
+  "subCategory": "Rendering-Pipelines",
+  "shortDef": "Mathematische Strahlen werden durch die 3D-Szene verfolgt, um exakte Spiegelungen, Lichtbrechung in Glas und Schatten von scharf bis weich zu berechnen.",
+  "whyItMatters": "Es löst Spiegelungen außerhalb des Bildausschnitts und korrekte Glasbrechung dort, wo Screen-Space-Tricks versagen.",
+  "symptoms": [
+   "Spiegel verschwindet, sobald das Objekt aus dem Kamerabild ist",
+   "korrekte Glasbrechung und Chrom-Spiegelungen",
+   "hybride Raster- und RT-Reflexionen",
+   "Schatten werden nahe am Kontakt scharf und weiter weg weich",
+   "Hardware-RT-Kerne"
+  ],
+  "vaguePrompt": "Lass die Pfützenspiegelungen das Neonschild hinter der Kamera korrekt zeigen."
+ },
+ "path-tracing": {
+  "term": "Path Tracing",
+  "subCategory": "Rendering-Pipelines",
+  "shortDef": "Ein unverzerrtes Renderverfahren, das pro Pixel Hunderte zufällige, springende Lichtpfade verschickt, bis das Rauschen zu fotografischem Realismus konvergiert.",
+  "whyItMatters": "Es ist der Goldstandard für Offline-Produktaufnahmen (Blender Cycles, Arnold, GPU-Path-Tracer für Three.js) und tauscht Renderzeit gegen mühelose physikalische Korrektheit.",
+  "symptoms": [
+   "körnige Fireflies im Blender-Cycles-Render",
+   "fotorealistische Schmuck- oder Flaschen-Packshot",
+   "progressive Akkumulation, wenn die Kamera stillsteht",
+   "Wahl zwischen Eevee und Cycles",
+   "Monte-Carlo-Entrauschung"
+  ],
+  "vaguePrompt": "Render unseren Parfümflaschen-Packshot mit perfektem Glas, Flüssigkeit und Studio-Reflexen."
+ },
+ "subsurface-scattering": {
+  "term": "Subsurface Scattering (SSS)",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Licht dringt in ein lichtdurchlässiges Material (menschliche Haut, Wachs, Jade, Blätter, Milch) ein, streut darin und tritt in der Nähe mit einem warmen inneren Leuchten wieder aus.",
+  "whyItMatters": "Ohne Subsurface Scattering wirken menschliche Ohren, Nasen, Kerzen und Obst wie toter bemalter Gips oder Schaufensterpuppen-Plastik.",
+  "symptoms": [
+   "3D-Menschenhaut wirkt wie Wachsfigur oder Ton",
+   "rotes Glühen durch hinterleuchtete Ohren und Finger",
+   "Kerzenwachs wirkt undurchsichtig wie Kreide",
+   "lichtdurchlässige Jade oder Marmor",
+   "weicher Schattenübergang im Gesicht"
+  ],
+  "vaguePrompt": "Lass die Haut des Charakters lebendig und warm wirken, nicht wie graues Plastik."
+ },
+ "normal-map": {
+  "term": "Normal Map",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Eine violett-blaue RGB-Textur, die für jedes Pixel die X/Y/Z-Neigung der Oberfläche kodiert, damit ein niedrig aufgelöstes Netz richtungsabhängiges Licht auf feine Poren, Gewebe oder Nieten wirft.",
+  "whyItMatters": "Sie täuscht Millionen feiner Lichtdetails ohne zusätzliche Dreiecke vor, vorausgesetzt, man lädt sie im Linearraum und gleicht OpenGL (+Y) mit DirectX (-Y) ab.",
+  "symptoms": [
+   "Oberflächendetails sind von der falschen Seite beleuchtet",
+   "violett-blaue Relief-Textur",
+   "Leder-Narbung ohne zusätzliche Polygone",
+   "Umkehrung des grünen Kanals zwischen OpenGL und DirectX",
+   "hochaufgelöste Skulptur auf Low-Poly backen"
+  ],
+  "vaguePrompt": "Füg winzige Stofffäden und Kratzer zur Jacke hinzu, ohne dass die 3D-Datei 200 MB groß wird."
+ },
+ "bump-vs-displacement-map": {
+  "term": "Bump Map vs Displacement Map",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Eine Bump- (oder Normal-) Map täuscht nur die Schattierung innerhalb einer flachen Silhouette vor; eine Displacement Map verschiebt Vertices physisch nach außen entlang einer Höhenkarte und verändert so die äußere Silhouette.",
+  "whyItMatters": "Nahaufnahmen von Ziegelwänden oder Felsklippen verraten sich bei flachen Winkeln sofort, wenn ihr äußeres Profil schnurgerade bleibt.",
+  "symptoms": [
+   "Ziegelwand wirkt an der Ecke flach",
+   "Höhenkarte ändert den Objektumriss nicht",
+   "echte 3D-Geländehöhe aus einer Graustufentextur",
+   "Displacement reißt Löcher an UV-Nähten",
+   "wann Normal und wann Displacement verwenden"
+  ],
+  "vaguePrompt": "Mach die Steinsäule rau, sodass die Steine an den Seiten wirklich hervorstehen."
+ },
+ "cel-shading-toon": {
+  "term": "Cel Shading (Toon Shader)",
+  "subCategory": "Shader und Stilisierung",
+  "shortDef": "Ein nicht fotorealistischer Shader, der weiche Lichtverläufe in zwei oder drei scharfe Farbbänder einrastet, oft kombiniert mit einer Tuschelinie.",
+  "whyItMatters": "Wer Cel Shading mit gestuften Rampenschwellen und invertierten Hull-Umrissen benennt, verhindert trübe graue Schatten, die Anime- oder Comic-Ästhetik ruinieren.",
+  "symptoms": [
+   "Zelda-Breath-of-the-Wild- oder Anime-3D-Look",
+   "gestufte flache Schattenbänder statt Verlauf",
+   "Comic-Tuschelinie auf dem 3D-Mesh",
+   "3D-Toon-Schatten wirken schmutzig grau",
+   "stilisiertes NPR-Rendering"
+  ],
+  "vaguePrompt": "Lass diesen 3D-Charakter wie eine handgezeichnete 2D-Anime-Illustration aussehen."
+ },
+ "fresnel-effect": {
+  "term": "Fresnel Effect",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Die physikalische Regel, dass Oberflächen bei senkrechtem Blick wenig reflektieren (etwa wenn man gerade in klares Wasser schaut) und an flachen Randwinkeln spiegelnd werden.",
+  "whyItMatters": "Sowohl realistische Glas-, Wasser- und Autolack-Shader als auch stilisierte Hologramm- oder Energieschild-Randleuchten beruhen direkt auf `pow(1.0 - dot(N, V), p)`.",
+  "symptoms": [
+   "Glaskugel wirkt wie ein flacher transparenter Kreis",
+   "Shader für Hologramm- oder Kraftfeld-Randleuchten",
+   "See spiegelt den Himmel am Horizont, ist aber nahe dem Ufer klar",
+   "Autolack-Randglanz",
+   "Reflexion im flachen Einfallswinkel"
+  ],
+  "vaguePrompt": "Mach die Science-Fiction-Energiekugel in der Mitte transparent und an den äußeren Rändern hell cyanfarben leuchtend."
+ },
+ "specular-highlight": {
+  "term": "Specular Highlight",
+  "subCategory": "Materialien und Texturen",
+  "shortDef": "Die helle direkte Spiegelung einer Lichtquelle auf einer glänzenden oder nassen Oberfläche, die in die Kameralinse zurückgeworfen wird, etwa das Catchlight im Auge.",
+  "whyItMatters": "Größe, Weichheit und Form der Glanzlichter entscheiden, ob das Auge ein Objekt als nasse Keramik, Satin-Aluminium oder trockenen Ton erkennt.",
+  "symptoms": [
+   "Augen des Charakters wirken tot und leblos",
+   "Keramiktasse wirkt kreidig und trocken",
+   "harter kleiner weißer Punkt von einer Punktlampe",
+   "Softbox-Reflexstreifen auf der Produktflasche",
+   "Catchlight in den Augen"
+  ],
+  "vaguePrompt": "Mach die Keramikvase glänzend wie ein Studiofoto, ohne den hässlichen kleinen weißen Punkt."
+ },
+ "golden-hour-lighting": {
+  "term": "Golden Hour Lighting",
+  "subCategory": "Filmisches Licht",
+  "shortDef": "Tief stehende Sonne nahe Sonnenauf- oder -untergang (etwa 5 bis 12 Grad Höhe, 3000–3500 K), die lange Schatten wirft, die von einer kühlen blauen Himmelskuppel aufgehellt werden.",
+  "whyItMatters": "Sie verleiht Außenszenen sofort Wärme, lange architektonische Schattenformen und natürlichen Kontrast zwischen warmem und kühlem Licht.",
+  "symptoms": [
+   "Mittagsrendering im Freien wirkt hart, flach und klinisch",
+   "warme Sonnenuntergangsstimmung wie im Film",
+   "lange dramatische Gebäudeschatten",
+   "bernsteinfarbenes Sonnenlicht mit blauen Schatten",
+   "Magic Hour im Außenbereich"
+  ],
+  "vaguePrompt": "Lass das 3D-Hausäußere warm, gemütlich und filmisch wirken statt wie grelles Mittagslicht."
+ },
+ "chiaroscuro-lighting": {
+  "term": "Chiaroscuro",
+  "subCategory": "Filmisches Licht",
+  "shortDef": "Kontrastreiches Licht nach Vorbild von Caravaggio und Rembrandt, bei dem ein einzelner gerichteter Lichtkegel das Motiv aus tiefer Dunkelheit herausmodelliert.",
+  "whyItMatters": "Generative Modelle und Standard-3D-Szenen fluten alles gleichmäßig, es sei denn, man verlangt ausdrücklich ein hohes Verhältnis von Key zu Fill und negatives Fill.",
+  "symptoms": [
+   "alles in der Szene ist gleichmäßig beleuchtet und langweilig",
+   "dramatisches Porträt im Stil von Caravaggio oder Rembrandt",
+   "harter Kontrast, düsteres Studio",
+   "ein einzelner Lichtstrahl im dunklen Raum",
+   "Schattenverhältnis wie im Film Noir"
+  ],
+  "vaguePrompt": "Mach die Porträtbeleuchtung super dramatisch, stimmungsvoll und künstlerisch."
+ },
+ "three-point-lighting": {
+  "term": "Three-Point Lighting (Key / Fill / Back)",
+  "subCategory": "Grundlagen der Beleuchtung",
+  "shortDef": "Das klassische Studio-Setup aus drei sich ergänzenden Lichtern: ein kräftiges Key-Licht zur Formgebung, ein weicheres, gegenüberliegendes Fill-Licht zur Steuerung der Schattentiefe und ein Back-/Rim-Licht zur Kantentrennung.",
+  "whyItMatters": "Es ersetzt zufällig platzierte Lampen oder flaches Standard-Umgebungslicht durch eine saubere, kontrollierbare Hierarchie für jede 3D-Produkt- oder Charakterpräsentation.",
+  "symptoms": [
+   "Three.js-Modell wirkt unter AmbientLight flach",
+   "Standard-Studio-Produktbeleuchtung",
+   "Interview- oder Charakter-Präsentations-Setup",
+   "mehrere Schatten, die sich überall kreuzen",
+   "saubere Beleuchtung im 3D-Viewer"
+  ],
+  "vaguePrompt": "Beleuchte diesen 3D-Sneaker-Viewer schön wie in einem professionellen Studio."
+ }
+}

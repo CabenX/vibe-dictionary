@@ -1,0 +1,262 @@
+{
+ "flash-frame-white-flash": {
+  "term": "Flash Frame / White Flash",
+  "subCategory": "Transitions",
+  "shortDef": "A few white frames that snap between two shots like a camera flash.",
+  "whyItMatters": "It adds an accent on a beat or a memory trigger.",
+  "symptoms": [
+   "photo moment transition",
+   "hit the beat hard",
+   "flashback trigger",
+   "energetic montage"
+  ],
+  "vaguePrompt": "Add a flash between shots."
+ },
+ "strobe-cut": {
+  "term": "Strobe Cut",
+  "subCategory": "Pacing",
+  "shortDef": "A burst of very short alternating images for chaos or energy.",
+  "whyItMatters": "It names the effect and reminds you to limit flashing for viewer safety.",
+  "symptoms": [
+   "panic attack feeling",
+   "music drop visuals",
+   "rapid flickering images",
+   "overload montage"
+  ],
+  "vaguePrompt": "Make crazy fast images."
+ },
+ "split-edit": {
+  "term": "Split Edit",
+  "subCategory": "Editing language",
+  "shortDef": "An edit where picture and sound change at different moments.",
+  "whyItMatters": "It is the family name behind J-cuts and L-cuts, useful to ask for natural dialogue.",
+  "symptoms": [
+   "dialogue edit feels robotic",
+   "every cut lands on sound",
+   "conversation flows badly",
+   "offset audio and video"
+  ],
+  "vaguePrompt": "Make the dialogue editing natural."
+ },
+ "audio-bridge": {
+  "term": "Audio Bridge",
+  "subCategory": "Editing language",
+  "shortDef": "A sound that continues across a cut and links two places or moments.",
+  "whyItMatters": "It smooths a jump in time or place with sound instead of an effect.",
+  "symptoms": [
+   "scene change feels harsh",
+   "link past and present",
+   "voice continues over next location",
+   "transition without effects"
+  ],
+  "vaguePrompt": "Connect these two scenes."
+ },
+ "pre-lap-post-lap": {
+  "term": "Pre-Lap / Post-Lap",
+  "subCategory": "Editing language",
+  "shortDef": "Pre-lap: dialogue of the next scene starts early. Post-lap: the previous line spills onto the next picture.",
+  "whyItMatters": "It specifies which side of the cut the sound crosses.",
+  "symptoms": [
+   "hook the next scene early",
+   "answer heard before seeing",
+   "line continues over new image",
+   "script says prelap"
+  ],
+  "vaguePrompt": "Start the next voice a bit early."
+ },
+ "pattern-interrupt": {
+  "term": "Pattern Interrupt",
+  "subCategory": "Pacing",
+  "shortDef": "A sudden change in image, sound or rhythm that wakes up a drifting viewer.",
+  "whyItMatters": "It asks for planned surprises where retention usually drops.",
+  "symptoms": [
+   "viewers leave mid video",
+   "same shot for too long",
+   "retention graph dips",
+   "monotone talking head"
+  ],
+  "vaguePrompt": "Make my video less boring."
+ },
+ "visual-open-loop": {
+  "term": "Visual Loop / Open Loop",
+  "subCategory": "Pacing",
+  "shortDef": "Showing something unresolved that the viewer must keep watching to understand.",
+  "whyItMatters": "It plants a question early and schedules its answer.",
+  "symptoms": [
+   "viewers do not stay to the end",
+   "tease the final result",
+   "blurred object to reveal later",
+   "make them wonder"
+  ],
+  "vaguePrompt": "Make people stay until the end."
+ },
+ "retention-hook-visual": {
+  "term": "Retention Hook Visual",
+  "subCategory": "Pacing",
+  "shortDef": "A striking image in the first seconds that makes the promise of the video visible.",
+  "whyItMatters": "It asks to show the stakes rather than announce them.",
+  "symptoms": [
+   "people swipe away",
+   "intro is just a logo",
+   "thumbnail promise not shown",
+   "weak first frame"
+  ],
+  "vaguePrompt": "Make the beginning catchy."
+ },
+ "b-roll-overlay": {
+  "term": "B-Roll Overlay",
+  "subCategory": "Editing language",
+  "shortDef": "Illustrative footage placed over the speaking track while the voice continues.",
+  "whyItMatters": "It states which sentence gets which image and for how long.",
+  "symptoms": [
+   "only my face for minutes",
+   "hide cuts in my speech",
+   "illustrate what I explain",
+   "add footage over voice"
+  ],
+  "vaguePrompt": "Put images over my talking."
+ },
+ "kinetic-text-callout": {
+  "term": "Text-on-Screen Kinetic Callout",
+  "subCategory": "Titles and overlays",
+  "shortDef": "A word or number that pops onto the screen with motion to stress it.",
+  "whyItMatters": "It picks one key fact to animate instead of captioning everything.",
+  "symptoms": [
+   "viewers forget the number",
+   "emphasize the price",
+   "watched with sound off",
+   "key word should pop"
+  ],
+  "vaguePrompt": "Put the number big on screen."
+ },
+ "kinetic-word-by-word-subtitles": {
+  "term": "Kinetic Subtitles / Word-by-Word",
+  "subCategory": "Titles and overlays",
+  "shortDef": "Captions that appear or highlight one word at a time in sync with speech.",
+  "whyItMatters": "It asks for word-level timestamps, essential for short vertical videos.",
+  "symptoms": [
+   "reels without captions",
+   "tiktok style subtitles",
+   "highlight current word",
+   "long text blocks unreadable"
+  ],
+  "vaguePrompt": "Add cool subtitles."
+ },
+ "map-zoom-route-animation": {
+  "term": "Map Zoom / Route Animation",
+  "subCategory": "Motion design",
+  "shortDef": "An animated map that zooms to a place or draws a path as the story advances.",
+  "whyItMatters": "It gives geography in documentaries without stock footage.",
+  "symptoms": [
+   "viewers do not know where it is",
+   "show the journey",
+   "trade route explanation",
+   "globe to city zoom"
+  ],
+  "vaguePrompt": "Show where this happens on a map."
+ },
+ "ken-burns-parallax": {
+  "term": "Documentary Ken Burns Parallax",
+  "subCategory": "Still image motion",
+  "shortDef": "A slow pan and zoom on an archive photo where foreground and background move at different speeds.",
+  "whyItMatters": "It brings old pictures to life beyond a flat zoom.",
+  "symptoms": [
+   "archive photos feel dead",
+   "documentary with only stills",
+   "zoom looks cheap",
+   "bring history alive"
+  ],
+  "vaguePrompt": "Animate this old photo."
+ },
+ "two-and-half-d-photo-parallax": {
+  "term": "2.5D Photo Parallax",
+  "subCategory": "Still image motion",
+  "shortDef": "A still image split into depth layers, moved by a virtual camera to fake 3D.",
+  "whyItMatters": "It asks for separate layers and inpainted gaps, not a single zoom.",
+  "symptoms": [
+   "still looks flat",
+   "3d effect from one photo",
+   "layers slide at different speeds",
+   "edges tear when moving"
+  ],
+  "vaguePrompt": "Make my photo look 3D."
+ },
+ "mask-reveal-transition": {
+  "term": "Mask Reveal Transition",
+  "subCategory": "Transitions",
+  "shortDef": "A moving shape or object edge uncovers the next shot inside it.",
+  "whyItMatters": "It ties the transition to something on screen, so it feels intentional.",
+  "symptoms": [
+   "door wipes to next scene",
+   "text window into video",
+   "custom shape transition",
+   "generic wipe looks cheap"
+  ],
+  "vaguePrompt": "Do a cool transition with the passing car."
+ },
+ "green-screen-chroma-key": {
+  "term": "Green Screen / Chroma Key",
+  "subCategory": "Image texture",
+  "shortDef": "Removing a uniform colored background to replace it with another image.",
+  "whyItMatters": "It covers key color, spill and lighting match, which cause most fake results.",
+  "symptoms": [
+   "green edges around my hair",
+   "replace my background",
+   "key looks fake",
+   "green reflection on skin"
+  ],
+  "vaguePrompt": "Change the background behind me."
+ },
+ "rotoscoping": {
+  "term": "Rotoscoping",
+  "subCategory": "Image texture",
+  "shortDef": "Cutting a subject out frame by frame, without a green screen.",
+  "whyItMatters": "It lets text or graphics pass behind a person.",
+  "symptoms": [
+   "title behind the person",
+   "no green screen available",
+   "isolate the dancer",
+   "color only one subject"
+  ],
+  "vaguePrompt": "Put the text behind me."
+ },
+ "motion-tracking-callout-pin": {
+  "term": "Motion Tracking / Callout Pin",
+  "subCategory": "Motion design",
+  "shortDef": "A label or effect that follows a moving point in the footage.",
+  "whyItMatters": "It keeps annotations glued to the object instead of floating.",
+  "symptoms": [
+   "arrow drifts off the object",
+   "label a moving car",
+   "blur a face that moves",
+   "pin text in the scene"
+  ],
+  "vaguePrompt": "Make the arrow follow it."
+ },
+ "warp-stabilizer": {
+  "term": "Stabilization / Warp Stabilizer",
+  "subCategory": "Image texture",
+  "shortDef": "Software correction that smooths a shaky shot by repositioning and slightly cropping each frame.",
+  "whyItMatters": "It sets how smooth to go and warns about the jelly warping effect.",
+  "symptoms": [
+   "footage too shaky",
+   "phone video wobbles",
+   "edges warp like jelly",
+   "handheld made usable"
+  ],
+  "vaguePrompt": "Fix my shaky video."
+ },
+ "frame-rate-24-30-60": {
+  "term": "Frame Rate (24 vs 30 vs 60fps)",
+  "subCategory": "Image texture",
+  "shortDef": "The number of images per second: 24 looks cinematic, 30 standard video, 60 very fluid.",
+  "whyItMatters": "It avoids mixed cadences that stutter after export.",
+  "symptoms": [
+   "video looks like a soap opera",
+   "motion stutters",
+   "which fps to export",
+   "game capture not smooth"
+  ],
+  "vaguePrompt": "Make it look more like a movie."
+ }
+}

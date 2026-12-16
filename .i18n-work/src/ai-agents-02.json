@@ -1,0 +1,282 @@
+{
+ "agents-md-instructions": {
+  "term": "CLAUDE.md / AGENTS.md",
+  "subCategory": "Agent customization",
+  "shortDef": "A concise markdown file committed in a repository that automatically gives every coding agent the project’s build commands, conventions, and hard rules.",
+  "whyItMatters": "Keeping it short and actionable prevents agents from guessing wrong test runners, package managers, or architectural boundaries.",
+  "symptoms": [
+   "agent runs npm instead of pnpm every time",
+   "project memory file in git repo",
+   "onboard every coding agent automatically",
+   "share coding rules across Cursor Codex and Claude",
+   "persistent repo instructions"
+  ],
+  "vaguePrompt": "Write a 2,000-line essay in AGENTS.md explaining the entire history of our company."
+ },
+ "llms-txt": {
+  "term": "llms.txt",
+  "subCategory": "Retrieval and knowledge",
+  "shortDef": "A plain-markdown index published at the root of a documentation website (`/llms.txt`) that gives AI agents clean links and summaries without HTML chrome.",
+  "whyItMatters": "Agents read clean markdown docs in a tenth of the tokens wasted scraping navbars, scripts, and cookie banners.",
+  "symptoms": [
+   "make our SDK docs easy for Cursor and Claude to read",
+   "HTML scraping wastes tokens on navbars",
+   "markdown sitemap for AI",
+   "/llms-full.txt bundle",
+   "agent-friendly documentation"
+  ],
+  "vaguePrompt": "Help AI coding assistants understand our library documentation website better."
+ },
+ "spec-driven-development": {
+  "term": "Spec-Driven Development",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Writing and agreeing on an explicit specification (goals, data shapes, edge cases, acceptance checks) in a file before asking agents to generate code.",
+  "whyItMatters": "A written spec becomes the shared source of truth for implementation, automated tests, and independent code review across sessions.",
+  "symptoms": [
+   "agent builds something different from what I pictured",
+   "missing edge cases in AI features",
+   "write PRD or spec.md before coding",
+   "acceptance criteria for coding agent",
+   "keep multi-session build aligned"
+  ],
+  "vaguePrompt": "Build a team invitation system with roles and magic links right now."
+ },
+ "vibe-coding": {
+  "term": "Vibe Coding",
+  "subCategory": "Workflows and safety",
+  "shortDef": "Steering an AI coding agent in natural language by judging the running app’s behavior and feel rather than hand-authoring every line of code.",
+  "whyItMatters": "Knowing when you are vibe-coding a prototype versus hardening production code tells you which verification gates and security checks to add.",
+  "symptoms": [
+   "prototype an app in an afternoon by chatting",
+   "accepting diffs without reading every line",
+   "build software without knowing syntax",
+   "fast throwaway MVP with AI",
+   "turn prototype into production"
+  ],
+  "vaguePrompt": "Ship this vibe-coded weekend app straight to paying customers with real Stripe keys."
+ },
+ "workflow-automation": {
+  "term": "Workflow Automation",
+  "subCategory": "Automation and pipelines",
+  "shortDef": "A predefined graph of deterministic steps, branches, and bounded AI nodes (such as in n8n or code pipelines) where control flow is fixed in advance.",
+  "whyItMatters": "When steps are known ahead of time, a fixed workflow with one small AI node is 10x cheaper, faster, and more reliable than an open-ended autonomous agent.",
+  "symptoms": [
+   "do I need an autonomous agent or an n8n workflow",
+   "fixed sequence of API steps with one AI summary",
+   "agent overcomplicates a 4-step pipeline",
+   "predictable business automation",
+   "deterministic control flow"
+  ],
+  "vaguePrompt": "Build a full autonomous AI agent to copy Stripe receipts into Google Sheets and summarize the note."
+ },
+ "trigger-and-webhook": {
+  "term": "Trigger & Webhook",
+  "subCategory": "Automation and pipelines",
+  "shortDef": "An event-driven entry point where an external service pushes an HTTP POST payload the instant something happens, waking a workflow or background agent.",
+  "whyItMatters": "It replaces wasteful polling loops with instant event-driven starts backed by cryptographic signature verification and background queuing.",
+  "symptoms": [
+   "wake agent when a GitHub PR opens",
+   "n8n webhook node",
+   "stop polling API every 10 seconds",
+   "event-driven AI pipeline",
+   "Stripe or Slack incoming event"
+  ],
+  "vaguePrompt": "Check GitHub every few seconds to see if someone opened a new issue for the triage bot."
+ },
+ "credential-isolation": {
+  "term": "Credential Isolation",
+  "subCategory": "Reliability and safety",
+  "shortDef": "Keeping raw API keys, tokens, and passwords inside a trusted proxy or host tool layer so the model itself never sees secret values in its context.",
+  "whyItMatters": "A model cannot leak an API key via prompt injection, logs, or transcripts if the secret string was never loaded into its context window.",
+  "symptoms": [
+   "API key showed up in chat transcript",
+   "give agent tool access without exposing .env",
+   "secret broker proxy for MCP",
+   "prevent LLM from reading raw tokens",
+   "least-privilege agent credentials"
+  ],
+  "vaguePrompt": "Paste our Stripe secret key into the system prompt so the agent can call curl."
+ },
+ "agent-audit-trail": {
+  "term": "Audit Trail",
+  "subCategory": "Reliability and safety",
+  "shortDef": "An append-only record logging every prompt version, model ID, tool invocation, input/output payload, approver, and timestamp for an agent run.",
+  "whyItMatters": "When an automated decision goes wrong Tuesday at 3 a.m., a full trace tells you in one minute which chunk, prompt, or tool return caused it.",
+  "symptoms": [
+   "why did the agent close that customer ticket",
+   "debug mysterious AI action in production",
+   "compliance log of tool calls",
+   "trace RAG chunks used per answer",
+   "append-only execution trace"
+  ],
+  "vaguePrompt": "Console.log the final AI reply so we have logs in production."
+ },
+ "fallback-model": {
+  "term": "Fallback Model",
+  "subCategory": "Performance and cost",
+  "shortDef": "A preconfigured backup model or secondary provider automatically routed to when the primary model times out, hits quota, or returns HTTP 429/503.",
+  "whyItMatters": "Single-provider outages and quota spikes are routine; tested fallbacks keep user-facing features up instead of crashing.",
+  "symptoms": [
+   "app goes down whenever Anthropic or OpenAI has an outage",
+   "529 overloaded error in production",
+   "automatic failover to backup LLM",
+   "quota exhausted mid-mission",
+   "multi-provider routing"
+  ],
+  "vaguePrompt": "Show a generic \"Something went wrong\" popup whenever the LLM API returns 503."
+ },
+ "sample-duel": {
+  "term": "Sample Duel",
+  "subCategory": "Testing and quality",
+  "shortDef": "Generating a tiny, cheap side-by-side preview (a 10-second clip, one section, or 3 rows) across two models or prompts before committing to a full batch.",
+  "whyItMatters": "Comparing two short real outputs side by side catches style or pacing mismatches for pennies before burning credits on a full run.",
+  "symptoms": [
+   "burned $40 generating a full video with the wrong style",
+   "compare two models on a small slice first",
+   "A/B test prompt before batch job",
+   "10-second preview duel",
+   "pick winner before full render"
+  ],
+  "vaguePrompt": "Render all 45 scenes of our documentary with this untested video prompt right away."
+ },
+ "verification-gate": {
+  "term": "Verification Gate",
+  "subCategory": "Testing and quality",
+  "shortDef": "A mandatory objective check (typecheck, test run, real HTTP request, or screenshot inspection) that an agent must pass and read after its final edit before reporting done.",
+  "whyItMatters": "It kills \"should work now\" false completions where a tiny last-minute tweak silently broke compilation.",
+  "symptoms": [
+   "agent says Fixed! without running tests",
+   "last tiny edit broke the build",
+   "should work claims",
+   "prove UI renders without console errors",
+   "mandatory check before completion"
+  ],
+  "vaguePrompt": "Double-check your code carefully before telling me you are finished."
+ },
+ "context-rot": {
+  "term": "Context Rot",
+  "subCategory": "Context and memory",
+  "shortDef": "The progressive drop in instruction-following and recall accuracy as a conversation accumulates stale diffs, dead ends, and noisy tool logs well before hitting max tokens.",
+  "whyItMatters": "A 200k or 1M context limit is not a quality guarantee; fresh sessions with a crisp handoff outperform marathon threads.",
+  "symptoms": [
+   "agent gets dumber after 40 turns",
+   "ignores rules from CLAUDE.md late in session",
+   "context is only 55% full but quality tanked",
+   "marathon chat starts hallucinating",
+   "lost in the middle degradation"
+  ],
+  "vaguePrompt": "Keep using the exact same chat thread for five unrelated features all week long."
+ },
+ "memory-persistence": {
+  "term": "Memory Persistence",
+  "subCategory": "Context and memory",
+  "shortDef": "Storing durable facts, user preferences, architectural decisions, or lessons learned outside the chat window in files or a database so future sessions recall them.",
+  "whyItMatters": "Every new LLM call starts stateless by default; explicit memory design decides what gets loaded, updated, and pruned across days.",
+  "symptoms": [
+   "agent forgets everything when I open a new tab",
+   "save user preferences across chats",
+   "episodic vs semantic agent memory",
+   "prune outdated facts in memory file",
+   "handoff between today and tomorrow"
+  ],
+  "vaguePrompt": "Give our assistant long-term memory so it remembers everything about every customer forever."
+ },
+ "rate-limit-backoff": {
+  "term": "Rate Limit / Backoff",
+  "subCategory": "Performance and cost",
+  "shortDef": "Throttling concurrent API calls to stay under requests- or tokens-per-minute ceilings, and retrying HTTP 429 responses with exponential delay plus random jitter.",
+  "whyItMatters": "Firing 50 parallel swarm or eval calls at once without concurrency limits and Retry-After handling triggers a thundering herd of 429 failures.",
+  "symptoms": [
+   "HTTP 429 Too Many Requests during batch job",
+   "tokens per minute limit exceeded",
+   "parallel agents all fail at the same second",
+   "respect Retry-After header",
+   "exponential backoff with jitter"
+  ],
+  "vaguePrompt": "Run Promise.all() over all 500 documents right now to summarize them with the LLM."
+ },
+ "determinism-vs-stochasticity": {
+  "term": "Determinism vs Stochasticity",
+  "subCategory": "Agent architecture",
+  "shortDef": "Deterministic code always produces the exact same output for a given input; stochastic models sample probabilistically and can vary across runs, batches, or updates.",
+  "whyItMatters": "It draws the golden architectural line: use LLMs for fuzzy interpretation and prose, and push math, permissions, formatting, and schemas into deterministic code.",
+  "symptoms": [
+   "LLM added invoice line items wrong by $0.03",
+   "even temperature 0 varied slightly",
+   "what belongs in code vs prompt",
+   "flaky exact-string unit test on AI output",
+   "probabilistic model in strict pipeline"
+  ],
+  "vaguePrompt": "Have the LLM parse the receipt, calculate 20% VAT, check user permissions, and format the final PDF totals."
+ },
+ "chain-of-verification": {
+  "term": "Chain-of-Verification (CoVe)",
+  "subCategory": "Prompt engineering",
+  "shortDef": "A four-step prompting technique where the model drafts an answer, generates fact-checking questions against its own claims, answers them independently, and rewrites a verified final response.",
+  "whyItMatters": "It cuts confident hallucinations on factual lists, API names, and dates by forcing independent verification before the final answer.",
+  "symptoms": [
+   "model invents plausible library flags",
+   "fact-check draft before answering",
+   "double-check each claim independently",
+   "hallucinated citations in long list",
+   "verify API methods exist"
+  ],
+  "vaguePrompt": "List the exact breaking changes in this framework version and make sure you do not make anything up."
+ },
+ "self-critique-loop": {
+  "term": "Self-Critique Loop",
+  "subCategory": "Prompt engineering",
+  "shortDef": "Asking a model to grade its own initial draft against explicit quality criteria, list concrete defects, and produce an improved revision.",
+  "whyItMatters": "First-pass generations often miss edge cases or style constraints that the exact same model spots immediately when asked to critique.",
+  "symptoms": [
+   "first draft ignores half my constraints",
+   "review your own output and improve it",
+   "critique then rewrite",
+   "polish robotic AI copy",
+   "catch missing edge cases before returning"
+  ],
+  "vaguePrompt": "Write a really great landing page hero section on the first try."
+ },
+ "reflection-pattern": {
+  "term": "Reflection Pattern",
+  "subCategory": "Agent architecture",
+  "shortDef": "An agentic loop step where, after a test or tool fails, the agent writes down why its hypothesis failed before trying a new approach.",
+  "whyItMatters": "Without explicit reflection on failure feedback, coding agents blindly retry tiny variations of the same broken fix in circles.",
+  "symptoms": [
+   "agent tries the same broken fix 5 times",
+   "stuck in retry loop on failing test",
+   "learn from compiler error before next edit",
+   "diagnose root cause after failure",
+   "reflexion memory on past attempts"
+  ],
+  "vaguePrompt": "Stop repeating the same mistake when the build fails and actually think about the error."
+ },
+ "react-reason-act-loop": {
+  "term": "ReAct Loop (Reason + Act)",
+  "subCategory": "Agent architecture",
+  "shortDef": "Alternating step-by-step between reasoning about what is missing, calling one external tool, and observing the real output before deciding the next move.",
+  "whyItMatters": "It grounds every decision in live codebase or API observations rather than guessing ten steps ahead in the dark.",
+  "symptoms": [
+   "thought action observation cycle",
+   "agent guesses file contents without reading",
+   "inspect output before next command",
+   "interleave reasoning with tool calls",
+   "adapt plan to real tool results"
+  ],
+  "vaguePrompt": "Check things step by step with tools instead of assuming how the database is set up."
+ },
+ "plan-and-execute": {
+  "term": "Plan-and-Execute",
+  "subCategory": "Agent architecture",
+  "shortDef": "A two-stage agent pattern where a strong planner model breaks a goal into an ordered task list, and smaller executor calls carry out each step.",
+  "whyItMatters": "It prevents long multi-file tasks from losing track of the big picture halfway through execution and lowers token costs.",
+  "symptoms": [
+   "agent forgets step 6 after debugging step 2",
+   "frontier model plans cheaper model executes",
+   "re-planner updates remaining checklist",
+   "decouple strategy from step execution",
+   "long horizon task drift"
+  ],
+  "vaguePrompt": "Use a smart model to figure out all the steps and a fast model to actually do each one."
+ }
+}

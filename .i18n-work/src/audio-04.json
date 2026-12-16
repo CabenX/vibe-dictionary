@@ -1,0 +1,262 @@
+{
+ "stinger-bumper": {
+  "term": "Stinger / Bumper",
+  "subCategory": "Music structure",
+  "shortDef": "A musical phrase of a few seconds that punctuates a transition, a joke or a new section.",
+  "whyItMatters": "It gets a short piece with a clear ending, not a full song.",
+  "symptoms": [
+   "sound between chapters",
+   "short intro jingle",
+   "punctuate the punchline",
+   "recurring segment music"
+  ],
+  "vaguePrompt": "I need a little music between sections."
+ },
+ "crossfade-loop": {
+  "term": "Loop Seam / Crossfade Loop",
+  "subCategory": "Music structure",
+  "shortDef": "Blending the end of a loop into its beginning so the repeat point cannot be heard.",
+  "whyItMatters": "It prevents the click or gap that gives away a looping track in a game or app.",
+  "symptoms": [
+   "click when music restarts",
+   "gap at the loop point",
+   "ambience repeats badly",
+   "seamless background music"
+  ],
+  "vaguePrompt": "Make this loop without a cut."
+ },
+ "adaptive-music-layer": {
+  "term": "Adaptive Music Layer",
+  "subCategory": "Music structure",
+  "shortDef": "Game music split into layers that fade in or out depending on what happens.",
+  "whyItMatters": "It asks for separate synchronized tracks, not one fixed song.",
+  "symptoms": [
+   "music should react to danger",
+   "combat feels musically flat",
+   "intensity follows the player",
+   "switching tracks is abrupt"
+  ],
+  "vaguePrompt": "Make the game music change in fights."
+ },
+ "vertical-remixing": {
+  "term": "Vertical Remixing",
+  "subCategory": "Music structure",
+  "shortDef": "An adaptive music method that keeps one timeline and changes which instrument stems are audible.",
+  "whyItMatters": "It specifies that every stem must share tempo, key and length.",
+  "symptoms": [
+   "add drums when the chase starts",
+   "mute melody during dialogue",
+   "same song different intensity",
+   "stems drift out of sync"
+  ],
+  "vaguePrompt": "Make the music more or less intense."
+ },
+ "horizontal-resequencing": {
+  "term": "Horizontal Resequencing",
+  "subCategory": "Music structure",
+  "shortDef": "An adaptive method that jumps between musical sections, such as explore and boss, at musical boundaries.",
+  "whyItMatters": "It asks for transitions on the next bar instead of an abrupt switch.",
+  "symptoms": [
+   "boss music starts mid beat",
+   "switch sections cleanly",
+   "level zones need different music",
+   "transition jingle between states"
+  ],
+  "vaguePrompt": "Change the music when the boss arrives."
+ },
+ "adsr-envelope": {
+  "term": "ADSR Envelope",
+  "subCategory": "Tone and color",
+  "shortDef": "Four settings that shape a note over time: attack, decay, sustain and release.",
+  "whyItMatters": "It turns a vague feeling like softer or snappier into four numbers.",
+  "symptoms": [
+   "note starts too hard",
+   "sound stops too abruptly",
+   "make it plucky",
+   "slow swelling pad"
+  ],
+  "vaguePrompt": "Make the synth sound softer."
+ },
+ "portamento-glide": {
+  "term": "Portamento / Glide",
+  "subCategory": "Tone and color",
+  "shortDef": "A smooth slide in pitch from one note to the next instead of a jump.",
+  "whyItMatters": "It gets the sliding lead or 808 bass typical of many modern genres.",
+  "symptoms": [
+   "sliding 808 bass",
+   "notes should glide",
+   "liquid synth lead",
+   "trap style slide"
+  ],
+  "vaguePrompt": "Make the bass slide between notes."
+ },
+ "arpeggio": {
+  "term": "Arpeggio",
+  "subCategory": "Music structure",
+  "shortDef": "The notes of a chord played one after another instead of together.",
+  "whyItMatters": "It adds motion and a sense of progress without adding instruments.",
+  "symptoms": [
+   "music feels static",
+   "tech explainer pulse",
+   "rolling notes under narration",
+   "retro synth pattern"
+  ],
+  "vaguePrompt": "Make the music feel like it is moving forward."
+ },
+ "ostinato": {
+  "term": "Ostinato",
+  "subCategory": "Music structure",
+  "shortDef": "A short musical pattern repeated stubbornly while other elements change around it.",
+  "whyItMatters": "It builds tension in documentaries while leaving room for the voice.",
+  "symptoms": [
+   "ticking suspense music",
+   "investigation mood",
+   "repeating string pattern",
+   "tension builds slowly"
+  ],
+  "vaguePrompt": "Add suspense music."
+ },
+ "drone-pad-bed": {
+  "term": "Drone / Pad Bed",
+  "subCategory": "Ambience",
+  "shortDef": "A long sustained tone or soft chord that sits under a scene to set a mood.",
+  "whyItMatters": "It fills silence without competing with speech through melody or rhythm.",
+  "symptoms": [
+   "silence feels empty",
+   "mysterious low background",
+   "music distracts from voice",
+   "calm atmosphere under text"
+  ],
+  "vaguePrompt": "Put something quiet behind my voice."
+ },
+ "syncopation": {
+  "term": "Syncopation",
+  "subCategory": "Music structure",
+  "shortDef": "Accents placed off the expected beat, which creates bounce and surprise.",
+  "whyItMatters": "It makes a generated groove lively instead of marching straight.",
+  "symptoms": [
+   "beat feels stiff",
+   "add more groove",
+   "everything lands on the beat",
+   "funkier rhythm"
+  ],
+  "vaguePrompt": "Make the beat groove more."
+ },
+ "polyrhythm": {
+  "term": "Polyrhythm",
+  "subCategory": "Music structure",
+  "shortDef": "Two different rhythmic divisions played at once, such as three notes against two.",
+  "whyItMatters": "It names a hypnotic, complex texture that a prompt cannot describe otherwise.",
+  "symptoms": [
+   "afrobeat feeling",
+   "hypnotic interlocking drums",
+   "rhythm too simple",
+   "three against two"
+  ],
+  "vaguePrompt": "Make the percussion more interesting."
+ },
+ "key-modulation": {
+  "term": "Key Modulation",
+  "subCategory": "Music structure",
+  "shortDef": "Changing the home key during a piece, often upward to lift the emotion.",
+  "whyItMatters": "It asks for a lift in the last chorus without changing the song.",
+  "symptoms": [
+   "last chorus needs a lift",
+   "song feels repetitive",
+   "emotional final section",
+   "make the ending soar"
+  ],
+  "vaguePrompt": "Make the ending more emotional."
+ },
+ "vocal-doubling": {
+  "term": "Vocal Doubling",
+  "subCategory": "Mixing",
+  "shortDef": "Layering a second take or copy of a vocal to make it thicker and wider.",
+  "whyItMatters": "It strengthens a chorus or a key line without raising the volume.",
+  "symptoms": [
+   "chorus voice sounds small",
+   "thicker singing",
+   "emphasize one sentence",
+   "lead vocal too thin"
+  ],
+  "vaguePrompt": "Make the chorus voice bigger."
+ },
+ "whisper-track": {
+  "term": "Whisper Track",
+  "subCategory": "Mixing",
+  "shortDef": "A whispered copy of a line layered quietly under the main voice for intimacy or menace.",
+  "whyItMatters": "It creates the eerie or confidential texture used in teasers and horror games.",
+  "symptoms": [
+   "creepy narrator voice",
+   "secret confidential tone",
+   "voice needs mystery",
+   "horror game dialogue"
+  ],
+  "vaguePrompt": "Make the voice creepy."
+ },
+ "voiceover-eq-curve": {
+  "term": "Voiceover EQ Curve",
+  "subCategory": "Voice mixing",
+  "shortDef": "A starting equalizer shape for spoken voice: rumble removed, a little less low-mid and a gentle lift for intelligibility.",
+  "whyItMatters": "It turns \"make my voice clear\" into a repeatable chain with frequencies.",
+  "symptoms": [
+   "voice sounds muffled",
+   "narration lacks clarity",
+   "my voice sounds amateur",
+   "words are hard to catch"
+  ],
+  "vaguePrompt": "Make my voiceover sound pro."
+ },
+ "proximity-effect": {
+  "term": "Proximity Effect",
+  "subCategory": "Recording",
+  "shortDef": "The bass boost a directional microphone adds when the mouth gets very close to it.",
+  "whyItMatters": "It tells you to move back or cut lows instead of adding more processing.",
+  "symptoms": [
+   "voice too boomy",
+   "bass changes when I move",
+   "muddy close mic",
+   "radio voice gone too far"
+  ],
+  "vaguePrompt": "My voice is way too bassy."
+ },
+ "mic-bleed": {
+  "term": "Mic Bleed",
+  "subCategory": "Recording",
+  "shortDef": "Sound from another source, such as a second speaker or headphones, leaking into a microphone.",
+  "whyItMatters": "It names a multi-track problem that a plain noise reducer will not solve.",
+  "symptoms": [
+   "I hear the other host on my track",
+   "headphone leak",
+   "echo between two mics",
+   "cannot mute one speaker cleanly"
+  ],
+  "vaguePrompt": "There is another voice on my track."
+ },
+ "comb-filtering": {
+  "term": "Room Reflections / Comb Filtering",
+  "subCategory": "Acoustics",
+  "shortDef": "Early echoes from walls or a desk mix with the direct sound and carve regular notches, giving a hollow tone.",
+  "whyItMatters": "It points to mic placement and surfaces rather than to EQ.",
+  "symptoms": [
+   "voice sounds hollow",
+   "tube-like tone",
+   "sound changes when I lean in",
+   "boxy desk recording"
+  ],
+  "vaguePrompt": "My voice sounds like it is in a box."
+ },
+ "acoustic-treatment-vs-de-reverb": {
+  "term": "Acoustic Treatment vs De-Reverb",
+  "subCategory": "Acoustics",
+  "shortDef": "Treatment stops reflections at the source; de-reverb tries to remove them after recording, with some artifacts.",
+  "whyItMatters": "It helps decide whether to fix the room or the file.",
+  "symptoms": [
+   "echo in my recordings",
+   "de-reverb sounds robotic",
+   "should I buy foam",
+   "room sound ruins takes"
+  ],
+  "vaguePrompt": "Remove the echo from my room."
+ }
+}

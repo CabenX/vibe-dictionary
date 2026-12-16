@@ -1,0 +1,267 @@
+{
+ "caption-styling": {
+  "term": "Caption Styling",
+  "subCategory": "Editorial details",
+  "shortDef": "The smaller, quieter text that describes an image, chart or table.",
+  "whyItMatters": "It keeps captions distinct from body text while staying readable.",
+  "symptoms": [
+   "text under the image",
+   "caption mixes with body",
+   "photo credit",
+   "chart explanation",
+   "too small legend"
+  ],
+  "vaguePrompt": "Fix the text under the images."
+ },
+ "all-caps-tracking": {
+  "term": "All-Caps Tracking",
+  "subCategory": "Spacing",
+  "shortDef": "Extra letter spacing added to text written entirely in capitals.",
+  "whyItMatters": "Capitals set at normal spacing look crowded and slow to read.",
+  "symptoms": [
+   "uppercase looks cramped",
+   "button in capitals unreadable",
+   "menu in caps too tight",
+   "label style",
+   "shouting block"
+  ],
+  "vaguePrompt": "The capital letters look squeezed."
+ },
+ "text-wrap-balance": {
+  "term": "Balance Text Wrap (text-wrap: balance)",
+  "subCategory": "Line breaking",
+  "shortDef": "The browser evens out line lengths in a short block such as a headline.",
+  "whyItMatters": "One CSS line replaces manual line breaks in titles.",
+  "symptoms": [
+   "title with one short last line",
+   "lopsided headline",
+   "manual br in titles",
+   "uneven title lines",
+   "centered title looks odd"
+  ],
+  "vaguePrompt": "Make the title break nicely."
+ },
+ "text-wrap-pretty": {
+  "term": "Pretty Text Wrap (text-wrap: pretty)",
+  "subCategory": "Line breaking",
+  "shortDef": "A CSS option that spends more effort on line breaks, mainly to avoid a lone last word.",
+  "whyItMatters": "It is meant for paragraphs, where balance is not suited.",
+  "symptoms": [
+   "last word alone in paragraphs",
+   "better line breaks",
+   "card descriptions end badly",
+   "ragged paragraph",
+   "typographic polish"
+  ],
+  "vaguePrompt": "Improve how paragraphs wrap."
+ },
+ "vertical-rhythm": {
+  "term": "Vertical Rhythm",
+  "subCategory": "Rhythm",
+  "shortDef": "Consistent, repeating vertical spacing between headings, paragraphs and blocks.",
+  "whyItMatters": "It asks for a spacing logic instead of margins set one by one.",
+  "symptoms": [
+   "random gaps between sections",
+   "heading floats between paragraphs",
+   "page feels choppy",
+   "uneven margins",
+   "spacing system"
+  ],
+  "vaguePrompt": "The spacing feels random."
+ },
+ "optical-size-axis": {
+  "term": "Optical Size Axis",
+  "subCategory": "Variable font axes",
+  "shortDef": "A variable font axis (opsz) that redraws letters for the size at which they are read.",
+  "whyItMatters": "It gives sturdy small text and fine large titles from one file.",
+  "symptoms": [
+   "small text looks spindly",
+   "big title looks clumsy",
+   "same font bad at both sizes",
+   "opsz"
+  ],
+  "vaguePrompt": "The font looks weak at small size."
+ },
+ "slant-axis": {
+  "term": "Slant Axis",
+  "subCategory": "Variable font axes",
+  "shortDef": "A variable axis (slnt) that tilts letters gradually, without redrawing their shapes.",
+  "whyItMatters": "It gives a controlled angle, different from a true italic with its own letterforms.",
+  "symptoms": [
+   "tilt the text a little",
+   "slanted not italic",
+   "animate the angle",
+   "fake italic looks bad"
+  ],
+  "vaguePrompt": "Lean the text slightly."
+ },
+ "grade-axis": {
+  "term": "Grade Axis",
+  "subCategory": "Variable font axes",
+  "shortDef": "A variable axis (GRAD) that thickens strokes without changing the width of the text.",
+  "whyItMatters": "It tunes dark mode or hover weight without reflowing a single line.",
+  "symptoms": [
+   "bold on hover moves the text",
+   "dark mode looks too heavy",
+   "GRAD axis",
+   "weight without layout shift"
+  ],
+  "vaguePrompt": "Text jumps when it gets bold."
+ },
+ "superfamily": {
+  "term": "Superfamily",
+  "subCategory": "Type families",
+  "shortDef": "A set of related families, such as serif, sans and mono, drawn to work together.",
+  "whyItMatters": "It secures a harmonious pairing without guessing.",
+  "symptoms": [
+   "fonts do not match",
+   "want serif and sans that fit",
+   "IBM Plex style",
+   "one brand three voices"
+  ],
+  "vaguePrompt": "Find fonts that go together."
+ },
+ "monolinear-vs-contrast": {
+  "term": "Monolinear vs High-Contrast",
+  "subCategory": "Type families",
+  "shortDef": "Monolinear letters keep one stroke thickness; high-contrast ones mix thick and hairline strokes.",
+  "whyItMatters": "It sets the mood: technical and sturdy, or elegant and fragile at small sizes.",
+  "symptoms": [
+   "thick and thin lines",
+   "fashion magazine letters",
+   "all strokes same width",
+   "thin parts vanish on screen"
+  ],
+  "vaguePrompt": "I want elegant or simple letters."
+ },
+ "slab-serif": {
+  "term": "Slab Serif",
+  "subCategory": "Type families",
+  "shortDef": "A typeface with thick, block-like serifs, solid and assertive.",
+  "whyItMatters": "It asks for a sturdy voice for posters, tech brands or large numbers.",
+  "symptoms": [
+   "square thick feet on letters",
+   "typewriter or western vibe",
+   "Rockwell look",
+   "bold retro title"
+  ],
+  "vaguePrompt": "Make the title feel solid."
+ },
+ "transitional-serif": {
+  "term": "Transitional Serif",
+  "subCategory": "Type families",
+  "shortDef": "An 18th century style serif with crisp serifs and moderate contrast, between old and modern.",
+  "whyItMatters": "It gives a serious, readable editorial tone without theatrical effect.",
+  "symptoms": [
+   "Times or Baskerville feel",
+   "classic newspaper text",
+   "serious but readable",
+   "academic look"
+  ],
+  "vaguePrompt": "Give it a classic serious tone."
+ },
+ "didone-modern-serif": {
+  "term": "Didone / Modern Serif",
+  "subCategory": "Type families",
+  "shortDef": "A serif with extreme contrast, vertical stress and hairline flat serifs, like Didot or Bodoni.",
+  "whyItMatters": "It evokes luxury and fashion but only holds up at large sizes.",
+  "symptoms": [
+   "Vogue style title",
+   "luxury brand letters",
+   "very thin serifs",
+   "chic headline"
+  ],
+  "vaguePrompt": "Make it look luxurious."
+ },
+ "humanist-sans": {
+  "term": "Humanist Sans",
+  "subCategory": "Type families",
+  "shortDef": "A sans serif based on handwriting proportions, with open shapes and varied widths.",
+  "whyItMatters": "It favours legibility and warmth, ideal for interfaces and long text.",
+  "symptoms": [
+   "friendly readable sans",
+   "letters c and e too closed",
+   "Frutiger or Verdana feel",
+   "text hard to read small"
+  ],
+  "vaguePrompt": "Choose a friendly readable font."
+ },
+ "square-grotesque": {
+  "term": "Square Grotesque",
+  "subCategory": "Type families",
+  "shortDef": "A sans serif whose round letters are squared off, like Eurostile.",
+  "whyItMatters": "It signals tech, space or industrial products.",
+  "symptoms": [
+   "squared o and c",
+   "sci-fi dashboard font",
+   "car brand lettering",
+   "Eurostile look"
+  ],
+  "vaguePrompt": "Make the letters look techy."
+ },
+ "display-condensed": {
+  "term": "Display Condensed",
+  "subCategory": "Type families",
+  "shortDef": "Narrow, tall letters designed for big headlines that must fit a lot in little width.",
+  "whyItMatters": "It makes long titles huge without breaking them over many lines.",
+  "symptoms": [
+   "poster tall letters",
+   "headline does not fit",
+   "sports style type",
+   "Impact but nicer"
+  ],
+  "vaguePrompt": "Make the title huge but not wide."
+ },
+ "monospace-ligatures": {
+  "term": "Monospace Ligatures",
+  "subCategory": "OpenType features",
+  "shortDef": "Code fonts that draw pairs such as != or => as one combined symbol.",
+  "whyItMatters": "It asks to enable or disable them on purpose, since they can confuse learners.",
+  "symptoms": [
+   "arrow symbol in code",
+   "Fira Code look",
+   "not equal becomes one sign",
+   "code shows weird characters"
+  ],
+  "vaguePrompt": "The arrows in my code look odd."
+ },
+ "oldstyle-vs-lining-figures": {
+  "term": "Oldstyle vs Lining Figures",
+  "subCategory": "OpenType features",
+  "shortDef": "Oldstyle digits rise and dip like lowercase; lining digits all share the capital height.",
+  "whyItMatters": "It blends numbers into prose or aligns them in interfaces.",
+  "symptoms": [
+   "numbers go below the line",
+   "digits look uneven",
+   "years stand out in paragraphs",
+   "Georgia numbers"
+  ],
+  "vaguePrompt": "The numbers look jumpy."
+ },
+ "proportional-figures": {
+  "term": "Proportional Figures",
+  "subCategory": "OpenType features",
+  "shortDef": "Digits each take their own width, so a 1 is narrower than an 8.",
+  "whyItMatters": "It avoids holes around the 1 in headlines and running text.",
+  "symptoms": [
+   "gap around number 1",
+   "big price looks spaced",
+   "digits uneven in headline",
+   "table setting left on a title"
+  ],
+  "vaguePrompt": "The big number looks badly spaced."
+ },
+ "fractions-and-superscript": {
+  "term": "Fractions & Superscript",
+  "subCategory": "OpenType features",
+  "shortDef": "True small figures for fractions, ordinals and exponents, drawn at matching weight.",
+  "whyItMatters": "It beats shrinking normal digits, which look thin and misplaced.",
+  "symptoms": [
+   "1/2 looks ugly",
+   "recipe fractions",
+   "m2 exponent",
+   "superscript breaks line spacing"
+  ],
+  "vaguePrompt": "Make the fractions look nice."
+ }
+}

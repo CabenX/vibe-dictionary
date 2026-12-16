@@ -1,0 +1,282 @@
+{
+ "interruptible-animation": {
+  "term": "Interruptible Animation",
+  "subCategory": "Gesture and physics",
+  "shortDef": "An in-flight motion can be reversed, redirected or grabbed mid-way without snapping to 0% or forcing the user to wait until it finishes.",
+  "whyItMatters": "It favours CSS transitions or spring controllers over rigid non-cancellable keyframe locks when users toggle tabs or menus rapidly.",
+  "symptoms": [
+   "clicking toggle fast makes menu jump to start",
+   "UI ignores clicks while animating",
+   "hovering in and out quickly causes a visual pop",
+   "smooth mid-flight reversal",
+   "responsive tab switching"
+  ],
+  "vaguePrompt": "Stop the dropdown and tab indicator from glitching and jumping when someone clicks back and forth quickly."
+ },
+ "velocity-based-drag": {
+  "term": "Velocity-Based Drag",
+  "subCategory": "Gesture and physics",
+  "shortDef": "Deciding whether a dragged sheet or card dismisses based on release speed (px/ms) as well as distance, so a quick short flick dismisses effortlessly.",
+  "whyItMatters": "It avoids the clumsy feel of distance-only sheets that snap back in your face after a fast swipe just because you stopped at 48% height.",
+  "symptoms": [
+   "fast swipe snaps back frustratingly",
+   "have to drag bottom sheet all the way down to close",
+   "flick gesture dismiss card",
+   "swipe velocity threshold",
+   "mobile sheet feels heavy"
+  ],
+  "vaguePrompt": "Let users close the mobile bottom sheet with a quick short flick downward, not just dragging past halfway."
+ },
+ "gesture-inertia": {
+  "term": "Gesture Inertia / Momentum",
+  "subCategory": "Gesture and physics",
+  "shortDef": "After lifting a finger or releasing a drag on a carousel or canvas, movement glides forward along exponential friction before coming to rest on a snap target.",
+  "whyItMatters": "It stops custom dragged carousels or timelines from halting dead the instant pointerup fires.",
+  "symptoms": [
+   "draggable carousel stops dead on mouse release",
+   "no momentum when swiping timeline",
+   "glide and decelerate after drag",
+   "project target snap point from momentum",
+   "touch scroll feel on canvas"
+  ],
+  "vaguePrompt": "Make our horizontal card slider keep gliding naturally and land cleanly on a card after you flick it."
+ },
+ "rubber-band-overscroll": {
+  "term": "Rubber-Band Overscroll",
+  "subCategory": "Gesture and physics",
+  "shortDef": "Dragging past a boundary meets increasing resistance (diminishing movement per pixel pulled) and snaps back smoothly on release.",
+  "whyItMatters": "It signals an edge limit softly with hyperbolic resistance instead of a brick-wall stop or letting the sheet detach from its frame.",
+  "symptoms": [
+   "pulling top of sheet detaches it from screen",
+   "hard dead stop at end of carousel",
+   "iOS elastic pull resistance",
+   "stretch resistance past boundary",
+   "overscroll damping formula"
+  ],
+  "vaguePrompt": "When someone pulls the bottom sheet upward past its max height, make it resist nicely like elastic instead of breaking."
+ },
+ "pull-to-reveal": {
+  "term": "Pull-to-Reveal",
+  "subCategory": "Gesture and physics",
+  "shortDef": "Pulling down at scrollTop 0 progressively scales and rotates an indicator up to an armed threshold, triggering an action only if released past that threshold.",
+  "whyItMatters": "It distinguishes the progressive unarmed pull, the clear threshold snap, the pinned loading hold, and the collapse back to zero.",
+  "symptoms": [
+   "pull down to refresh feed",
+   "pull down to open search bar on mobile",
+   "accidental refresh on tiny scroll up",
+   "progressive spinner on downward drag",
+   "threshold feedback on pull"
+  ],
+  "vaguePrompt": "Let mobile users pull down at the top of the feed to refresh it with a nice animated spinner."
+ },
+ "drawer-spring-snap": {
+  "term": "Drawer Spring Snap",
+  "subCategory": "Gesture and physics",
+  "shortDef": "A bottom sheet or side drawer settles magnetically onto predefined height detents (such as Peek 35%, Half 55%, Full 92% or Closed) based on drag position and flick velocity.",
+  "whyItMatters": "It gives map apps and mobile inspectors predictable multi-stage heights without letting the sheet stop awkwardly in no-man’s-land.",
+  "symptoms": [
+   "Apple Maps multi-height bottom sheet",
+   "Vaul drawer snap points",
+   "sheet stops halfway awkwardly",
+   "peek half and full screen sheet detents",
+   "magnetic snap heights"
+  ],
+  "vaguePrompt": "Make a mobile bottom sheet like Apple Maps that can sit small at the bottom or pull up to full screen."
+ },
+ "ripple-effect": {
+  "term": "Ripple Effect",
+  "subCategory": "Pointer interactions",
+  "shortDef": "A soft radial circle expands outward from the exact pointer coordinates inside an overflow-clipped button and fades cleanly on release.",
+  "whyItMatters": "It confirms exact touch location on dense rows or action buttons while cleaning up its DOM node or CSS variables after completion.",
+  "symptoms": [
+   "expanding circle from click point",
+   "Material style touch feedback wave",
+   "radial press confirmation inside button",
+   "ripple leaks outside rounded corners",
+   "touch feedback on list row"
+  ],
+  "vaguePrompt": "Add a nice expanding wave from wherever the user clicks inside the button."
+ },
+ "shimmer-sweep": {
+  "term": "Shimmer Sweep",
+  "subCategory": "Feedback and loaders",
+  "shortDef": "A diagonal translucent light band glides across a skeleton placeholder or badge via GPU translateX to signal active background work.",
+  "whyItMatters": "It animates a translated ::after gradient overlay on the compositor instead of repainting background-position on the CPU every frame.",
+  "symptoms": [
+   "diagonal light glint across skeleton loader",
+   "shiny sweep across AI generating text",
+   "background-position shimmer uses high CPU",
+   "subtle sheen on primary badge",
+   "loading glint animation"
+  ],
+  "vaguePrompt": "Put a smooth moving light shine across the loading placeholders while data fetches."
+ },
+ "text-scramble-reveal": {
+  "term": "Text Scramble / Cipher Reveal",
+  "subCategory": "Text motion",
+  "shortDef": "Characters cycle briefly through same-width glyphs from left to right before locking onto the real word, giving a crisp technical or terminal feel.",
+  "whyItMatters": "It enforces tabular/monospace glyph widths and preserves original spaces so the line width never jitters wildly while decoding.",
+  "symptoms": [
+   "hacker terminal decoding text effect",
+   "letters cycle randomly before settling",
+   "text width jumps wildly while scrambling",
+   "cyberpunk technical label hover",
+   "cipher reveal animation"
+  ],
+  "vaguePrompt": "Give our monospace tags that cool terminal decoding animation when they appear."
+ },
+ "counter-roll-odometer": {
+  "term": "Counter Roll / Odometer",
+  "subCategory": "Text motion",
+  "shortDef": "Each changed digit column rolls vertically through 0-9 inside a clipped slot with tabular numerals so live metrics or prices update without horizontal jitter.",
+  "whyItMatters": "It tells the agent to enable font-variant-numeric: tabular-nums and roll only changed digit places instead of flashing blurry random numbers.",
+  "symptoms": [
+   "pricing toggle number rolls smoothly",
+   "live dashboard metric shifts left and right",
+   "odometer slot wheel digits",
+   "animated KPI number counter",
+   "tabular-nums animated score"
+  ],
+  "vaguePrompt": "When switching from monthly to annual pricing, make the price digits roll smoothly like a car counter."
+ },
+ "cursor-follower": {
+  "term": "Cursor Follower",
+  "subCategory": "Pointer interactions",
+  "shortDef": "A decorative halo, contextual pill (\"View\", \"Play\") or ring trails the pointer via smoothed translate3d without blocking native clicks or showing on touch devices.",
+  "whyItMatters": "It guarantees pointer-events: none, skips React state re-renders on every mousemove, and hides completely on coarse touch screens.",
+  "symptoms": [
+   "custom cursor lags way behind mouse",
+   "floating View pill follows mouse over gallery",
+   "custom cursor blocks clicking links",
+   "cursor ring stays stuck on mobile tap",
+   "mousemove causes React re-render lag"
+  ],
+  "vaguePrompt": "Show a smooth floating \"Play Reel\" pill that follows the mouse over our video showcase."
+ },
+ "spotlight-hover-effect": {
+  "term": "Spotlight Hover Effect",
+  "subCategory": "Pointer interactions",
+  "shortDef": "A soft radial gradient tracks pointer coordinates (--mouse-x, --mouse-y) across dark bento cards to illuminate subtle borders and surface sheen nearby.",
+  "whyItMatters": "It updates two lightweight CSS custom properties via pointermove rather than attaching heavy shaders or re-rendering card trees.",
+  "symptoms": [
+   "Linear or Stripe glowing card border follow mouse",
+   "flashlight glow across bento grid",
+   "radial gradient follows cursor on dark card",
+   "illuminated border near pointer",
+   "hover glow tracking"
+  ],
+  "vaguePrompt": "Give our dark feature cards that subtle glowing border light that follows the mouse around."
+ },
+ "card-tilt-3d": {
+  "term": "Card Tilt 3D",
+  "subCategory": "Pointer interactions",
+  "shortDef": "Tilting a showcase card subtly in 3D perspective (rotateX, rotateY) according to pointer offset from center, then easing level on exit.",
+  "whyItMatters": "It caps maximum tilt strictly (4deg to 8deg) with realistic perspective(900px) so text stays crisp and readable instead of warping wildly.",
+  "symptoms": [
+   "collectible holographic card tilt",
+   "3D perspective hover card",
+   "card tilts way too far and looks distorted",
+   "Apple TV poster hover tilt",
+   "rotateX rotateY mouse hover"
+  ],
+  "vaguePrompt": "Make the preview card tilt slightly in 3D as you move your mouse across it."
+ },
+ "accordion-height-transition": {
+  "term": "Accordion Height Transition (0fr -> 1fr)",
+  "subCategory": "Layout transitions",
+  "shortDef": "Smoothly expanding a collapsible panel to its natural content height without hardcoded max-height hacks by transitioning grid-template-rows from 0fr to 1fr.",
+  "whyItMatters": "It cures the classic max-height: 9999px bug that causes a dead delay on close and clips long paragraphs unexpectedly.",
+  "symptoms": [
+   "CSS height auto does not animate",
+   "max-height 1000px causes awkward delay when closing FAQ",
+   "smoothly expand collapsible FAQ answer",
+   "grid-template-rows 0fr 1fr trick",
+   "interpolate-size allow-keywords"
+  ],
+  "vaguePrompt": "Make the FAQ accordion open and close smoothly no matter how short or long the answer text is."
+ },
+ "route-transition": {
+  "term": "Route Transition",
+  "subCategory": "Choreography",
+  "shortDef": "A fast, restrained transition (<220ms) between app views that communicates hierarchy (lateral slide for drill-down, crossfade for sibling tabs) while resetting focus and scroll.",
+  "whyItMatters": "It keeps daily navigation crisp instead of forcing users to sit through a slow 700ms exit-then-enter curtain on every click.",
+  "symptoms": [
+   "page navigation feels jarring or way too slow",
+   "SPA page transition React Router",
+   "drill down slide vs tab crossfade",
+   "scroll position jumps mid route exit",
+   "AnimatePresence wait too slow"
+  ],
+  "vaguePrompt": "Add a clean, fast transition when navigating between pages in our web app."
+ },
+ "modal-backdrop-fade": {
+  "term": "Modal Backdrop Fade",
+  "subCategory": "Choreography",
+  "shortDef": "Choreographing the dimmed scrim (opacity only) separately from the dialog surface (subtle scale 0.96 -> 1 + rise), with a faster exit than entrance.",
+  "whyItMatters": "It prevents scaling the entire full-screen backdrop by mistake and avoids animating expensive backdrop-filter blur radius every frame.",
+  "symptoms": [
+   "modal dark overlay scales weirdly with dialog",
+   "closing modal feels sluggish",
+   "animate HTML dialog element open and close",
+   "backdrop blur lags when opening modal",
+   "crisp command palette entrance"
+  ],
+  "vaguePrompt": "Make our dialog and its dark background open and close smoothly like Linear’s command menu."
+ },
+ "confetti-celebration-burst": {
+  "term": "Confetti / Celebration Burst",
+  "subCategory": "Feedback and loaders",
+  "shortDef": "A brief, non-blocking particle burst anchored to the completed button or milestone badge, subject to air drag and gravity, auto-disposing within two seconds.",
+  "whyItMatters": "It reserves celebration bursts for genuine milestones, enforces pointer-events: none so clicks stay usable, and skips particles under reduced motion.",
+  "symptoms": [
+   "celebrate checkout or first publish milestone",
+   "confetti blocks clicking buttons underneath",
+   "canvas confetti origin from button",
+   "particles stay running forever in background",
+   "tasteful micro celebration"
+  ],
+  "vaguePrompt": "Shoot a quick burst of confetti from the Publish button the first time a user ships their project."
+ },
+ "progress-indeterminate-vs-determinate": {
+  "term": "Progress: Indeterminate vs Determinate",
+  "subCategory": "Feedback and loaders",
+  "shortDef": "Using a looping bar/spinner when duration is unknown (indeterminate) versus a smooth 0%-100% scaleX fill when real byte or step progress exists (determinate).",
+  "whyItMatters": "It stops fake progress bars that sprint to 90% and stall awkwardly for 20 seconds when the backend has not reported real progress.",
+  "symptoms": [
+   "progress bar gets stuck at 90% forever",
+   "when to use spinner vs percentage bar",
+   "upload progress bar jumps in chunks",
+   "ARIA progressbar value indeterminate",
+   "smooth determinate progress fill"
+  ],
+  "vaguePrompt": "Show a good loading bar for file uploads and AI generation so users know the app has not frozen."
+ },
+ "pulse-heartbeat-indicator": {
+  "term": "Pulse / Heartbeat Indicator",
+  "subCategory": "Feedback and loaders",
+  "shortDef": "A small status dot stays solid and sharp while a concentric outer ring expands and fades softly every 2 to 3 seconds to signify a live stream or active recording.",
+  "whyItMatters": "It restricts pulsing to one genuinely live indicator per view instead of blinking ten badges like a noisy Christmas tree.",
+  "symptoms": [
+   "live recording or connected green dot",
+   "Tailwind animate-ping status badge",
+   "blinking dot looks cheap and distracting",
+   "subtle radar ring around live dot",
+   "active webhook listener indicator"
+  ],
+  "vaguePrompt": "Put a subtle live pulsing green dot next to the Connected status label."
+ },
+ "morphing-icon": {
+  "term": "Morphing Icon (Hamburger to X)",
+  "subCategory": "Vector motion",
+  "shortDef": "Two or three crisp vector bars translate to a shared center first and then rotate into a symmetric X (and reverse cleanly on close), showing two states of one control.",
+  "whyItMatters": "Sequencing translate-to-center before rotate prevents crooked off-center X icons, and updating aria-expanded keeps assistive tech in sync.",
+  "symptoms": [
+   "hamburger menu bars turn into crooked X",
+   "plus icon rotates into close icon",
+   "chevron smoothly flips into checkmark",
+   "two-phase translate then rotate menu icon",
+   "mobile nav toggle animation"
+  ],
+  "vaguePrompt": "Animate the mobile menu hamburger button cleanly into a centered X icon when opened."
+ }
+}

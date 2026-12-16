@@ -1,0 +1,262 @@
+{
+ "pattern-interrupt-copy": {
+  "term": "Pattern Interrupt Copy",
+  "subCategory": "Copywriting",
+  "shortDef": "A line that breaks what the reader expects so they stop scrolling.",
+  "whyItMatters": "Feeds train people to skip familiar openings.",
+  "symptoms": [
+   "post looks like all others",
+   "starts with excited to announce",
+   "low dwell time",
+   "emoji wall ignored"
+  ],
+  "vaguePrompt": "Make people stop scrolling."
+ },
+ "cliffhanger-transition": {
+  "term": "Cliffhanger Transition",
+  "subCategory": "Copywriting",
+  "shortDef": "Ending a section or post with an open point that pulls the reader to the next.",
+  "whyItMatters": "It keeps readers moving through threads and videos.",
+  "symptoms": [
+   "drop after the first post",
+   "each part feels complete",
+   "video retention falls",
+   "repetitive more below"
+  ],
+  "vaguePrompt": "Keep them reading."
+ },
+ "scannable-bullet-hierarchy": {
+  "term": "Scannable Bullet Hierarchy",
+  "subCategory": "Copywriting",
+  "shortDef": "Lists ordered by importance, parallel in form and short enough to skim.",
+  "whyItMatters": "Most visitors skim before they read.",
+  "symptoms": [
+   "wall of bullets",
+   "best point listed last",
+   "mixed sentence shapes",
+   "three nesting levels"
+  ],
+  "vaguePrompt": "Turn this into bullets."
+ },
+ "bold-lead-in-bullets": {
+  "term": "Bold Lead-In Bullets",
+  "subCategory": "Copywriting",
+  "shortDef": "Bullets that open with two to four bold words summarising the point.",
+  "whyItMatters": "Reading only the bold words gives the whole message.",
+  "symptoms": [
+   "bold everywhere",
+   "bullets look identical",
+   "readers miss the point",
+   "lead-ins say nothing"
+  ],
+  "vaguePrompt": "Make the list easier to read."
+ },
+ "white-space-pacing": {
+  "term": "White-Space Pacing Copy",
+  "subCategory": "Copywriting",
+  "shortDef": "Using line breaks and spacing to control reading speed and isolate key lines.",
+  "whyItMatters": "Dense blocks get skipped, especially on phones.",
+  "symptoms": [
+   "wall of text on mobile",
+   "one line per word style",
+   "punchline buried",
+   "no breathing room"
+  ],
+  "vaguePrompt": "Make it less heavy."
+ },
+ "plain-language-editing": {
+  "term": "Plain-Language Editing",
+  "subCategory": "Copywriting",
+  "shortDef": "Rewriting so the intended reader understands on the first read.",
+  "whyItMatters": "Clarity helps experts too, and improves conversion and support.",
+  "symptoms": [
+   "sentences over 30 words",
+   "readers ask what you mean",
+   "legal tone on a button page",
+   "nominal style"
+  ],
+  "vaguePrompt": "Make it simpler."
+ },
+ "jargon-detox": {
+  "term": "Jargon Detox",
+  "subCategory": "Copywriting",
+  "shortDef": "Removing insider words and buzzwords that hide what the product does.",
+  "whyItMatters": "Seamless AI-powered synergy tells a visitor nothing.",
+  "symptoms": [
+   "leverage and unlock everywhere",
+   "headline fits any company",
+   "customers use other words",
+   "acronyms undefined"
+  ],
+  "vaguePrompt": "Make it sound professional."
+ },
+ "active-voice-rule": {
+  "term": "Active Voice Rule",
+  "subCategory": "Copywriting",
+  "shortDef": "Writing sentences where the one acting is the subject.",
+  "whyItMatters": "It is shorter and says who does what.",
+  "symptoms": [
+   "your file will be processed",
+   "unclear who must act",
+   "long heavy sentences",
+   "mistakes were made"
+  ],
+  "vaguePrompt": "Make it more direct."
+ },
+ "second-person-framing": {
+  "term": "Second-Person (\"You\") Framing",
+  "subCategory": "Copywriting",
+  "shortDef": "Addressing the reader as you and centring sentences on their situation.",
+  "whyItMatters": "Visitors care about their result before your company.",
+  "symptoms": [
+   "every line starts with we",
+   "company history first",
+   "users as third party",
+   "mixed formal and informal you"
+  ],
+  "vaguePrompt": "Make it feel personal."
+ },
+ "empathetic-error-microcopy": {
+  "term": "Micro-Copy Error Empathy",
+  "subCategory": "UX writing",
+  "shortDef": "An error message that says what happened, how to fix it and does not blame the user.",
+  "whyItMatters": "An error is where people abandon.",
+  "symptoms": [
+   "invalid input",
+   "form cleared after error",
+   "raw code shown",
+   "jokes during payment failure"
+  ],
+  "vaguePrompt": "Fix the error messages."
+ },
+ "empty-state-coaching": {
+  "term": "Empty-State Coaching",
+  "subCategory": "UX writing",
+  "shortDef": "Using a blank screen to explain what will appear and how to create the first item.",
+  "whyItMatters": "A new user otherwise meets a dead end.",
+  "symptoms": [
+   "no data with nothing else",
+   "new users stuck",
+   "illustration with no action",
+   "same text after filtering"
+  ],
+  "vaguePrompt": "Improve the empty page."
+ },
+ "button-action-verb": {
+  "term": "Button Action Verb Rule",
+  "subCategory": "UX writing",
+  "shortDef": "A button label starts with a verb and names the result of clicking.",
+  "whyItMatters": "People should know what happens before pressing.",
+  "symptoms": [
+   "submit everywhere",
+   "OK and cancel confusion",
+   "click here",
+   "label does not match result"
+  ],
+  "vaguePrompt": "Write better button text."
+ },
+ "form-helper-text": {
+  "term": "Form Helper Text",
+  "subCategory": "UX writing",
+  "shortDef": "A short permanent hint under a field explaining the expected format or why it is asked.",
+  "whyItMatters": "It prevents errors before they happen.",
+  "symptoms": [
+   "hint disappears when typing",
+   "password rules revealed after failure",
+   "why do you need my phone",
+   "many format errors"
+  ],
+  "vaguePrompt": "Help people fill the form."
+ },
+ "inline-trust-reassurance": {
+  "term": "Inline Trust Reassurance",
+  "subCategory": "UX writing",
+  "shortDef": "A short true guarantee placed right beside the button or field that causes worry.",
+  "whyItMatters": "Doubt is answered at the moment it appears.",
+  "symptoms": [
+   "drop at payment",
+   "email field abandoned",
+   "guarantee hidden in footer",
+   "fear of spam"
+  ],
+  "vaguePrompt": "Reassure people."
+ },
+ "no-credit-card-cue": {
+  "term": "No-Credit-Card-Required Cue",
+  "subCategory": "Pricing",
+  "shortDef": "A visible note that the free start asks for no payment details.",
+  "whyItMatters": "It removes the fear of a surprise charge and raises trial signups.",
+  "symptoms": [
+   "visitors stop at free trial",
+   "fear of automatic billing",
+   "card asked despite free claim",
+   "low trial starts"
+  ],
+  "vaguePrompt": "Get more trials."
+ },
+ "transparent-price-breakdown": {
+  "term": "Transparent Pricing Breakdown",
+  "subCategory": "Pricing",
+  "shortDef": "Showing every part of the price, including taxes, limits and extra fees, before checkout.",
+  "whyItMatters": "Late surprises destroy trust and cause abandonment.",
+  "symptoms": [
+   "total jumps at checkout",
+   "hidden limits",
+   "contact us for simple plans",
+   "refund requests"
+  ],
+  "vaguePrompt": "Make the pricing clearer."
+ },
+ "enterprise-custom-anchor": {
+  "term": "Enterprise Custom Anchor",
+  "subCategory": "Pricing",
+  "shortDef": "A top tier priced on request that serves large buyers and makes other plans look moderate.",
+  "whyItMatters": "It opens a sales conversation without capping the price.",
+  "symptoms": [
+   "large teams pay small plan",
+   "no path for security needs",
+   "empty enterprise column",
+   "sales requests by email"
+  ],
+  "vaguePrompt": "Add an enterprise plan."
+ },
+ "per-seat-vs-flat-rate": {
+  "term": "Per-Seat vs Flat-Rate Pricing",
+  "subCategory": "Pricing",
+  "shortDef": "Charging per user versus one fixed price for the whole team.",
+  "whyItMatters": "The choice shapes adoption and how revenue grows.",
+  "symptoms": [
+   "teams share one login",
+   "heavy users pay like tiny ones",
+   "fear of inviting colleagues",
+   "bill hard to predict"
+  ],
+  "vaguePrompt": "How should I charge teams?"
+ },
+ "usage-overage-guardrail": {
+  "term": "Usage Overage Guardrail",
+  "subCategory": "Pricing",
+  "shortDef": "Alerts and caps that stop a customer from getting an unexpected usage bill.",
+  "whyItMatters": "One shock invoice can lose a customer for good.",
+  "symptoms": [
+   "surprise invoice complaint",
+   "no usage meter",
+   "script loop costs a fortune",
+   "service cut without warning"
+  ],
+  "vaguePrompt": "Avoid huge bills."
+ },
+ "pause-subscription": {
+  "term": "Pause Subscription Option",
+  "subCategory": "Pricing",
+  "shortDef": "Letting customers suspend billing for a set period instead of cancelling.",
+  "whyItMatters": "It keeps people with a temporary reason to stop.",
+  "symptoms": [
+   "cancel for a holiday month",
+   "seasonal customers leave",
+   "come back means starting over",
+   "cancellation hidden"
+  ],
+  "vaguePrompt": "Stop cancellations."
+ }
+}

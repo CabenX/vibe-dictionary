@@ -1,0 +1,262 @@
+{
+ "shutter-angle-180-rule": {
+  "term": "Shutter Angle (180-Degree Rule)",
+  "subCategory": "Image texture",
+  "shortDef": "Setting shutter speed to about twice the frame rate to get natural motion blur.",
+  "whyItMatters": "It explains choppy or smeary motion, separately from the 180-degree axis rule.",
+  "symptoms": [
+   "motion looks choppy and sharp",
+   "everything smears",
+   "fast action feels unnatural",
+   "which shutter speed"
+  ],
+  "vaguePrompt": "Make the movement look natural."
+ },
+ "log-vs-rec709": {
+  "term": "Log vs Rec.709",
+  "subCategory": "Color",
+  "shortDef": "Log is a flat capture profile that keeps highlight and shadow detail; Rec.709 is the normal display look.",
+  "whyItMatters": "It tells the agent to convert footage before grading it.",
+  "symptoms": [
+   "footage looks grey and washed out",
+   "apply the camera LUT",
+   "colors are dull from the camera",
+   "mixing phone and cinema clips"
+  ],
+  "vaguePrompt": "My video looks grey, fix it."
+ },
+ "teal-and-orange-split-toning": {
+  "term": "Teal & Orange Split Toning",
+  "subCategory": "Color",
+  "shortDef": "Cooling shadows toward teal and warming highlights and skin toward orange.",
+  "whyItMatters": "It names the blockbuster palette precisely, with a strength you can limit.",
+  "symptoms": [
+   "hollywood color look",
+   "skin does not stand out",
+   "cinematic blue shadows",
+   "colors feel random"
+  ],
+  "vaguePrompt": "Give it movie colors."
+ },
+ "s-curve-contrast": {
+  "term": "S-Curve Contrast",
+  "subCategory": "Color",
+  "shortDef": "A tone curve that darkens shadows and brightens highlights while protecting the extremes.",
+  "whyItMatters": "It adds punch in a controlled way instead of pushing a contrast slider.",
+  "symptoms": [
+   "image looks flat",
+   "add depth without crushing",
+   "milky blacks",
+   "contrast slider looks harsh"
+  ],
+  "vaguePrompt": "Add more contrast."
+ },
+ "lift-gamma-gain": {
+  "term": "Lift / Gamma / Gain",
+  "subCategory": "Color",
+  "shortDef": "Three grading controls that act mainly on shadows (lift), midtones (gamma) and highlights (gain).",
+  "whyItMatters": "It targets one tonal zone instead of changing the whole picture.",
+  "symptoms": [
+   "shadows too blue",
+   "faces too dark but sky fine",
+   "fix only the highlights",
+   "color wheels in resolve"
+  ],
+  "vaguePrompt": "Faces are too dark."
+ },
+ "cold-open": {
+  "term": "Cold Open",
+  "subCategory": "Story structure",
+  "shortDef": "The video starts directly inside a scene, before any title or introduction.",
+  "whyItMatters": "It asks to drop the greeting and begin with action.",
+  "symptoms": [
+   "slow intro",
+   "viewers leave early",
+   "long greeting",
+   "title card first"
+  ],
+  "vaguePrompt": "Make the beginning more exciting."
+ },
+ "teaser-montage": {
+  "term": "Teaser Montage",
+  "subCategory": "Story structure",
+  "shortDef": "A rapid preview of the strongest moments to come, placed at the start.",
+  "whyItMatters": "It promises payoffs without giving them away.",
+  "symptoms": [
+   "audience unsure what comes",
+   "retention drops early",
+   "best moments hidden late",
+   "intro lacks promise"
+  ],
+  "vaguePrompt": "Show a preview at the start."
+ },
+ "chapter-bumper": {
+  "term": "Chapter Bumper",
+  "subCategory": "Story structure",
+  "shortDef": "A brief branded card or animation that marks the start of a new section.",
+  "whyItMatters": "It gives viewers a breath and a map of the video.",
+  "symptoms": [
+   "long video feels endless",
+   "sections blur together",
+   "viewer gets lost",
+   "no breathing room"
+  ],
+  "vaguePrompt": "Separate the parts of my video."
+ },
+ "visual-metaphor-cut": {
+  "term": "Visual Metaphor Cut",
+  "subCategory": "Editing",
+  "shortDef": "Cutting to an image that represents an idea rather than showing it literally.",
+  "whyItMatters": "It gives abstract narration something concrete to see.",
+  "symptoms": [
+   "abstract topic",
+   "stock footage is generic",
+   "narration has no image",
+   "boring explanation"
+  ],
+  "vaguePrompt": "Show something that fits the idea."
+ },
+ "talking-head-framing": {
+  "term": "Talking Head Framing",
+  "subCategory": "Framing",
+  "shortDef": "The composition of a person speaking to camera: headroom, eye height and space around them.",
+  "whyItMatters": "Small framing errors make a video look amateur.",
+  "symptoms": [
+   "too much ceiling",
+   "face too low",
+   "looks like a video call",
+   "head cut off"
+  ],
+  "vaguePrompt": "Frame me properly."
+ },
+ "eye-level-camera": {
+  "term": "Eye-Level Camera",
+  "subCategory": "Framing",
+  "shortDef": "The lens sits at the subject's eye height, creating a neutral, equal relationship.",
+  "whyItMatters": "It prevents unwanted dominance or weakness from the angle.",
+  "symptoms": [
+   "laptop camera looks up my nose",
+   "presenter seems distant",
+   "angle feels odd",
+   "need trust"
+  ],
+  "vaguePrompt": "Put the camera at a normal height."
+ },
+ "two-camera-angle-switch": {
+  "term": "Two-Camera Angle Switch",
+  "subCategory": "Editing",
+  "shortDef": "Cutting between a front view and a side view of the same speech.",
+  "whyItMatters": "It hides removed sentences and refreshes attention.",
+  "symptoms": [
+   "jump cuts everywhere",
+   "single angle gets boring",
+   "need to hide edits",
+   "interview feels static"
+  ],
+  "vaguePrompt": "Make my talking video less boring."
+ },
+ "punch-in-110-crop": {
+  "term": "Punch-In 110% Crop",
+  "subCategory": "Editing",
+  "shortDef": "An instant digital enlargement of about 10% to stress a line or hide a cut.",
+  "whyItMatters": "It creates a second angle from one camera.",
+  "symptoms": [
+   "only one camera",
+   "jump cut is visible",
+   "key sentence lacks emphasis",
+   "static framing"
+  ],
+  "vaguePrompt": "Zoom a little on important parts."
+ },
+ "j-cut-breath-trim": {
+  "term": "J-Cut Breath Trim",
+  "subCategory": "Editing",
+  "shortDef": "Starting the next voice before its picture while trimming loud breaths at the joint.",
+  "whyItMatters": "It tightens speech without sounding chopped.",
+  "symptoms": [
+   "gasps between cuts",
+   "dead air before sentences",
+   "pacing drags",
+   "cuts sound choppy"
+  ],
+  "vaguePrompt": "Remove the pauses but keep it natural."
+ },
+ "ripple-edit": {
+  "term": "Ripple Edit",
+  "subCategory": "Editing tools",
+  "shortDef": "Trimming a clip and shifting everything after it so no gap remains.",
+  "whyItMatters": "It is the right tool for removing silences fast.",
+  "symptoms": [
+   "gaps after deleting",
+   "moving clips by hand",
+   "timeline full of holes",
+   "cleanup takes forever"
+  ],
+  "vaguePrompt": "Delete this and close the gap."
+ },
+ "roll-edit": {
+  "term": "Roll Edit",
+  "subCategory": "Editing tools",
+  "shortDef": "Moving the cut point between two clips without changing the total length.",
+  "whyItMatters": "It fixes timing without pushing the rest of the timeline.",
+  "symptoms": [
+   "cut happens too early",
+   "music sync must stay",
+   "one clip too long the other too short",
+   "timing off by frames"
+  ],
+  "vaguePrompt": "Move this cut a bit later."
+ },
+ "slip-and-slide-edit": {
+  "term": "Slip & Slide Edit",
+  "subCategory": "Editing tools",
+  "shortDef": "Slip changes which part of a source shows inside the same slot; slide moves the clip and adjusts its neighbors.",
+  "whyItMatters": "Naming the right one avoids breaking sync.",
+  "symptoms": [
+   "right duration wrong moment",
+   "move shot without gaps",
+   "action starts late in slot",
+   "timeline must keep length"
+  ],
+  "vaguePrompt": "Use a better moment of this clip."
+ },
+ "nested-sequence-pre-comp": {
+  "term": "Nested Sequence / Pre-Comp",
+  "subCategory": "Editing tools",
+  "shortDef": "Grouping several layers into one clip that can be edited and effected as a unit.",
+  "whyItMatters": "It keeps complex timelines readable and effects consistent.",
+  "symptoms": [
+   "too many layers",
+   "apply one effect to a group",
+   "reuse an animation",
+   "messy timeline"
+  ],
+  "vaguePrompt": "Group these layers together."
+ },
+ "adjustment-layer": {
+  "term": "Adjustment Layer",
+  "subCategory": "Editing tools",
+  "shortDef": "An empty layer whose effects apply to everything below it.",
+  "whyItMatters": "One change updates the whole section.",
+  "symptoms": [
+   "same grade on many clips",
+   "copying effects forever",
+   "global look change",
+   "hard to disable effects"
+  ],
+  "vaguePrompt": "Apply the same look to all clips."
+ },
+ "keyframe-ease-graph": {
+  "term": "Keyframe Ease Graph",
+  "subCategory": "Animation",
+  "shortDef": "A curve showing how a property speeds up and slows down between keyframes.",
+  "whyItMatters": "Editing the curve removes robotic motion.",
+  "symptoms": [
+   "motion feels mechanical",
+   "hard stop at the end",
+   "text slides linearly",
+   "no weight"
+  ],
+  "vaguePrompt": "Make the animation smoother."
+ }
+}

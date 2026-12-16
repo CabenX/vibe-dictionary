@@ -1,0 +1,262 @@
+{
+ "inline-comment-thread": {
+  "term": "Inline Comment Thread",
+  "subCategory": "Editors and canvas",
+  "shortDef": "A discussion thread anchored to a highlighted phrase or element, with replies, mentions and a Resolve action.",
+  "whyItMatters": "It ties feedback to the exact line under review instead of dumping disconnected remarks at the bottom.",
+  "symptoms": [
+   "Google Docs margin comments",
+   "discuss one sentence",
+   "resolve feedback thread",
+   "comments overlap in the margin"
+  ],
+  "vaguePrompt": "Let team members comment on parts of the document."
+ },
+ "diff-viewer-side-by-side": {
+  "term": "Side-by-Side Diff Viewer",
+  "subCategory": "Developer and AI UI",
+  "shortDef": "A two-column synchronized view comparing old and new text or code with added, removed and changed segments highlighted.",
+  "whyItMatters": "Word-level highlights and folded unchanged blocks let reviewers verify edits in seconds.",
+  "symptoms": [
+   "GitHub split diff",
+   "compare two versions of a prompt",
+   "hard to spot what word changed",
+   "toggle unified vs split diff"
+  ],
+  "vaguePrompt": "Show what changed between the old and new text."
+ },
+ "code-block-copy-badge": {
+  "term": "Code Block Copy & Language Badge",
+  "subCategory": "Developer and AI UI",
+  "shortDef": "A header bar on fenced code snippets showing the language label and a one-click copy button with confirmation feedback.",
+  "whyItMatters": "It avoids manual drag-selecting across horizontally scrolling code and prevents copying shell prompt symbols by mistake.",
+  "symptoms": [
+   "copy button on code snippets",
+   "show TypeScript or Bash label",
+   "copied checkmark for 2 seconds",
+   "accidentally copy line numbers"
+  ],
+  "vaguePrompt": "Make code blocks nicer and easy to copy."
+ },
+ "terminal-log-viewer": {
+  "term": "Terminal Log Viewer",
+  "subCategory": "Developer and AI UI",
+  "shortDef": "A dark monospace stream for build or server logs with severity filtering, search and smart tail-scroll locking.",
+  "whyItMatters": "Forcing auto-scroll while a developer reads an earlier stack trace makes live logs unusable.",
+  "symptoms": [
+   "Vercel or GitHub Actions build logs",
+   "auto scroll fights me while reading errors",
+   "ANSI color codes printed raw",
+   "jump to bottom pill"
+  ],
+  "vaguePrompt": "Display live build logs in a console box."
+ },
+ "streaming-output-box": {
+  "term": "Streaming Output Box",
+  "subCategory": "Developer and AI UI",
+  "shortDef": "A response container that renders tokens incrementally as they arrive, with a Stop button and stable markdown formatting.",
+  "whyItMatters": "Unclosed code fences and layout jumps during token streaming make AI interfaces flicker wildly.",
+  "symptoms": [
+   "ChatGPT typing response box",
+   "markdown breaks mid-stream",
+   "need a stop generating button",
+   "screen shakes while AI writes"
+  ],
+  "vaguePrompt": "Stream the AI answer nicely on screen."
+ },
+ "skeleton-table-rows": {
+  "term": "Skeleton Table Rows",
+  "subCategory": "Data tables and lists",
+  "shortDef": "Placeholder rows rendered inside the real table structure so headers and column widths never jump when data arrives.",
+  "whyItMatters": "Replacing an entire table with a big gray rectangle destroys column alignment and orientation while sorting or paging.",
+  "symptoms": [
+   "table disappears on page change",
+   "columns shift width after loading",
+   "keep table headers during fetch",
+   "bars of varied widths in cells"
+  ],
+  "vaguePrompt": "Add a loading state for the table."
+ },
+ "density-toggle": {
+  "term": "Density Toggle (Compact / Comfortable)",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A table or inbox control that switches row height and cell padding between airy reading and high-row-count scanning.",
+  "whyItMatters": "Analysts comparing 40 rows want compact spacing, while occasional users find dense grids overwhelming.",
+  "symptoms": [
+   "Gmail comfortable cozy compact",
+   "too much scrolling in data table",
+   "rows feel either cramped or huge",
+   "let users pack more rows"
+  ],
+  "vaguePrompt": "Let users make the table more compact."
+ },
+ "column-visibility-picker": {
+  "term": "Column Visibility Picker",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A popover checklist from the table toolbar allowing users to toggle optional columns on or off and reset defaults.",
+  "whyItMatters": "It avoids 18-column horizontal scroll nightmares while keeping secondary fields one click away.",
+  "symptoms": [
+   "show or hide table columns",
+   "too many columns by default",
+   "customize columns button",
+   "user accidentally hides primary column"
+  ],
+  "vaguePrompt": "Let users choose which columns appear."
+ },
+ "saved-filter-presets": {
+  "term": "Saved Filter Presets",
+  "subCategory": "Data tables and lists",
+  "shortDef": "Curated one-click filter pills such as \"Needs review\" or \"Due today\" placed above a list for common daily slices.",
+  "whyItMatters": "Unlike custom saved views, built-in presets guide new users straight to high-priority work on day one.",
+  "symptoms": [
+   "quick filter tabs like All Unread Flagged",
+   "users do not build complex filters",
+   "one click Assigned to me",
+   "highlight active preset"
+  ],
+  "vaguePrompt": "Add quick filter buttons for common cases."
+ },
+ "facet-count-badge": {
+  "term": "Facet Count Badge",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A live number next to each filter option telling how many matching items remain if you pick it.",
+  "whyItMatters": "It stops users from clicking dead-end filters that lead to zero results.",
+  "symptoms": [
+   "e-commerce sidebar counts (24)",
+   "filter leads to empty list",
+   "gray out 0-result checkboxes",
+   "show item counts per status"
+  ],
+  "vaguePrompt": "Show how many items match each filter."
+ },
+ "bulk-selection-bar": {
+  "term": "Floating Bulk Selection Bar",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A floating dock that slides in when rows are checked, showing the selected count, batch buttons and Clear selection.",
+  "whyItMatters": "Top-of-page bulk buttons scroll out of sight on long tables; a floating bottom bar stays visible where the user works.",
+  "symptoms": [
+   "bar pops up when checking rows",
+   "select all 240 items across pages",
+   "Shift+click range selection",
+   "Escape clears checked items"
+  ],
+  "vaguePrompt": "Show batch actions when checkboxes are ticked."
+ },
+ "undo-toast-action": {
+  "term": "Undo Toast Action",
+  "subCategory": "States and errors",
+  "shortDef": "A brief confirmation toast carrying a single high-contrast Undo button and pausing its timer on hover or focus.",
+  "whyItMatters": "Toasts that vanish in 3 seconds while the user reaches for Undo fail keyboard and low-vision users.",
+  "symptoms": [
+   "toast disappears before I click undo",
+   "accessible action inside toast",
+   "Cmd+Z should match toast undo",
+   "pause timer on hover"
+  ],
+  "vaguePrompt": "Put an undo button in the notification."
+ },
+ "optimistic-reorder": {
+  "term": "Optimistic Reorder",
+  "subCategory": "States and errors",
+  "shortDef": "Moving a dragged list item or Kanban card to its new slot immediately and rolling back cleanly only if saving fails.",
+  "whyItMatters": "Waiting for a network round-trip after dropping a card causes a double jump where the card snaps back then teleports.",
+  "symptoms": [
+   "card snaps back then jumps after drop",
+   "Kanban drag lag",
+   "fractional rank index",
+   "keyboard reorder alternative"
+  ],
+  "vaguePrompt": "Fix the flicker when dragging items to reorder."
+ },
+ "conflict-resolution-banner": {
+  "term": "Conflict Resolution Banner",
+  "subCategory": "States and errors",
+  "shortDef": "An alert shown when a record changed on the server while you were editing it, offering to compare, reload or overwrite.",
+  "whyItMatters": "Silent last-write-wins overwrites teammates’ edits without either person realizing.",
+  "symptoms": [
+   "two people edited the same form",
+   "409 Conflict response UI",
+   "stale tab overwrote data",
+   "keep mine vs load latest"
+  ],
+  "vaguePrompt": "Warn if someone else edited the page."
+ },
+ "quota-usage-meter": {
+  "term": "Quota Usage Meter",
+  "subCategory": "SaaS and billing",
+  "shortDef": "A progress bar showing consumed credits, storage or API calls against plan limits, with warning thresholds and reset date.",
+  "whyItMatters": "Surprise hard blocks ruin trust; clear 80% warning states and reset dates prevent churn and drive timely upgrades.",
+  "symptoms": [
+   "storage used 8.4 of 10 GB",
+   "API credits bar in settings",
+   "turn orange near limit",
+   "when does my quota reset"
+  ],
+  "vaguePrompt": "Show how much of their plan the user has used."
+ },
+ "billing-plan-comparison-card": {
+  "term": "Billing Plan Comparison Card",
+  "subCategory": "SaaS and billing",
+  "shortDef": "An in-app or pricing-page tier card showing price, billing cadence, top differentiators and Current Plan vs Upgrade state.",
+  "whyItMatters": "In-app billing cards must disable or relabel the user’s active tier and explain proration instead of copying marketing cards blindly.",
+  "symptoms": [
+   "in-app upgrade plan cards",
+   "highlight Most popular tier",
+   "show Current plan disabled button",
+   "list only what changes from previous tier"
+  ],
+  "vaguePrompt": "Create plan cards for the billing page."
+ },
+ "seat-selector-stepper": {
+  "term": "Seat Selector",
+  "subCategory": "SaaS and billing",
+  "shortDef": "A quantity control for team licenses that enforces active-member minimums and previews the exact per-cycle total live.",
+  "whyItMatters": "Letting admins lower seats below currently assigned members without warning breaks billing validation.",
+  "symptoms": [
+   "add or remove team seats",
+   "show per-seat times seats math",
+   "cannot go below 7 active members",
+   "prorated charge preview"
+  ],
+  "vaguePrompt": "Let teams pick how many seats to buy."
+ },
+ "api-key-reveal-copy": {
+  "term": "API Key Reveal & Copy",
+  "subCategory": "SaaS and billing",
+  "shortDef": "A secret token row showing only a safe prefix (`sk_live_…4f9a`), with one-time creation modal copy, last-used date and revoke.",
+  "whyItMatters": "Storing and re-revealing full raw API keys forever is a security anti-pattern; showing prefix + last used helps safe rotation.",
+  "symptoms": [
+   "Stripe style API keys table",
+   "show secret only once on creation",
+   "masked token sk_live_****",
+   "rotate or revoke API key"
+  ],
+  "vaguePrompt": "Build an API keys section in settings."
+ },
+ "webhook-event-log-table": {
+  "term": "Webhook Event Log Table",
+  "subCategory": "Developer and AI UI",
+  "shortDef": "A diagnostic table of outbound webhook deliveries showing HTTP status badge, latency, request/response payload and Resend.",
+  "whyItMatters": "Integrators cannot debug failing webhooks without seeing exact response headers, body and a one-click replay button.",
+  "symptoms": [
+   "customer says webhook did not arrive",
+   "200 OK vs 500 Failed log rows",
+   "inspect JSON payload and response",
+   "replay failed webhook delivery"
+  ],
+  "vaguePrompt": "Show webhook logs for developers."
+ },
+ "empty-state-template-gallery": {
+  "term": "Empty State Template Gallery",
+  "subCategory": "Onboarding and growth",
+  "shortDef": "A first-run screen replacing an empty list with 3 to 6 clickable starter templates plus a Start from blank option.",
+  "whyItMatters": "Blank canvases cause writer’s block; one-click realistic templates let new users reach value in ten seconds.",
+  "symptoms": [
+   "new workspace looks barren",
+   "users quit on blank editor",
+   "start with sample project",
+   "template cards on empty dashboard"
+  ],
+  "vaguePrompt": "Give new users templates when they have no projects."
+ }
+}

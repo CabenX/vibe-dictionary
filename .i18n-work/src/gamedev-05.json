@@ -1,0 +1,262 @@
+{
+ "rival-racing-line-ai": {
+  "term": "Rival Racing Line AI",
+  "subCategory": "Enemy AI",
+  "shortDef": "A rival driver that selects a racing line for cornering and switches to an alternate line to pass.",
+  "whyItMatters": "Dedicated passing lines keep the pack competitive without abrupt steering or speed changes.",
+  "symptoms": [
+   "rivals follow one line nose to tail",
+   "overtakes start inside a wall",
+   "cars brake too late on the inside",
+   "passing cars cut back too soon"
+  ],
+  "vaguePrompt": "Make the racing opponents more competitive."
+ },
+ "dynamic-difficulty-adjustment": {
+  "term": "Dynamic Difficulty Adjustment (DDA)",
+  "subCategory": "Enemy AI",
+  "shortDef": "An in-play adjustment driven by a player’s recent outcomes.",
+  "whyItMatters": "Gradual changes can ease persistent stalls while preserving a stable encounter during each attempt.",
+  "symptoms": [
+   "players die repeatedly at one gate",
+   "setting jumps after one loss",
+   "enemy health changes midfight",
+   "challenge never recovers after a tough room"
+  ],
+  "vaguePrompt": "Adjust difficulty when someone struggles."
+ },
+ "pacing-curve-tension-release": {
+  "term": "Pacing Curve (Tension & Release)",
+  "subCategory": "Level design",
+  "shortDef": "A planned rise and fall of pressure across a level or encounter sequence.",
+  "whyItMatters": "Breathing room makes peaks easier to read and gives players time to recover.",
+  "symptoms": [
+   "each room is equally frantic",
+   "boss follows a long attrition fight",
+   "every break feels too long",
+   "opening peak dwarfs the finale"
+  ],
+  "vaguePrompt": "Make the level’s pacing better."
+ },
+ "choke-point": {
+  "term": "Choke Point",
+  "subCategory": "Level design",
+  "shortDef": "A narrow passage that concentrates movement and makes control of the opening valuable.",
+  "whyItMatters": "Its width and cover determine whether a defense can be contested.",
+  "symptoms": [
+   "single doorway stalls the match",
+   "teams bunch up in one lane",
+   "defenders see approaches too early",
+   "crossing requires taking guaranteed damage"
+  ],
+  "vaguePrompt": "Fix the narrow doorway fight."
+ },
+ "flanking-route": {
+  "term": "Flanking Route",
+  "subCategory": "Level design",
+  "shortDef": "A route that reaches the side or rear of a position held by opponents.",
+  "whyItMatters": "A readable alternate approach breaks static fights and rewards map knowledge.",
+  "symptoms": [
+   "teams stare at one doorway",
+   "alternate path ends in the same sightline",
+   "flank arrives too late",
+   "defenders receive no approach cue"
+  ],
+  "vaguePrompt": "Add another way around the defenders."
+ },
+ "high-ground-advantage": {
+  "term": "High Ground Advantage",
+  "subCategory": "Level design",
+  "shortDef": "A tactical benefit from elevation, such as wider sightlines or better cover.",
+  "whyItMatters": "Exposed approaches and alternate access decide whether the position stays contestable.",
+  "symptoms": [
+   "one balcony controls every lane",
+   "defenders can retreat for free",
+   "stairs are fully exposed",
+   "lower cover has no shooting angle"
+  ],
+  "vaguePrompt": "Make the balcony strong but fair."
+ },
+ "risk-reward-shortcut": {
+  "term": "Risk-Reward Shortcut",
+  "subCategory": "Level design",
+  "shortDef": "A faster path whose execution or exposure carries a meaningful cost.",
+  "whyItMatters": "Players can choose a quick gamble or a reliable route based on their current run.",
+  "symptoms": [
+   "shortcut is always optimal",
+   "failure ends the run without warning",
+   "savings barely cover the setup",
+   "return route is unclear"
+  ],
+  "vaguePrompt": "Put a risky shortcut here."
+ },
+ "illusory-wall": {
+  "term": "Secret Wall / Illusory Wall",
+  "subCategory": "Level design",
+  "shortDef": "A convincing wall surface that can reveal a hidden opening after a specific interaction.",
+  "whyItMatters": "Consistent clues reward observation and reduce random wall testing.",
+  "symptoms": [
+   "players hit every wall",
+   "secret is exposed on the map",
+   "opening has no confirmation",
+   "wall clues change between rooms"
+  ],
+  "vaguePrompt": "Hide a room behind a fake wall."
+ },
+ "collectathon-loop": {
+  "term": "Collectathon Loop",
+  "subCategory": "Level design",
+  "shortDef": "A cycle of exploring, finding collectibles, and using collection milestones to open new routes.",
+  "whyItMatters": "Clear regional progress helps players pursue optional finds without losing track of their goal.",
+  "symptoms": [
+   "players retrace entire zones",
+   "items serve no purpose",
+   "one missed pickup blocks progress",
+   "region progress is invisible"
+  ],
+  "vaguePrompt": "Add collectibles people want to find."
+ },
+ "daily-quest-retention-loop": {
+  "term": "Daily Quest / Retention Loop",
+  "subCategory": "Progression & economy",
+  "shortDef": "A recurring optional objective that gives players a reason to return on another day.",
+  "whyItMatters": "Predictable resets and varied goals support regular sessions without requiring a daily streak.",
+  "symptoms": [
+   "reset time is unclear",
+   "progress disappears mid-session",
+   "daily task repeats constantly",
+   "missed day costs accumulated rewards"
+  ],
+  "vaguePrompt": "Give players a reason to come back daily."
+ },
+ "soft-cap-hard-cap": {
+  "term": "Soft Cap vs Hard Cap",
+  "subCategory": "Progression & economy",
+  "shortDef": "A soft cap reduces marginal gains beyond a threshold, while a hard cap sets an absolute maximum.",
+  "whyItMatters": "Visible thresholds help players judge whether further investment is worthwhile.",
+  "symptoms": [
+   "stat gains mysteriously shrink",
+   "gear pushes a stat above its limit",
+   "build planner shows impossible totals",
+   "threshold changes are hidden"
+  ],
+  "vaguePrompt": "Keep the armor stat under control."
+ },
+ "power-creep": {
+  "term": "Power Creep",
+  "subCategory": "Progression & economy",
+  "shortDef": "A gradual increase in the effectiveness of new content that makes earlier options less competitive.",
+  "whyItMatters": "An explicit balance baseline keeps older equipment and encounters relevant across updates.",
+  "symptoms": [
+   "new weapon dominates every role",
+   "old raids melt without coordination",
+   "base roster disappears from matches",
+   "new gear has no trade-off"
+  ],
+  "vaguePrompt": "Make new gear exciting without wrecking balance."
+ },
+ "diminishing-returns": {
+  "term": "Diminishing Returns",
+  "subCategory": "Progression & economy",
+  "shortDef": "A relationship in which equal increases in investment produce progressively smaller gains.",
+  "whyItMatters": "Tapering gains encourages distributing points across different attributes.",
+  "symptoms": [
+   "stacking one stat eclipses all builds",
+   "extra investment gives the same huge boost",
+   "display rounds meaningful gains to zero",
+   "preview differs from combat results"
+  ],
+  "vaguePrompt": "Make stacking defense less powerful."
+ },
+ "cooldown-reduction": {
+  "term": "Cooldown Reduction (CDR)",
+  "subCategory": "Combat feedback",
+  "shortDef": "A modifier that shortens the wait before an ability can be used again.",
+  "whyItMatters": "An explicit stacking rule keeps builds predictable and prevents permanent uptime by accident.",
+  "symptoms": [
+   "cooldown reaches zero",
+   "gear order changes effective recharge",
+   "skill panel uses the base timer",
+   "swapping gear jumps an active timer"
+  ],
+  "vaguePrompt": "Let gear make abilities recharge faster."
+ },
+ "status-effects": {
+  "term": "Status Effects (DoT / Buff / Debuff)",
+  "subCategory": "Combat feedback",
+  "shortDef": "Temporary effects that apply periodic damage or modify a character’s capabilities.",
+  "whyItMatters": "Visible duration and source help players respond to healing, weakening, and damage effects.",
+  "symptoms": [
+   "poison damage seems random",
+   "buff duration is hidden",
+   "expired effect still modifies stats",
+   "cleanse removes beneficial effects"
+  ],
+  "vaguePrompt": "Add poison and buffs."
+ },
+ "crowd-control": {
+  "term": "Crowd Control (CC / Stun / Slow)",
+  "subCategory": "Combat feedback",
+  "shortDef": "An effect that restricts movement or interrupts actions, such as a stun or a slow.",
+  "whyItMatters": "Clear effect rules and recovery windows preserve the target’s ability to respond.",
+  "symptoms": [
+   "stuns chain indefinitely",
+   "slow cancels attacks",
+   "roots and stuns look alike",
+   "control persists after the timer"
+  ],
+  "vaguePrompt": "Add stuns and slows to combat."
+ },
+ "threat-aggro-table": {
+  "term": "Threat / Aggro Table",
+  "subCategory": "Enemy AI",
+  "shortDef": "A per-enemy record of threat scores used to choose between valid targets.",
+  "whyItMatters": "Stable target selection lets players anticipate how attacks, healing, and taunts affect enemy focus.",
+  "symptoms": [
+   "enemy flips targets each attack",
+   "healers draw every enemy instantly",
+   "taunt snaps back next frame",
+   "defeated targets keep threat"
+  ],
+  "vaguePrompt": "Make enemies focus the tank more reliably."
+ },
+ "client-side-prediction": {
+  "term": "Client-Side Prediction",
+  "subCategory": "Multiplayer networking",
+  "shortDef": "Immediate local simulation of a player action while the server’s result is pending.",
+  "whyItMatters": "Players get immediate input response even when the network adds a round trip.",
+  "symptoms": [
+   "movement waits for a reply",
+   "jump feels late online",
+   "local player updates in chunks",
+   "animation starts after confirmation"
+  ],
+  "vaguePrompt": "Remove the delay when I move online."
+ },
+ "server-reconciliation": {
+  "term": "Server Reconciliation",
+  "subCategory": "Multiplayer networking",
+  "shortDef": "Correcting predicted state with an authoritative snapshot and replaying inputs the server has yet to acknowledge.",
+  "whyItMatters": "It keeps responsive controls aligned with the shared game state.",
+  "symptoms": [
+   "corrections erase recent input",
+   "local player drifts from server",
+   "wall collision snaps on every update",
+   "prediction crosses through a corrected wall"
+  ],
+  "vaguePrompt": "Make server corrections less jarring."
+ },
+ "lag-compensation-rollback": {
+  "term": "Lag Compensation / Rollback Netcode",
+  "subCategory": "Multiplayer networking",
+  "shortDef": "Techniques that revisit past state to check a delayed action or resimulate corrected input.",
+  "whyItMatters": "A bounded history makes latency trade-offs visible and keeps corrections predictable.",
+  "symptoms": [
+   "hits miss moving targets at moderate ping",
+   "hits land long after taking cover",
+   "rollback repeats sound effects",
+   "late inputs exceed stored history"
+  ],
+  "vaguePrompt": "Make online hits fair with lag."
+ }
+}

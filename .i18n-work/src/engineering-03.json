@@ -1,0 +1,262 @@
+{
+ "pub-sub-pattern": {
+  "term": "Pub/Sub Pattern",
+  "subCategory": "Architecture",
+  "shortDef": "A publisher sends a message to a topic, and every subscriber to that topic receives a copy.",
+  "whyItMatters": "It is how you broadcast one change to many listeners without the sender knowing them.",
+  "symptoms": [
+   "notify several services at once",
+   "live updates for many users",
+   "chat room broadcast",
+   "sender knows too much"
+  ],
+  "vaguePrompt": "When a message arrives everyone should see it."
+ },
+ "message-queue": {
+  "term": "Message Queue",
+  "subCategory": "Infrastructure",
+  "shortDef": "A waiting line for jobs: the app adds a task, and a worker takes it and processes it later.",
+  "whyItMatters": "It keeps requests fast and prevents losing work when a service is down.",
+  "symptoms": [
+   "upload request times out",
+   "traffic spikes crash the app",
+   "jobs lost on restart",
+   "user waits for the email"
+  ],
+  "vaguePrompt": "The video processing makes the page hang."
+ },
+ "background-worker-cron": {
+  "term": "Background Worker / Cron",
+  "subCategory": "Infrastructure",
+  "shortDef": "A worker runs tasks outside user requests, and a cron job runs them on a fixed schedule.",
+  "whyItMatters": "It covers reminders, cleanups and reports that nobody should have to trigger by hand.",
+  "symptoms": [
+   "send a reminder every morning",
+   "manual script each week",
+   "expired data piles up",
+   "works only while the page is open"
+  ],
+  "vaguePrompt": "Send people a reminder the day before."
+ },
+ "distributed-lock": {
+  "term": "Distributed Lock",
+  "subCategory": "Reliability",
+  "shortDef": "A shared lock that lets only one server at a time run a given piece of work.",
+  "whyItMatters": "It stops two instances from billing the same customer or running the same job.",
+  "symptoms": [
+   "cron runs twice",
+   "two servers process one order",
+   "duplicate invoices after scaling",
+   "works alone, breaks with two instances"
+  ],
+  "vaguePrompt": "Since we added a second server, jobs run twice."
+ },
+ "sharding-vs-partitioning": {
+  "term": "Sharding vs Partitioning",
+  "subCategory": "Data and database",
+  "shortDef": "Partitioning splits a big table inside one database. Sharding spreads the data over several database servers.",
+  "whyItMatters": "It keeps the agent from sharding too early when partitioning or an index would do.",
+  "symptoms": [
+   "table with millions of rows",
+   "database disk almost full",
+   "old logs slow everything",
+   "one server cannot keep up"
+  ],
+  "vaguePrompt": "My events table is huge, split it."
+ },
+ "read-replica": {
+  "term": "Read Replica",
+  "subCategory": "Data and database",
+  "shortDef": "A copy of the database that receives changes from the main one and serves read queries.",
+  "whyItMatters": "It offloads heavy reports, but the copy can lag by a few seconds, which the code must accept.",
+  "symptoms": [
+   "dashboard slows the whole app",
+   "database CPU at 100%",
+   "far more reads than writes",
+   "analytics queries block users"
+  ],
+  "vaguePrompt": "Reports make the site slow for everyone."
+ },
+ "connection-pooling": {
+  "term": "Connection Pooling",
+  "subCategory": "Data and database",
+  "shortDef": "A set of open database connections that requests borrow and give back instead of opening new ones.",
+  "whyItMatters": "It is the usual fix when serverless hosting exhausts the database connection limit.",
+  "symptoms": [
+   "too many connections error",
+   "crashes under traffic",
+   "serverless and Postgres",
+   "slow first query"
+  ],
+  "vaguePrompt": "The database says too many clients."
+ },
+ "prepared-statement": {
+  "term": "Prepared Statement",
+  "subCategory": "Security",
+  "shortDef": "A SQL query sent with placeholders, with the values passed separately so they are never read as code.",
+  "whyItMatters": "It is the direct way to tell the agent to stop building SQL by gluing strings together.",
+  "symptoms": [
+   "SQL built with string concatenation",
+   "apostrophe in a name crashes",
+   "security scan flags injection",
+   "raw queries with user input"
+  ],
+  "vaguePrompt": "Make the search safe from hackers."
+ },
+ "upsert": {
+  "term": "Upsert",
+  "subCategory": "Data and database",
+  "shortDef": "One operation that inserts a row, or updates it if it already exists.",
+  "whyItMatters": "It avoids the race between checking that a row exists and creating it.",
+  "symptoms": [
+   "duplicate key error",
+   "check then insert code",
+   "sync imports duplicate rows",
+   "two profiles for one user"
+  ],
+  "vaguePrompt": "Save the settings, whether they exist or not."
+ },
+ "atomic-counter": {
+  "term": "Atomic Counter",
+  "subCategory": "Data and database",
+  "shortDef": "A number incremented directly inside the database in one indivisible step.",
+  "whyItMatters": "It prevents lost updates when many users like, buy or vote at the same moment.",
+  "symptoms": [
+   "like count drifts",
+   "stock goes negative",
+   "read then write plus one",
+   "votes disappear under load"
+  ],
+  "vaguePrompt": "The stock count is sometimes wrong."
+ },
+ "full-text-search-index": {
+  "term": "Full-Text Search Index",
+  "subCategory": "Data and database",
+  "shortDef": "An index of the words in your text that finds matches fast and ranks them by relevance.",
+  "whyItMatters": "It replaces slow LIKE queries and handles word variants like plurals.",
+  "symptoms": [
+   "search is very slow",
+   "results in random order",
+   "plural not found",
+   "LIKE with percent signs"
+  ],
+  "vaguePrompt": "Make the article search better."
+ },
+ "trigram-fuzzy-search": {
+  "term": "Trigram Fuzzy Search",
+  "subCategory": "Data and database",
+  "shortDef": "Search that compares groups of three letters to find results despite typos.",
+  "whyItMatters": "It is the cheap way to get typo tolerance on names without a separate search engine.",
+  "symptoms": [
+   "one typo returns nothing",
+   "names spelled differently",
+   "autocomplete too strict",
+   "users cannot find products"
+  ],
+  "vaguePrompt": "Search should work even when people misspell."
+ },
+ "composite-index": {
+  "term": "Composite Index",
+  "subCategory": "Data and database",
+  "shortDef": "An index covering several columns in a set order, matching how a query filters and sorts.",
+  "whyItMatters": "Column order matters, and naming it makes the agent check the real query.",
+  "symptoms": [
+   "filter plus sort is slow",
+   "single-column indexes ignored",
+   "slow list per user",
+   "sequential scan in EXPLAIN"
+  ],
+  "vaguePrompt": "Loading my orders page takes forever."
+ },
+ "foreign-key-cascade": {
+  "term": "Foreign Key Cascade",
+  "subCategory": "Data and database",
+  "shortDef": "A database rule saying what happens to linked rows when their parent is deleted or changed.",
+  "whyItMatters": "It forces a decision: delete children, block the deletion, or set the link to empty.",
+  "symptoms": [
+   "orphan rows remain",
+   "cannot delete a user",
+   "deleting a project wiped invoices",
+   "broken references"
+  ],
+  "vaguePrompt": "Deleting an account should work properly."
+ },
+ "denormalization": {
+  "term": "Denormalization",
+  "subCategory": "Data and database",
+  "shortDef": "Deliberately storing a copy or a precomputed value to make reads faster.",
+  "whyItMatters": "It is a trade: faster pages, but the copy must be kept up to date, so ask how.",
+  "symptoms": [
+   "joins across five tables",
+   "counting on every page load",
+   "feed is slow to build",
+   "same sum recalculated"
+  ],
+  "vaguePrompt": "Showing comment counts is slow."
+ },
+ "write-ahead-log": {
+  "term": "Write-Ahead Log (WAL)",
+  "subCategory": "Data and database",
+  "shortDef": "The database writes each change to a log before applying it, so it can recover after a crash.",
+  "whyItMatters": "It underpins point-in-time recovery and replication, and SQLite WAL mode eases locking.",
+  "symptoms": [
+   "database is locked error",
+   "need to restore to 10 minutes ago",
+   "corruption after power cut",
+   "SQLite blocks readers"
+  ],
+  "vaguePrompt": "SQLite keeps saying the database is locked."
+ },
+ "eventual-consistency": {
+  "term": "Eventual Consistency",
+  "subCategory": "Data and database",
+  "shortDef": "Copies of data may differ for a short while, then converge to the same value.",
+  "whyItMatters": "It explains stale screens in caches and replicas, and lets you decide where that is acceptable.",
+  "symptoms": [
+   "change appears a few seconds later",
+   "refresh shows old value",
+   "search not updated yet",
+   "numbers catch up later"
+  ],
+  "vaguePrompt": "I saved my profile but the old name still shows."
+ },
+ "strong-consistency": {
+  "term": "Strong Consistency",
+  "subCategory": "Data and database",
+  "shortDef": "Every read returns the latest confirmed write, on any server.",
+  "whyItMatters": "Say it for money, stock and permissions, where a stale value costs real harm.",
+  "symptoms": [
+   "balance shows an old amount",
+   "revoked user still has access",
+   "same seat sold twice",
+   "cache used for payments"
+  ],
+  "vaguePrompt": "The wallet balance must always be right."
+ },
+ "cap-theorem-practical": {
+  "term": "CAP Theorem (Practical)",
+  "subCategory": "Architecture",
+  "shortDef": "When servers lose contact, a distributed system must choose between refusing requests and serving possibly stale data.",
+  "whyItMatters": "It turns a vague wish for always correct and always up into an explicit choice per feature.",
+  "symptoms": [
+   "multi-region database",
+   "network split between servers",
+   "offline edits conflict",
+   "must never go down"
+  ],
+  "vaguePrompt": "Make the app available everywhere and always exact."
+ },
+ "reverse-proxy": {
+  "term": "Reverse Proxy",
+  "subCategory": "Infrastructure",
+  "shortDef": "A server in front of your app that receives requests and forwards them to the right service.",
+  "whyItMatters": "It handles HTTPS, domains and routing in one place, so the app does not have to.",
+  "symptoms": [
+   "app exposed on port 3000",
+   "no HTTPS on my VPS",
+   "two apps on one server",
+   "API and front on same domain"
+  ],
+  "vaguePrompt": "Put my app on my domain with the padlock."
+ }
+}

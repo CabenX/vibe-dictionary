@@ -1,0 +1,282 @@
+{
+ "mastering": {
+  "term": "Mastering",
+  "subCategory": "Mastering",
+  "shortDef": "The last pass on the finished mix: overall tone, dynamics and loudness, so it holds up on any system.",
+  "whyItMatters": "It asks for gentle moves on the whole mix, not for changes to single tracks.",
+  "symptoms": [
+   "song sounds unfinished",
+   "quieter than commercial tracks",
+   "sounds different in the car",
+   "polish my AI song",
+   "release ready"
+  ],
+  "vaguePrompt": "Make my song sound professional."
+ },
+ "eq-sweep": {
+  "term": "EQ Sweep",
+  "subCategory": "Equalization",
+  "shortDef": "A narrow boost moved across the spectrum to find a harsh or ringing frequency, or used as a moving effect.",
+  "whyItMatters": "It gives a method to locate the problem before cutting it.",
+  "symptoms": [
+   "a ringing frequency",
+   "something whistles but where",
+   "annoying resonance",
+   "honky tone",
+   "moving filter effect"
+  ],
+  "vaguePrompt": "Remove the weird ringing."
+ },
+ "distortion-overdrive": {
+  "term": "Distortion / Overdrive",
+  "subCategory": "Tone and color",
+  "shortDef": "Pushing a signal until its shape is altered, adding harmonics from a light grit to an aggressive roar.",
+  "whyItMatters": "It states that the dirt is wanted and how strong it should be.",
+  "symptoms": [
+   "gritty guitar",
+   "aggressive voice",
+   "broken radio sound",
+   "rock tone",
+   "bass that growls"
+  ],
+  "vaguePrompt": "Make the guitar more aggressive."
+ },
+ "chorus-effect": {
+  "term": "Chorus",
+  "subCategory": "Modulation effects",
+  "shortDef": "Slightly delayed and detuned copies mixed with the original, so one source sounds like several.",
+  "whyItMatters": "It asks for width and thickness without recording extra takes.",
+  "symptoms": [
+   "voice sounds thin",
+   "make it wider",
+   "80s clean guitar",
+   "choir feeling",
+   "shimmering sound"
+  ],
+  "vaguePrompt": "Make the voice bigger."
+ },
+ "flanger-effect": {
+  "term": "Flanger",
+  "subCategory": "Modulation effects",
+  "shortDef": "A very short, moving delay mixed with the original, producing a sweeping jet-plane whoosh.",
+  "whyItMatters": "It names the jet sweep, distinct from chorus and phaser.",
+  "symptoms": [
+   "jet plane sound",
+   "metallic sweep",
+   "psychedelic effect",
+   "spaceship tone",
+   "swirling drums"
+  ],
+  "vaguePrompt": "Add a spaceship effect."
+ },
+ "phaser-effect": {
+  "term": "Phaser",
+  "subCategory": "Modulation effects",
+  "shortDef": "Moving notches carved in the spectrum, giving a soft, swirling, liquid movement.",
+  "whyItMatters": "It asks for movement softer and less metallic than a flanger.",
+  "symptoms": [
+   "liquid swirling sound",
+   "70s funk guitar",
+   "keys feel static",
+   "soft psychedelia",
+   "moving pad"
+  ],
+  "vaguePrompt": "Make the keyboard move."
+ },
+ "ambience-bed": {
+  "term": "Ambience / Bed",
+  "subCategory": "Ambience",
+  "shortDef": "A continuous background layer (street, forest, café) that places the scene under voices and effects.",
+  "whyItMatters": "It asks for a sense of place that stays behind the foreground.",
+  "symptoms": [
+   "scene feels empty",
+   "where are we supposed to be",
+   "add street noise",
+   "background atmosphere",
+   "dead air under voice"
+  ],
+  "vaguePrompt": "Add some background sound."
+ },
+ "binaural-audio": {
+  "term": "Binaural Audio",
+  "subCategory": "Space",
+  "shortDef": "Audio made for headphones that mimics how two ears hear, so sounds seem to come from around your head.",
+  "whyItMatters": "It asks for 3D placement, beyond simple left and right panning.",
+  "symptoms": [
+   "3D sound in headphones",
+   "someone whispers behind me",
+   "ASMR effect",
+   "immersive audio",
+   "sound circles my head"
+  ],
+  "vaguePrompt": "Make the sound 3D."
+ },
+ "audio-stems": {
+  "term": "Stems",
+  "subCategory": "Mixing",
+  "shortDef": "Separate exports of groups such as vocals, drums, bass and instruments, which add up to the full mix.",
+  "whyItMatters": "It lets you edit or remix one part without touching the others.",
+  "symptoms": [
+   "remove vocals from a song",
+   "need only the drums",
+   "karaoke version",
+   "separate tracks from AI song",
+   "remix my track"
+  ],
+  "vaguePrompt": "Give me the parts of the song."
+ },
+ "bpm-tempo": {
+  "term": "BPM / Tempo",
+  "subCategory": "Music structure",
+  "shortDef": "The speed of the music in beats per minute.",
+  "whyItMatters": "It gives the generator or the editor a fixed pulse to cut and sync on.",
+  "symptoms": [
+   "music too slow",
+   "cuts not on the beat",
+   "energetic workout track",
+   "match two songs",
+   "lo-fi speed"
+  ],
+  "vaguePrompt": "Make faster music."
+ },
+ "music-drop": {
+  "term": "Drop",
+  "subCategory": "Music structure",
+  "shortDef": "The moment after a build-up when the full beat and bass hit at once.",
+  "whyItMatters": "It marks the peak of energy, ideal for a reveal or a key cut.",
+  "symptoms": [
+   "the big moment in the song",
+   "beat kicks in",
+   "reveal on the music",
+   "EDM energy",
+   "song never takes off"
+  ],
+  "vaguePrompt": "Make the music explode at some point."
+ },
+ "music-breakdown": {
+  "term": "Breakdown",
+  "subCategory": "Music structure",
+  "shortDef": "A stripped-back section where drums or bass leave, giving air before the energy returns.",
+  "whyItMatters": "It asks for contrast, useful under an important spoken line.",
+  "symptoms": [
+   "music never breathes",
+   "calm part in the middle",
+   "space for the voiceover",
+   "too intense all along",
+   "emotional pause"
+  ],
+  "vaguePrompt": "Calm the music down in the middle."
+ },
+ "reverb-tail-decay": {
+  "term": "Reverb Tail / Decay",
+  "subCategory": "Space",
+  "shortDef": "What remains of the reverb after the sound stops, and how long it takes to fade out.",
+  "whyItMatters": "It adjusts the length of the space separately from its volume.",
+  "symptoms": [
+   "echo lingers too long",
+   "ending cut off abruptly",
+   "words blur together",
+   "let the last note ring",
+   "hall is too long"
+  ],
+  "vaguePrompt": "There is too much echo at the end."
+ },
+ "vocal-presence": {
+  "term": "Vocal Presence (3-5 kHz)",
+  "subCategory": "Equalization",
+  "shortDef": "The 3 to 5 kHz area that brings consonants forward and makes a voice feel close and intelligible.",
+  "whyItMatters": "It targets clarity without raising the whole voice.",
+  "symptoms": [
+   "voice lost behind music",
+   "words hard to catch",
+   "voice feels distant",
+   "dull vocal",
+   "make speech cut through"
+  ],
+  "vaguePrompt": "Make the voice clearer."
+ },
+ "air-band": {
+  "term": "Air Band (10-16 kHz)",
+  "subCategory": "Equalization",
+  "shortDef": "The top of the spectrum, around 10 to 16 kHz, that adds openness, breath and shine.",
+  "whyItMatters": "It asks for sparkle without pushing the harsh presence area.",
+  "symptoms": [
+   "sound lacks sparkle",
+   "closed and stuffy",
+   "expensive vocal sheen",
+   "no breath in the voice",
+   "dull high end"
+  ],
+  "vaguePrompt": "Make it sound more expensive."
+ },
+ "plosives-pop-filter": {
+  "term": "Plosives (Pop Filter)",
+  "subCategory": "Voice cleanup",
+  "shortDef": "Bursts of air on \"p\" and \"b\" that thump the microphone. A pop filter or a slight mic angle prevents them.",
+  "whyItMatters": "It names a thump that sibilance tools cannot fix.",
+  "symptoms": [
+   "P sounds boom",
+   "popping mic",
+   "thump when I speak",
+   "air hits the microphone",
+   "recording voiceover"
+  ],
+  "vaguePrompt": "Fix the booms when I talk."
+ },
+ "clipping-headroom": {
+  "term": "Clipping / Headroom",
+  "subCategory": "Dynamics",
+  "shortDef": "Clipping flattens peaks that exceed the maximum and crackles. Headroom is the safety margin left below that limit.",
+  "whyItMatters": "It asks to keep room for peaks before any processing.",
+  "symptoms": [
+   "crackling when loud",
+   "distorted recording",
+   "red meter",
+   "peaks are chopped",
+   "recording level"
+  ],
+  "vaguePrompt": "The sound crackles, fix it."
+ },
+ "attack-release": {
+  "term": "Attack & Release",
+  "subCategory": "Dynamics",
+  "shortDef": "How fast a compressor or gate starts acting, then how fast it lets go.",
+  "whyItMatters": "It controls punch and pumping, which threshold alone cannot.",
+  "symptoms": [
+   "compression is pumping",
+   "drums lost their punch",
+   "volume swells strangely",
+   "words get cut off",
+   "breathing effect"
+  ],
+  "vaguePrompt": "The compression sounds weird."
+ },
+ "parallel-compression": {
+  "term": "Parallel Compression",
+  "subCategory": "Dynamics",
+  "shortDef": "A heavily compressed copy mixed under the untouched signal, adding body while keeping the natural peaks.",
+  "whyItMatters": "It gets density without the flattened sound of heavy compression.",
+  "symptoms": [
+   "fatter drums but still punchy",
+   "quiet details disappear",
+   "New York compression",
+   "voice needs body",
+   "compression squashes everything"
+  ],
+  "vaguePrompt": "Make the drums fatter without crushing them."
+ },
+ "stereo-imaging": {
+  "term": "Stereo Imaging",
+  "subCategory": "Space",
+  "shortDef": "How wide the mix feels and where each element sits between the two speakers.",
+  "whyItMatters": "It treats width as a whole, not the position of a single sound.",
+  "symptoms": [
+   "mix sounds narrow",
+   "everything stacked in the center",
+   "make the song wider",
+   "too wide and hollow",
+   "headphone spread"
+  ],
+  "vaguePrompt": "Make the mix wider."
+ }
+}

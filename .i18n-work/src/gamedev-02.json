@@ -1,0 +1,282 @@
+{
+ "ledge-grab": {
+  "term": "Ledge Grab / Mantle",
+  "subCategory": "Player controls",
+  "shortDef": "When a jump barely misses a platform top by a few pixels, the character catches the corner or hoists themselves up instead of sliding down the wall.",
+  "whyItMatters": "It forgives near-miss jumps at chest-to-shin height, making platforming feel generous rather than pixel-punishing.",
+  "symptoms": [
+   "stubbing toes on platform edge and falling",
+   "missed jump by two pixels",
+   "climb up ledge automatically",
+   "corner forgiveness platformer",
+   "parkour vault up"
+  ],
+  "vaguePrompt": "Stop my character from falling down when their knees hit the very top edge of a platform."
+ },
+ "boss-phase-transition": {
+  "term": "Boss Phase Transition",
+  "subCategory": "Combat design",
+  "shortDef": "A staged threshold (such as 50% HP) where a boss clears active hazards, plays a dramatic tell, shifts visuals and unlocks an evolved attack pattern.",
+  "whyItMatters": "It prevents unfair mid-combo pattern swaps or wasted player ultimates during an untelegraphed invulnerability spike.",
+  "symptoms": [
+   "boss fight feels repetitive for 3 minutes",
+   "boss changes attack mid-swing unfairly",
+   "player wastes ultimate when boss turns invincible",
+   "second phase power up",
+   "dramatic boss transformation"
+  ],
+  "vaguePrompt": "Make the boss get angry and use harder attacks when its health reaches half."
+ },
+ "loot-table": {
+  "term": "Loot Table / Drop Rate",
+  "subCategory": "Balance and pacing",
+  "shortDef": "A weighted data table defining what items a chest or enemy can drop, their relative probabilities, and optional bad-luck protection (pity counter).",
+  "whyItMatters": "It centralizes economy tuning in data weights instead of scattering fragile Math.random() checks across enemy scripts.",
+  "symptoms": [
+   "rare items drop way too often or never",
+   "hardcoded random drops everywhere",
+   "unlucky streak zero healing drops",
+   "weighted chest rarity",
+   "RPG item probabilities"
+  ],
+  "vaguePrompt": "Make chests drop common items most of the time and legendary swords rarely."
+ },
+ "save-state-checkpoint": {
+  "term": "Save State / Checkpoint",
+  "subCategory": "Architecture and design",
+  "shortDef": "Serializing clean, versioned game progress at safe milestones so players respawn or reload without corrupting doors, quests or half-dead enemies.",
+  "whyItMatters": "It forces a versioned JSON schema and safe respawn conditions, avoiding soft-locks from saving mid-fall over lava.",
+  "symptoms": [
+   "respawning inside lava death loop",
+   "refreshing browser loses all progress",
+   "old save breaks after game update",
+   "opened doors reset on death",
+   "checkpoint flag"
+  ],
+  "vaguePrompt": "Save the player’s game in the browser so they do not start over when they die or close the tab."
+ },
+ "playtest-telemetry": {
+  "term": "Playtest Telemetry",
+  "subCategory": "Tooling and QA",
+  "shortDef": "Recording structured gameplay events—death coordinates, run duration, weapon pick rates and choke points—to balance based on real player behavior.",
+  "whyItMatters": "It reveals the exact jump or enemy killing 80% of testers even when nobody writes feedback.",
+  "symptoms": [
+   "do not know where players quit my game",
+   "death heatmap on level",
+   "which weapon is overpowered",
+   "track how far testers get",
+   "balance data"
+  ],
+  "vaguePrompt": "Log some stats while people test my game so I can see if it is too hard."
+ },
+ "dash-blink-cooldown": {
+  "term": "Dash / Blink Cooldown",
+  "subCategory": "Player controls",
+  "shortDef": "A burst movement ability that locks horizontal momentum briefly and enforces a clear recharge timer or ground-touch reset before firing again.",
+  "whyItMatters": "Without explicit duration, speed curve and reset rules, players spam dash infinitely to fly across the entire map.",
+  "symptoms": [
+   "player spams dash to fly forever",
+   "dash feels sluggish or teleports through walls",
+   "air dash does not reset on landing",
+   "Celeste Hollow Knight dash",
+   "cooldown indicator on character"
+  ],
+  "vaguePrompt": "Give the player a quick dash move when pressing Shift so they cannot spam it nonstop."
+ },
+ "wall-jump-wall-slide": {
+  "term": "Wall Jump & Wall Slide",
+  "subCategory": "Player controls",
+  "shortDef": "Pressing against a vertical wall caps downward fall speed into a controlled slide and allows kicking off diagonally upward.",
+  "whyItMatters": "A brief horizontal input lock after kicking off prevents the player from immediately gluing back onto the same wall instead of gaining distance.",
+  "symptoms": [
+   "player climbs a single wall infinitely",
+   "character slides down wall as fast as freefall",
+   "wall jump goes straight up instead of away",
+   "Super Meat Boy wall kick",
+   "dust trail while sliding down wall"
+  ],
+  "vaguePrompt": "Let my character slide slowly down walls and jump off them like in platformer games."
+ },
+ "double-jump": {
+  "term": "Double Jump",
+  "subCategory": "Player controls",
+  "shortDef": "A second mid-air jump impulse that resets downward fall velocity before applying upward lift, refreshed upon landing or wall contact.",
+  "whyItMatters": "Adding upward force without zeroing downward velocity first makes a late double jump barely arrest a fast fall instead of lifting the player.",
+  "symptoms": [
+   "second jump barely lifts player when falling fast",
+   "walking off ledge consumes both jumps",
+   "infinite air jumps bug",
+   "cloud ring puff under feet in midair",
+   "air jump counter"
+  ],
+  "vaguePrompt": "Let the player jump one more time while they are in the air."
+ },
+ "ground-pound-slam": {
+  "term": "Ground Pound / Dive Slam",
+  "subCategory": "Player controls",
+  "shortDef": "Pressing down+jump in mid-air stalls the character briefly at peak anticipation, then rockets straight down into a shockwave impact.",
+  "whyItMatters": "The brief mid-air stall cancels horizontal drift so the player can line up breakable floor tiles or enemy heads accurately.",
+  "symptoms": [
+   "hard to aim downward slam while moving sideways",
+   "dive attack feels weak on landing",
+   "break cracked floor blocks from above",
+   "Mario ground pound hang time",
+   "shockwave ring on impact"
+  ],
+  "vaguePrompt": "Add a downward smash attack when pressing Down in the air that breaks fragile blocks."
+ },
+ "parry-window": {
+  "term": "Parry Window",
+  "subCategory": "Combat design",
+  "shortDef": "A tight active timing window (typically 120ms to 200ms) at the start of a guard input that negates incoming damage and staggers or reflects the attacker.",
+  "whyItMatters": "Without a recovery lockout on whiffed parries, players mash the block button rapidly and parry every attack effortlessly.",
+  "symptoms": [
+   "mashing block parries everything for free",
+   "parry timing feels inconsistent across frame rates",
+   "deflect enemy projectile back at them",
+   "Sekiro metallic spark parry",
+   "risk reward timed block"
+  ],
+  "vaguePrompt": "Let the player deflect enemy attacks if they press block right before getting hit."
+ },
+ "perfect-dodge-bullet-time": {
+  "term": "Perfect Dodge / Bullet Time",
+  "subCategory": "Combat design",
+  "shortDef": "Dodging through an enemy hitbox during the last milliseconds before impact triggers a brief world slow-motion window while the player stays near full speed.",
+  "whyItMatters": "Scaling world delta-time independently from player delta-time avoids breaking physics or turning the player sluggish during their own reward.",
+  "symptoms": [
+   "slow motion slows down the player too",
+   "Bayonetta Witch Time dodge reward",
+   "last second roll feels unrewarding",
+   "timeScale breaks UI animations",
+   "afterimage trail during slow-mo"
+  ],
+  "vaguePrompt": "Slow down time for a couple seconds whenever the player dodges an attack at the very last moment."
+ },
+ "aim-assist-magnetism": {
+  "term": "Aim Assist / Bullet Magnetism",
+  "subCategory": "Player controls",
+  "shortDef": "Subtly bending projectile trajectories within a small cone or slowing reticle rotation over enemies so twin-stick and gamepad aiming feels accurate, not frustrating.",
+  "whyItMatters": "Hard-snapping the camera or cursor rips control away from mouse users, whereas subtle angular bullet magnetism within 6 degrees feels invisible and fair.",
+  "symptoms": [
+   "shooting small enemies on controller is impossible",
+   "aim assist snaps violently to wrong target",
+   "twin-stick shooter misses by 2 degrees constantly",
+   "disable aim friction when using mouse",
+   "throwing knife curves slightly toward target"
+  ],
+  "vaguePrompt": "Help controller players hit enemies a bit easier without making it an obvious auto-aim."
+ },
+ "recoil-pattern": {
+  "term": "Recoil & Spread Pattern",
+  "subCategory": "Combat design",
+  "shortDef": "A deterministic or bounded kickback and cone bloom applied per shot during sustained fire that smoothly recovers toward center once firing stops.",
+  "whyItMatters": "Pure wide random bloom makes first taps miss unfairly, whereas progressive bloom keeps single taps pinpoint accurate and rewards burst control.",
+  "symptoms": [
+   "first single shot misses randomly",
+   "machine gun feels like a weightless laser beam",
+   "crosshair does not expand while spraying",
+   "weapon kick pushes camera up forever without recovering",
+   "learnable spray pattern"
+  ],
+  "vaguePrompt": "Give the automatic rifle realistic kick and spread when holding down the fire button."
+ },
+ "hit-marker-hit-sound": {
+  "term": "Hit Marker & Hit Sound",
+  "subCategory": "Impact feel",
+  "shortDef": "A crisp 4-tick reticle flash paired with a punchy, short percussive tick sound confirming a ranged shot connected off-center or far away.",
+  "whyItMatters": "Differentiating normal hit, armored plink and fatal kill-shot markers communicates combat state instantly without forcing eyes away from the crosshair.",
+  "symptoms": [
+   "cannot tell if offscreen enemy took damage",
+   "shooting armored enemies feels identical to flesh",
+   "ranged combat lacks tactile confirmation",
+   "red X kill marker around crosshair",
+   "hit sound gets annoying at high fire rate"
+  ],
+  "vaguePrompt": "Show a little X around the crosshair with a nice tick sound when my bullets hit an enemy."
+ },
+ "damage-numbers-popup": {
+  "term": "Damage Numbers Pop-Up",
+  "subCategory": "Game UI",
+  "shortDef": "Pooled floating combat numbers that arc outward from the impact point with initial horizontal jitter and scale hierarchy for crits versus rapid DoT ticks.",
+  "whyItMatters": "Spawning unpooled DOM nodes at the exact same pixel turns high-fire-rate builds into an unreadable blob and causes garbage-collection stutters.",
+  "symptoms": [
+   "damage numbers stack into an unreadable mess",
+   "spawning 100 damage texts lags the game",
+   "critical hits look the same as poison ticks",
+   "floating RPG combat text",
+   "combine rapid beam damage into accumulating counter"
+  ],
+  "vaguePrompt": "Pop up damage numbers above enemies when I hit them, and make critical hits stand out."
+ },
+ "health-bar-ghost-drain": {
+  "term": "Health Bar Ghost Drain (Chip Bar)",
+  "subCategory": "Game UI",
+  "shortDef": "A two-layer health bar where the primary fill snaps immediately to current HP while a bright trailing bar pauses briefly and drains down to meet it.",
+  "whyItMatters": "If the main health bar lerps slowly on its own, players misread their true remaining HP; a trailing ghost bar gives both instant truth and dramatic impact.",
+  "symptoms": [
+   "hard to see how much damage a big hit just did",
+   "Dark Souls yellow trailing health bar",
+   "fighting game red chip damage bar",
+   "health bar animation hides true HP",
+   "combo damage accumulation bar"
+  ],
+  "vaguePrompt": "Add that cool yellow trailing bar behind the health bar when someone takes damage."
+ },
+ "stamina-bar-recovery": {
+  "term": "Stamina Bar & Exhaustion Delay",
+  "subCategory": "Combat design",
+  "shortDef": "An action resource consumed by sprinting or dodging that pauses regeneration briefly after each use, with a longer penalty delay if completely emptied.",
+  "whyItMatters": "Allowing actions whenever at least 1 point remains (going to 0 and triggering exhaustion) feels far more responsive than silently ignoring a dodge at 14/15 stamina.",
+  "symptoms": [
+   "dodge ignored when stamina is 1 point short",
+   "stamina regenerates instantly while still swinging",
+   "no reason not to empty stamina bar every time",
+   "fade out stamina ring when full",
+   "Breath of the Wild stamina wheel"
+  ],
+  "vaguePrompt": "Add a stamina bar for dodging and sprinting that refills when the player stops."
+ },
+ "poise-stagger-meter": {
+  "term": "Poise / Stagger Meter",
+  "subCategory": "Combat design",
+  "shortDef": "A hidden or visible threshold controlling how much posture damage an armored enemy absorbs without flinching before breaking into a vulnerable stun state.",
+  "whyItMatters": "Without poise, fast weak daggers stun-lock giant bosses forever; with infinite poise and no stagger meter, heavy player attacks never earn an opening.",
+  "symptoms": [
+   "fast weak attacks stun-lock the boss forever",
+   "heavy enemies ignore hits completely with zero feedback",
+   "posture break bar fills up under attacks",
+   "stagger decay when player stops pressuring",
+   "critical riposte window on stagger"
+  ],
+  "vaguePrompt": "Stop fast weapons from stun-locking big enemies, but let sustained pressure eventually stun them."
+ },
+ "aggro-radius-leash": {
+  "term": "Aggro Radius & Leash Distance",
+  "subCategory": "AI and logic",
+  "shortDef": "Pairing a smaller detection radius that wakes an enemy with a larger home-anchor leash radius beyond which it gives up chase and returns.",
+  "whyItMatters": "Using the exact same radius to engage and disengage causes enemies to rapidly oscillate between Chase and Idle right on the boundary circle.",
+  "symptoms": [
+   "enemy flickers rapidly between chase and idle at border",
+   "every monster on the map chases player to the exit",
+   "kiting boss far away from its arena",
+   "hysteresis engage vs disengage radius",
+   "alert exclamation mark on aggro"
+  ],
+  "vaguePrompt": "Make enemies chase the player when close and go back to their spot if the player runs far away."
+ },
+ "line-of-sight-raycast": {
+  "term": "Line of Sight (LoS Raycast)",
+  "subCategory": "AI and logic",
+  "shortDef": "Casting a segment against opaque wall colliders between an enemy and target—plus remembering a last-known position briefly when the player ducks behind cover.",
+  "whyItMatters": "Distance-only checks let enemies spot and shoot players through solid brick walls, while zero memory makes guards forget the player the millisecond they touch a pillar.",
+  "symptoms": [
+   "enemies spot and shoot me through solid walls",
+   "guard forgets I exist instantly behind a thin pillar",
+   "glass window should allow vision but block bullets",
+   "raycast against wall layer mask",
+   "investigate last known player position"
+  ],
+  "vaguePrompt": "Stop enemies from seeing me through walls, and make them check the corner where I just hid."
+ }
+}

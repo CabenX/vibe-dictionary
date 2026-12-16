@@ -1,0 +1,282 @@
+{
+ "prd": {
+  "term": "PRD (Product Requirements Document)",
+  "subCategory": "Product",
+  "shortDef": "A short document stating the problem, the users, what will be built, what will not, and how success is measured.",
+  "whyItMatters": "It gives the agent a fixed target instead of a moving conversation.",
+  "symptoms": [
+   "the AI builds the wrong thing",
+   "scope keeps growing",
+   "spec before coding",
+   "feature list",
+   "what exactly do we build"
+  ],
+  "vaguePrompt": "Build me an app for gym people."
+ },
+ "mvp": {
+  "term": "MVP (Minimum Viable Product)",
+  "subCategory": "Product",
+  "shortDef": "The smallest version that delivers the core value to real users and teaches you something.",
+  "whyItMatters": "It cuts months of features nobody asked for.",
+  "symptoms": [
+   "too many features",
+   "never launch",
+   "first version",
+   "test the idea fast",
+   "what can I cut"
+  ],
+  "vaguePrompt": "Make the complete version with everything."
+ },
+ "above-the-fold": {
+  "term": "Above the Fold",
+  "subCategory": "Landing page",
+  "shortDef": "What visitors see on a page before scrolling.",
+  "whyItMatters": "It decides whether they stay, so headline, proof and main button belong there.",
+  "symptoms": [
+   "button hidden below",
+   "visitors leave fast",
+   "hero too tall",
+   "first screen",
+   "mobile hero"
+  ],
+  "vaguePrompt": "Make the top of my page better."
+ },
+ "value-proposition": {
+  "term": "Value Proposition",
+  "subCategory": "Messaging",
+  "shortDef": "A clear sentence saying what the product does, for whom, and why it beats the alternative.",
+  "whyItMatters": "It turns a vague slogan into a reason to try.",
+  "symptoms": [
+   "people don’t understand what it does",
+   "vague headline",
+   "explain my product",
+   "why choose us",
+   "homepage title"
+  ],
+  "vaguePrompt": "Write a cool slogan for my app."
+ },
+ "social-proof": {
+  "term": "Social Proof",
+  "subCategory": "Persuasion",
+  "shortDef": "Evidence that other people already trust or use the product: reviews, numbers, logos, quotes.",
+  "whyItMatters": "Visitors believe other users more than your own claims.",
+  "symptoms": [
+   "nobody trusts my page",
+   "testimonials",
+   "customer logos",
+   "looks like nobody uses it",
+   "star ratings"
+  ],
+  "vaguePrompt": "Make my site look popular."
+ },
+ "cta-hierarchy": {
+  "term": "CTA Hierarchy",
+  "subCategory": "Landing page",
+  "shortDef": "One primary action stands out, and secondary actions are visibly quieter. CTA means call to action.",
+  "whyItMatters": "Competing buttons make visitors choose nothing.",
+  "symptoms": [
+   "too many buttons",
+   "everything looks important",
+   "nobody clicks signup",
+   "primary and secondary button",
+   "confusing choices"
+  ],
+  "vaguePrompt": "Make the buttons stand out more."
+ },
+ "onboarding-flow": {
+  "term": "Onboarding Flow",
+  "subCategory": "Activation",
+  "shortDef": "The first screens that take a new user from signup to a first useful result.",
+  "whyItMatters": "Most people who quit do so before seeing any value.",
+  "symptoms": [
+   "users sign up and leave",
+   "empty dashboard",
+   "first time experience",
+   "tutorial too long",
+   "new users are lost"
+  ],
+  "vaguePrompt": "Add a tutorial when people sign up."
+ },
+ "aha-moment": {
+  "term": "Aha Moment",
+  "subCategory": "Activation",
+  "shortDef": "The instant a new user first feels the product’s value.",
+  "whyItMatters": "Identifying it tells you what onboarding must reach as fast as possible.",
+  "symptoms": [
+   "when do users get it",
+   "first value too late",
+   "why do some stay",
+   "time to value",
+   "make them see the magic"
+  ],
+  "vaguePrompt": "Make users love the app quickly."
+ },
+ "paywall": {
+  "term": "Paywall",
+  "subCategory": "Pricing",
+  "shortDef": "The screen that limits access until the user pays or subscribes.",
+  "whyItMatters": "Its timing and clarity largely decide your revenue.",
+  "symptoms": [
+   "when should I ask for money",
+   "upgrade screen",
+   "nobody upgrades",
+   "premium locked feature",
+   "subscription popup"
+  ],
+  "vaguePrompt": "Add a screen to make people pay."
+ },
+ "free-trial-vs-freemium": {
+  "term": "Free Trial vs Freemium",
+  "subCategory": "Pricing",
+  "shortDef": "A trial gives full access for a limited time. Freemium gives limited features forever.",
+  "whyItMatters": "The choice affects signups, costs and conversion to paid.",
+  "symptoms": [
+   "free plan costs too much",
+   "14 day trial",
+   "free users never pay",
+   "how to offer free",
+   "credit card at signup"
+  ],
+  "vaguePrompt": "Should I make my app free?"
+ },
+ "churn-rate": {
+  "term": "Churn Rate",
+  "subCategory": "Metrics",
+  "shortDef": "The share of customers or revenue lost over a period.",
+  "whyItMatters": "High churn cancels out every new signup.",
+  "symptoms": [
+   "people cancel",
+   "subscribers leaving",
+   "losing customers monthly",
+   "why do they quit",
+   "cancellation page"
+  ],
+  "vaguePrompt": "People keep cancelling, fix it."
+ },
+ "arr-mrr": {
+  "term": "ARR / MRR",
+  "subCategory": "Metrics",
+  "shortDef": "Monthly and annual recurring revenue: what subscriptions bring in regularly, excluding one-off sales.",
+  "whyItMatters": "It is the main health measure of a subscription business.",
+  "symptoms": [
+   "monthly revenue",
+   "subscription income",
+   "how big is the business",
+   "yearly plans math",
+   "revenue dashboard"
+  ],
+  "vaguePrompt": "Show how much money I make."
+ },
+ "waitlist": {
+  "term": "Waitlist",
+  "subCategory": "Launch",
+  "shortDef": "A signup list for people who want access before the product opens.",
+  "whyItMatters": "It tests demand and gives you an audience for launch day.",
+  "symptoms": [
+   "product not ready yet",
+   "collect emails before launch",
+   "coming soon page",
+   "validate the idea",
+   "early access"
+  ],
+  "vaguePrompt": "Make a coming soon page."
+ },
+ "lead-magnet": {
+  "term": "Lead Magnet",
+  "subCategory": "Acquisition",
+  "shortDef": "A free useful resource offered in exchange for an email address.",
+  "whyItMatters": "It gives visitors a reason to subscribe before they are ready to buy.",
+  "symptoms": [
+   "grow my email list",
+   "free guide",
+   "nobody subscribes",
+   "download for email",
+   "newsletter signup"
+  ],
+  "vaguePrompt": "Get people to give me their email."
+ },
+ "microcopy": {
+  "term": "Microcopy",
+  "subCategory": "Messaging",
+  "shortDef": "The small interface texts: button labels, hints, errors, empty states.",
+  "whyItMatters": "A few words often remove a doubt that was blocking the click.",
+  "symptoms": [
+   "unclear button",
+   "confusing error message",
+   "form hint",
+   "empty screen text",
+   "users hesitate"
+  ],
+  "vaguePrompt": "Improve the text in my app."
+ },
+ "brand-voice-tone": {
+  "term": "Brand Voice & Tone",
+  "subCategory": "Messaging",
+  "shortDef": "Voice is the brand’s stable personality. Tone adapts to the situation, such as a launch or an error.",
+  "whyItMatters": "It stops AI copy from sounding generic and inconsistent.",
+  "symptoms": [
+   "copy sounds like a robot",
+   "every page sounds different",
+   "AI-written text",
+   "style guide for writing",
+   "too corporate"
+  ],
+  "vaguePrompt": "Write it in a friendly way."
+ },
+ "tagline": {
+  "term": "Tagline",
+  "subCategory": "Messaging",
+  "shortDef": "A short memorable line that sums up the brand, placed with the name or logo.",
+  "whyItMatters": "It aids memory but does not replace a clear headline.",
+  "symptoms": [
+   "slogan under the logo",
+   "memorable phrase",
+   "brand line",
+   "one-liner",
+   "X bio"
+  ],
+  "vaguePrompt": "Give me a catchy slogan."
+ },
+ "content-pillars": {
+  "term": "Content Pillars",
+  "subCategory": "Content",
+  "shortDef": "The 3 to 5 recurring themes your content always returns to.",
+  "whyItMatters": "They make posting easier and tell people why to follow you.",
+  "symptoms": [
+   "don’t know what to post",
+   "random topics",
+   "content calendar",
+   "my account has no focus",
+   "grow on X"
+  ],
+  "vaguePrompt": "Give me ideas of posts."
+ },
+ "upper-vs-lower-funnel": {
+  "term": "Upper vs Lower Funnel",
+  "subCategory": "Acquisition",
+  "shortDef": "Upper funnel builds awareness among people who do not know you. Lower funnel pushes ready buyers to act.",
+  "whyItMatters": "It stops you from asking strangers to buy immediately.",
+  "symptoms": [
+   "ads get no sales",
+   "brand awareness",
+   "sell too early",
+   "marketing funnel",
+   "cold audience"
+  ],
+  "vaguePrompt": "Make an ad that sells."
+ },
+ "hook": {
+  "term": "Hook",
+  "subCategory": "Content",
+  "shortDef": "The first line or first seconds that make someone stop scrolling.",
+  "whyItMatters": "If it fails, nobody sees the rest.",
+  "symptoms": [
+   "posts get no views",
+   "first line is boring",
+   "video drop-off in 3 seconds",
+   "thread opener",
+   "stop the scroll"
+  ],
+  "vaguePrompt": "Make my post more interesting."
+ }
+}

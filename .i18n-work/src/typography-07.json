@@ -1,0 +1,132 @@
+{
+ "non-breaking-space-glue": {
+  "term": "Non-Breaking Space (&nbsp;)",
+  "subCategory": "Editorial & localization",
+  "shortDef": "Binding a number to its unit (`24 GB`, `19 €`, `100 %`) or a brand name (`Next.js 15`) with `\\u00A0` so line wraps never strand the second half alone.",
+  "whyItMatters": "Seeing `19` at the end of line 1 and `€` or `%` orphaned at the start of line 2 breaks reading comprehension on responsive cards.",
+  "symptoms": [
+   "euro or % sign drops alone to next line",
+   "100 on line 1 and MB on line 2",
+   "version number stranded from product name",
+   "nbsp in Intl.NumberFormat"
+  ],
+  "vaguePrompt": "Stop units like € and MB from wrapping onto the next line without their number."
+ },
+ "en-dash-for-ranges": {
+  "term": "En-Dash for Ranges (–)",
+  "subCategory": "Editorial & localization",
+  "shortDef": "Using the medium-width en-dash `–` (`\\u2013`) rather than a short hyphen `-` to express numeric, date, time and route ranges (`2022–2026`, `09:00–17:30`).",
+  "whyItMatters": "A cramped hyphen turns `14-18` into a minus sign or compound code, whereas `14–18` clearly communicates an interval with calm spacing.",
+  "symptoms": [
+   "date range 2021-2026 looks squished",
+   "opening hours 9:00-18:00 typography",
+   "Paris-Tokyo route dash",
+   "hyphen vs en-dash"
+  ],
+  "vaguePrompt": "Format date, price and time ranges properly."
+ },
+ "thin-space-french-punctuation": {
+  "term": "Thin Space Before Punctuation (FR)",
+  "subCategory": "Editorial & localization",
+  "shortDef": "The French typographic rule inserting a narrow no-break space (`\\u202F`) before `;`, `!`, `?`, `%` and inside `« … »`, and `\\u00A0` before `:`.",
+  "whyItMatters": "Regular breakable spaces let `?` or `!` wrap onto a new line by itself, while omitting spaces in French looks angular and English-translated.",
+  "symptoms": [
+   "question mark ? wraps alone onto next line in French",
+   "exclamation mark orphaned on mobile",
+   "wide ugly gap before ? in French",
+   "French punctuation formatter"
+  ],
+  "vaguePrompt": "Stop question marks and colons from wrapping alone in French."
+ },
+ "narrow-column-hyphens": {
+  "term": "Narrow Column Hyphens",
+  "subCategory": "CSS typography",
+  "shortDef": "Enabling dictionary hyphenation (`hyphens: auto` + accurate HTML `lang`) only on narrow columns or cards where long words leave gaping holes.",
+  "whyItMatters": "`hyphens: auto` silently does nothing if `lang=\"fr\"` or `lang=\"en\"` is missing, and hyphenating headings or short uppercase labels looks terrible.",
+  "symptoms": [
+   "hyphens auto not working in browser",
+   "huge ragged gaps in narrow 2-column cards",
+   "French or German long words break mobile cards",
+   "headings getting hyphenated by accident"
+  ],
+  "vaguePrompt": "Hyphenate long words cleanly inside narrow mobile columns."
+ },
+ "responsive-fluid-headings": {
+  "term": "Responsive Fluid Headings",
+  "subCategory": "Scale and hierarchy",
+  "shortDef": "A coordinated set of `clamp()` tokens for H1 through H4 using a gentle 1.18 ratio on phones and an expressive 1.33 ratio on wide desktops.",
+  "whyItMatters": "Making only H1 fluid while H2 stays fixed causes H1 and H2 to collide at practically the same size on mobile phones.",
+  "symptoms": [
+   "H1 and H2 look the same size on mobile",
+   "desktop headings look timid or mobile headings wrap 6 lines",
+   "Utopia fluid type scale",
+   "coordinated clamp heading tokens"
+  ],
+  "vaguePrompt": "Create a smooth heading scale that works from mobile to big screens."
+ },
+ "container-query-typography": {
+  "term": "Container-Query Typography (cqi)",
+  "subCategory": "CSS typography",
+  "shortDef": "Scaling a reusable card or widget’s title with `cqi` (1% of its parent container’s inline width) rather than the full browser viewport `vw`.",
+  "whyItMatters": "A card placed in a 260px sidebar on a 1920px monitor blows up its title if sized in `vw`, whereas `cqi` scales to the card’s actual box.",
+  "symptoms": [
+   "reusable card title huge inside narrow sidebar",
+   "bento grid hero tile vs small tile font size",
+   "cqi CSS unit",
+   "vw breaks component reuse"
+  ],
+  "vaguePrompt": "Make the card title scale based on the card width, not the screen width."
+ },
+ "vertical-writing-mode": {
+  "term": "Vertical Writing Mode",
+  "subCategory": "CSS typography",
+  "shortDef": "Rotating spine labels, dense matrix headers or traditional East Asian columns with `writing-mode: vertical-rl` or `sideways-lr` instead of `transform: rotate()`.",
+  "whyItMatters": "CSS `transform: rotate(-90deg)` keeps the element’s horizontal bounding box and overlaps neighbors, whereas `writing-mode` participates natively in layout flow.",
+  "symptoms": [
+   "transform rotate -90deg leaves huge empty width",
+   "vertical spine label on magazine card",
+   "narrow permission matrix column headers",
+   "Japanese vertical editorial text"
+  ],
+  "vaguePrompt": "Put a vertical section label along the left edge without layout hacks."
+ },
+ "truncated-breadcrumb-ellipsis": {
+  "term": "Truncated Breadcrumb Ellipsis",
+  "subCategory": "UI micro-typography",
+  "shortDef": "Collapsing middle segments of a deep path into an interactive `…` menu button while preserving the root and the current item label.",
+  "whyItMatters": "End-truncating an entire breadcrumb hides the actual current page name, which is the part users need most.",
+  "symptoms": [
+   "6-level folder path wraps onto 3 lines",
+   "breadcrumb cuts off the current file name",
+   "Finder or GitHub middle … folder menu",
+   "mobile breadcrumb overflow"
+  ],
+  "vaguePrompt": "Shorten long folder breadcrumbs without hiding the current folder."
+ },
+ "status-pill-font-weight": {
+  "term": "Status Pill Font Weight & Ink",
+  "subCategory": "UI micro-typography",
+  "shortDef": "Pairing `font-weight: 600` dark semantic ink (`#065F46`) over a soft tinted fill (`#D1FAE5`) instead of white text on bright neon green.",
+  "whyItMatters": "White text on bright green (`#22C55E`) or yellow (`#EAB308`) scores ~2.1:1 contrast and turns small 12px status words into an illegible blur.",
+  "symptoms": [
+   "white text on green Paid badge is unreadable",
+   "yellow Pending pill fails contrast",
+   "status badges look loud and garish",
+   "semantic tint + dark ink token"
+  ],
+  "vaguePrompt": "Make our green, yellow and red status badges readable and clean."
+ },
+ "hero-display-stretch": {
+  "term": "Hero Display Stretch",
+  "subCategory": "Branding effects",
+  "shortDef": "Driving a variable font’s width axis (`wdth` / `font-stretch`) rather than CSS `transform: scaleX()` so a display wordmark fills the container width cleanly.",
+  "whyItMatters": "`transform: scaleX(1.6)` distorts vertical stems while keeping horizontal bars thin, whereas a true `wdth` axis keeps stroke contrast harmonious.",
+  "symptoms": [
+   "full-width poster wordmark across footer or hero",
+   "scaleX makes letters look warped and ugly",
+   "Archivo or Syne expanded hero look",
+   "font-stretch 125% variable axis"
+  ],
+  "vaguePrompt": "Stretch the big brand title across the whole container without warping the letters."
+ }
+}

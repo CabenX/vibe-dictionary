@@ -1,0 +1,262 @@
+{
+ "orchestrated-hero-entrance": {
+  "term": "Orchestrated Hero Entrance",
+  "subCategory": "Choreography",
+  "shortDef": "A coordinated first appearance of the headline, supporting visual and primary action in an opening section.",
+  "whyItMatters": "Sequencing these elements leads the eye from the message to the action.",
+  "symptoms": [
+   "hero appears as one block",
+   "visual steals headline focus",
+   "main action appears too late",
+   "opening feels disjointed"
+  ],
+  "vaguePrompt": "Make the opening section arrive in a polished sequence."
+ },
+ "staggered-grid-cascade": {
+  "term": "Staggered Grid Cascade",
+  "subCategory": "Choreography",
+  "shortDef": "An entrance whose start offsets follow grid coordinates rather than a single long item sequence.",
+  "whyItMatters": "Row and column offsets preserve a recognizable pattern across different grid widths.",
+  "symptoms": [
+   "large grid takes too long to settle",
+   "row starts have no rhythm",
+   "mobile order looks random",
+   "want a diagonal cascade"
+  ],
+  "vaguePrompt": "Make the gallery arrive as a wave across the grid."
+ },
+ "accordion-smooth-grid-row": {
+  "term": "Accordion Smooth Grid Row",
+  "subCategory": "Micro-interactions",
+  "shortDef": "Expanding an accordion by transitioning a grid track from zero fraction to one fraction.",
+  "whyItMatters": "A collapsible inner wrapper lets the track shrink to zero and expand with the content it contains.",
+  "symptoms": [
+   "accordion jumps open",
+   "accordion leaves a collapsed gap",
+   "dynamic content breaks fixed height",
+   "max-height reaches end late"
+  ],
+  "vaguePrompt": "Make the FAQ expand to fit each answer smoothly."
+ },
+ "sliding-tab-indicator": {
+  "term": "Sliding Tab Indicator",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A single marker that moves and resizes below the newly selected tab.",
+  "whyItMatters": "Continuity makes switching easy to follow even when tabs have different label widths.",
+  "symptoms": [
+   "underline teleports between tabs",
+   "indicator wrong width",
+   "marker trails the active tab",
+   "tab resize misaligns underline"
+  ],
+  "vaguePrompt": "Make the underline slide to the active tab."
+ },
+ "morphing-pill-navigation": {
+  "term": "Morphing Pill Navigation",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A selected-item background whose shape and width adapt as it travels between navigation labels.",
+  "whyItMatters": "A shared background ties the two selected states together across uneven item sizes.",
+  "symptoms": [
+   "active pill vanishes and reappears",
+   "uneven labels leave gaps",
+   "highlight feels disconnected",
+   "moving background covers text"
+  ],
+  "vaguePrompt": "Make the active navigation pill flow between links."
+ },
+ "elastic-scrollbar-indicator": {
+  "term": "Elastic Scrollbar Indicator",
+  "subCategory": "Scroll motion",
+  "shortDef": "A decorative scroll thumb that briefly stretches or compresses at the end of a scroll range.",
+  "whyItMatters": "A restrained response signals a boundary while the native scrollbar remains available.",
+  "symptoms": [
+   "scroll limit feels abrupt",
+   "thumb drifts past the track",
+   "scroll position lags behind",
+   "custom scrollbar loses native controls"
+  ],
+  "vaguePrompt": "Add a soft stretch at the end of the scroll track."
+ },
+ "pull-down-hero-zoom": {
+  "term": "Pull-Down Hero Zoom",
+  "subCategory": "Gestures",
+  "shortDef": "A header image that magnifies slightly as the user pulls past the top of a scroll view.",
+  "whyItMatters": "Tying scale to deliberate pull distance makes the image respond directly to the gesture.",
+  "symptoms": [
+   "header exposes blank area on pull",
+   "image snaps back after drag",
+   "image zooms on ordinary scrolling",
+   "pull zoom shifts the title"
+  ],
+  "vaguePrompt": "Zoom the header photo when I tug down at the top."
+ },
+ "collapsing-sticky-header": {
+  "term": "Collapsing Sticky Header",
+  "subCategory": "Scroll motion",
+  "shortDef": "A pinned header that switches between roomy and compact states as the page scrolls.",
+  "whyItMatters": "Separate collapse and expansion thresholds prevent rapid toggling near their boundary.",
+  "symptoms": [
+   "header flickers around scroll threshold",
+   "navigation takes too much vertical space",
+   "page jumps when header shrinks",
+   "logo moves out of alignment"
+  ],
+  "vaguePrompt": "Shrink the header once I scroll down a bit."
+ },
+ "floating-label-input-lift": {
+  "term": "Floating Label Input Lift",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A field label that rises and shrinks on focus or when a value is present.",
+  "whyItMatters": "A persistent label keeps a filled field identifiable after the placeholder position is occupied.",
+  "symptoms": [
+   "placeholder disappears once typing starts",
+   "label overlaps existing value",
+   "autofill leaves label down",
+   "focus causes vertical jump"
+  ],
+  "vaguePrompt": "Make the input label move above my text as I type."
+ },
+ "search-bar-expand-transition": {
+  "term": "Search Bar Expand Transition",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A transition from a compact search trigger to a visible text input.",
+  "whyItMatters": "Keeping the input ready when opened lets the user type through the visual transition.",
+  "symptoms": [
+   "search field expands too late",
+   "first keystroke is lost",
+   "search pushes nearby actions",
+   "focus disappears on close"
+  ],
+  "vaguePrompt": "Expand the search icon into a field I can type in."
+ },
+ "copy-button-check-swap": {
+  "term": "Copy Button Check Swap",
+  "subCategory": "Micro-interactions",
+  "shortDef": "Replacing the copy icon with a checkmark after the clipboard operation succeeds.",
+  "whyItMatters": "A confirmed swap gives immediate feedback at the action’s location.",
+  "symptoms": [
+   "copy click seems to do nothing",
+   "check shows before clipboard succeeds",
+   "label shifts when copied",
+   "feedback persists too long"
+  ],
+  "vaguePrompt": "Show a small tick when copying works."
+ },
+ "share-sheet-spring-pop": {
+  "term": "Share Sheet Spring Pop",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A share surface that rises from the bottom and settles with a restrained spring.",
+  "whyItMatters": "A clearly defined resting position makes available actions easy to locate after opening.",
+  "symptoms": [
+   "share panel shoots up too fast",
+   "actions bounce too far",
+   "sheet overshoots its safe area",
+   "share UI abruptly appears"
+  ],
+  "vaguePrompt": "Make the share panel pop up gently."
+ },
+ "dropdown-origin-aware-scale": {
+  "term": "Dropdown Origin-Aware Scale",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A dropdown scale transition whose origin follows the edge or corner attached to its trigger.",
+  "whyItMatters": "A matching origin preserves the visual connection when the menu flips to fit the viewport.",
+  "symptoms": [
+   "menu grows from the wrong corner",
+   "dropdown detaches from trigger",
+   "flipped menu animates downward",
+   "scale feels centered in space"
+  ],
+  "vaguePrompt": "Make the menu open from the button that launched it."
+ },
+ "tooltip-delay-warmup": {
+  "term": "Tooltip Delay and Warmup",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A first-hover delay followed by shorter delays on nearby tooltips within a limited time window.",
+  "whyItMatters": "The first delay filters accidental hover while the short follow-up delay supports scanning related controls.",
+  "symptoms": [
+   "tooltip opens on every pass",
+   "toolbar hints are slow to scan",
+   "delay resets between adjacent icons",
+   "hints remain instant too long"
+  ],
+  "vaguePrompt": "Make toolbar hints feel quick after the first one."
+ },
+ "hover-intent-delay": {
+  "term": "Hover Intent Delay",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A brief dwell requirement before a hover action is treated as deliberate.",
+  "whyItMatters": "Filtering transient pointer passes reduces accidental flyouts while leaving direct activation responsive.",
+  "symptoms": [
+   "submenu opens while crossing toolbar",
+   "pointer passes cause flashes",
+   "flyout interrupts diagonal movement",
+   "click feels delayed too"
+  ],
+  "vaguePrompt": "Keep the submenu from opening whenever I pass over it."
+ },
+ "swipe-to-delete-row-collapse": {
+  "term": "Swipe-to-Delete Row Collapse",
+  "subCategory": "Gestures",
+  "shortDef": "A sequence where a swiped row exits sideways and the space it occupied collapses.",
+  "whyItMatters": "Two coordinated stages clarify the deletion and preserve orientation in the remaining list.",
+  "symptoms": [
+   "deleted row leaves a blank slot",
+   "neighbors jump after swipe",
+   "row collapses before confirmation",
+   "vertical scroll conflicts with swipe"
+  ],
+  "vaguePrompt": "Remove the row smoothly after I swipe it away."
+ },
+ "long-press-progress-ring": {
+  "term": "Long-Press Progress Ring",
+  "subCategory": "Gestures",
+  "shortDef": "A ring that sweeps in proportion to the time an input remains pressed.",
+  "whyItMatters": "Linear progress lets the user predict when the hold completes and provides visible cancellation feedback.",
+  "symptoms": [
+   "hold duration feels arbitrary",
+   "ring outruns the action",
+   "early release leaves partial fill",
+   "press completion unclear"
+  ],
+  "vaguePrompt": "Show how long I need to keep pressing."
+ },
+ "pinch-to-zoom-momentum": {
+  "term": "Pinch-to-Zoom Momentum",
+  "subCategory": "Gestures",
+  "shortDef": "A short continuation of scale change after a multi-touch zoom ends, based on release velocity.",
+  "whyItMatters": "Bounding the residual motion prevents a fast pinch from overshooting the usable zoom range.",
+  "symptoms": [
+   "zoom stops dead after pinch",
+   "image drifts under fingers",
+   "fast pinch overshoots max scale",
+   "inertia lasts too long"
+  ],
+  "vaguePrompt": "Let the zoom coast slightly after a quick pinch."
+ },
+ "inertial-carousel-snap": {
+  "term": "Inertial Carousel Snap",
+  "subCategory": "Gestures",
+  "shortDef": "A carousel that coasts after release and settles on a slide alignment point.",
+  "whyItMatters": "Combining momentum with an alignment target keeps both quick swipes and precise browsing usable.",
+  "symptoms": [
+   "slides stop between cards",
+   "fast swipes skip unpredictably",
+   "carousel loses momentum immediately",
+   "snap feels like a jump"
+  ],
+  "vaguePrompt": "Let slides coast naturally and line up at the end."
+ },
+ "logo-marquee-pause-on-hover": {
+  "term": "Logo Marquee Pause-on-Hover",
+  "subCategory": "Visual effects",
+  "shortDef": "A continuous logo track that freezes at its current phase during inspection.",
+  "whyItMatters": "Pausing in place lets users read a logo or activate its link without chasing it.",
+  "symptoms": [
+   "logo moves away before click",
+   "track resets when hovered",
+   "keyboard focus chases moving logos",
+   "resume position jumps"
+  ],
+  "vaguePrompt": "Let me pause the moving logos to inspect them."
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "category-design": {
+  "term": "Category Design",
+  "subCategory": "Positioning",
+  "shortDef": "Naming and framing a new kind of product so buyers judge it by your criteria.",
+  "whyItMatters": "It avoids being one more clone, but only works if the problem really is new.",
+  "symptoms": [
+   "compared to the wrong tools",
+   "hard to explain what it is",
+   "seen as a feature",
+   "price war with incumbents"
+  ],
+  "vaguePrompt": "Make my product stand out."
+ },
+ "wedge-strategy": {
+  "term": "Wedge Strategy",
+  "subCategory": "Positioning",
+  "shortDef": "Entering a market with one narrow use that wins completely before expanding.",
+  "whyItMatters": "A small clear promise is easier to sell than a whole platform.",
+  "symptoms": [
+   "product does everything",
+   "no first user segment",
+   "roadmap too wide",
+   "weak against big rivals"
+  ],
+  "vaguePrompt": "Launch my all-in-one tool."
+ },
+ "hair-on-fire-problem": {
+  "term": "Hair-on-Fire Problem",
+  "subCategory": "Positioning",
+  "shortDef": "A problem so pressing that people already search and pay for any workable fix.",
+  "whyItMatters": "Urgency sells more than polish.",
+  "symptoms": [
+   "people say nice idea then leave",
+   "no current workaround",
+   "sales cycle drags",
+   "nobody searches for it"
+  ],
+  "vaguePrompt": "Is my idea good?"
+ },
+ "vitamin-vs-painkiller": {
+  "term": "Vitamin vs Painkiller",
+  "subCategory": "Positioning",
+  "shortDef": "Whether a product is a nice improvement or relieves a real, felt pain.",
+  "whyItMatters": "It changes the headline, price and channel.",
+  "symptoms": [
+   "signups but no usage",
+   "first item cut from budget",
+   "benefits sound optional",
+   "high churn"
+  ],
+  "vaguePrompt": "Why does nobody pay?"
+ },
+ "one-liner-pitch": {
+  "term": "One-Liner Pitch",
+  "subCategory": "Positioning",
+  "shortDef": "A single sentence saying who it is for, what it does and the gain.",
+  "whyItMatters": "If you cannot say it in one line, visitors cannot repeat it.",
+  "symptoms": [
+   "what does it do",
+   "bio full of buzzwords",
+   "long explanation needed",
+   "nobody recommends it"
+  ],
+  "vaguePrompt": "Describe my product."
+ },
+ "elevator-pitch": {
+  "term": "Elevator Pitch",
+  "subCategory": "Positioning",
+  "shortDef": "A spoken presentation of about 30 seconds covering problem, solution and proof.",
+  "whyItMatters": "It forces priorities for meetings, demos and videos.",
+  "symptoms": [
+   "rambling introductions",
+   "listeners lose interest",
+   "starts with the tech",
+   "no ask at the end"
+  ],
+  "vaguePrompt": "Help me present my startup."
+ },
+ "unique-mechanism": {
+  "term": "Unique Mechanism",
+  "subCategory": "Positioning",
+  "shortDef": "The specific way your product gets the result, stated so it feels believable and different.",
+  "whyItMatters": "Readers have heard the promise; they want to know why this time works.",
+  "symptoms": [
+   "same claim as competitors",
+   "sceptical comments",
+   "powered by AI as only argument",
+   "no reason to believe"
+  ],
+  "vaguePrompt": "Say why we are different."
+ },
+ "proof-stack": {
+  "term": "Proof Stack",
+  "subCategory": "Landing page",
+  "shortDef": "Several different kinds of evidence placed near the claim: demo, numbers, quotes, names.",
+  "whyItMatters": "One testimonial is easy to doubt; converging proofs are not.",
+  "symptoms": [
+   "claims with no evidence",
+   "testimonials hidden at the bottom",
+   "visitors hesitate at price",
+   "all proof looks alike"
+  ],
+  "vaguePrompt": "Add more proof."
+ },
+ "before-after-visual-proof": {
+  "term": "Before-After Visual Proof",
+  "subCategory": "Landing page",
+  "shortDef": "Two real images showing the same thing before and after using the product.",
+  "whyItMatters": "The gain is understood without reading.",
+  "symptoms": [
+   "result hard to imagine",
+   "long text explaining the change",
+   "staged comparison",
+   "different framing each side"
+  ],
+  "vaguePrompt": "Show what my tool does."
+ },
+ "interactive-sandbox-hero": {
+  "term": "Interactive Sandbox Hero",
+  "subCategory": "Landing page",
+  "shortDef": "A top section where the visitor can try the product at once, without an account.",
+  "whyItMatters": "Trying beats reading for tools whose value is visible.",
+  "symptoms": [
+   "signup required to see anything",
+   "high bounce on hero",
+   "screenshot nobody understands",
+   "demo booking only"
+  ],
+  "vaguePrompt": "Make the hero more engaging."
+ },
+ "live-counter-social-proof": {
+  "term": "Live Counter Social Proof",
+  "subCategory": "Landing page",
+  "shortDef": "A real, updating number that shows usage, such as files processed.",
+  "whyItMatters": "It signals activity, but a fake or tiny counter damages trust.",
+  "symptoms": [
+   "page looks abandoned",
+   "round suspicious numbers",
+   "counter resets on reload",
+   "twelve users displayed proudly"
+  ],
+  "vaguePrompt": "Show that people use it."
+ },
+ "founder-video-loom": {
+  "term": "Founder Video Loom",
+  "subCategory": "Landing page",
+  "shortDef": "A short, informal screen recording where the founder shows the product with their face or voice.",
+  "whyItMatters": "A real person reassures when the company is unknown.",
+  "symptoms": [
+   "faceless anonymous site",
+   "glossy video nobody finishes",
+   "features hard to follow",
+   "who is behind this"
+  ],
+  "vaguePrompt": "Make a video for the site."
+ },
+ "changelog-transparency": {
+  "term": "Changelog Transparency",
+  "subCategory": "Community",
+  "shortDef": "Publishing dated changes, fixes and incidents where users can see them.",
+  "whyItMatters": "It proves the product is alive and that problems are admitted.",
+  "symptoms": [
+   "is this still maintained",
+   "users discover changes by accident",
+   "bugs silently fixed",
+   "no news for months"
+  ],
+  "vaguePrompt": "Tell users what is new."
+ },
+ "public-roadmap": {
+  "term": "Public Roadmap",
+  "subCategory": "Community",
+  "shortDef": "A visible list of what is being built, planned or considered.",
+  "whyItMatters": "It answers will you add this, without promising dates you cannot keep.",
+  "symptoms": [
+   "same feature asked weekly",
+   "buyers wait in the dark",
+   "missed public deadlines",
+   "ideas lost in messages"
+  ],
+  "vaguePrompt": "Share our plans."
+ },
+ "upvote-feature-board": {
+  "term": "Upvote Feature Board",
+  "subCategory": "Community",
+  "shortDef": "A page where users suggest features and vote on them.",
+  "whyItMatters": "It groups demand, but votes are one signal and not the decision.",
+  "symptoms": [
+   "duplicate requests everywhere",
+   "loudest user wins",
+   "no status on ideas",
+   "voted items never answered"
+  ],
+  "vaguePrompt": "Collect feature ideas."
+ },
+ "community-led-growth": {
+  "term": "Community-Led Growth",
+  "subCategory": "Community",
+  "shortDef": "Growth driven by users helping and attracting each other around a shared interest.",
+  "whyItMatters": "It compounds, but needs real value beyond your product.",
+  "symptoms": [
+   "empty chat server",
+   "only the founder posts",
+   "support questions unanswered",
+   "community built for ads"
+  ],
+  "vaguePrompt": "Build a community."
+ },
+ "affiliate-ambassador-loop": {
+  "term": "Ambassador / Affiliate Loop",
+  "subCategory": "Distribution",
+  "shortDef": "Rewarding people who bring customers, through commission or status.",
+  "whyItMatters": "You pay for results, and paid links must be disclosed.",
+  "symptoms": [
+   "ads too expensive",
+   "fans share for nothing",
+   "affiliate fraud",
+   "undisclosed promotion"
+  ],
+  "vaguePrompt": "Get others to promote us."
+ },
+ "content-distribution-flywheel": {
+  "term": "Content Distribution Flywheel",
+  "subCategory": "Distribution",
+  "shortDef": "A system where one piece of content becomes several formats whose results feed the next one.",
+  "whyItMatters": "Publishing once wastes most of the work.",
+  "symptoms": [
+   "post and forget",
+   "constant blank page",
+   "same text on every network",
+   "no idea what worked"
+  ],
+  "vaguePrompt": "Post more content."
+ },
+ "hook-story-offer": {
+  "term": "Hook-Story-Offer",
+  "subCategory": "Copywriting",
+  "shortDef": "A structure: stop the reader, tell a relevant story, then present the offer.",
+  "whyItMatters": "The offer arrives after interest, not before.",
+  "symptoms": [
+   "post opens with the price",
+   "story with no point",
+   "no call to action",
+   "readers skip"
+  ],
+  "vaguePrompt": "Write a post that sells."
+ },
+ "curiosity-gap": {
+  "term": "Curiosity Gap",
+  "subCategory": "Copywriting",
+  "shortDef": "Revealing enough to raise a question the reader wants answered.",
+  "whyItMatters": "It earns the click, provided the content delivers.",
+  "symptoms": [
+   "headline gives everything away",
+   "clickbait backlash",
+   "vague mystery nobody cares about",
+   "low open rate"
+  ],
+  "vaguePrompt": "Make the title intriguing."
+ }
+}

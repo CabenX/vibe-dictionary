@@ -1,0 +1,262 @@
+{
+ "hover-lift-shadow-spread": {
+  "term": "Hover Lift and Shadow Spread",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A small upward movement paired with a broader shadow to suggest added elevation.",
+  "whyItMatters": "A shared timing curve makes the shadow and position read as one change in depth.",
+  "symptoms": [
+   "card feels flat on hover",
+   "shadow snaps wider",
+   "neighbors shift on hover",
+   "card rises without depth"
+  ],
+  "vaguePrompt": "Give the card a slight lift when I hover."
+ },
+ "active-press-scale": {
+  "term": "Active Press Scale",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A brief reduction in apparent size while a control is actively pressed.",
+  "whyItMatters": "The change confirms contact before activation and gives the release a clear return motion.",
+  "symptoms": [
+   "button has no pressed state",
+   "tap feels unanswered",
+   "press pushes neighbors away",
+   "control stays compressed"
+  ],
+  "vaguePrompt": "Make the button feel like it depresses."
+ },
+ "focus-ring-pop": {
+  "term": "Focus Ring Pop",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A short settling motion on a keyboard focus indicator.",
+  "whyItMatters": "An immediately visible outline preserves keyboard orientation while its decorative layer settles.",
+  "symptoms": [
+   "keyboard focus hard to see",
+   "ring takes too long to appear",
+   "outline shifts layout",
+   "focus emphasis too subtle"
+  ],
+  "vaguePrompt": "Help keyboard focus stand out when I tab."
+ },
+ "toggle-thumb-stretch": {
+  "term": "Toggle Thumb Stretch",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A switch thumb that briefly elongates along its path during a state change.",
+  "whyItMatters": "The temporary stretch emphasizes direction while the resting shape stays easy to recognize.",
+  "symptoms": [
+   "toggle thumb feels rigid",
+   "direction unclear during switch",
+   "thumb stays stretched",
+   "switch track shifts"
+  ],
+  "vaguePrompt": "Give the toggle a bit of elasticity."
+ },
+ "checkbox-svg-check-draw": {
+  "term": "Checkbox SVG Check Draw",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A checkmark animation that reveals the stroke in the order of its path.",
+  "whyItMatters": "Stroke order gives confirmation a visible direction without changing the box dimensions.",
+  "symptoms": [
+   "checkmark just pops in",
+   "stroke drawn backward",
+   "checkbox expands when checked",
+   "partial check lingers"
+  ],
+  "vaguePrompt": "Draw the tick when I select the box."
+ },
+ "radio-dot-ripple": {
+  "term": "Radio Dot Ripple",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A small wave emitted from the selected dot inside a radio control.",
+  "whyItMatters": "Separating the wave from the persistent dot keeps selection state visible throughout the effect.",
+  "symptoms": [
+   "radio selection feels abrupt",
+   "ripple blurs selected state",
+   "ring spills outside the control",
+   "dot appears too late"
+  ],
+  "vaguePrompt": "Make the chosen radio option respond with a tiny ripple."
+ },
+ "toast-stack-collapse": {
+  "term": "Toast Stack Collapse",
+  "subCategory": "Micro-interactions",
+  "shortDef": "Repositioning remaining toast messages as a dismissed one leaves the stack.",
+  "whyItMatters": "Coordinated movement lets the user track which message was dismissed and which remain.",
+  "symptoms": [
+   "gap after dismissed toast",
+   "remaining notifications jump",
+   "stack exits out of order",
+   "two toasts briefly overlap"
+  ],
+  "vaguePrompt": "Close the gap smoothly when a toast goes away."
+ },
+ "skeleton-wave-angle": {
+  "term": "Skeleton Wave Angle",
+  "subCategory": "Visual effects",
+  "shortDef": "The direction of a brightness band crossing placeholder shapes during loading.",
+  "whyItMatters": "Keeping one angle and phase across placeholders makes the skeleton read as one surface.",
+  "symptoms": [
+   "loading streaks run in different directions",
+   "placeholders shimmer out of phase",
+   "harsh vertical band",
+   "highlight reverses at the edge"
+  ],
+  "vaguePrompt": "Make one quiet sheen sweep across the loading cards."
+ },
+ "confetti-physics-decay": {
+  "term": "Confetti Physics Decay",
+  "subCategory": "Visual effects",
+  "shortDef": "The gradual loss of particle velocity and visibility after a confetti burst.",
+  "whyItMatters": "Drag, gravity and lifetime give individual particles a coherent end to the burst.",
+  "symptoms": [
+   "confetti travels forever",
+   "particles stop abruptly",
+   "burst looks weightless",
+   "fading starts too soon"
+  ],
+  "vaguePrompt": "Make the confetti fall and disappear more naturally."
+ },
+ "success-checkmark-bounce": {
+  "term": "Success Checkmark Bounce",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A brief overshoot on a checkmark that confirms a completed action.",
+  "whyItMatters": "Tying playback to confirmed completion prevents the celebration from implying premature success.",
+  "symptoms": [
+   "success mark feels static",
+   "check bounces before saving",
+   "confirmation repeats on redraw",
+   "success cue too strong"
+  ],
+  "vaguePrompt": "Give the success tick a small bounce after saving."
+ },
+ "error-shake-horizontal": {
+  "term": "Horizontal Error Shake",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A short alternating left-right movement paired with validation feedback.",
+  "whyItMatters": "The shake draws attention while inline text supplies the actionable error details.",
+  "symptoms": [
+   "invalid input easy to miss",
+   "shake moves neighboring fields",
+   "focus jumps after validation",
+   "error animation never settles"
+  ],
+  "vaguePrompt": "Make the invalid field give a quick shake."
+ },
+ "loading-dots-stagger": {
+  "term": "Loading Dots Stagger",
+  "subCategory": "Micro-interactions",
+  "shortDef": "A repeating loading indicator whose dots animate with successive phase offsets.",
+  "whyItMatters": "Even phase offsets imply continuous work without suggesting a numeric completion percentage.",
+  "symptoms": [
+   "all dots pulse together",
+   "loop pauses awkwardly",
+   "loading marks move too far",
+   "spinner needs a calmer alternative"
+  ],
+  "vaguePrompt": "Make the loading dots pulse one after another."
+ },
+ "page-curtain-reveal": {
+  "term": "Page Curtain Reveal",
+  "subCategory": "Page transitions",
+  "shortDef": "An overlay that covers a view change and slides off to reveal the ready destination.",
+  "whyItMatters": "Separating cover, swap and reveal avoids showing an unfinished route midway through navigation.",
+  "symptoms": [
+   "old route flashes through",
+   "new route paints in pieces",
+   "curtain opens before content",
+   "cover lingers too long"
+  ],
+  "vaguePrompt": "Reveal the next page behind a sliding curtain."
+ },
+ "shared-hero-image-morph": {
+  "term": "Shared Hero Image Morph",
+  "subCategory": "Page transitions",
+  "shortDef": "A thumbnail-to-hero transition that interpolates the image’s position, crop and corner shape across views.",
+  "whyItMatters": "Matching the image crop and geometry preserves visual continuity while surrounding content changes.",
+  "symptoms": [
+   "thumbnail loses its subject during zoom",
+   "image jumps to detail page",
+   "corners snap square",
+   "same image appears twice"
+  ],
+  "vaguePrompt": "Make the thumbnail become the article’s hero image."
+ },
+ "will-change-budget": {
+  "term": "Will-Change Budget",
+  "subCategory": "Performance and accessibility",
+  "shortDef": "A limit on how many elements receive a temporary browser hint for upcoming changes.",
+  "whyItMatters": "Narrow scope and timely cleanup reduce the cost of keeping optimization resources around.",
+  "symptoms": [
+   "too many promoted layers",
+   "will-change applied everywhere",
+   "memory rises after repeated hover",
+   "first animation frame hitches"
+  ],
+  "vaguePrompt": "Add will-change so animations run faster."
+ },
+ "frame-drop-jank-audit": {
+  "term": "Frame Drop and Jank Audit",
+  "subCategory": "Performance and accessibility",
+  "shortDef": "A trace-based check for missed refresh deadlines and uneven animation frames.",
+  "whyItMatters": "Frame timings identify individual stutters even when average FPS looks acceptable.",
+  "symptoms": [
+   "animation stutters despite high average FPS",
+   "device drops frames during scroll",
+   "slow frames hard to reproduce",
+   "interaction feels uneven"
+  ],
+  "vaguePrompt": "Make scrolling smoother on this phone."
+ },
+ "css-view-timeline": {
+  "term": "CSS View Timeline",
+  "subCategory": "Scroll motion",
+  "shortDef": "A CSS timeline driven by a subject’s traversal of its scrollport.",
+  "whyItMatters": "A range tied to the subject keeps each item’s progress independent of its position in the whole document.",
+  "symptoms": [
+   "animation tied to document length",
+   "items animate too early",
+   "need per-element scroll progress",
+   "reveal should reverse on exit"
+  ],
+  "vaguePrompt": "Fade each card as it moves into view."
+ },
+ "sticky-reveal-mask": {
+  "term": "Sticky Reveal Mask",
+  "subCategory": "Scroll motion",
+  "shortDef": "A clipping edge that exposes a pinned visual progressively while surrounding content scrolls.",
+  "whyItMatters": "Animating the mask preserves the subject’s position throughout the reveal.",
+  "symptoms": [
+   "image moves with its crop",
+   "pinned picture appears abruptly",
+   "mask edge jitters on scroll",
+   "reveal finishes before the section"
+  ],
+  "vaguePrompt": "Reveal more of the pinned photo as I scroll."
+ },
+ "card-flip-3d": {
+  "term": "3D Card Flip",
+  "subCategory": "Visual effects",
+  "shortDef": "A rotation around a card’s axis that reveals a separate reverse face.",
+  "whyItMatters": "Controlling backface visibility prevents mirrored content and makes the face swap legible.",
+  "symptoms": [
+   "back text appears mirrored",
+   "card flattens during flip",
+   "both faces visible at halfway",
+   "flipped content receives focus too early"
+  ],
+  "vaguePrompt": "Flip the card to show more details."
+ },
+ "spotlight-border-track": {
+  "term": "Spotlight Border Track",
+  "subCategory": "Visual effects",
+  "shortDef": "A localized highlight that moves along a component’s border toward the pointer.",
+  "whyItMatters": "A clipped, smoothed highlight keeps the perimeter responsive without lighting up the whole surface.",
+  "symptoms": [
+   "cursor light fills the whole card",
+   "highlight snaps around corners",
+   "border glow trails too far",
+   "light remains after pointer leaves"
+  ],
+  "vaguePrompt": "Make a little border glow follow my mouse."
+ }
+}

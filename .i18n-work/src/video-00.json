@@ -1,0 +1,267 @@
+{
+ "j-cut": {
+  "term": "J-Cut",
+  "subCategory": "Editing transitions",
+  "shortDef": "The sound of the next shot starts while the previous shot is still on screen.",
+  "whyItMatters": "It gives the agent the exact order of the sound and picture cuts: sound first.",
+  "symptoms": [
+   "hear the next scene first",
+   "audio before picture",
+   "abrupt scene change",
+   "smoother transition",
+   "youtube editing"
+  ]
+ },
+ "l-cut": {
+  "term": "L-Cut",
+  "subCategory": "Editing transitions",
+  "shortDef": "The picture moves to the next shot while the sound of the previous one keeps playing.",
+  "whyItMatters": "It keeps a sentence going while the viewer sees a reaction or an illustration.",
+  "symptoms": [
+   "keep voice over the next shot",
+   "show reaction while someone talks",
+   "interview with b-roll",
+   "picture changes but speech continues",
+   "youtube video"
+  ]
+ },
+ "jump-cut": {
+  "term": "Jump Cut",
+  "subCategory": "Editing transitions",
+  "shortDef": "A cut inside the same shot and angle that makes the subject jump slightly, removing pauses or mistakes.",
+  "whyItMatters": "It asks for tight pacing that openly trims dead time from a talking head.",
+  "symptoms": [
+   "remove ums and pauses",
+   "video is too slow",
+   "youtuber fast editing",
+   "talking head is boring",
+   "cut the silences"
+  ]
+ },
+ "smash-cut": {
+  "term": "Smash Cut",
+  "subCategory": "Editing transitions",
+  "shortDef": "An abrupt cut between two very different moments, such as total calm to loud chaos, to surprise or get a laugh.",
+  "whyItMatters": "It asks for deliberate contrast in picture and sound, with no transition softening it.",
+  "symptoms": [
+   "comedy cut",
+   "sudden change for surprise",
+   "calm then chaos",
+   "punchline editing",
+   "wake up from a dream"
+  ]
+ },
+ "whip-pan": {
+  "term": "Whip Pan",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera swings sideways so fast that the image smears, often hiding a cut to the next shot.",
+  "whyItMatters": "It describes an energetic transition with a direction, blur and very short duration.",
+  "symptoms": [
+   "swoosh transition",
+   "fast camera swipe",
+   "blurry slide between shots",
+   "energetic TikTok transition",
+   "travel video"
+  ]
+ },
+ "ken-burns": {
+  "term": "Ken Burns Effect",
+  "subCategory": "Still image motion",
+  "shortDef": "A slow zoom and pan across a still photo that makes it feel alive.",
+  "whyItMatters": "It asks for slow movement on stills, with a start and end framing.",
+  "symptoms": [
+   "animate a photo",
+   "slow zoom on a picture",
+   "slideshow feels static",
+   "documentary photo motion",
+   "youtube documentary"
+  ]
+ },
+ "easing-curves": {
+  "term": "Easing Curves",
+  "subCategory": "Motion design",
+  "shortDef": "The way a movement speeds up and slows down, instead of moving at a constant robotic speed.",
+  "whyItMatters": "It lets you name the feel of a motion with an exact curve.",
+  "symptoms": [
+   "animation feels robotic",
+   "movement is stiff",
+   "text stops too suddenly",
+   "make it smooth",
+   "motion design"
+  ]
+ },
+ "match-cut": {
+  "term": "Match Cut",
+  "subCategory": "Editing transitions",
+  "shortDef": "A cut linking two shots through a similar shape, position or movement, so one seems to turn into the other.",
+  "whyItMatters": "It asks for two shots aligned on a shared element rather than a decorative transition.",
+  "symptoms": [
+   "one object turns into another",
+   "clever transition",
+   "same shape in next shot",
+   "before and after transition",
+   "film editing"
+  ]
+ },
+ "aspect-ratio-letterbox": {
+  "term": "Aspect Ratio and Letterbox",
+  "subCategory": "Framing and formats",
+  "shortDef": "The aspect ratio is the shape of the frame (16:9, 9:16). Letterboxing adds black bars to fit a different shape without cropping.",
+  "whyItMatters": "It states the output shape and whether to crop or to keep the whole picture with bars.",
+  "symptoms": [
+   "black bars on the video",
+   "vertical video for TikTok",
+   "cinema look",
+   "heads cut off",
+   "youtube shorts"
+  ]
+ },
+ "rule-of-thirds": {
+  "term": "Rule of Thirds",
+  "subCategory": "Framing and formats",
+  "shortDef": "Split the frame into a 3x3 grid and place the subject on a line or an intersection instead of dead center.",
+  "whyItMatters": "It gives a clear composition rule for reframing and placing text.",
+  "symptoms": [
+   "framing looks amateur",
+   "subject always in the middle",
+   "where to place the face",
+   "better composition",
+   "youtube thumbnail"
+  ]
+ },
+ "color-grading-lut": {
+  "term": "Color Grading (LUT)",
+  "subCategory": "Color",
+  "shortDef": "Adjusting colors to give footage a mood. A LUT is a preset table that converts colors into a given look in one step.",
+  "whyItMatters": "It separates the creative look from the basic correction of exposure and white balance.",
+  "symptoms": [
+   "colors look flat",
+   "cinematic teal and orange",
+   "shots do not match",
+   "add a movie mood",
+   "video filter"
+  ]
+ },
+ "rack-focus": {
+  "term": "Rack Focus",
+  "subCategory": "Camera movement",
+  "shortDef": "During one shot, sharpness shifts from a subject in front to one behind, or the other way round, to move the viewer’s eye.",
+  "whyItMatters": "It guides attention without cutting and says what starts and ends in focus.",
+  "symptoms": [
+   "focus changes from front to back",
+   "background becomes sharp",
+   "blur the foreground then reveal",
+   "cinematic focus",
+   "product video"
+  ]
+ },
+ "motion-blur": {
+  "term": "Motion Blur",
+  "subCategory": "Motion design",
+  "shortDef": "A streak along the direction of movement, like a real camera records, that makes fast motion look fluid.",
+  "whyItMatters": "It fixes choppy-looking fast animations without raising the frame rate.",
+  "symptoms": [
+   "fast movement looks choppy",
+   "strobing animation",
+   "speed streaks",
+   "animation looks fake",
+   "motion design"
+  ]
+ },
+ "lower-third": {
+  "term": "Lower Third",
+  "subCategory": "Titles and overlays",
+  "shortDef": "A text banner in the bottom part of the screen that gives a speaker’s name, role or a key fact.",
+  "whyItMatters": "It names a standard overlay with its position, content and timing.",
+  "symptoms": [
+   "name banner under the speaker",
+   "who is talking",
+   "TV style caption",
+   "text at the bottom",
+   "interview video"
+  ]
+ },
+ "speed-ramp": {
+  "term": "Speed Ramp",
+  "subCategory": "Pacing",
+  "shortDef": "Playback speed changes smoothly inside one shot, for example fast, then slow motion at the key instant, then fast again.",
+  "whyItMatters": "It specifies gradual speed changes and the exact moment to slow down.",
+  "symptoms": [
+   "fast then slow motion",
+   "slow down on the jump",
+   "sports edit effect",
+   "highlight the action",
+   "gaming montage"
+  ]
+ },
+ "dolly-zoom-vertigo": {
+  "term": "Dolly Zoom (Vertigo Effect)",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera moves toward or away from the subject while zooming the opposite way: the subject keeps its size and the background warps.",
+  "whyItMatters": "It names a precise optical effect that expresses sudden unease or realization.",
+  "symptoms": [
+   "background stretches behind face",
+   "vertigo feeling",
+   "world warps around character",
+   "shock realization",
+   "Hitchcock effect"
+  ],
+  "vaguePrompt": "Make the shot feel dizzy."
+ },
+ "tracking-shot": {
+  "term": "Tracking Shot",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera physically moves along with a subject, following it as it walks, runs or drives.",
+  "whyItMatters": "It asks for the camera itself to move, not for a zoom.",
+  "symptoms": [
+   "camera follows the person",
+   "walking beside someone",
+   "car chase view",
+   "long continuous follow",
+   "immersive movement"
+  ],
+  "vaguePrompt": "Follow the person with the camera."
+ },
+ "crane-jib-shot": {
+  "term": "Crane / Jib Shot",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera rises, drops or sweeps on a long arm, often to reveal the scale of a place.",
+  "whyItMatters": "It states a vertical move and what it should reveal.",
+  "symptoms": [
+   "rise above the crowd",
+   "reveal the city from above",
+   "end shot going up",
+   "sweeping opening",
+   "camera lifts off"
+  ],
+  "vaguePrompt": "Show the whole place from higher up."
+ },
+ "pov-shot": {
+  "term": "POV Shot",
+  "subCategory": "Framing and formats",
+  "shortDef": "The camera shows exactly what a character sees, as if the viewer were them.",
+  "whyItMatters": "It fixes the point of view and often shows the hands.",
+  "symptoms": [
+   "as if I were there",
+   "first person view",
+   "see through their eyes",
+   "unboxing from my view",
+   "immersive tutorial"
+  ],
+  "vaguePrompt": "Show it from my point of view."
+ },
+ "two-shot": {
+  "term": "Two-Shot",
+  "subCategory": "Framing and formats",
+  "shortDef": "A frame holding two people together, showing their relationship in a single image.",
+  "whyItMatters": "It keeps both people visible instead of cutting between them.",
+  "symptoms": [
+   "both people in frame",
+   "podcast hosts side by side",
+   "couple shot",
+   "interview with two guests",
+   "show their relationship"
+  ],
+  "vaguePrompt": "Show both people."
+ }
+}

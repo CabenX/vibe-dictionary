@@ -1,0 +1,262 @@
+{
+ "aux-send-return": {
+  "term": "Aux Send / Return",
+  "subCategory": "Mixing",
+  "shortDef": "A copy of a track is sent to a shared effect channel, then returned and blended into the mix.",
+  "whyItMatters": "One reverb serves many tracks and places them in the same space.",
+  "symptoms": [
+   "too many reverb plugins",
+   "voices feel in different rooms",
+   "CPU overload",
+   "cannot control effect amount"
+  ],
+  "vaguePrompt": "Add the same reverb to everything."
+ },
+ "wet-dry-mix-knob": {
+  "term": "Wet/Dry Mix",
+  "subCategory": "Mixing",
+  "shortDef": "The balance between the processed signal (wet) and the original (dry).",
+  "whyItMatters": "It lets you reduce an effect without changing its settings.",
+  "symptoms": [
+   "effect too obvious",
+   "reverb drowns voice",
+   "want a hint only",
+   "plugin is all or nothing"
+  ],
+  "vaguePrompt": "Use less of that effect."
+ },
+ "pre-fader-vs-post-fader": {
+  "term": "Pre-Fader vs Post-Fader",
+  "subCategory": "Mixing",
+  "shortDef": "A pre-fader send ignores the channel fader; a post-fader send follows it.",
+  "whyItMatters": "It explains why an effect stays after a track is turned down.",
+  "symptoms": [
+   "reverb remains after muting",
+   "headphone mix changes",
+   "send does not follow volume",
+   "fade leaves echo"
+  ],
+  "vaguePrompt": "The echo stays when I lower the track."
+ },
+ "ducking-threshold": {
+  "term": "Ducking Threshold",
+  "subCategory": "Mixing",
+  "shortDef": "The voice level at which the music starts to be turned down.",
+  "whyItMatters": "It stops breaths from triggering the dip while keeping quiet words.",
+  "symptoms": [
+   "music dips on breaths",
+   "ducking misses soft words",
+   "random volume drops",
+   "trigger too sensitive"
+  ],
+  "vaguePrompt": "Music drops even when I am not talking."
+ },
+ "sidechain-trigger-filter": {
+  "term": "Sidechain Trigger Filter",
+  "subCategory": "Mixing",
+  "shortDef": "A filter on the detector signal so only chosen frequencies trigger compression.",
+  "whyItMatters": "It keeps thumps or rumble from pulling the level down.",
+  "symptoms": [
+   "bass makes everything pump",
+   "plosives trigger ducking",
+   "compressor reacts to rumble",
+   "wrong sound triggers"
+  ],
+  "vaguePrompt": "The bass makes my mix pump."
+ },
+ "sound-design-layering": {
+  "term": "Sound Design Layering (Sub + Mid + Air)",
+  "subCategory": "Sound design",
+  "shortDef": "Building one effect from separate layers: low weight, readable body and high detail.",
+  "whyItMatters": "It describes each layer's job so they do not mask each other.",
+  "symptoms": [
+   "impact sounds small",
+   "effect disappears on phones",
+   "sfx is muddy",
+   "one sample is not enough"
+  ],
+  "vaguePrompt": "Make this hit sound huge."
+ },
+ "reverse-cymbal-pre-verb": {
+  "term": "Reverse Cymbal / Pre-Verb",
+  "subCategory": "Sound design",
+  "shortDef": "A reversed cymbal or reverb tail that swells up into a cut or a word.",
+  "whyItMatters": "It announces a moment just before it happens.",
+  "symptoms": [
+   "transition feels abrupt",
+   "need anticipation",
+   "reveal lands flat",
+   "word should be pulled in"
+  ],
+  "vaguePrompt": "Add a sucking-in sound before the reveal."
+ },
+ "impact-sub-hit": {
+  "term": "Impact Sub-Hit",
+  "subCategory": "Sound design",
+  "shortDef": "A short deep thump that gives physical weight to a title or a cut.",
+  "whyItMatters": "It asks for low-end punch rather than a loud effect.",
+  "symptoms": [
+   "title card lacks weight",
+   "transition feels light",
+   "need a thud",
+   "no punch on reveal"
+  ],
+  "vaguePrompt": "Add a deep boom on the title."
+ },
+ "glitch-stutter-edit": {
+  "term": "Glitch / Stutter Edit",
+  "subCategory": "Sound design",
+  "shortDef": "Tiny slices of audio repeated or scrambled in rhythm for a digital hiccup.",
+  "whyItMatters": "It specifies a rhythmic edit, not random distortion.",
+  "symptoms": [
+   "need a digital error feel",
+   "transition too smooth",
+   "emphasize a word",
+   "tech moment"
+  ],
+  "vaguePrompt": "Make it sound glitchy."
+ },
+ "pitch-envelope-drop": {
+  "term": "Pitch Envelope Drop",
+  "subCategory": "Synthesis",
+  "shortDef": "A pitch that falls quickly or slowly after the note starts.",
+  "whyItMatters": "It shapes kicks, lasers and tape-stop effects with one idea.",
+  "symptoms": [
+   "kick lacks punch",
+   "need a falling laser",
+   "power-down sound",
+   "bass drop into silence"
+  ],
+  "vaguePrompt": "Make the sound fall down in pitch."
+ },
+ "granular-texture": {
+  "term": "Granular Texture",
+  "subCategory": "Synthesis",
+  "shortDef": "A sound rebuilt from thousands of tiny grains of a sample, creating clouds and shimmering textures.",
+  "whyItMatters": "It names the method behind frozen, evolving atmospheres.",
+  "symptoms": [
+   "need an otherworldly bed",
+   "freeze a moment",
+   "sample into a pad",
+   "evolving shimmer"
+  ],
+  "vaguePrompt": "Turn this sound into a dreamy cloud."
+ },
+ "fm-metallic-tone": {
+  "term": "FM Metallic Tone",
+  "subCategory": "Synthesis",
+  "shortDef": "One oscillator modulates another's frequency, producing bell-like or metallic partials.",
+  "whyItMatters": "It asks for metal through synthesis instead of hunting samples.",
+  "symptoms": [
+   "need a bell sound",
+   "robotic clang",
+   "digital metallic ping",
+   "glassy keys"
+  ],
+  "vaguePrompt": "Make a metallic robot sound."
+ },
+ "additive-pad": {
+  "term": "Additive Pad",
+  "subCategory": "Synthesis",
+  "shortDef": "A sustained chord sound built by stacking sine-wave partials with separate levels.",
+  "whyItMatters": "It gives precise, clean control of brightness over time.",
+  "symptoms": [
+   "pad is too buzzy",
+   "need a pure ambient bed",
+   "organ-like warmth",
+   "smooth evolving harmonics"
+  ],
+  "vaguePrompt": "Make a soft background pad."
+ },
+ "noise-sweep-filter": {
+  "term": "Noise Sweep Filter",
+  "subCategory": "Sound design",
+  "shortDef": "White noise passed through a moving filter to create a rising or falling whoosh.",
+  "whyItMatters": "It gives a custom transition timed exactly to the cut.",
+  "symptoms": [
+   "need a riser",
+   "transition has no motion",
+   "stock whoosh does not fit",
+   "build up to the drop"
+  ],
+  "vaguePrompt": "Add a rising wind sound."
+ },
+ "lfo-modulation": {
+  "term": "LFO Modulation",
+  "subCategory": "Synthesis",
+  "shortDef": "A slow oscillator, below hearing range, that moves a parameter such as volume, pitch or filter.",
+  "whyItMatters": "It states what moves, how fast and how deep.",
+  "symptoms": [
+   "sound is static",
+   "want a wobble",
+   "tremolo feel",
+   "pad needs movement"
+  ],
+  "vaguePrompt": "Make the sound wobble."
+ },
+ "envelope-follower": {
+  "term": "Envelope Follower",
+  "subCategory": "Synthesis",
+  "shortDef": "A detector that turns the loudness of one sound into a control signal for another parameter.",
+  "whyItMatters": "It makes effects react to the performance.",
+  "symptoms": [
+   "auto-wah effect",
+   "make visuals or filter follow voice",
+   "effect should react",
+   "dynamic filtering"
+  ],
+  "vaguePrompt": "Make the filter follow my voice."
+ },
+ "sample-rate-44-1-vs-48-khz": {
+  "term": "Sample Rate (44.1 vs 48 kHz)",
+  "subCategory": "Formats",
+  "shortDef": "How many samples per second are stored: 44.1 kHz is the music standard, 48 kHz the video one.",
+  "whyItMatters": "Matching the project rate avoids drift and resampling surprises.",
+  "symptoms": [
+   "audio drifts from video",
+   "wrong speed or pitch",
+   "which export setting",
+   "crackles after import"
+  ],
+  "vaguePrompt": "What audio setting should I use?"
+ },
+ "bit-depth-16-vs-24": {
+  "term": "Bit Depth (16 vs 24-bit)",
+  "subCategory": "Formats",
+  "shortDef": "The precision of each sample: more bits mean a lower digital noise floor.",
+  "whyItMatters": "Recording in 24-bit allows lower input levels without penalty.",
+  "symptoms": [
+   "afraid of clipping",
+   "quiet take is noisy",
+   "which recording format",
+   "editing headroom"
+  ],
+  "vaguePrompt": "Record in the best quality."
+ },
+ "lossless-wav-vs-mp3-aac": {
+  "term": "Lossless WAV vs MP3/AAC",
+  "subCategory": "Formats",
+  "shortDef": "WAV keeps every sample; MP3 and AAC discard data to shrink files.",
+  "whyItMatters": "Lossy files should be the last step, not the working material.",
+  "symptoms": [
+   "artifacts after several exports",
+   "swirly highs",
+   "file too big",
+   "which format to send"
+  ],
+  "vaguePrompt": "Export it in good quality."
+ },
+ "loudness-penalty": {
+  "term": "Loudness Penalty (YouTube/Spotify)",
+  "subCategory": "Loudness",
+  "shortDef": "The volume reduction a platform applies when a file is louder than its playback reference, around -14 LUFS.",
+  "whyItMatters": "Crushing a master to be louder then gains nothing.",
+  "symptoms": [
+   "my video plays quieter",
+   "loud master sounds flat online",
+   "platform turned it down",
+   "which LUFS target"
+  ],
+  "vaguePrompt": "Make it as loud as possible for YouTube."
+ }
+}

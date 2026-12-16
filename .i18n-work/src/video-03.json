@@ -1,0 +1,262 @@
+{
+ "pan-left-right": {
+  "term": "Pan Left / Right",
+  "subCategory": "Camera movement",
+  "shortDef": "A fixed camera pivots sideways to follow action or sweep across a scene.",
+  "whyItMatters": "It states direction and speed, which video models otherwise guess.",
+  "symptoms": [
+   "sweep across the landscape",
+   "follow them walking by",
+   "show the whole row",
+   "turn toward the door"
+  ],
+  "vaguePrompt": "Show the whole room."
+ },
+ "handheld-shaky-cam": {
+  "term": "Handheld Shaky Cam",
+  "subCategory": "Camera movement",
+  "shortDef": "A camera held by hand, with small natural shakes that feel immediate and real.",
+  "whyItMatters": "It asks for documentary realism and a set amount of shake.",
+  "symptoms": [
+   "looks too perfect",
+   "found footage feeling",
+   "chaos of the moment",
+   "documentary realism"
+  ],
+  "vaguePrompt": "Make it feel real."
+ },
+ "gimbal-steadicam": {
+  "term": "Gimbal / Steadicam Smooth",
+  "subCategory": "Camera movement",
+  "shortDef": "A moving camera held on a stabilizer, gliding without bumps.",
+  "whyItMatters": "It prevents the jittery motion generators often add to walking shots.",
+  "symptoms": [
+   "video is jittery",
+   "glide through the hallway",
+   "smooth real estate tour",
+   "follow without bumps"
+  ],
+  "vaguePrompt": "Make the camera move smoothly."
+ },
+ "drone-aerial-reveal": {
+  "term": "Drone Aerial Reveal",
+  "subCategory": "Camera movement",
+  "shortDef": "A flying camera rises or clears an obstacle to unveil a wide landscape.",
+  "whyItMatters": "It names altitude, path and what gets uncovered.",
+  "symptoms": [
+   "epic opening of the video",
+   "show the city from the sky",
+   "reveal behind the hill",
+   "travel vlog intro"
+  ],
+  "vaguePrompt": "Show the city from above."
+ },
+ "birds-eye-top-down": {
+  "term": "Bird’s-Eye / Top-Down",
+  "subCategory": "Framing and formats",
+  "shortDef": "A view from directly above, flattening the scene like a map.",
+  "whyItMatters": "It is the clearest angle for desk tutorials, recipes and layouts.",
+  "symptoms": [
+   "filmed from above",
+   "recipe video angle",
+   "show the desk layout",
+   "god view of the crowd"
+  ],
+  "vaguePrompt": "Film it from above."
+ },
+ "worms-eye-low-angle": {
+  "term": "Worm’s-Eye Low Angle",
+  "subCategory": "Framing and formats",
+  "shortDef": "A view from ground level looking up, making subjects look giant.",
+  "whyItMatters": "It conveys power or scale with a single framing instruction.",
+  "symptoms": [
+   "make them look powerful",
+   "seen from the floor",
+   "towering skyscrapers",
+   "hero entrance"
+  ],
+  "vaguePrompt": "Make the character look huge."
+ },
+ "high-angle-shot": {
+  "term": "High Angle Shot",
+  "subCategory": "Framing and formats",
+  "shortDef": "The camera looks down on the subject, making them seem smaller or vulnerable.",
+  "whyItMatters": "It sets a power relation that a neutral angle does not show.",
+  "symptoms": [
+   "character feels defeated",
+   "looking down on them",
+   "show loneliness",
+   "make the problem feel big"
+  ],
+  "vaguePrompt": "Make the person look small."
+ },
+ "medium-close-up-mcu": {
+  "term": "Medium Close-Up (MCU)",
+  "subCategory": "Framing and formats",
+  "shortDef": "A framing from mid-chest to just above the head, the standard talking-head shot.",
+  "whyItMatters": "It gives the right distance for speaking to camera, close but not invasive.",
+  "symptoms": [
+   "talking head framing",
+   "face too small on screen",
+   "interview shot",
+   "presenter too far"
+  ],
+  "vaguePrompt": "Film me talking, not too far."
+ },
+ "cowboy-shot": {
+  "term": "Cowboy Shot",
+  "subCategory": "Framing and formats",
+  "shortDef": "A framing from mid-thigh up, originally to keep a cowboy’s holster in view.",
+  "whyItMatters": "It shows posture and hand action while the face stays readable.",
+  "symptoms": [
+   "show the hands and the stance",
+   "between full and medium",
+   "standoff framing",
+   "outfit and attitude"
+  ],
+  "vaguePrompt": "Show them from the legs up."
+ },
+ "wide-master-shot": {
+  "term": "Wide / Master Shot",
+  "subCategory": "Framing and formats",
+  "shortDef": "A shot showing the whole scene and everyone in it, the reference for later closer shots.",
+  "whyItMatters": "It tells an agent to establish geography before cutting closer.",
+  "symptoms": [
+   "viewer is lost in space",
+   "only close shots",
+   "show everyone together",
+   "where is each person"
+  ],
+  "vaguePrompt": "Show the whole scene first."
+ },
+ "insert-detail-shot": {
+  "term": "Insert Shot / Detail Shot",
+  "subCategory": "Framing and formats",
+  "shortDef": "A tight shot of an object or gesture that carries information.",
+  "whyItMatters": "It makes the important clue visible and hides an edit at the same time.",
+  "symptoms": [
+   "viewer missed the message on the phone",
+   "show the key",
+   "hide a jump cut",
+   "highlight the button"
+  ],
+  "vaguePrompt": "Show the thing on the phone."
+ },
+ "reaction-shot": {
+  "term": "Reaction Shot",
+  "subCategory": "Editing language",
+  "shortDef": "A shot of someone reacting to what was just said or shown.",
+  "whyItMatters": "It tells the viewer how to feel without adding a line of dialogue.",
+  "symptoms": [
+   "joke falls flat",
+   "show their face after the news",
+   "interview feels one sided",
+   "add emotional beat"
+  ],
+  "vaguePrompt": "Show how they react."
+ },
+ "reverse-angle": {
+  "term": "Reverse Angle",
+  "subCategory": "Continuity",
+  "shortDef": "A shot from the opposite side, showing what or whom the previous shot was facing.",
+  "whyItMatters": "It asks to keep positions and light consistent across two generated shots.",
+  "symptoms": [
+   "show what they are looking at",
+   "conversation between two people",
+   "other side of the room",
+   "characters swap places by mistake"
+  ],
+  "vaguePrompt": "Now show the other person."
+ },
+ "match-on-action": {
+  "term": "Match on Action",
+  "subCategory": "Continuity",
+  "shortDef": "Cutting in the middle of a movement so it continues in the next shot.",
+  "whyItMatters": "It hides the cut because the eye follows the movement.",
+  "symptoms": [
+   "cut feels visible",
+   "door opening between two angles",
+   "gesture repeats twice",
+   "make editing seamless"
+  ],
+  "vaguePrompt": "Make the cut smoother when they sit down."
+ },
+ "invisible-cut": {
+  "term": "Invisible Cut",
+  "subCategory": "Editing language",
+  "shortDef": "A cut hidden behind darkness, a passing object or fast motion to fake one long take.",
+  "whyItMatters": "It lets you chain short AI clips into what feels like one shot.",
+  "symptoms": [
+   "fake one take",
+   "join two AI clips",
+   "hide the transition",
+   "continuous shot feeling"
+  ],
+  "vaguePrompt": "Join these two videos without seeing it."
+ },
+ "whip-zoom": {
+  "term": "Whip Zoom / Crash Zoom",
+  "subCategory": "Camera movement",
+  "shortDef": "A very fast zoom toward or away from a subject for comic or dramatic punch.",
+  "whyItMatters": "It times the punch to a word instead of zooming gently.",
+  "symptoms": [
+   "punch in on the funny word",
+   "sudden zoom reaction",
+   "youtube energy",
+   "seventies kung fu style"
+  ],
+  "vaguePrompt": "Zoom fast when I say it."
+ },
+ "morph-cut": {
+  "term": "Morph Cut",
+  "subCategory": "Transitions",
+  "shortDef": "A transition that blends two similar talking-head takes by warping one face into the other.",
+  "whyItMatters": "It removes hesitations without a visible jump.",
+  "symptoms": [
+   "jump cuts after removing ums",
+   "interview edit looks jumpy",
+   "hide the trimmed pause",
+   "head snaps between cuts"
+  ],
+  "vaguePrompt": "Hide the cuts where I hesitated."
+ },
+ "iris-wipe": {
+  "term": "Iris Wipe",
+  "subCategory": "Transitions",
+  "shortDef": "A circle that closes or opens around a point, a vintage cartoon transition.",
+  "whyItMatters": "It ends a gag or a chapter with a retro wink aimed at one detail.",
+  "symptoms": [
+   "cartoon style ending",
+   "circle closing on the face",
+   "silent movie feel",
+   "playful chapter change"
+  ],
+  "vaguePrompt": "End with a circle closing."
+ },
+ "luma-fade": {
+  "term": "Luma Fade",
+  "subCategory": "Transitions",
+  "shortDef": "A transition where the next image appears first through the brightest or darkest areas.",
+  "whyItMatters": "It gives an organic dissolve that follows the picture instead of a flat mix.",
+  "symptoms": [
+   "dreamy transition through light",
+   "dissolve looks flat",
+   "sky bleeds into next shot",
+   "memory transition"
+  ],
+  "vaguePrompt": "Make a nicer fade."
+ },
+ "dip-to-black": {
+  "term": "Dip to Black",
+  "subCategory": "Transitions",
+  "shortDef": "The image fades to black, then the next one fades in from black.",
+  "whyItMatters": "It marks a real break in time or topic, stronger than a dissolve.",
+  "symptoms": [
+   "new chapter in documentary",
+   "time has passed",
+   "let the moment sink in",
+   "topic change is abrupt"
+  ],
+  "vaguePrompt": "Separate the two parts."
+ }
+}

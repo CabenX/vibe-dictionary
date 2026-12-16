@@ -1,0 +1,282 @@
+{
+ "key-light": {
+  "term": "Key Light",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "The dominant directional light source in a scene that establishes the primary highlights, main cast shadow direction, and emotional tone.",
+  "whyItMatters": "A scene with two equal lights from opposite sides destroys volume; naming one unmistakable key light restores depth immediately.",
+  "symptoms": [
+   "two crossing shadows make the face look flat",
+   "unclear where light is coming from",
+   "main studio softbox placement",
+   "sculpt 3D shape with one primary source",
+   "frontal camera light looks like flash photo"
+  ],
+  "vaguePrompt": "Put lights on both sides so we can see the whole product clearly."
+ },
+ "fill-light": {
+  "term": "Fill Light",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "A broad, soft secondary light (or bounce card) placed on the shadow side to lift dark areas without casting a competing second shadow.",
+  "whyItMatters": "Adjusting the key-to-fill ratio dials mood directly from bright e-commerce clarity (2:1) to moody thriller drama (8:1).",
+  "symptoms": [
+   "shadow half of product hides all texture details",
+   "second light created ugly double nose shadow",
+   "bounce card soft lift",
+   "control contrast ratio 2:1 vs 8:1",
+   "too dark on unlit side"
+  ],
+  "vaguePrompt": "Brighten the dark half of the face without losing the nice side lighting."
+ },
+ "practical-light": {
+  "term": "Practical Light",
+  "subCategory": "Cinematic lighting",
+  "shortDef": "An actual visible light fixture inside the frame, such as a desk lamp, candle, TV screen, or neon sign, that motivates the illumination in the room.",
+  "whyItMatters": "Motivating your hidden 3D area lights from visible practical lamps makes interiors feel inhabited and believable instantly.",
+  "symptoms": [
+   "room is lit from nowhere with no lamps visible",
+   "cozy night bedroom with warm desk lamp",
+   "motivate key light from TV or neon sign",
+   "lampshade glows while lighting nearby desk",
+   "cinematic interior realism"
+  ],
+  "vaguePrompt": "Make the night office scene feel atmospheric and believable instead of artificially lit."
+ },
+ "depth-of-field-3d": {
+  "term": "Depth of Field (DoF)",
+  "subCategory": "Camera and optics",
+  "shortDef": "The zone of sharp focus around the target distance, while foreground and background objects blur progressively according to lens aperture and focal length.",
+  "whyItMatters": "Infinite sharpness everywhere makes CGI look sterile, while overdone DoF on a tiny focal distance shrinks a city into a toy miniature (tilt-shift).",
+  "symptoms": [
+   "everything in 3D scene is razor-sharp front to back",
+   "city render accidentally looks like a tiny Lego miniature",
+   "blur distracting background behind hero prop",
+   "f-stop aperture f/1.8 vs f/11",
+   "focus distance camera rig"
+  ],
+  "vaguePrompt": "Blur the background behind our 3D character like a real cinema lens."
+ },
+ "bokeh-blur": {
+  "term": "Bokeh",
+  "subCategory": "Camera and optics",
+  "shortDef": "The distinct circular or polygonal discs formed when small out-of-focus lights and specular glints expand into the shape of the camera’s aperture blades.",
+  "whyItMatters": "A cheap Gaussian blur smears bright background lights into dim gray mush, whereas true bokeh preserves HDR energy into crisp luminous discs.",
+  "symptoms": [
+   "blurred background street lights look dull and muddy",
+   "creamy circular light orbs behind night portrait",
+   "hexagonal or anamorphic oval aperture discs",
+   "Gaussian blur vs physical lens blur",
+   "out-of-focus fairy lights"
+  ],
+  "vaguePrompt": "Put a nice blurry night city with glowing circles behind the product."
+ },
+ "tone-mapping-aces": {
+  "term": "Tone Mapping (ACES / Filmic)",
+  "subCategory": "Post-processing",
+  "shortDef": "Compressing a 3D renderer’s wide HDR light intensities into displayable screen colors with a film-like highlight rolloff instead of harsh clipping.",
+  "whyItMatters": "Without filmic/AgX/ACES tone mapping, intense colored lights clip harshly to ugly radioactive yellow or cyan bands around highlights.",
+  "symptoms": [
+   "bright highlights clip to ugly neon yellow streaks",
+   "Three.js colors look blown-out and harsh",
+   "ACESFilmicToneMapping vs AgX",
+   "cinema highlight rolloff",
+   "linear HDR to sRGB display"
+  ],
+  "vaguePrompt": "Stop the bright orange firelight from turning into weird neon yellow blotches on the face."
+ },
+ "uv-mapping": {
+  "term": "UV Mapping",
+  "subCategory": "Geometry and UVs",
+  "shortDef": "Unfolding the 3D surface of a mesh onto a flat 2D coordinate square (U horizontal, V vertical) so 2D image textures wrap around it without stretching.",
+  "whyItMatters": "Stretched textures, visible seam cuts across a character’s forehead, and broken baked lightmaps all trace back to bad UV seams or uneven texel density.",
+  "symptoms": [
+   "wood texture stretches weirdly on the sides of the box",
+   "ugly seam line visible across model",
+   "checkerboard UV distortion test",
+   "texel density mismatch between parts",
+   "overlapping UVs broke baking"
+  ],
+  "vaguePrompt": "Fix why the brick texture looks squished on one wall and giant on the roof."
+ },
+ "texture-atlasing": {
+  "term": "Texture Atlasing",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Packing textures for many small props into one shared image sheet so dozens of objects can share a single material and render together fast.",
+  "whyItMatters": "Forty market-stall props with forty separate 1K material sets stall WebGL draw calls and texture binds; one 4K atlas renders them in a single batch.",
+  "symptoms": [
+   "too many separate texture PNG downloads in Three.js",
+   "120 small props cause 120 draw calls",
+   "combine materials into one texture sheet",
+   "trim sheet environment art",
+   "bleeding edges when zooming out on atlas"
+  ],
+  "vaguePrompt": "Speed up loading and rendering for our 60 tabletop props in the browser."
+ },
+ "level-of-detail-lod": {
+  "term": "LOD (Level of Detail)",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Swapping a complex 3D mesh automatically for lighter, lower-polygon versions (LOD1, LOD2, billboard) as it moves farther away from the camera.",
+  "whyItMatters": "Rendering 80,000 triangles on a tree that covers 12 pixels on the horizon wastes GPU vertex throughput and triggers sub-pixel shimmering.",
+  "symptoms": [
+   "FPS drops when zooming out over whole city or forest",
+   "distant trees have 50k triangles each",
+   "visible pop when mesh swaps at distance",
+   "THREE.LOD thresholds",
+   "gltfpack mesh decimation"
+  ],
+  "vaguePrompt": "Keep our 3D campus map smooth when the camera zooms out to see every building."
+ },
+ "frustum-culling": {
+  "term": "Frustum Culling",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Skipping draw submission for any 3D object whose bounding sphere or box lies completely outside the camera’s pyramid-shaped viewing cone (the frustum).",
+  "whyItMatters": "Merging an entire city into one giant mesh or displacing vertices in a shader without updating bounding boxes accidentally breaks frustum culling.",
+  "symptoms": [
+   "animated vertex shader object disappears near screen edge",
+   "merged giant city mesh renders even behind camera",
+   "frustumCulled = false workaround",
+   "recompute boundingSphere",
+   "camera clip planes near/far"
+  ],
+  "vaguePrompt": "Fix why my waving flag shader randomly vanishes whenever I turn the camera halfway away."
+ },
+ "draw-calls": {
+  "term": "Draw Calls",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Individual commands sent each frame by the CPU instructing the GPU to render a mesh with a specific material state.",
+  "whyItMatters": "A scene with only 50,000 total triangles can still stutter at 18 FPS if split across 3,000 separate draw calls stalling the CPU driver.",
+  "symptoms": [
+   "low polygon count but awful FPS in Three.js",
+   "renderer.info.render.calls is over 1500",
+   "CPU bottlenecked 3D web scene",
+   "too many separate meshes and materials",
+   "batch static geometry"
+  ],
+  "vaguePrompt": "My Three.js warehouse only has simple boxes, why is it lagging at 20 FPS?"
+ },
+ "gpu-instancing": {
+  "term": "Instancing",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Uploading one mesh and material once to the GPU and drawing thousands of copies in a single draw call using a compact buffer of per-instance transform matrices and colors.",
+  "whyItMatters": "It is how forests of 50,000 grass blades, stadium seats, voxel grids, or asteroid belts render at 60 FPS in WebGL/WebGPU.",
+  "symptoms": [
+   "render 20,000 blades of grass or trees at 60fps",
+   "stadium seats lag browser",
+   "repeated bolts chairs voxels",
+   "THREE.InstancedMesh",
+   "per-instance color variation"
+  ],
+  "vaguePrompt": "Loop 10,000 times and scene.add(treeMesh.clone()) to build our pine forest."
+ },
+ "vertex-vs-fragment-shader": {
+  "term": "Shader (Vertex vs Fragment)",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Small GPU programs running massively in parallel: the Vertex Shader positions each mesh corner in 3D space, and the Fragment (Pixel) Shader computes the final color of every covered screen pixel.",
+  "whyItMatters": "Knowing which stage does what tells you to animate ocean waves in the vertex shader on the GPU (not CPU JavaScript loops) and compute patterns/lighting per pixel in the fragment shader.",
+  "symptoms": [
+   "animating mesh vertices in JS requestAnimationFrame is super slow",
+   "where do waves vs colors go in custom shader",
+   "varying pass data from vertex to pixel",
+   "Book of Shaders fragment art",
+   "ShaderMaterial vs onBeforeCompile"
+  ],
+  "vaguePrompt": "Loop over all 40,000 water vertices in JavaScript every frame to animate ocean waves."
+ },
+ "glsl-wgsl": {
+  "term": "GLSL / WGSL",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "The GPU shading languages of the web: C-like GLSL powers WebGL shaders, while modern Rust-inspired WGSL (and Three.js TSL node shaders) powers WebGPU render and compute pipelines.",
+  "whyItMatters": "Naming the exact shading language and version (`GLSL ES 3.00` vs `WGSL` vs Three.js `TSL`) prevents syntax errors like mixing `gl_FragColor` with `@fragment fn`.",
+  "symptoms": [
+   "gl_FragColor deprecated error in WebGL2",
+   "port Shadertoy GLSL to WebGPU WGSL",
+   "Three.js TSL node material",
+   "compute shader in browser",
+   "vec3 vs vec3<f32> syntax"
+  ],
+  "vaguePrompt": "Write a custom browser shader for our new WebGPU Three.js renderer."
+ },
+ "signed-distance-field-sdf": {
+  "term": "SDF (Signed Distance Field)",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Representing a 2D or 3D shape as a mathematical function returning the shortest distance from any point to its boundary (negative inside, zero on the edge, positive outside).",
+  "whyItMatters": "SDFs enable infinitely sharp scalable 3D text, buttery-smooth liquid boolean blends (`smin`) between shapes, and zero-polygon procedural geometry.",
+  "symptoms": [
+   "3D canvas text looks blurry when zooming in close",
+   "metaball liquid blobs merging smoothly together",
+   "Inigo Quilez procedural shapes",
+   "rounded box and boolean subtraction in shader",
+   "MSDF crisp font rendering"
+  ],
+  "vaguePrompt": "Make two 3D spheres melt together smoothly like liquid mercury when they get close."
+ },
+ "raymarching": {
+  "term": "Raymarching",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Stepping forward along a camera ray inside a fragment shader (using an SDF’s safe distance or fixed volume steps) to render procedural 3D worlds, clouds, or fractals on a single fullscreen quad.",
+  "whyItMatters": "Sphere-assisted raymarching renders infinite fractals, volumetric clouds, and morphing SDF sculptures that cannot be built out of triangle meshes.",
+  "symptoms": [
+   "Shadertoy full 3D world in one fragment shader",
+   "volumetric fluffy 3D clouds",
+   "morphing procedural sculpture hero background",
+   "sphere tracing SDF steps",
+   "infinite repeating 3D geometry"
+  ],
+  "vaguePrompt": "Build a Shadertoy-style morphing 3D liquid sculpture on a fullscreen WebGL canvas."
+ },
+ "post-processing-stack": {
+  "term": "Post-Processing Stack",
+  "subCategory": "Post-processing",
+  "shortDef": "An ordered pipeline of fullscreen image passes applied to the rendered frame buffer, such as SSAO, DoF, HDR Bloom, Tone Mapping, Color Grading, and Anti-Aliasing.",
+  "whyItMatters": "Pass order and merged effect passes make or break both image quality and FPS: bloom and DoF MUST run in linear HDR before tone mapping and sRGB conversion.",
+  "symptoms": [
+   "adding EffectComposer dropped FPS in half and darkened colors",
+   "wrong order of bloom and tone mapping",
+   "merge passes with pmndrs postprocessing",
+   "double sRGB gamma washed out image",
+   "vignette grain LUT pipeline"
+  ],
+  "vaguePrompt": "Add SSAO, bloom, color grading, and anti-aliasing to Three.js without tanking performance or washing out colors."
+ },
+ "anti-aliasing-msaa-taa": {
+  "term": "Anti-Aliasing (MSAA / TAA)",
+  "subCategory": "Post-processing",
+  "shortDef": "Techniques that eliminate jagged stair-step pixel edges and shimmering thin lines: MSAA supersamples geometric edges, SMAA filters post-process edges, and TAA blends jittered frames over time.",
+  "whyItMatters": "Enabling `antialias: true` on a WebGLRenderer is silently bypassed as soon as you render through a default post-processing EffectComposer unless you configure MSAA targets or SMAA/TAA.",
+  "symptoms": [
+   "jagged stair-step edges appeared after adding bloom",
+   "thin wires and fences shimmer and flicker when camera moves",
+   "antialias: true stopped working with EffectComposer",
+   "blurry ghosting trails from TAA",
+   "devicePixelRatio retina sharpness"
+  ],
+  "vaguePrompt": "Get rid of the jagged edges and flickering thin metal bars in our 3D configurator."
+ },
+ "shadow-map-soft-shadows": {
+  "term": "Shadow Map / Soft Shadows",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "Rendering depth from a light’s viewpoint into a texture to test what sits in shadow, filtered via PCF or contact-hardening PCSS so shadow edges soften naturally with distance.",
+  "whyItMatters": "Blocky pixelated shadows, ugly striped \"shadow acne\" across walls, and floating detached \"Peter Panning\" feet all come from loose shadow frustum bounds and bad bias values.",
+  "symptoms": [
+   "shadows look blocky and pixelated in Three.js",
+   "striped moiré lines all over lit walls (shadow acne)",
+   "shadow detached from character feet (Peter Panning)",
+   "shadows get cut off outside a square box",
+   "contact-hardening soft shadows PCSS"
+  ],
+  "vaguePrompt": "Fix the ugly pixelated shadows and weird striped artifacts on our 3D floor."
+ },
+ "environment-map-hdri": {
+  "term": "Environment Map (HDRI)",
+  "subCategory": "Lighting fundamentals",
+  "shortDef": "A 360-degree high-dynamic-range panorama (.hdr / .exr) wrapped around a scene that provides both realistic ambient lighting (Image-Based Lighting) and real-world reflections on glossy surfaces.",
+  "whyItMatters": "Chrome, glass, jewelry, and glossy paint look completely dead black without an environment map because metallic PBR surfaces derive almost 100% of their appearance from what they reflect.",
+  "symptoms": [
+   "chrome and gold look pitch black in Three.js",
+   "metallic glTF model looks dark after loading",
+   "Image-Based Lighting IBL",
+   "PMREMGenerator studio reflection",
+   "light scene without visible HDRI background"
+  ],
+  "vaguePrompt": "My imported gold ring glTF model is completely dark black in Three.js, fix the lighting."
+ }
+}

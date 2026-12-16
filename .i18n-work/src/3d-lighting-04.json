@@ -1,0 +1,262 @@
+{
+ "planar-reflection": {
+  "term": "Planar Reflection",
+  "subCategory": "Rendering pipelines",
+  "shortDef": "Rendering the scene a second time from a virtual camera mirrored across a flat plane (like a bathroom mirror, calm lake, or showroom stage) with an oblique clip plane.",
+  "whyItMatters": "Unlike SSR, planar reflections never vanish when objects leave the main camera frame, making them unbeatable for one hero flat mirror or showroom floor in Three.js (`MeshReflectorMaterial`).",
+  "symptoms": [
+   "showroom car floor reflection in React Three Fiber",
+   "wall mirror in WebGL without missing off-screen parts",
+   "MeshReflectorMaterial blur and resolution",
+   "underwater geometry leaking into lake reflection"
+  ],
+  "vaguePrompt": "Put the 3D sneaker on a dark glossy studio floor with a soft realistic reflection underneath."
+ },
+ "cubemap-reflection": {
+  "term": "Cubemap Reflection (Box-Projected)",
+  "subCategory": "Rendering pipelines",
+  "shortDef": "Six square 90-degree renders forming a 360-degree cube around a point (`CubeCamera`), optionally parallax-corrected to room bounds so interior wall reflections align properly as you move.",
+  "whyItMatters": "Standard infinite-distance cubemaps make indoor window reflections slide weirdly across floors; box-projected cubemaps lock reflections to the room’s real walls at ultra-high FPS.",
+  "symptoms": [
+   "indoor floor reflection slides unnaturally as camera walks",
+   "Three.js CubeCamera real-time chrome sphere",
+   "box-projected envMap parallax correction",
+   "6-face environment capture"
+  ],
+  "vaguePrompt": "Fix why the window reflections on the apartment floor don’t line up with the actual windows."
+ },
+ "bloom-threshold-radius": {
+  "term": "Bloom Threshold & Radius",
+  "subCategory": "Post-processing",
+  "shortDef": "The two critical bloom controls: Threshold sets the minimum HDR brightness (`> 1.0`) required to emit glow, while Radius controls how wide the multi-mip Gaussian halo spreads across screen space.",
+  "whyItMatters": "Setting `threshold < 0.9` is the classic soap-opera mistake that makes white shirts, paper, and UI labels glow like radioactive vaseline.",
+  "symptoms": [
+   "white walls and shirts glow unnaturally with bloom",
+   "UnrealBloomPass makes whole image hazy",
+   "tight crisp LED halo vs wide atmospheric glow",
+   "mip-chain bloom knee"
+  ],
+  "vaguePrompt": "Keep the engine thrusters glowing brightly without making the white spaceship hull blurry."
+ },
+ "vignette-post-process": {
+  "term": "Vignette Post-Process",
+  "subCategory": "Post-processing",
+  "shortDef": "Subtle radial peripheral darkening (`cos⁴(θ)` optical falloff) applied at the end of a 3D post-processing chain to pull the viewer’s eye toward the center subject.",
+  "whyItMatters": "Pinhole 3D cameras have zero optical peripheral falloff by default, making uniform edge-to-edge corners feel sterile until a subtle 10%–20% vignette frames the shot.",
+  "symptoms": [
+   "3D render corners pull attention away from center product",
+   "heavy black tunnel vignette looks amateur",
+   "natural cos4 lens falloff shader",
+   "pmndrs postprocessing Vignette"
+  ],
+  "vaguePrompt": "Frame the 3D watch slightly darker around the edges so your eye goes straight to the dial."
+ },
+ "color-lookup-table-3d-lut": {
+  "term": "Color Lookup Table (3D LUT)",
+  "subCategory": "Post-processing",
+  "shortDef": "A 3D volume texture (typically 32³ or 64³ RGB lattice from a `.cube` file) that remaps every output RGB triplet in one hardware trilinear lookup for filmic color grading.",
+  "whyItMatters": "A 3D LUT lets a colorist grade a screenshot in DaVinci Resolve and apply the exact non-linear split-toning and film stock emulation live at 120 FPS in Three.js.",
+  "symptoms": [
+   "apply DaVinci Resolve .cube grade to Three.js scene",
+   "3D render colors look raw and ungraded",
+   "LUT3dlLoader / LUTCubeLoader banding in shadows",
+   "Tetrahedral vs trilinear 3D texture LUT"
+  ],
+  "vaguePrompt": "Give our real-time 3D configurator the exact warm Kodak film grade from our brand video."
+ },
+ "film-grain-overlay": {
+  "term": "Film Grain Overlay (Anti-Banding)",
+  "subCategory": "Post-processing",
+  "shortDef": "Luminance-weighted animated micro-noise added as the final post-process step both to impart organic 35mm texture and to break 8-bit color banding across smooth sky or fog gradients.",
+  "whyItMatters": "Smooth 3D studio backdrops and volumetric fog suffer ugly concentric 8-bit Mach bands on standard monitors unless dithered with fine luminance-weighted grain.",
+  "symptoms": [
+   "ugly concentric color rings on dark studio gradient background",
+   "8-bit sky and fog banding in WebGL",
+   "3D render feels too clinical and digital",
+   "luminance-weighted film grain shader"
+  ],
+  "vaguePrompt": "Get rid of those ugly color rings on the dark gradient background behind our 3D headphones."
+ },
+ "chromatic-dispersion": {
+  "term": "Chromatic Dispersion (Abbe Number)",
+  "subCategory": "Materials and textures",
+  "shortDef": "Wavelength-dependent refraction inside diamonds, prisms, and thick crystal where red, green, and blue rays bend at slightly different IORs, splitting white light into spectral fire.",
+  "whyItMatters": "Unlike 2D screen-edge chromatic aberration (a camera lens flaw), 3D material `dispersion` happens physically inside faceted gems and glassware (`KHR_materials_dispersion`).",
+  "symptoms": [
+   "3D diamond looks like plain window glass without rainbow fire",
+   "prism spectral refraction in MeshPhysicalMaterial",
+   "glTF KHR_materials_dispersion",
+   "multi-sample RGB IOR offset"
+  ],
+  "vaguePrompt": "Make the cut diamond ring sparkle with real rainbow prism colors inside the facets."
+ },
+ "god-rays-crepuscular-rays": {
+  "term": "God Rays / Crepuscular Rays (Radial Pass)",
+  "subCategory": "Post-processing",
+  "shortDef": "A fast screen-space radial blur pass originating from the sun’s projected 2D screen coordinate, streaking bright sky gaps outward across foreground tree branches or pillars.",
+  "whyItMatters": "When full 3D raymarched froxel fog is too heavy for mobile WebGL, an occlusion-masked screen-space GodRays pass delivers dramatic sunbeams in under 0.4 ms.",
+  "symptoms": [
+   "lightweight sunbeams through forest leaves on mobile WebGL",
+   "pmndrs GodRaysEffect sun mesh",
+   "radial occlusion blur pass",
+   "crepuscular rays sunset silhouette"
+  ],
+  "vaguePrompt": "Add fast sunbeams shining through the temple columns toward the camera without killing mobile FPS."
+ },
+ "perlin-simplex-noise": {
+  "term": "Perlin / Simplex Noise",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Smooth, continuous gradient noise in 2D/3D/4D space where neighboring coordinates return smoothly related values instead of chaotic TV static, forming the base of procedural terrain, clouds, and flames.",
+  "whyItMatters": "Using `Math.random()` per vertex creates spiky white-noise porcupines; coherent 3D Simplex noise (`snoise(vec3(pos * freq + time))`) creates organic rolling waves and blobs.",
+  "symptoms": [
+   "random vertex offset looks like spiky TV static",
+   "organic wobbling liquid blob shader in Three.js",
+   "3D procedural marble or terrain height",
+   "Simplex vs Perlin directional grid artifacts"
+  ],
+  "vaguePrompt": "Animate this 3D sphere so it morphs smoothly like a living liquid droplet."
+ },
+ "voronoi-cellular-pattern": {
+  "term": "Voronoi / Cellular Pattern (Worley Noise)",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Partitioning space around jittered feature points by measuring distance to the closest seed (`F1`) and second-closest seed (`F2 - F1`), generating cracked mud, Stylized water caustics, scales, and stained glass.",
+  "whyItMatters": "Perlin noise cannot draw sharp polygonal ridges or cell borders; `F2 - F1` Voronoi produces crisp organic cracks and pool caustics procedurally.",
+  "symptoms": [
+   "procedural swimming pool caustics web shader",
+   "cracked desert earth or shattered stone ridges",
+   "biological cell membrane or dragon scales texture",
+   "Worley F2 minus F1 edge distance"
+  ],
+  "vaguePrompt": "Create animated stylized water caustics lines dancing across the pool floor."
+ },
+ "fbm-fractal-brownian-motion": {
+  "term": "FBM (Fractal Brownian Motion)",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Stacking multiple octaves of noise where each layer doubles frequency (`lacunarity ~ 2.0`) and halves amplitude (`gain / persistence ~ 0.5`), adding fine crags and micro-wisps atop broad hills or clouds.",
+  "whyItMatters": "Single-octave Perlin noise always looks like smooth Play-Doh; 4 to 6 octaves of FBM (or domain-warped FBM) turn smooth blobs into realistic mountains, smoke plumes, and swirling marble.",
+  "symptoms": [
+   "procedural terrain looks like smooth rubber hills",
+   "clouds lack fine wispy edge detail",
+   "Inigo Quilez domain warping FBM",
+   "lacunarity and persistence octaves"
+  ],
+  "vaguePrompt": "Make the procedural mountain terrain look rocky and detailed instead of smooth rolling blobs."
+ },
+ "uv-unwrapping-seams": {
+  "term": "UV Unwrapping & Seams",
+  "subCategory": "Geometry and UV",
+  "shortDef": "Cutting strategic edge seams on a 3D mesh so its skin flattens onto a 2D `[0..1]` UV square with uniform texel density, minimal stretching, and island padding against mipmap bleed.",
+  "whyItMatters": "Bad UVs cause stretched blurry wood grain on one side, visible dark seam lines at distance when mipmaps bleed background color, and broken normal/lightmap bakes.",
+  "symptoms": [
+   "texture is stretched into long streaks on vertical sides",
+   "thin black lines appear along 3D model seams from far away",
+   "checkerboard UV distortion test",
+   "texel density mismatch across parts"
+  ],
+  "vaguePrompt": "Fix the stretched fabric texture on the sofa arms and the dark seam lines when zooming out."
+ },
+ "triplanar-mapping": {
+  "term": "Triplanar Mapping",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Projecting a tileable texture along the X, Y, and Z world/object axes and blending the three samples by the surface normal (`abs(normal)^sharpness`), eliminating UV unwrapping and cliff stretching.",
+  "whyItMatters": "Procedural voxel terrains, marching-cubes caves, CSG booleans, and steep mountain cliffs have no clean UVs; triplanar mapping textures them seamlessly at uniform scale.",
+  "symptoms": [
+   "steep terrain cliff texture stretches vertically",
+   "texture procedural marching cubes or boolean mesh without UVs",
+   "consistent brick or concrete scale across arbitrary CAD objects",
+   "triplanar normal map blending"
+  ],
+  "vaguePrompt": "Stop the rock texture from stretching into ugly vertical stripes on steep terrain cliffs."
+ },
+ "vertex-displacement": {
+  "term": "Vertex Displacement (GPU Shader)",
+  "subCategory": "Shaders and stylization",
+  "shortDef": "Offsetting mesh vertex positions dynamically on the GPU inside the vertex shader (via sine waves, Gerstner ocean waves, audio FFT textures, or heightmaps) without touching CPU JavaScript arrays.",
+  "whyItMatters": "Looping over `geometry.attributes.position` in JS every frame stalls at 20,000 vertices; a GPU vertex displacement shader animates 500,000 ocean vertices effortlessly at 120 FPS.",
+  "symptoms": [
+   "updating BufferGeometry positions in JS kills framerate",
+   "real-time Gerstner ocean waves in Three.js",
+   "audio-reactive 3D terrain or sphere mesh",
+   "customDepthMaterial shadow sync for displaced vertices"
+  ],
+  "vaguePrompt": "Animate a dense 3D wave grid smoothly at 60 FPS without JavaScript lag."
+ },
+ "billboarding-sprites": {
+  "term": "Billboarding / Sprites",
+  "subCategory": "Real-time optimization",
+  "shortDef": "Rotating a lightweight 2-triangle textured quad in the vertex shader so it constantly faces the camera (spherical for sparks/flares, or Y-axis cylindrical for distant trees and crowds).",
+  "whyItMatters": "It lets scenes draw 50,000 distant forest trees, floating 3D labels, or volumetric-looking smoke puffs using two triangles apiece instead of full meshes.",
+  "symptoms": [
+   "3D label or marker icon turns edge-on and disappears when orbiting",
+   "render 20,000 distant forest trees cheaply",
+   "Y-axis cylindrical billboard vs full spherical sprite",
+   "smoke particle quad flips weirdly when camera tilts straight down"
+  ],
+  "vaguePrompt": "Keep the hotspot pin icons and distant background pine trees always facing the viewer."
+ },
+ "mesh-decimation-retopology": {
+  "term": "Mesh Decimation & Retopology",
+  "subCategory": "Geometry and UV",
+  "shortDef": "Decimation algorithmically collapses flat or redundant triangles on static scans/CAD exports; Retopology rebuilds clean quad edge loops over a sculpt so characters can deform smoothly at animated joints.",
+  "whyItMatters": "Raw photogrammetry scans, AI-generated 3D meshes (Meshy/Tripo/Rodin), and ZBrush sculpts ship with millions of messy triangles that crash mobile browsers until decimated or retopologized.",
+  "symptoms": [
+   "AI-generated GLB model is 95 MB and lags browser",
+   "Photogrammetry scan has 4 million triangles",
+   "character elbow pinches horribly when rigged after decimation",
+   "gltfpack meshopt simplify ratio"
+  ],
+  "vaguePrompt": "Optimize this heavy 80 MB scanned statue GLB so it loads instantly on a landing page."
+ },
+ "baking-high-to-low-poly": {
+  "term": "Baking High-to-Low Poly",
+  "subCategory": "Geometry and UV",
+  "shortDef": "Casting rays from a clean low-polygon game/web mesh (using an extruded cage) onto a million-polygon sculpt to transfer bevels, bolts, curvature, and cavity AO into 2D normal and AO maps.",
+  "whyItMatters": "Even a simple low-poly crate looks thrice as expensive once smoothly beveled high-poly edges are baked onto its normal map without adding bevel triangles.",
+  "symptoms": [
+   "low-poly hard 90-degree edges catch zero rim highlights",
+   "dark wavy artifacts along 90-degree edges after normal bake",
+   "cage ray distance extrusion in Substance/Blender",
+   "hard edges require split UV seams when baking"
+  ],
+  "vaguePrompt": "Give our low-poly WebGL audio interface nice rounded chamfered metal edges and panel screws without raising the triangle count."
+ },
+ "physically-based-camera": {
+  "term": "Physically Based Camera (ISO / Aperture / Shutter)",
+  "subCategory": "Camera and optics",
+  "shortDef": "Calibrating 3D lights in real photometric units (lumens, lux, candela, nits) and exposing the virtual sensor through real photographic EV100 controls (`f-stop`, `shutter speed`, `ISO`), decoupling brightness from light authoring.",
+  "whyItMatters": "Arbitrary `intensity: 1.5` guesswork falls apart when moving an asset from sun (100,000 lux) to candle (12 lumens); EV100 physical camera settings keep light ratios authentic and link aperture directly to DOF blur.",
+  "symptoms": [
+   "sun and indoor bulb intensities make no sense together",
+   "Sunny 16 outdoor EV15 vs indoor EV6 exposure",
+   "link f-stop aperture to depth of field circle of confusion",
+   "Unreal / Blender / Filament physical camera EV100"
+  ],
+  "vaguePrompt": "Set up realistic outdoor daylight and camera exposure for our architectural villa render."
+ },
+ "focal-length-24mm-vs-85mm": {
+  "term": "Focal Length (24mm Wide vs 85mm Telephoto)",
+  "subCategory": "Camera and optics",
+  "shortDef": "A wide 24mm lens (`fov ~ 74°`) placed close exaggerates perspective depth and nose/corner distortion; an 85mm–105mm portrait/product lens (`fov ~ 20°–28°`) stepped back compresses proportions flatters geometry.",
+  "whyItMatters": "Three.js defaults to `fov = 75` (~21mm ultra-wide) or `50` (~40mm), which makes close-up 3D products and faces look bulbous and warped like a fisheye webcam until you switch to `fov = 25–32` and pull the camera back.",
+  "symptoms": [
+   "3D product looks warped and bulbous in Three.js default camera",
+   "character nose looks huge in close-up portrait",
+   "PerspectiveCamera fov 75 fisheye distortion",
+   "luxury packshot 85mm or 105mm compression"
+  ],
+  "vaguePrompt": "Why does my 3D watch look weirdly stretched and cheap compared to Blender studio renders?"
+ },
+ "orthographic-vs-perspective-camera": {
+  "term": "Orthographic vs Perspective Camera",
+  "subCategory": "Camera and optics",
+  "shortDef": "Perspective converges parallel lines toward vanishing points so distant objects shrink; Orthographic projects parallel rays without foreshortening so parallel grid lines stay parallel and object scale stays constant across depth.",
+  "whyItMatters": "Isometric Dioramas, SaaS technical diagrams, CAD blueprints, and tactical grid games require an `OrthographicCamera` (often rotated 45° yaw, ~35.264° pitch for true isometric).",
+  "symptoms": [
+   "isometric 3D room diorama look",
+   "parallel grid lines should stay parallel without vanishing point",
+   "CAD architectural elevation view in Three.js",
+   "OrthographicCamera zoom frustum aspect resize"
+  ],
+  "vaguePrompt": "Render this little 3D server rack room in that clean isometric illustration style where all lines are parallel."
+ }
+}

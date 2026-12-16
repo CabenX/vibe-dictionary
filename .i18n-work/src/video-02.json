@@ -1,0 +1,277 @@
+{
+ "storyboard": {
+  "term": "Storyboard",
+  "subCategory": "Pre-production",
+  "shortDef": "A sequence of drawn or generated frames that plans each shot before filming or generating.",
+  "whyItMatters": "It asks for a visual plan to validate before spending on the video.",
+  "symptoms": [
+   "plan the video first",
+   "list the shots",
+   "avoid wasting generations",
+   "show me the idea as images",
+   "comic style plan"
+  ],
+  "vaguePrompt": "Make a video about my app."
+ },
+ "animatic": {
+  "term": "Animatic",
+  "subCategory": "Pre-production",
+  "shortDef": "Storyboard frames played in order with timing and rough sound, to test pacing before production.",
+  "whyItMatters": "It checks the timing cheaply.",
+  "symptoms": [
+   "does the timing work",
+   "rough preview of the video",
+   "test with voiceover",
+   "draft before animation",
+   "cheap first version"
+  ],
+  "vaguePrompt": "Show me roughly how it will look."
+ },
+ "title-safe-action-safe": {
+  "term": "Title Safe / Action Safe",
+  "subCategory": "Titles and overlays",
+  "shortDef": "Inner margins of the frame: important action stays within about 93% and text within about 90%, so nothing gets cropped.",
+  "whyItMatters": "It protects text from screen edges and app buttons.",
+  "symptoms": [
+   "text cut off on TV",
+   "captions hidden by TikTok buttons",
+   "logo too close to the edge",
+   "subtitles get cropped",
+   "safe zone for reels"
+  ],
+  "vaguePrompt": "Do not let the text get cut."
+ },
+ "split-screen": {
+  "term": "Split Screen",
+  "subCategory": "Titles and overlays",
+  "shortDef": "The frame is divided into two or more areas showing different images at the same time.",
+  "whyItMatters": "It asks for a simultaneous comparison instead of alternating shots.",
+  "symptoms": [
+   "compare before and after",
+   "show both at once",
+   "reaction video layout",
+   "phone call both sides",
+   "duet format"
+  ],
+  "vaguePrompt": "Show the old one and the new one."
+ },
+ "picture-in-picture": {
+  "term": "Picture-in-Picture (PiP)",
+  "subCategory": "Titles and overlays",
+  "shortDef": "A small video window laid over the main image, often a face in a corner over a screen recording.",
+  "whyItMatters": "It states which video is main, where the inset goes and its size.",
+  "symptoms": [
+   "face cam in the corner",
+   "tutorial with my webcam",
+   "small video over the big one",
+   "gaming facecam",
+   "keep speaker visible"
+  ],
+  "vaguePrompt": "Put my face on the screen recording."
+ },
+ "freeze-frame": {
+  "term": "Freeze Frame",
+  "subCategory": "Pacing",
+  "shortDef": "One frame is held still while the video pauses, often to introduce someone or stress a moment.",
+  "whyItMatters": "It asks for a deliberate stop with an exact moment and length.",
+  "symptoms": [
+   "pause on the face",
+   "record scratch moment",
+   "introduce the character",
+   "stop and add text",
+   "highlight the fail"
+  ],
+  "vaguePrompt": "Stop the video on the funny moment."
+ },
+ "time-lapse": {
+  "term": "Time-Lapse",
+  "subCategory": "Pacing",
+  "shortDef": "Frames captured at long intervals and played normally, so hours pass in seconds.",
+  "whyItMatters": "It specifies a fixed viewpoint and how much time gets compressed.",
+  "symptoms": [
+   "clouds moving fast",
+   "sunset in seconds",
+   "construction progress",
+   "city traffic speeding",
+   "long process made short"
+  ],
+  "vaguePrompt": "Speed up the sunset."
+ },
+ "hyperlapse": {
+  "term": "Hyperlapse",
+  "subCategory": "Camera movement",
+  "shortDef": "A time-lapse in which the camera also travels a long distance, shot step by step.",
+  "whyItMatters": "It combines compressed time with a real path through space.",
+  "symptoms": [
+   "fly through the city fast",
+   "walking tour in seconds",
+   "moving time-lapse",
+   "travel to the monument",
+   "smooth speed walk"
+  ],
+  "vaguePrompt": "Make a fast walk to the monument."
+ },
+ "slow-motion-high-frame-rate": {
+  "term": "Slow Motion (High Frame Rate)",
+  "subCategory": "Pacing",
+  "shortDef": "Footage shot at a high frame rate and played at normal speed, so movement is slow and still smooth.",
+  "whyItMatters": "It asks for true frames rather than a choppy slowdown.",
+  "symptoms": [
+   "slow motion is choppy",
+   "water splash detail",
+   "epic sports moment",
+   "hair flip slowly",
+   "emphasize the impact"
+  ],
+  "vaguePrompt": "Slow down the splash."
+ },
+ "180-degree-rule": {
+  "term": "180-Degree Rule",
+  "subCategory": "Continuity",
+  "shortDef": "Keep the camera on one side of an imaginary line between two subjects, so they stay on the same side of the screen.",
+  "whyItMatters": "It keeps screen direction consistent from shot to shot.",
+  "symptoms": [
+   "characters swap sides",
+   "confusing conversation",
+   "car seems to turn back",
+   "left and right flip",
+   "AI shots do not connect"
+  ],
+  "vaguePrompt": "Keep the conversation easy to follow."
+ },
+ "eyeline-match": {
+  "term": "Eyeline Match",
+  "subCategory": "Continuity",
+  "shortDef": "A character looks off screen, then the next shot shows what they see from a matching angle and height.",
+  "whyItMatters": "It links two shots through the gaze.",
+  "symptoms": [
+   "what are they looking at",
+   "gaze points the wrong way",
+   "connect look and object",
+   "reaction feels disconnected",
+   "reveal through their eyes"
+  ],
+  "vaguePrompt": "Show what they are looking at."
+ },
+ "shot-reverse-shot": {
+  "term": "Shot-Reverse-Shot",
+  "subCategory": "Continuity",
+  "shortDef": "Alternating between two people facing each other, usually one shot per speaker.",
+  "whyItMatters": "It gives the standard grammar of a dialogue.",
+  "symptoms": [
+   "edit a dialogue",
+   "switch between speakers",
+   "interview back and forth",
+   "two characters argue",
+   "conversation looks static"
+  ],
+  "vaguePrompt": "Film the two of them talking."
+ },
+ "pacing-rhythm": {
+  "term": "Pacing / Rhythm",
+  "subCategory": "Pacing",
+  "shortDef": "How fast shots and information follow one another, and how that speed varies.",
+  "whyItMatters": "It turns \"boring\" into shot lengths that can be adjusted.",
+  "symptoms": [
+   "video drags",
+   "people scroll away",
+   "too rushed",
+   "no breathing room",
+   "energy drops in the middle"
+  ],
+  "vaguePrompt": "Make the video less boring."
+ },
+ "hook-first-3-seconds": {
+  "term": "Hook (First 3 Seconds)",
+  "subCategory": "Pacing",
+  "shortDef": "The opening image and line that make a viewer stop scrolling.",
+  "whyItMatters": "It puts the promise first, before any logo or greeting.",
+  "symptoms": [
+   "people leave immediately",
+   "weak intro",
+   "low retention",
+   "stop the scroll",
+   "video starts too slowly"
+  ],
+  "vaguePrompt": "Make a good intro."
+ },
+ "callout-highlight-overlay": {
+  "term": "Callout / Highlight Overlay",
+  "subCategory": "Titles and overlays",
+  "shortDef": "An arrow, circle, box or label added on top of the video to point at one element.",
+  "whyItMatters": "It tells viewers exactly where to look and when.",
+  "symptoms": [
+   "viewers miss the button",
+   "circle the important part",
+   "tutorial is hard to follow",
+   "point at the menu",
+   "small detail on screen"
+  ],
+  "vaguePrompt": "Show where to click."
+ },
+ "push-in-slow-dolly-in": {
+  "term": "Push-In / Slow Dolly In",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera moves slowly toward the subject, raising attention and tension.",
+  "whyItMatters": "It asks a video model for a physical move, not a digital zoom.",
+  "symptoms": [
+   "shot feels static",
+   "slowly get closer",
+   "build tension on the face",
+   "emphasize this sentence"
+  ],
+  "vaguePrompt": "Zoom in slowly on them."
+ },
+ "pull-out-reveal": {
+  "term": "Pull-Out Reveal",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera moves backward to uncover the surroundings and change the meaning of the shot.",
+  "whyItMatters": "It names the reveal order: detail first, context second.",
+  "symptoms": [
+   "reveal where they are",
+   "end on the big picture",
+   "start close then show all",
+   "surprise about the setting"
+  ],
+  "vaguePrompt": "Show the whole place at the end."
+ },
+ "orbit-arc-shot": {
+  "term": "Orbit / 360 Arc Shot",
+  "subCategory": "Camera movement",
+  "shortDef": "The camera circles around the subject while keeping it centered.",
+  "whyItMatters": "It gives a heroic or product-showcase feel that generators can execute when named.",
+  "symptoms": [
+   "turn around the product",
+   "heroic moment",
+   "show all sides",
+   "camera circles them"
+  ],
+  "vaguePrompt": "Make the camera go around the object."
+ },
+ "pedestal-up-down": {
+  "term": "Pedestal Up / Down",
+  "subCategory": "Camera movement",
+  "shortDef": "The whole camera moves straight up or down without tilting.",
+  "whyItMatters": "It avoids confusing a vertical move with a tilt, which only pivots.",
+  "symptoms": [
+   "camera rises over the desk",
+   "move up not look up",
+   "reveal from below the table",
+   "follow them standing up"
+  ],
+  "vaguePrompt": "Move the camera up."
+ },
+ "tilt-up-down": {
+  "term": "Tilt Up / Down",
+  "subCategory": "Camera movement",
+  "shortDef": "A fixed camera pivots up or down, like nodding the head.",
+  "whyItMatters": "It reveals height or a detail in order without moving the camera position.",
+  "symptoms": [
+   "look up at the building",
+   "reveal from shoes to face",
+   "show how tall it is",
+   "scan down the document"
+  ],
+  "vaguePrompt": "Look up at the tower."
+ }
+}

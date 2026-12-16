@@ -1,0 +1,282 @@
+{
+ "global-illumination": {
+  "term": "Global Illumination (GI)",
+  "subCategory": "Fundamentos de iluminação",
+  "shortDef": "Simula como a luz quica em paredes, pisos e objetos para iluminar suavemente áreas sombreadas e tingir as superfícies próximas.",
+  "whyItMatters": "Sem a luz indireta refletida, toda superfície que a lâmpada não atinge fica preta como breu e parece CGI do início dos anos 2000.",
+  "symptoms": [
+   "sombras totalmente pretas",
+   "cômodo parece falso e sem luz por dentro",
+   "sol atinge o piso mas o teto continua escuro",
+   "vazamento de cor de uma parede vermelha",
+   "luz indireta refletida"
+  ],
+  "vaguePrompt": "Deixa as sombras dentro da sala 3D mais claras e naturais, como numa foto real."
+ },
+ "rim-light-backlight": {
+  "term": "Rim Light (Backlight)",
+  "subCategory": "Iluminação cinematográfica",
+  "shortDef": "Uma luz posicionada atrás do sujeito que desenha um contorno brilhante nas bordas, separando-o com nitidez de um fundo escuro.",
+  "whyItMatters": "Destaca na hora um personagem ou produto escuro do fundo, sem inundar a frente do objeto com luz chapada.",
+  "symptoms": [
+   "personagem escuro se confunde com fundo escuro",
+   "contorno brilhante em volta da silhueta",
+   "separação cinematográfica do cenário",
+   "luz de cabelo atrás do ator",
+   "realce de borda em foto de produto"
+  ],
+  "vaguePrompt": "Faz os fones pretos se destacarem melhor do fundo escuro do estúdio."
+ },
+ "volumetric-fog-god-rays": {
+  "term": "Volumetric Fog / God Rays",
+  "subCategory": "Atmosfera e efeitos",
+  "shortDef": "Poeira ou névoa suspensa no espaço 3D que espalha feixes de luz direcionais, deixando visíveis os raios de sol que atravessam janelas ou árvores.",
+  "whyItMatters": "Feixes de luz são invisíveis no vácuo; pedir espalhamento volumétrico cria ar palpável, escala e raios de luz de verdade.",
+  "symptoms": [
+   "raios de sol entrando pela janela de catedral",
+   "cone de spotlight invisível no ar",
+   "feixe de projetor de cinema empoeirado",
+   "raios de luz na floresta",
+   "raios crepusculares"
+  ],
+  "vaguePrompt": "Mostra feixes dramáticos de sol da manhã atravessando as janelas do galpão."
+ },
+ "ambient-occlusion-ssao": {
+  "term": "Ambient Occlusion (AO / SSAO)",
+  "subCategory": "Fundamentos de iluminação",
+  "shortDef": "Escurecimento suave de contato nos cantos, nas frestas e onde os objetos tocam o chão, porque a geometria ao redor bloqueia a luz ambiente do céu.",
+  "whyItMatters": "Sem a oclusão de contato, móveis e personagens parecem flutuar um centímetro acima do chão.",
+  "symptoms": [
+   "objetos parecem flutuar acima do piso",
+   "cantos de parede parecem chapados e contínuos",
+   "falta de profundidade em frestas e dobras",
+   "sombras de contato ausentes",
+   "cena no Three.js parece sem peso"
+  ],
+  "vaguePrompt": "Faz os pés da cadeira parecerem apoiados no piso de madeira, e não colados por cima."
+ },
+ "lightmaps-baked-lighting": {
+  "term": "Lightmaps (Baked Lighting)",
+  "subCategory": "Otimização em tempo real",
+  "shortDef": "Pré-calcula offline os quiques de luz e as sombras suaves caros, gravando-os em texturas nas paredes e pisos estáticos, para que cenas móveis ou WebGL rodem a 60 FPS.",
+  "whyItMatters": "Dá a cenas de navegador e de RV uma iluminação global com qualidade de render offline, com custo de GPU por quadro quase zero.",
+  "symptoms": [
+   "sombras em tempo real derrubam o framerate do WebGL",
+   "passeio arquitetônico fotorrealista no celular",
+   "pré-calcular a iluminação do Blender Cycles para o Three.js",
+   "canal de lightmap UV2",
+   "iluminação estática de sala rápida"
+  ],
+  "vaguePrompt": "Faz este apartamento no Three.js parecer fotorrealista como no Blender Cycles e rodar liso no celular."
+ },
+ "light-probes": {
+  "term": "Light Probes",
+  "subCategory": "Otimização em tempo real",
+  "shortDef": "Pontos de amostragem espalhados pelo espaço 3D que registram a luz vinda de todas as direções, para que personagens em movimento combinem com a iluminação pré-calculada do ambiente.",
+  "whyItMatters": "Lightmaps pré-calculados só funcionam em geometria estática; light probes evitam que o jogador em movimento fique muito claro dentro de corredores escuros.",
+  "symptoms": [
+   "personagem em movimento parece colado no cômodo pré-calculado",
+   "jogador fica muito claro dentro de túnel escuro",
+   "igualar objetos dinâmicos ao GI pré-calculado",
+   "grade de iluminação em harmônicos esféricos",
+   "volume de irradiância"
+  ],
+  "vaguePrompt": "Descobre por que o personagem andando fica claro demais ao entrar na sala sombreada."
+ },
+ "pbr-rendering": {
+  "term": "PBR (Physically Based Rendering)",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "Um modelo de sombreamento baseado na conservação de energia, em que os materiais reagem de forma plausível a qualquer iluminação, do sol do meio-dia às cenas iluminadas por vela.",
+  "whyItMatters": "Pedir materiais PBR garante que os ativos pareçam críveis de dia, à noite e com trocas de HDRI, em vez de quebrar sempre que você move uma lâmpada.",
+  "symptoms": [
+   "modelo 3D parece plástico brilhante dos anos 1990",
+   "material fica bom num cômodo e quebrado lá fora",
+   "MeshStandardMaterial vs MeshPhongMaterial",
+   "shader que conserva energia",
+   "metal, madeira e couro realistas"
+  ],
+  "vaguePrompt": "Faz os materiais do relógio 3D parecerem reais, e não plástico brilhante barato."
+ },
+ "metallic-roughness-workflow": {
+  "term": "Metallic / Roughness Workflow",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "O fluxo PBR padrão com dois controles deslizantes: Metallic define se a superfície é dielétrica (0: madeira, plástico, pele) ou metal puro (1), e Roughness vai de espelho liso (0) a fosco como giz (1).",
+  "whyItMatters": "Usar valores fracionários de metallic, como 0,4, ou esquecer o espaço de cor linear nos mapas de roughness é a principal causa de ativos 3D enlameados e falsos.",
+  "symptoms": [
+   "ouro parece cinza e opaco",
+   "metal pintado fica estranho com metallic 0,5",
+   "paralelepípedo molhado vs seco",
+   "manchas e quebra por digitais",
+   "textura empacotada ORM do glTF"
+  ],
+  "vaguePrompt": "Deixa o latão escovado e levemente gasto, e não um espelho cromado perfeito."
+ },
+ "bloom-glow-3d": {
+  "term": "Bloom / Glow",
+  "subCategory": "Pós-processamento",
+  "shortDef": "Um halo de pós-processamento que espalha luz suavemente em volta dos pixels mais brilhantes que um limiar HDR, fazendo letreiros de neon, faíscas e reflexos do sol parecerem ofuscantes.",
+  "whyItMatters": "Monitores comuns só chegam ao branco puro (#FFFFFF); o bloom HDR seletivo é o que faz as fontes de luz brilharem de verdade, em vez de parecerem tinta branca chapada.",
+  "symptoms": [
+   "letreiro de neon parece tinta colorida chapada",
+   "tela inteira fica borrada e sonhadora pelo bloom",
+   "sabre de luz brilhante ou fita de LED",
+   "emissivo HDR com brilho no Unreal Engine",
+   "limiar de luminância seletivo"
+  ],
+  "vaguePrompt": "Faz as luzes de status do painel cyberpunk brilharem sem borrar todo o texto branco."
+ },
+ "ray-tracing": {
+  "term": "Ray Tracing",
+  "subCategory": "Pipelines de renderização",
+  "shortDef": "Traçar raios matemáticos pela cena 3D para calcular reflexos de espelho exatos, refrações através de vidro e sombras que vão de nítidas a suaves.",
+  "whyItMatters": "Resolve reflexos fora da tela e a refração precisa do vidro, onde os truques de rasterização em espaço de tela falham.",
+  "symptoms": [
+   "espelho some quando o objeto sai do enquadramento",
+   "refração precisa de vidro e reflexos de cromo",
+   "reflexos híbridos rasterização + RT",
+   "sombras ficam nítidas perto do contato e suaves ao longe",
+   "núcleos RT de hardware"
+  ],
+  "vaguePrompt": "Faz os reflexos da poça mostrarem com precisão o letreiro de neon atrás da câmera."
+ },
+ "path-tracing": {
+  "term": "Path Tracing",
+  "subCategory": "Pipelines de renderização",
+  "shortDef": "Um método de renderização não enviesado que dispara centenas de caminhos de luz aleatórios e quicados por pixel, até o ruído convergir para um realismo de nível fotográfico.",
+  "whyItMatters": "É o padrão-ouro para packshots offline de produto (Blender Cycles, Arnold, path tracer de GPU no Three.js), trocando segundos de render por uma física da luz sem esforço.",
+  "symptoms": [
+   "fireflies granulados no render do Blender Cycles",
+   "packshot fotorrealista de joia ou garrafa",
+   "render progressivo acumulando quando a câmera para",
+   "escolha entre Eevee e Cycles",
+   "denoising Monte Carlo"
+  ],
+  "vaguePrompt": "Renderiza o packshot do nosso frasco de perfume com vidro, líquido e reflexos de estúdio perfeitos."
+ },
+ "subsurface-scattering": {
+  "term": "Subsurface Scattering (SSS)",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "A luz penetra um material translúcido (pele humana, cera, jade, folhas, leite), espalha-se dentro dele e sai nas proximidades com um brilho quente interno.",
+  "whyItMatters": "Sem o subsurface scattering, orelhas, narizes, velas e frutas humanos parecem gesso morto ou plástico de manequim.",
+  "symptoms": [
+   "pele humana 3D parece manequim de cera ou argila",
+   "brilho vermelho através de orelhas e dedos contra a luz",
+   "cera de vela parece opaca como giz",
+   "jade ou mármore translúcido",
+   "linha de sombra suave no rosto"
+  ],
+  "vaguePrompt": "Faz a pele do personagem parecer viva e quente, e não plástico cinza."
+ },
+ "normal-map": {
+  "term": "Normal Map",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "Uma textura RGB roxo-azulada que codifica, pixel a pixel, a inclinação da superfície nos eixos X/Y/Z, para que uma malha de baixo polígono capture a luz direcional como poros finos, trama de tecido ou rebites.",
+  "whyItMatters": "Simula milhões de detalhes finos de luz sem custo extra de triângulos, desde que você carregue a textura em espaço linear e combine a orientação OpenGL (+Y) com a DirectX (-Y).",
+  "symptoms": [
+   "detalhes da superfície parecem iluminados de cabeça para baixo",
+   "textura de relevo roxo-azulada",
+   "adicionar grão de couro sem adicionar polígonos",
+   "inversão do canal verde entre OpenGL e DirectX",
+   "assar escultura de alto polígono sobre baixo polígono"
+  ],
+  "vaguePrompt": "Adiciona fiapos finos de tecido e arranhões na jaqueta sem fazer o arquivo 3D ter 200 MB."
+ },
+ "bump-vs-displacement-map": {
+  "term": "Bump Map vs Displacement Map",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "Um bump map (ou normal map) só simula sombreamento dentro de uma silhueta plana; um displacement map empurra fisicamente os vértices para fora seguindo um mapa de altura, alterando o contorno externo.",
+  "whyItMatters": "Paredes de tijolo de perto ou penhascos rochosos entregam o truque na hora em ângulos rasantes se o perfil externo continuar perfeitamente reto.",
+  "symptoms": [
+   "parede de tijolo parece chapada na quina",
+   "mapa de altura não muda o contorno do objeto",
+   "elevação real de terreno 3D a partir de textura em escala de cinza",
+   "displacement rasgou buracos nas costuras de UV",
+   "quando usar normal ou displacement"
+  ],
+  "vaguePrompt": "Deixa o pilar de pedra áspero, para que as pedras realmente saltem para fora nas laterais."
+ },
+ "cel-shading-toon": {
+  "term": "Cel Shading (Toon Shader)",
+  "subCategory": "Shaders e estilização",
+  "shortDef": "Um shader não fotorrealista que transforma gradientes suaves de luz em duas ou três faixas de cor nítidas, muitas vezes combinado com um contorno de tinta.",
+  "whyItMatters": "Especificar cel shading com limiares de rampa em degraus e contornos por casco invertido evita sombras cinza-sujas que estragam a estética de anime ou quadrinhos.",
+  "symptoms": [
+   "visual 3D estilo Zelda Breath of the Wild ou anime",
+   "faixas de sombra chapadas em degraus no lugar de gradiente",
+   "contorno de nanquim de quadrinho numa malha 3D",
+   "sombras toon 3D com aspecto cinza sujo",
+   "renderização NPR estilizada"
+  ],
+  "vaguePrompt": "Faz este personagem 3D parecer uma ilustração 2D de anime desenhada à mão."
+ },
+ "fresnel-effect": {
+  "term": "Fresnel Effect",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "A regra física segundo a qual uma superfície reflete pouco quando vista de frente (como olhar direto para a água clara) e se torna um espelho nas bordas em ângulo rasante.",
+  "whyItMatters": "Tanto os shaders realistas de vidro, água e pintura de carro quanto os brilhos estilizados de hologramas e escudos de energia dependem diretamente de `pow(1.0 - dot(N, V), p)`.",
+  "symptoms": [
+   "esfera de vidro parece um círculo transparente chapado",
+   "shader de hologram ou campo de força com bordas brilhantes",
+   "lago reflete o céu no horizonte, mas é transparente perto da margem",
+   "brilho de borda na pintura do carro",
+   "refletividade em ângulo rasante"
+  ],
+  "vaguePrompt": "Faz a esfera de energia de ficção científica transparente no meio e com brilho ciano intenso nas bordas externas."
+ },
+ "specular-highlight": {
+  "term": "Specular Highlight",
+  "subCategory": "Materiais e texturas",
+  "shortDef": "O reflexo direto e brilhante de uma fonte de luz que volta da superfície brilhante ou molhada até a lente da câmera, como o catchlight num olho.",
+  "whyItMatters": "Controlar o tamanho, a suavidade e o formato dos brilhos especulares é o que diz ao olho humano se um objeto é cerâmica molhada, alumínio acetinado ou argila seca.",
+  "symptoms": [
+   "olhos do personagem parecem mortos e sem vida",
+   "caneca de cerâmica parece opaca e seca",
+   "ponto branco minúsculo e duro vindo de luz pontual",
+   "faixa de reflexo de softbox na garrafa do produto",
+   "catchlight nos olhos"
+  ],
+  "vaguePrompt": "Faz o vaso de cerâmica ficar brilhante como numa foto de estúdio, sem aquele ponto branco minúsculo e feio."
+ },
+ "golden-hour-lighting": {
+  "term": "Golden Hour Lighting",
+  "subCategory": "Iluminação cinematográfica",
+  "shortDef": "Sol em ângulo baixo, perto do nascer ou do pôr do sol (cerca de 5 a 12 graus de elevação, 3000K a 3500K), projetando sombras longas preenchidas por uma cúpula de céu azul-frio.",
+  "whyItMatters": "Dá a cenas externas calor imediato, sombras arquitetônicas longas e um contraste natural entre luz quente e fria.",
+  "symptoms": [
+   "render externo ao meio-dia parece duro, chapado e clínico",
+   "clima quente de filme de pôr do sol",
+   "sombras longas e dramáticas de prédios",
+   "luz de sol âmbar com sombras azuis",
+   "hora mágica em exterior"
+  ],
+  "vaguePrompt": "Faz a casa 3D externa parecer quente, aconchegante e cinematográfica, e não um branco duro de meio-dia."
+ },
+ "chiaroscuro-lighting": {
+  "term": "Chiaroscuro",
+  "subCategory": "Iluminação cinematográfica",
+  "shortDef": "Iluminação dramática de alto contraste inspirada em Caravaggio e Rembrandt, em que uma única poça de luz direcional modela o sujeito a partir de uma escuridão profunda ao redor.",
+  "whyItMatters": "Modelos generativos e cenas 3D padrão inundam tudo de forma uniforme, a menos que você exija explicitamente uma razão alta entre luz principal e luz de preenchimento, com preenchimento negativo.",
+  "symptoms": [
+   "tudo na cena tem luz uniforme e sem graça",
+   "retrato dramático estilo Caravaggio ou Rembrandt",
+   "estúdio escuro de alto contraste e clima sombrio",
+   "um único feixe de luz em sala escura",
+   "proporção de sombra de filme noir"
+  ],
+  "vaguePrompt": "Faz a iluminação do retrato superdramática, sombria e artística."
+ },
+ "three-point-lighting": {
+  "term": "Three-Point Lighting (Key / Fill / Back)",
+  "subCategory": "Fundamentos de iluminação",
+  "shortDef": "O esquema clássico de estúdio com três luzes complementares: uma luz principal (Key) forte para modelar a forma, uma luz de preenchimento (Fill) oposta e mais suave para controlar a profundidade das sombras, e uma luz de contorno (Back/Rim) para separar as bordas.",
+  "whyItMatters": "Substitui lâmpadas flutuantes aleatórias ou a luz ambiente padrão chapada por uma hierarquia limpa e controlável, para qualquer vitrine 3D de produto ou personagem.",
+  "symptoms": [
+   "modelo no Three.js parece chapado sob AmbientLight",
+   "configuração padrão de iluminação de estúdio para produto",
+   "esquema para entrevista ou vitrine de personagem",
+   "várias sombras cruzando para todo lado",
+   "iluminação limpa de visualizador 3D"
+  ],
+  "vaguePrompt": "Ilumina este visualizador 3D de tênis de forma bonita, como num estúdio profissional."
+ }
+}

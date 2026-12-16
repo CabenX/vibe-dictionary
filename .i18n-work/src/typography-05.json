@@ -1,0 +1,262 @@
+{
+ "monospace-code-inline": {
+  "term": "Monospace Code Inline",
+  "subCategory": "UI micro-typography",
+  "shortDef": "Styling inline `<code>` tokens inside prose at ~0.88em with subtle tint and padding so their larger x-height matches surrounding words.",
+  "whyItMatters": "At `1em`, most monospace fonts look noticeably oversized and clunky next to proportional body fonts.",
+  "symptoms": [
+   "inline code looks gigantic in paragraphs",
+   "variable names crash into surrounding words",
+   "backtick span styling in docs",
+   "long inline path overflows mobile line"
+  ],
+  "vaguePrompt": "Style inline code words nicely inside paragraphs."
+ },
+ "kbd-keycap-styling": {
+  "term": "Kbd Keycap Styling",
+  "subCategory": "UI micro-typography",
+  "shortDef": "Rendering keyboard shortcuts inside `<kbd>` elements as crisp physical keycaps with optical baseline alignment and bottom bevel.",
+  "whyItMatters": "Plain text like \"Press Cmd+Shift+P\" blends into prose, whereas separate `<kbd>` caps per key scan instantaneously.",
+  "symptoms": [
+   "shortcut text looks plain in docs",
+   "⌘ symbol misaligned next to K",
+   "keycap badge CSS",
+   "plus sign inside one big box"
+  ],
+  "vaguePrompt": "Style keyboard shortcuts like real keys."
+ },
+ "badge-pill-typography": {
+  "term": "Badge Pill Typography",
+  "subCategory": "UI micro-typography",
+  "shortDef": "Tight vertical metrics (`line-height: 1`, medium weight, balanced horizontal pad) so text inside tiny capsules never sits off-center.",
+  "whyItMatters": "Inherited body `line-height: 1.6` pushes 11px badge labels downward or makes pills look bloated and uneven.",
+  "symptoms": [
+   "text inside pill looks off-center vertically",
+   "badges feel chunky and uneven",
+   "12px tag text looks blurry",
+   "icon and label misaligned in chip"
+  ],
+  "vaguePrompt": "Fix the text alignment inside small pill badges."
+ },
+ "overline-category-tag": {
+  "term": "Overline Category Tag",
+  "subCategory": "UI micro-typography",
+  "shortDef": "A small, widely tracked uppercase label sitting 4 to 8px above a card or section heading to classify its topic.",
+  "whyItMatters": "Keeping the overline compact and tightly coupled to the heading below prevents it from floating midway between two cards.",
+  "symptoms": [
+   "category label above card title",
+   "CASE STUDY tag floats randomly",
+   "small uppercase eyebrow looks cramped",
+   "group cards by topic visually"
+  ],
+  "vaguePrompt": "Put a small category label above each card title."
+ },
+ "headline-tight-tracking": {
+  "term": "Headline Tight Tracking",
+  "subCategory": "Scale and hierarchy",
+  "shortDef": "Applying negative letter-spacing (`-0.02em` to `-0.045em`) as display font size climbs past 36px so words hold together as shapes.",
+  "whyItMatters": "Most web fonts are spaced for 16px reading; scaled up to 64px without negative tracking, headlines look airy and amateurish.",
+  "symptoms": [
+   "64px hero headline looks loose and gappy",
+   "Stripe or Apple crisp tight titles",
+   "default spacing looks weak at huge size",
+   "letters drift apart in H1"
+  ],
+  "vaguePrompt": "Make the big hero title look sharper and punchier."
+ },
+ "body-optimal-measure": {
+  "term": "Body Optimal Measure (60-75ch)",
+  "subCategory": "Readability",
+  "shortDef": "Constraining long-form prose containers to 60-75 characters per line (40-50ch on mobile) for effortless eye return sweeps.",
+  "whyItMatters": "Full-width 1200px paragraphs force 160-character lines where readers reread the same line twice or drop off.",
+  "symptoms": [
+   "documentation stretches edge to edge on 27-inch monitor",
+   "readers lose place between lines",
+   "prose container max-w-prose",
+   "wide container with tiny text"
+  ],
+  "vaguePrompt": "Make long articles comfortable to read on big monitors."
+ },
+ "long-form-reading-rhythm": {
+  "term": "Long-Form Reading Rhythm",
+  "subCategory": "Readability",
+  "shortDef": "The vertical pacing of subheadings, paragraph lengths, lists and figures that keeps a 2,000-word essay inviting.",
+  "whyItMatters": "Symmetric margins above and below headings destroy grouping; asymmetric top/bottom margins anchor each heading to its section.",
+  "symptoms": [
+   "headings float halfway between sections",
+   "3000-word essay feels exhausting",
+   "Substack or Stripe Press pacing",
+   "lists crash into next paragraph"
+  ],
+  "vaguePrompt": "Improve the spacing rhythm of our blog posts."
+ },
+ "footnote-sidenote-layout": {
+  "term": "Footnote & Sidenote Layout",
+  "subCategory": "Editorial composition",
+  "shortDef": "Placing numbered citations in a wide desktop margin beside their anchor sentence and folding them cleanly inline or below on mobile.",
+  "whyItMatters": "Tufte-style sidenotes eliminate jumping to the bottom of a long article and losing your reading spot.",
+  "symptoms": [
+   "Tufte or Gwern margin notes",
+   "clicking footnote jumps wildly up and down",
+   "academic citations on web",
+   "return arrow ↩ from bottom footnote"
+  ],
+  "vaguePrompt": "Put footnotes in the right margin on desktop."
+ },
+ "blockquote-left-rule-accent": {
+  "term": "Blockquote Left-Rule Accent",
+  "subCategory": "Editorial composition",
+  "shortDef": "Distinguishing quoted passages with a 2 to 3px vertical left border, generous indent and subtle voice shift instead of giant quote icons.",
+  "whyItMatters": "Oversized decorative SVG quote marks scream template; a clean vertical rule and proper `<cite>` attribution read effortlessly.",
+  "symptoms": [
+   "giant ugly quote icon on blockquote",
+   "quoted text blends into regular paragraphs",
+   "style markdown > quotes",
+   "attribution dash and source formatting"
+  ],
+  "vaguePrompt": "Style blockquotes cleanly without cheesy quote icons."
+ },
+ "pull-quote-oversized-scale": {
+  "term": "Pull-Quote Oversized Scale",
+  "subCategory": "Editorial composition",
+  "shortDef": "An excerpt pulled from the article and set at 1.6x to 2.2x body scale, extending wider than the prose column as a visual anchor.",
+  "whyItMatters": "Unlike a cited blockquote, a pull-quote repeats a key sentence for skimmers and hides from screen-reader duplication when purely decorative.",
+  "symptoms": [
+   "magazine big quote breaking out of column",
+   "pull quote looks identical to regular blockquote",
+   "long interview needs visual hooks",
+   "negative horizontal margin breakout"
+  ],
+  "vaguePrompt": "Make highlighted article quotes big and dramatic like a magazine."
+ },
+ "list-marker-alignment": {
+  "term": "List Marker Alignment",
+  "subCategory": "Editorial composition",
+  "shortDef": "Tuning `::marker` color, tabular numbering and outside gutter padding so wrapped list lines align cleanly under the first word.",
+  "whyItMatters": "`list-style-position: inside` wraps line 2 awkwardly under the bullet, and two-digit numbers (`10.`) misalign without tabular figures.",
+  "symptoms": [
+   "second line of bullet wraps under the dot",
+   "10. pushes text further right than 9.",
+   "bullets look too dark and heavy",
+   "custom ::marker styling"
+  ],
+  "vaguePrompt": "Clean up bullet and numbered list alignment."
+ },
+ "hanging-indents": {
+  "term": "Hanging Indents",
+  "subCategory": "Editorial composition",
+  "shortDef": "Keeping the first line of an entry flush left while indenting all wrapped continuation lines underneath (`padding-left` + negative `text-indent`).",
+  "whyItMatters": "Bibliographies, changelogs, glossaries and legal clauses scan effortlessly when author names or labels protrude cleanly on the left.",
+  "symptoms": [
+   "APA bibliography formatting CSS",
+   "glossary entry continuation indent",
+   "changelog tag sticks out left",
+   "first line left rest indented"
+  ],
+  "vaguePrompt": "Indent every line except the first one in references."
+ },
+ "definition-list-pairing": {
+  "term": "Definition List Pairing",
+  "subCategory": "UI micro-typography",
+  "shortDef": "Contrasting muted `<dt>` labels with crisp `<dd>` values in metadata panels, drawers and spec sheets.",
+  "whyItMatters": "When labels and values share the same size, weight and blackness, metadata grids turn into an unreadable wall of words.",
+  "symptoms": [
+   "key value details panel looks cluttered",
+   "labels compete with actual data",
+   "invoice or order summary fields",
+   "semantic HTML for key-value pairs"
+  ],
+  "vaguePrompt": "Clean up the key-value metadata section."
+ },
+ "truncate-single-line": {
+  "term": "Truncate Single-Line (line-clamp: 1)",
+  "subCategory": "CSS typography",
+  "shortDef": "Clipping an overflowing label to one line with a trailing `…` ellipsis while keeping `min-width: 0` inside flex or grid parents.",
+  "whyItMatters": "Developers paste `text-overflow: ellipsis` and wonder why flex items still stretch off screen because default `min-width: auto` blocks shrinking.",
+  "symptoms": [
+   "ellipsis CSS not working inside flexbox",
+   "long filename pushes action icons off row",
+   "single line title clip",
+   "truncate class"
+  ],
+  "vaguePrompt": "Cut off long filenames on one line with three dots."
+ },
+ "multi-line-clamp": {
+  "term": "Multi-Line Clamp (line-clamp: 3)",
+  "subCategory": "CSS typography",
+  "shortDef": "Capping card excerpts or previews at a fixed line count (typically 2 or 3) with a clean ellipsis on the final allowed line.",
+  "whyItMatters": "Character-count JS slicing (`slice(0, 120)`) cuts words mid-syllable and yields 2 lines on wide cards and 5 lines on narrow ones.",
+  "symptoms": [
+   "card descriptions vary from 1 to 7 lines",
+   "JS substring truncation looks ragged",
+   "limit preview text to 3 lines",
+   "padding bottom reveals extra clipped line"
+  ],
+  "vaguePrompt": "Limit card summaries to 3 lines max."
+ },
+ "tabular-price-alignment": {
+  "term": "Tabular Price Alignment",
+  "subCategory": "Numbers and data",
+  "shortDef": "Formatting cart totals, invoices and order summaries so currency signs, thousands groups and decimal separators stack straight down.",
+  "whyItMatters": "Misaligned decimals in checkout summaries erode buyer confidence right at the moment of payment.",
+  "symptoms": [
+   "checkout subtotal tax total decimals wobble",
+   "invoice amounts look crooked",
+   "negative discount -10.00 breaks alignment",
+   "cents misaligned"
+  ],
+  "vaguePrompt": "Line up the prices properly in the order summary."
+ },
+ "currency-symbol-scaling": {
+  "term": "Currency Symbol Scaling",
+  "subCategory": "Numbers and data",
+  "shortDef": "Setting the `$` or `€` glyph at 45-60% of an oversized hero price and lifting it toward cap height so the digits carry the visual weight.",
+  "whyItMatters": "At 56px on a pricing card, a full-size `$` or `€` looks clunky and competes with the actual price figure.",
+  "symptoms": [
+   "giant dollar sign overpowers pricing card",
+   "Stripe clean hero price look",
+   "euro sign placement on big price",
+   "/mo suffix too loud"
+  ],
+  "vaguePrompt": "Make the big price on the pricing cards look sleek."
+ },
+ "superscript-footnote-sizing": {
+  "term": "Superscript Footnote Sizing",
+  "subCategory": "OpenType and CSS",
+  "shortDef": "Styling `<sup>` reference markers with `line-height: 0` (or OpenType `sups`) so a footnote callout never widens the gap above its line.",
+  "whyItMatters": "Browser default `vertical-align: super` inflates the containing line box, leaving an ugly taller gap above every line with a citation.",
+  "symptoms": [
+   "line with footnote has bigger gap above it",
+   "sup breaks uniform paragraph leading",
+   "trademark and citation numbers look thin",
+   "accessible clickable footnote target"
+  ],
+  "vaguePrompt": "Stop footnote numbers from messing up paragraph line spacing."
+ },
+ "subscript-chemical-math": {
+  "term": "Subscript Chemical & Math Alignment",
+  "subCategory": "OpenType and CSS",
+  "shortDef": "Positioning `<sub>` indices in formulas like `CO₂`, `H₂O` or `x₁` cleanly across the baseline without pushing the next line down.",
+  "whyItMatters": "Default `<sub>` drops too low and stretches the bottom of the line box in scientific, climate and financial interfaces.",
+  "symptoms": [
+   "CO2 looks bad in sustainability dashboard",
+   "sub element pushes next line down",
+   "H2O number 2 too thin and low",
+   "OpenType subs feature"
+  ],
+  "vaguePrompt": "Format CO2 and H2O formulas cleanly in text."
+ },
+ "slashed-zero-opentype": {
+  "term": "Slashed Zero (zero OpenType)",
+  "subCategory": "OpenType and CSS",
+  "shortDef": "Activating a diagonal slash or inner dot inside the digit `0` so it can never be mistaken for uppercase `O`.",
+  "whyItMatters": "Order codes, license keys, wallet addresses and 2FA tokens like `O0O8` cause support tickets whenever `0` and `O` look identical.",
+  "symptoms": [
+   "is that a zero or capital O in the order ID",
+   "serial number and OTP readability",
+   "slashed-zero CSS property",
+   "wallet hash ambiguity"
+  ],
+  "vaguePrompt": "Make zero clearly distinct from capital O in IDs."
+ }
+}

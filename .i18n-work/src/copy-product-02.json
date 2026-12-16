@@ -1,0 +1,272 @@
+{
+ "headline-formula": {
+  "term": "Headline Formula",
+  "subCategory": "Copywriting",
+  "shortDef": "A reusable pattern for writing titles, such as outcome + time frame + objection removed.",
+  "whyItMatters": "It gets you past the blank page with testable options.",
+  "symptoms": [
+   "boring title",
+   "don’t know how to write headlines",
+   "hero text",
+   "article title",
+   "more clicks"
+  ],
+  "vaguePrompt": "Write a better title."
+ },
+ "subheadline": {
+  "term": "Subheadline",
+  "subCategory": "Copywriting",
+  "shortDef": "The sentence under the headline that explains how, for whom, or with what proof.",
+  "whyItMatters": "It lets the headline stay short without staying vague.",
+  "symptoms": [
+   "headline too long",
+   "text under the title",
+   "what does it do exactly",
+   "hero paragraph",
+   "too much text on top"
+  ],
+  "vaguePrompt": "Add some text under my title."
+ },
+ "comparison-table": {
+  "term": "Comparison Table",
+  "subCategory": "Landing page",
+  "shortDef": "A table putting plans or competitors side by side on the same criteria.",
+  "whyItMatters": "It makes the choice easy when the rows are fair and relevant.",
+  "symptoms": [
+   "which plan should I choose",
+   "us vs them",
+   "feature checklist",
+   "pricing columns",
+   "hard to compare"
+  ],
+  "vaguePrompt": "Show why we’re better than the others."
+ },
+ "faq-objection-crusher": {
+  "term": "FAQ Objection Crusher",
+  "subCategory": "Copywriting",
+  "shortDef": "A FAQ built from purchase doubts rather than from internal trivia.",
+  "whyItMatters": "It answers hesitations right where the visitor decides.",
+  "symptoms": [
+   "boring FAQ",
+   "same questions by email",
+   "doubts before buying",
+   "questions section",
+   "support overload"
+  ],
+  "vaguePrompt": "Add a FAQ at the bottom."
+ },
+ "abandonment-recovery": {
+  "term": "Empty-Cart / Abandonment Recovery",
+  "subCategory": "Lifecycle",
+  "shortDef": "Messages that bring back people who left before finishing a purchase or signup.",
+  "whyItMatters": "These people already showed intent, so they are the easiest to win back.",
+  "symptoms": [
+   "cart abandoned",
+   "checkout not finished",
+   "reminder email",
+   "they leave at payment",
+   "unfinished signup"
+  ],
+  "vaguePrompt": "Email people who didn’t buy."
+ },
+ "ad-recall": {
+  "term": "Ad Recall",
+  "subCategory": "Acquisition",
+  "shortDef": "The share of people who remember having seen an ad.",
+  "whyItMatters": "It judges awareness campaigns that are not meant to sell on the spot.",
+  "symptoms": [
+   "did anyone remember my ad",
+   "brand lift",
+   "awareness campaign",
+   "video ad impact",
+   "recognizable creative"
+  ],
+  "vaguePrompt": "Make an ad people remember."
+ },
+ "cpm-cpc-cac": {
+  "term": "CPM / CPC / CAC",
+  "subCategory": "Metrics",
+  "shortDef": "Cost per thousand impressions, cost per click, and total cost to win one paying customer.",
+  "whyItMatters": "Only the last one tells whether the spend makes money.",
+  "symptoms": [
+   "ads cost too much",
+   "cheap clicks no sales",
+   "marketing budget",
+   "cost per customer",
+   "ad dashboard"
+  ],
+  "vaguePrompt": "Are my ads worth it?"
+ },
+ "ltv": {
+  "term": "LTV (Lifetime Value)",
+  "subCategory": "Metrics",
+  "shortDef": "The total margin a customer is expected to bring over the whole relationship.",
+  "whyItMatters": "It sets the ceiling on what you can spend to acquire one.",
+  "symptoms": [
+   "how much can I spend on ads",
+   "value of one customer",
+   "is it profitable",
+   "LTV to CAC ratio",
+   "unit economics"
+  ],
+  "vaguePrompt": "How much is a customer worth?"
+ },
+ "ab-testing": {
+  "term": "A/B Testing",
+  "subCategory": "Research",
+  "shortDef": "Showing two versions to random groups and comparing which performs better on one metric.",
+  "whyItMatters": "It replaces opinions with evidence, given enough traffic.",
+  "symptoms": [
+   "which version is better",
+   "button color debate",
+   "test two headlines",
+   "split test",
+   "not enough visitors"
+  ],
+  "vaguePrompt": "Try two versions and see which is best."
+ },
+ "landing-page-anatomy": {
+  "term": "Landing Page Anatomy",
+  "subCategory": "Landing page",
+  "shortDef": "The usual order of blocks: hero, proof, problem, solution, benefits, pricing, FAQ, final call to action.",
+  "whyItMatters": "It gives the agent a structure to follow instead of random sections.",
+  "symptoms": [
+   "page has no structure",
+   "what sections do I need",
+   "sales page layout",
+   "one page website",
+   "sections in the wrong order"
+  ],
+  "vaguePrompt": "Make a landing page for my product."
+ },
+ "problem-agitate-solve": {
+  "term": "Problem-Agitate-Solve (PAS)",
+  "subCategory": "Copywriting",
+  "shortDef": "A copy structure: name the problem, show what it costs, then present the solution.",
+  "whyItMatters": "It makes the AI start from the reader’s pain instead of your feature list.",
+  "symptoms": [
+   "copy starts with we are",
+   "readers feel no urgency",
+   "flat product description",
+   "post gets no replies"
+  ],
+  "vaguePrompt": "Write something that sells my invoicing tool."
+ },
+ "aida-formula": {
+  "term": "AIDA Formula",
+  "subCategory": "Copywriting",
+  "shortDef": "A sequence for persuasive copy: attention, interest, desire, action.",
+  "whyItMatters": "It gives a page or email a clear progression ending in one action.",
+  "symptoms": [
+   "email goes nowhere",
+   "no clear next step",
+   "sections in random order",
+   "people stop halfway"
+  ],
+  "vaguePrompt": "Write a launch email."
+ },
+ "before-after-bridge": {
+  "term": "Before-After-Bridge",
+  "subCategory": "Copywriting",
+  "shortDef": "Describe life today, then life once solved, then the way to get from one to the other.",
+  "whyItMatters": "It makes the change visible, which works well for short social posts.",
+  "symptoms": [
+   "benefit is abstract",
+   "post sounds like an ad",
+   "hard to show the gain",
+   "transformation story"
+  ],
+  "vaguePrompt": "Make a post about my meal planning app."
+ },
+ "power-words": {
+  "term": "Power Words",
+  "subCategory": "Copywriting",
+  "shortDef": "Short, concrete words that trigger a reaction, used sparingly in headlines and buttons.",
+  "whyItMatters": "It sharpens weak verbs, provided every claim stays true.",
+  "symptoms": [
+   "button says submit",
+   "headline is bland",
+   "nobody clicks",
+   "corporate vocabulary"
+  ],
+  "vaguePrompt": "Make my buttons more exciting."
+ },
+ "specificity-over-hype": {
+  "term": "Specificity Over Hype",
+  "subCategory": "Copywriting",
+  "shortDef": "Replace superlatives with facts: numbers, durations, names and examples.",
+  "whyItMatters": "It is the fastest way to remove the generic AI sales voice.",
+  "symptoms": [
+   "sounds AI-written",
+   "best-in-class everywhere",
+   "nobody believes it",
+   "could describe any product"
+  ],
+  "vaguePrompt": "Make the description sound amazing."
+ },
+ "outcome-first-headline": {
+  "term": "Outcome-First Headline",
+  "subCategory": "Landing page",
+  "shortDef": "A headline that states the result the visitor gets before describing the tool.",
+  "whyItMatters": "Visitors decide in seconds whether this is for them.",
+  "symptoms": [
+   "headline names the technology",
+   "visitors ask what it does",
+   "welcome to our platform",
+   "high bounce rate on home"
+  ],
+  "vaguePrompt": "Give my page a better title."
+ },
+ "subhead-clarity": {
+  "term": "Subhead Clarity",
+  "subCategory": "Landing page",
+  "shortDef": "The line under the headline that says plainly what the product is, for whom and how.",
+  "whyItMatters": "A bold headline needs one sober sentence to be understood.",
+  "symptoms": [
+   "subtitle repeats the title",
+   "three-line vague paragraph",
+   "what is it exactly",
+   "jargon under the hero"
+  ],
+  "vaguePrompt": "Add a line under the title."
+ },
+ "micro-commitment": {
+  "term": "Micro-Commitment",
+  "subCategory": "Activation",
+  "shortDef": "A very small first action that makes the next, bigger one feel natural.",
+  "whyItMatters": "Asking one easy question beats asking for an account up front.",
+  "symptoms": [
+   "signup form scares people",
+   "too much asked at once",
+   "visitors leave before starting",
+   "quiz-style onboarding"
+  ],
+  "vaguePrompt": "Get more people to start."
+ },
+ "frictionless-signup": {
+  "term": "Frictionless Signup",
+  "subCategory": "Activation",
+  "shortDef": "Creating an account with as few fields, clicks and waits as possible.",
+  "whyItMatters": "Every unnecessary field loses people before they see any value.",
+  "symptoms": [
+   "eight fields to register",
+   "password rules frustrate",
+   "email confirmation blocks entry",
+   "many abandoned signups"
+  ],
+  "vaguePrompt": "Simplify registration."
+ },
+ "magic-link-onboarding": {
+  "term": "Magic Link Onboarding",
+  "subCategory": "Activation",
+  "shortDef": "The user signs in by clicking a one-time link sent by email, with no password.",
+  "whyItMatters": "It removes password creation, as long as expiry and reuse are handled.",
+  "symptoms": [
+   "users forget passwords",
+   "reset tickets pile up",
+   "passwordless login",
+   "signup drop at password step"
+  ],
+  "vaguePrompt": "I do not want passwords in my app."
+ }
+}

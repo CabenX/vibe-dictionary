@@ -1,0 +1,277 @@
+{
+ "rollback": {
+  "term": "Rollback",
+  "subCategory": "Delivery",
+  "shortDef": "Returning to the last working version after a bad release.",
+  "whyItMatters": "It should be planned and tested before you need it.",
+  "symptoms": [
+   "last update broke everything",
+   "go back to yesterday",
+   "undo the deploy",
+   "new bug in production",
+   "revert"
+  ],
+  "vaguePrompt": "The new version is broken, put the old one back."
+ },
+ "monolith-vs-modular": {
+  "term": "Monolith vs Modular",
+  "subCategory": "Architecture",
+  "shortDef": "A monolith is one deployed app. Modular means clear internal parts with defined boundaries, which can exist inside a monolith.",
+  "whyItMatters": "It steers the agent away from premature microservices and from spaghetti code.",
+  "symptoms": [
+   "everything is tangled",
+   "changing one thing breaks another",
+   "should I use microservices",
+   "giant file",
+   "organize the code"
+  ],
+  "vaguePrompt": "My code is a mess, split it up."
+ },
+ "api-versioning": {
+  "term": "API Versioning",
+  "subCategory": "APIs",
+  "shortDef": "Publishing changes under a new version so existing clients keep working.",
+  "whyItMatters": "It matters when apps you cannot update, such as old mobile builds, still call your API.",
+  "symptoms": [
+   "old app version crashes",
+   "renamed a field and broke clients",
+   "v1 v2",
+   "breaking change",
+   "public API"
+  ],
+  "vaguePrompt": "Change the API without breaking the old app."
+ },
+ "rest-graphql-trpc": {
+  "term": "REST vs GraphQL vs tRPC",
+  "subCategory": "APIs",
+  "shortDef": "Three API styles: REST exposes URLs for resources, GraphQL lets the client choose fields, tRPC shares TypeScript types end to end.",
+  "whyItMatters": "It shapes typing, caching and who can consume your API.",
+  "symptoms": [
+   "which API should I use",
+   "fetching too much data",
+   "types out of sync",
+   "third parties will use it",
+   "full-stack TypeScript"
+  ],
+  "vaguePrompt": "Connect my front end to my back end."
+ },
+ "schema-validation-zod": {
+  "term": "Schema Validation (Zod)",
+  "subCategory": "Types and data modelling",
+  "shortDef": "Describing the expected shape of data once, then checking real input against it at runtime.",
+  "whyItMatters": "TypeScript types vanish at runtime, so external data needs a real check.",
+  "symptoms": [
+   "API returns unexpected data",
+   "form errors",
+   "types lie at runtime",
+   "validate the body",
+   "Zod"
+  ],
+  "vaguePrompt": "Check that the form data is correct."
+ },
+ "unit-integration-e2e-test": {
+  "term": "Unit vs Integration vs E2E Test",
+  "subCategory": "Testing",
+  "shortDef": "Unit tests check one function, integration tests check parts together, end-to-end tests drive the real app like a user.",
+  "whyItMatters": "It asks for the right level of proof instead of just more tests.",
+  "symptoms": [
+   "tests pass but app broken",
+   "what should I test",
+   "click through automatically",
+   "Playwright",
+   "slow test suite"
+  ],
+  "vaguePrompt": "Test my app."
+ },
+ "regression-test": {
+  "term": "Regression Test",
+  "subCategory": "Testing",
+  "shortDef": "A test written to make sure a fixed bug never comes back.",
+  "whyItMatters": "It proves the fix and guards it against future changes.",
+  "symptoms": [
+   "same bug came back",
+   "fixed it last week",
+   "new feature breaks old one",
+   "prevent it from returning",
+   "before refactoring"
+  ],
+  "vaguePrompt": "Fix this bug again, it came back."
+ },
+ "mocking-stubbing": {
+  "term": "Mocking / Stubbing",
+  "subCategory": "Testing",
+  "shortDef": "Replacing a real dependency with a fake one in tests. A stub returns canned answers, a mock also checks how it was called.",
+  "whyItMatters": "It makes tests fast and free, without sending real emails or payments.",
+  "symptoms": [
+   "tests send real emails",
+   "tests need the internet",
+   "simulate an API error",
+   "fake payment in tests",
+   "flaky because of external service"
+  ],
+  "vaguePrompt": "Test the payment without really paying."
+ },
+ "race-condition": {
+  "term": "Race Condition",
+  "subCategory": "Concurrency",
+  "shortDef": "A bug where the result depends on which of two operations happens to finish first.",
+  "whyItMatters": "It names intermittent errors that a single manual test never shows.",
+  "symptoms": [
+   "works sometimes",
+   "old search results appear",
+   "double booking",
+   "only happens when fast",
+   "random bug"
+  ],
+  "vaguePrompt": "Sometimes the wrong results show up when I type fast."
+ },
+ "debounce-throttle": {
+  "term": "Debounce & Throttle",
+  "subCategory": "Performance",
+  "shortDef": "Debounce waits for a pause before running. Throttle runs at most once per interval.",
+  "whyItMatters": "It cuts needless calls while typing, scrolling or resizing.",
+  "symptoms": [
+   "API called on every keystroke",
+   "scroll is laggy",
+   "too many requests while typing",
+   "wait until they stop",
+   "resize freezes"
+  ],
+  "vaguePrompt": "Don’t search on every single letter."
+ },
+ "memory-leak": {
+  "term": "Memory Leak",
+  "subCategory": "Performance",
+  "shortDef": "Memory that is no longer needed but never released, so usage keeps growing.",
+  "whyItMatters": "It explains apps that slow down or crash after a long session.",
+  "symptoms": [
+   "slower over time",
+   "tab uses gigabytes",
+   "crashes after hours",
+   "need to restart daily",
+   "listeners pile up"
+  ],
+  "vaguePrompt": "My app gets slower the longer it stays open."
+ },
+ "lazy-loading-code-splitting": {
+  "term": "Lazy Loading / Code Splitting",
+  "subCategory": "Performance",
+  "shortDef": "Load code and images only when needed, by cutting the app into smaller chunks.",
+  "whyItMatters": "It speeds up the first screen, especially on mobile.",
+  "symptoms": [
+   "first load too heavy",
+   "huge bundle",
+   "slow on phone",
+   "load images when visible",
+   "Lighthouse score low"
+  ],
+  "vaguePrompt": "My site takes forever to open."
+ },
+ "tree-shaking": {
+  "term": "Tree Shaking",
+  "subCategory": "Performance",
+  "shortDef": "The build tool removes exported code that nothing imports.",
+  "whyItMatters": "It keeps one small import from shipping an entire library.",
+  "symptoms": [
+   "whole library in the bundle",
+   "import only one function",
+   "bundle too big",
+   "unused code shipped",
+   "bundle analyzer"
+  ],
+  "vaguePrompt": "Remove the useless code from my app."
+ },
+ "ota-update-mobile": {
+  "term": "OTA Update (Mobile)",
+  "subCategory": "Mobile",
+  "shortDef": "Sending new JavaScript and assets to an installed app without a new store release. Native code changes still need a build.",
+  "whyItMatters": "It ships urgent fixes in minutes, within the store rules.",
+  "symptoms": [
+   "fix bug without App Store review",
+   "Expo update",
+   "users on old version",
+   "urgent mobile fix",
+   "push update to phones"
+  ],
+  "vaguePrompt": "Fix the bug in my app without waiting for Apple."
+ },
+ "testflight-app-review": {
+  "term": "TestFlight & App Review",
+  "subCategory": "Mobile",
+  "shortDef": "TestFlight distributes beta builds of an iOS app. App Review is Apple’s check before it reaches the App Store.",
+  "whyItMatters": "Planning for both avoids a launch blocked by a rejection.",
+  "symptoms": [
+   "beta testers on iPhone",
+   "app rejected by Apple",
+   "publish to the App Store",
+   "guideline violation",
+   "send a test version"
+  ],
+  "vaguePrompt": "Put my app on iPhones so people can try it."
+ },
+ "single-source-of-truth": {
+  "term": "Single Source of Truth",
+  "subCategory": "Architecture",
+  "shortDef": "Each piece of information lives in exactly one place, and everything else reads or derives it from there.",
+  "whyItMatters": "It tells the agent to stop copying state around, which is how screens end up contradicting each other.",
+  "symptoms": [
+   "two screens show different numbers",
+   "state copied in many places",
+   "price updated here but not there",
+   "sync bugs"
+  ],
+  "vaguePrompt": "The cart count is wrong on some pages, fix it."
+ },
+ "separation-of-concerns": {
+  "term": "Separation of Concerns",
+  "subCategory": "Architecture",
+  "shortDef": "Split code so that each part handles one job, such as display, business rules or data access.",
+  "whyItMatters": "It gives the agent a clear map, so a design change does not break the payment logic.",
+  "symptoms": [
+   "one giant component",
+   "SQL inside the button click",
+   "changing the UI breaks the logic",
+   "impossible to test"
+  ],
+  "vaguePrompt": "This file is a mess, clean it up."
+ },
+ "dependency-injection": {
+  "term": "Dependency Injection",
+  "subCategory": "Architecture",
+  "shortDef": "A piece of code receives the tools it needs from the outside instead of creating them itself.",
+  "whyItMatters": "It lets the agent swap the real email or payment service for a fake one in tests.",
+  "symptoms": [
+   "tests send real emails",
+   "cannot swap the provider",
+   "hard-coded client everywhere",
+   "mocking is painful"
+  ],
+  "vaguePrompt": "I want to test this without calling Stripe for real."
+ },
+ "explicit-state-machine": {
+  "term": "State Machine (UI/Backend)",
+  "subCategory": "Architecture",
+  "shortDef": "A list of the states a screen or record can be in, with the only allowed transitions between them.",
+  "whyItMatters": "It removes impossible combinations like loading and error at once, or a refund on an unpaid order.",
+  "symptoms": [
+   "spinner and error shown together",
+   "too many boolean flags",
+   "order shipped before payment",
+   "weird in-between screens"
+  ],
+  "vaguePrompt": "The form sometimes stays stuck loading."
+ },
+ "event-driven-architecture": {
+  "term": "Event-Driven Architecture",
+  "subCategory": "Architecture",
+  "shortDef": "Parts of the system announce what happened, and other parts react, without calling each other directly.",
+  "whyItMatters": "It lets the agent add a reaction, such as a welcome email, without editing the signup code.",
+  "symptoms": [
+   "signup does ten things",
+   "one slow step blocks all",
+   "adding a step breaks checkout",
+   "tightly coupled modules"
+  ],
+  "vaguePrompt": "After signup I also want to do a bunch of stuff."
+ }
+}

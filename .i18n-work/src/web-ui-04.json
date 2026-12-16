@@ -1,0 +1,262 @@
+{
+ "sticky-table-header": {
+  "term": "Sticky Table Header",
+  "subCategory": "Data tables and lists",
+  "shortDef": "The column titles stay visible at the top while the table rows scroll.",
+  "whyItMatters": "It keeps each number readable without scrolling back up to know what it means.",
+  "symptoms": [
+   "lose column names on scroll",
+   "freeze top row like Excel",
+   "long table confusing",
+   "header should stay"
+  ],
+  "vaguePrompt": "Keep the table titles visible."
+ },
+ "column-pinning": {
+  "term": "Column Pinning",
+  "subCategory": "Data tables and lists",
+  "shortDef": "Chosen columns stay stuck to the left or right while the others scroll sideways.",
+  "whyItMatters": "It keeps the row identity and actions visible in a wide table.",
+  "symptoms": [
+   "table too wide",
+   "keep the name visible",
+   "actions column off screen",
+   "freeze first column"
+  ],
+  "vaguePrompt": "The table is too wide to read."
+ },
+ "expandable-row": {
+  "term": "Expandable Row",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A table row that opens to reveal extra details just below itself.",
+  "whyItMatters": "It shows detail on demand without extra columns or leaving the list.",
+  "symptoms": [
+   "chevron next to the row",
+   "too many columns",
+   "see order details inline",
+   "open a line"
+  ],
+  "vaguePrompt": "Show more info for each row."
+ },
+ "filter-pill-bar": {
+  "term": "Filter Pill Bar",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A row of pill buttons showing the active filters and letting you add or remove them.",
+  "whyItMatters": "It makes the current filtering obvious and editable in one click.",
+  "symptoms": [
+   "filter chips above table",
+   "not sure what is filtered",
+   "remove one filter",
+   "Linear style filters"
+  ],
+  "vaguePrompt": "Add filters above the list."
+ },
+ "saved-view": {
+  "term": "Saved View",
+  "subCategory": "Data tables and lists",
+  "shortDef": "A named combination of filters, sorting and columns that can be reopened later.",
+  "whyItMatters": "It spares people rebuilding the same setup every day and lets teams share it.",
+  "symptoms": [
+   "save my filters",
+   "same setup every morning",
+   "Notion views",
+   "share this table configuration"
+  ],
+  "vaguePrompt": "Let users keep their filters."
+ },
+ "progress-stepper": {
+  "term": "Progress Stepper",
+  "subCategory": "Navigation",
+  "shortDef": "A line of labelled steps showing what is done, where you are and what is left.",
+  "whyItMatters": "It is the progress display itself, useful for orders and setup even without a form.",
+  "symptoms": [
+   "order tracking steps",
+   "where am I in the process",
+   "circles connected by a line",
+   "delivery status"
+  ],
+  "vaguePrompt": "Show the order progress."
+ },
+ "wizard-modal": {
+  "term": "Wizard Modal",
+  "subCategory": "Overlays and menus",
+  "shortDef": "A dialog that guides a short task through several screens without leaving the page.",
+  "whyItMatters": "It asks to protect entered data, so closing by accident does not wipe the work.",
+  "symptoms": [
+   "popup with next and back",
+   "setup window in steps",
+   "lost everything by clicking outside",
+   "create project dialog"
+  ],
+  "vaguePrompt": "Make creating a project guided."
+ },
+ "keyboard-shortcut-hint": {
+  "term": "Keyboard Shortcut Hint",
+  "subCategory": "Practical accessibility",
+  "shortDef": "A small key label shown next to an action to teach its shortcut.",
+  "whyItMatters": "It makes shortcuts discoverable without a manual.",
+  "symptoms": [
+   "show Ctrl K next to search",
+   "little key badges",
+   "nobody knows the shortcuts",
+   "kbd style"
+  ],
+  "vaguePrompt": "Tell users about shortcuts."
+ },
+ "skip-to-content-link": {
+  "term": "Skip-to-Content Link",
+  "subCategory": "Practical accessibility",
+  "shortDef": "A link hidden until focused that jumps past the menu straight to the main content.",
+  "whyItMatters": "It saves keyboard users from tabbing through the whole navigation on every page.",
+  "symptoms": [
+   "too many tabs before content",
+   "keyboard user stuck in menu",
+   "accessibility audit failed",
+   "bypass blocks"
+  ],
+  "vaguePrompt": "Make keyboard navigation faster."
+ },
+ "aria-live-region": {
+  "term": "Live Region ARIA",
+  "subCategory": "Practical accessibility",
+  "shortDef": "A zone whose text changes are read aloud by screen readers without moving focus.",
+  "whyItMatters": "It makes toasts, counters and async results perceivable to blind users.",
+  "symptoms": [
+   "screen reader says nothing",
+   "saved message is silent",
+   "search results not announced",
+   "aria live"
+  ],
+  "vaguePrompt": "Blind users miss the confirmation."
+ },
+ "color-blind-safe-palette": {
+  "term": "Color-Blind Safe Palette",
+  "subCategory": "Practical accessibility",
+  "shortDef": "Colors chosen so they stay distinct with common color vision deficiencies.",
+  "whyItMatters": "It asks to back color with labels, icons or patterns, mostly in charts and statuses.",
+  "symptoms": [
+   "red and green look the same",
+   "chart lines impossible to tell apart",
+   "daltonism",
+   "status only by color"
+  ],
+  "vaguePrompt": "Fix the chart colors for everyone."
+ },
+ "high-contrast-mode": {
+  "term": "High Contrast Mode",
+  "subCategory": "Practical accessibility",
+  "shortDef": "A display setting that forces strong contrasts and replaces the site colors.",
+  "whyItMatters": "It asks to keep borders, focus and icons visible under forced colors.",
+  "symptoms": [
+   "Windows contrast theme breaks site",
+   "buttons become invisible",
+   "prefers contrast",
+   "forced colors"
+  ],
+  "vaguePrompt": "Make it work in high contrast."
+ },
+ "touch-target-44px": {
+  "term": "Touch Target 44px",
+  "subCategory": "Practical accessibility",
+  "shortDef": "A tappable area of at least 44 by 44 CSS pixels, even when the icon looks smaller.",
+  "whyItMatters": "It prevents mis-taps by enlarging the hit area without enlarging the drawing.",
+  "symptoms": [
+   "buttons hard to tap",
+   "I tap the wrong icon",
+   "links too close",
+   "fat finger problem"
+  ],
+  "vaguePrompt": "Buttons are too small on phone."
+ },
+ "thumb-zone": {
+  "term": "Thumb Zone",
+  "subCategory": "Mobile patterns",
+  "shortDef": "The part of a phone screen reachable comfortably by the thumb of the holding hand.",
+  "whyItMatters": "It guides where to put frequent actions and where to keep risky ones away.",
+  "symptoms": [
+   "button at the top too far",
+   "one handed use",
+   "stretch to reach",
+   "primary action placement"
+  ],
+  "vaguePrompt": "Make it usable with one hand."
+ },
+ "pull-to-dismiss": {
+  "term": "Pull-to-Dismiss",
+  "subCategory": "Mobile patterns",
+  "shortDef": "Dragging a sheet or image downward to close it, with the view following the finger.",
+  "whyItMatters": "It asks for a distance and speed threshold and a spring back when it is not reached.",
+  "symptoms": [
+   "swipe down to close",
+   "Instagram photo dismiss",
+   "close button unreachable",
+   "modal follows finger"
+  ],
+  "vaguePrompt": "Let me swipe to close."
+ },
+ "swipe-actions": {
+  "term": "Swipe Actions",
+  "subCategory": "Mobile patterns",
+  "shortDef": "Sliding a list row sideways reveals buttons such as archive or delete.",
+  "whyItMatters": "It speeds up repeated list chores, with a visible alternative for those who cannot swipe.",
+  "symptoms": [
+   "swipe to delete",
+   "Mail app gesture",
+   "reveal archive button",
+   "row slides left"
+  ],
+  "vaguePrompt": "Add swipe to delete."
+ },
+ "carousel-dots-vs-peek": {
+  "term": "Carousel Dots vs Peek",
+  "subCategory": "Mobile patterns",
+  "shortDef": "Two ways to signal more slides: dots below, or a slice of the next card showing at the edge.",
+  "whyItMatters": "Peek invites the swipe far better, while dots only give a position.",
+  "symptoms": [
+   "users do not swipe",
+   "show part of the next card",
+   "dots under slider",
+   "carousel ignored"
+  ],
+  "vaguePrompt": "Improve the carousel."
+ },
+ "lightbox-gallery": {
+  "term": "Lightbox Gallery",
+  "subCategory": "Overlays and menus",
+  "shortDef": "Thumbnails that open a full screen viewer with previous, next and close.",
+  "whyItMatters": "It asks for zoom, keyboard control, focus return and lazy loading of large images.",
+  "symptoms": [
+   "click image to enlarge",
+   "photo viewer",
+   "pictures open in new tab",
+   "fullscreen gallery"
+  ],
+  "vaguePrompt": "Make photos bigger when clicked."
+ },
+ "comparison-slider": {
+  "term": "Comparison Slider",
+  "subCategory": "Product components",
+  "shortDef": "Two overlaid images split by a handle you drag to reveal one or the other.",
+  "whyItMatters": "It proves a transformation better than two images side by side.",
+  "symptoms": [
+   "before after photo",
+   "drag to reveal",
+   "show the retouching",
+   "split image handle"
+  ],
+  "vaguePrompt": "Show before and after."
+ },
+ "pricing-toggle": {
+  "term": "Pricing Toggle Annual/Monthly",
+  "subCategory": "Product components",
+  "shortDef": "A switch that shows plan prices billed monthly or yearly.",
+  "whyItMatters": "It asks to state the saving and the real amount billed, without misleading.",
+  "symptoms": [
+   "monthly yearly switch",
+   "2 months free badge",
+   "pricing page toggle",
+   "show discount for annual"
+  ],
+  "vaguePrompt": "Add yearly pricing."
+ }
+}

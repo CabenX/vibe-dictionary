@@ -1,0 +1,262 @@
+{
+ "error-budget-slo": {
+  "term": "Error Budget / SLO",
+  "subCategory": "Operations",
+  "shortDef": "An SLO is a reliability target. The error budget is the failure you are allowed before breaking it.",
+  "whyItMatters": "It tells you when to ship features and when to stop and fix stability.",
+  "symptoms": [
+   "chasing 100 percent uptime",
+   "no idea if it is reliable enough",
+   "alerts for everything",
+   "features versus bugs debate"
+  ],
+  "vaguePrompt": "The app should basically never fail."
+ },
+ "synthetic-monitoring": {
+  "term": "Synthetic Monitoring",
+  "subCategory": "Operations",
+  "shortDef": "A robot that runs key journeys on your live site at regular intervals and alerts on failure.",
+  "whyItMatters": "It catches a broken signup at 3 a.m. before a real visitor does.",
+  "symptoms": [
+   "customers report outages first",
+   "login broke silently",
+   "site up but checkout broken",
+   "no night coverage"
+  ],
+  "vaguePrompt": "Warn me if the site is broken."
+ },
+ "bundle-analyzer": {
+  "term": "Bundle Analyzer",
+  "subCategory": "Performance",
+  "shortDef": "A visual map of everything in your shipped JavaScript and how much each part weighs.",
+  "whyItMatters": "It replaces guessing with evidence about which library bloats the page.",
+  "symptoms": [
+   "bundle of several megabytes",
+   "one library for one function",
+   "build warns chunk too large",
+   "slow first load"
+  ],
+  "vaguePrompt": "The app is heavy, make it lighter."
+ },
+ "critical-rendering-path": {
+  "term": "Critical Rendering Path",
+  "subCategory": "Performance",
+  "shortDef": "The files and steps the browser needs before it can draw the first useful content.",
+  "whyItMatters": "It targets the blocking CSS, fonts and scripts behind a white screen.",
+  "symptoms": [
+   "white screen for seconds",
+   "render-blocking resources warning",
+   "text invisible until font loads",
+   "everything waits for one script"
+  ],
+  "vaguePrompt": "The page stays white too long."
+ },
+ "core-web-vitals": {
+  "term": "Core Web Vitals (LCP/INP/CLS)",
+  "subCategory": "Performance",
+  "shortDef": "Three measures of user experience: main content load (LCP), response to input (INP) and layout stability (CLS).",
+  "whyItMatters": "They give the agent precise targets instead of a vague request to make it faster.",
+  "symptoms": [
+   "button moves when I tap",
+   "slow to react to clicks",
+   "hero appears late",
+   "red scores in Search Console"
+  ],
+  "vaguePrompt": "Improve my Google speed score."
+ },
+ "edge-middleware": {
+  "term": "Edge Middleware",
+  "subCategory": "Rendering",
+  "shortDef": "Small code that runs on a server near the visitor before the request reaches the page.",
+  "whyItMatters": "Redirects, language choice and access checks happen without a full round trip.",
+  "symptoms": [
+   "page flashes then redirects",
+   "wrong language on first load",
+   "private page briefly visible",
+   "slow redirects abroad"
+  ],
+  "vaguePrompt": "Redirect users to their language."
+ },
+ "incremental-static-regeneration": {
+  "term": "Incremental Static Regeneration (ISR)",
+  "subCategory": "Rendering",
+  "shortDef": "Prebuilt pages that are rebuilt one by one in the background after a delay or a content change.",
+  "whyItMatters": "You keep static speed without rebuilding the whole site for one edit.",
+  "symptoms": [
+   "full rebuild takes forever",
+   "prices stay outdated",
+   "every visit hits the database",
+   "edits need a redeploy"
+  ],
+  "vaguePrompt": "My product pages are not updating."
+ },
+ "streaming-ssr-suspense": {
+  "term": "Streaming SSR / Suspense",
+  "subCategory": "Rendering",
+  "shortDef": "Sending HTML in pieces as each part is ready, with placeholders for slow sections.",
+  "whyItMatters": "One slow query no longer blocks the whole page.",
+  "symptoms": [
+   "blank screen for seconds",
+   "slowest widget delays all",
+   "full page spinner",
+   "poor first paint"
+  ],
+  "vaguePrompt": "The dashboard loads slowly."
+ },
+ "partial-prerendering": {
+  "term": "Partial Prerendering",
+  "subCategory": "Rendering",
+  "shortDef": "A page whose static shell is built ahead while dynamic holes are filled per request.",
+  "whyItMatters": "It mixes cached speed with personal content; check framework support first.",
+  "symptoms": [
+   "whole page dynamic for one username",
+   "cart icon forces no cache",
+   "slow landing page",
+   "static or personal, not both"
+  ],
+  "vaguePrompt": "Make the home page fast but personal."
+ },
+ "optimistic-mutation": {
+  "term": "Optimistic Mutation",
+  "subCategory": "Data & sync",
+  "shortDef": "Updating the screen before the server confirms, and reverting if it fails.",
+  "whyItMatters": "Actions feel instant while errors stay honest.",
+  "symptoms": [
+   "like button feels laggy",
+   "spinner on every click",
+   "users double click",
+   "change vanishes silently"
+  ],
+  "vaguePrompt": "Make the like button faster."
+ },
+ "stale-while-revalidate": {
+  "term": "Stale-While-Revalidate (SWR)",
+  "subCategory": "Performance",
+  "shortDef": "Show the cached value at once, then fetch a fresh one in the background.",
+  "whyItMatters": "Repeat views feel instant without keeping old data forever.",
+  "symptoms": [
+   "spinner on every return",
+   "same data refetched",
+   "screen empties on refresh",
+   "slow back navigation"
+  ],
+  "vaguePrompt": "Stop reloading the list each time."
+ },
+ "request-deduplication": {
+  "term": "Request Deduplication",
+  "subCategory": "Performance",
+  "shortDef": "Sharing one in-flight request between all callers asking for the same data.",
+  "whyItMatters": "It cuts repeated load without caching stale results.",
+  "symptoms": [
+   "same call five times in network tab",
+   "each component fetches the user",
+   "server spikes on page load",
+   "rate limit hit early"
+  ],
+  "vaguePrompt": "Why so many requests?"
+ },
+ "prefetch-on-hover": {
+  "term": "Prefetch on Hover",
+  "subCategory": "Performance",
+  "shortDef": "Loading the next page or its data when the pointer approaches a link.",
+  "whyItMatters": "The wait happens before the click.",
+  "symptoms": [
+   "navigation feels sluggish",
+   "loader after every click",
+   "detail page slow to open",
+   "everything prefetched wastes data"
+  ],
+  "vaguePrompt": "Make navigation instant."
+ },
+ "web-workers": {
+  "term": "Web Workers / Off-Main-Thread",
+  "subCategory": "Performance",
+  "shortDef": "Running heavy JavaScript in a separate thread so the interface stays responsive.",
+  "whyItMatters": "Parsing or filtering large data stops freezing clicks and animations.",
+  "symptoms": [
+   "page freezes on import",
+   "typing lags",
+   "animation stutters",
+   "browser says page unresponsive"
+  ],
+  "vaguePrompt": "The CSV import freezes the app."
+ },
+ "indexeddb-storage": {
+  "term": "IndexedDB Local Storage",
+  "subCategory": "Data & sync",
+  "shortDef": "A database built into the browser for large structured data.",
+  "whyItMatters": "localStorage is small and blocks the page; IndexedDB does neither.",
+  "symptoms": [
+   "quota exceeded error",
+   "drafts lost on reload",
+   "large JSON slows the page",
+   "no offline data"
+  ],
+  "vaguePrompt": "Save the data in the browser."
+ },
+ "local-first-architecture": {
+  "term": "Local-First Architecture",
+  "subCategory": "Data & sync",
+  "shortDef": "The device holds the main working copy and syncs with the server when possible.",
+  "whyItMatters": "The app works offline and answers instantly, at the price of sync conflicts.",
+  "symptoms": [
+   "app useless without network",
+   "work lost in the train",
+   "every keystroke waits",
+   "user wants to own data"
+  ],
+  "vaguePrompt": "It should work offline."
+ },
+ "crdt-sync": {
+  "term": "CRDT Conflict-Free Sync",
+  "subCategory": "Data & sync",
+  "shortDef": "Data types whose copies can be edited separately and always merge to the same result.",
+  "whyItMatters": "It enables live collaboration without one person overwriting another.",
+  "symptoms": [
+   "last save wins",
+   "colleague’s text vanishes",
+   "offline edits clash",
+   "document locked by one user"
+  ],
+  "vaguePrompt": "Let two people edit together."
+ },
+ "webrtc-peer-to-peer": {
+  "term": "WebRTC Peer-to-Peer",
+  "subCategory": "Data & sync",
+  "shortDef": "A browser technology that sends audio, video or data directly between devices.",
+  "whyItMatters": "It lowers delay, but still needs a signaling server and often a relay.",
+  "symptoms": [
+   "call fails on office wifi",
+   "video via server is costly",
+   "high latency",
+   "works only on the same network"
+  ],
+  "vaguePrompt": "Add video calls."
+ },
+ "chunked-file-streaming": {
+  "term": "Chunked File Streaming",
+  "subCategory": "Data & sync",
+  "shortDef": "Reading and sending a file in small pieces instead of loading it fully in memory.",
+  "whyItMatters": "Large files stop crashing servers and browsers.",
+  "symptoms": [
+   "server out of memory on upload",
+   "large export times out",
+   "no progress bar",
+   "mobile tab crashes"
+  ],
+  "vaguePrompt": "Big files crash my app."
+ },
+ "resumable-upload-tus": {
+  "term": "Resumable Upload (TUS)",
+  "subCategory": "Data & sync",
+  "shortDef": "An upload that continues from the last received byte after an interruption; TUS is an open protocol for it.",
+  "whyItMatters": "A weak connection no longer means starting a video upload again.",
+  "symptoms": [
+   "upload fails at 90 percent",
+   "mobile users give up",
+   "restart from zero",
+   "no pause button"
+  ],
+  "vaguePrompt": "Video uploads keep failing."
+ }
+}

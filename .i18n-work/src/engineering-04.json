@@ -1,0 +1,262 @@
+{
+ "load-balancer": {
+  "term": "Load Balancer",
+  "subCategory": "Infrastructure",
+  "shortDef": "A component that spreads incoming requests across several copies of your app.",
+  "whyItMatters": "It lets you add capacity and survive one instance dying, provided the app keeps no local state.",
+  "symptoms": [
+   "one server is overloaded",
+   "site down when it restarts",
+   "users logged out at random",
+   "need two instances"
+  ],
+  "vaguePrompt": "My server cannot handle the traffic, scale it."
+ },
+ "liveness-vs-readiness-probe": {
+  "term": "Health Probe (Liveness vs Readiness)",
+  "subCategory": "Reliability",
+  "shortDef": "Liveness asks whether the process must be restarted. Readiness asks whether it can receive traffic now.",
+  "whyItMatters": "Mixing them up causes restart loops when only the database is slow.",
+  "symptoms": [
+   "containers restart endlessly",
+   "errors right after deploy",
+   "traffic sent to a booting app",
+   "database down kills all pods"
+  ],
+  "vaguePrompt": "The server keeps restarting by itself."
+ },
+ "graceful-shutdown": {
+  "term": "Graceful Shutdown",
+  "subCategory": "Reliability",
+  "shortDef": "When asked to stop, the app refuses new work, finishes what is running, closes connections, then exits.",
+  "whyItMatters": "It prevents cut requests and half-done jobs on every deploy.",
+  "symptoms": [
+   "errors during each deploy",
+   "jobs cut in the middle",
+   "connections left open",
+   "process killed abruptly"
+  ],
+  "vaguePrompt": "Deploying makes some users get an error."
+ },
+ "zero-downtime-migration": {
+  "term": "Zero-Downtime Migration",
+  "subCategory": "Delivery",
+  "shortDef": "Changing the database while the app keeps running, with old and new code both working during the switch.",
+  "whyItMatters": "It stops the agent from renaming a column in one step and breaking the live version.",
+  "symptoms": [
+   "site down during migration",
+   "table locked for minutes",
+   "old version crashes after rename",
+   "maintenance page needed"
+  ],
+  "vaguePrompt": "Rename this column in production."
+ },
+ "expand-and-contract": {
+  "term": "Expand-and-Contract Pattern",
+  "subCategory": "Delivery",
+  "shortDef": "Add the new structure, write to both, move the data and readers, then remove the old one.",
+  "whyItMatters": "It names the exact safe sequence for breaking changes to a database or an API.",
+  "symptoms": [
+   "split a name field in two",
+   "change an API field type",
+   "cannot roll back after migration",
+   "big bang refactor"
+  ],
+  "vaguePrompt": "Change full_name into first and last name."
+ },
+ "canary-release": {
+  "term": "Canary Release",
+  "subCategory": "Delivery",
+  "shortDef": "Release a new version to a small share of users first, then widen if the numbers stay healthy.",
+  "whyItMatters": "A bad release then hurts 5% of people instead of everyone.",
+  "symptoms": [
+   "every bug hits all users",
+   "scared to deploy on Friday",
+   "risky rewrite of checkout",
+   "want to test on real traffic"
+  ],
+  "vaguePrompt": "Deploy the new checkout carefully."
+ },
+ "shadow-traffic": {
+  "term": "Shadow Traffic",
+  "subCategory": "Delivery",
+  "shortDef": "Copy real requests to a new version and compare its answers, without showing them to users.",
+  "whyItMatters": "It tests a rewrite on real data with no visible risk, as long as writes and emails are disabled.",
+  "symptoms": [
+   "rewriting the pricing engine",
+   "tests miss real cases",
+   "new model or search ranking",
+   "cannot afford a wrong result"
+  ],
+  "vaguePrompt": "Check the new pricing gives the same results."
+ },
+ "feature-kill-switch": {
+  "term": "Feature Kill Switch",
+  "subCategory": "Operations",
+  "shortDef": "A setting that turns off one feature instantly in production, without redeploying.",
+  "whyItMatters": "When an AI feature burns money or a page misbehaves, you stop it in seconds.",
+  "symptoms": [
+   "AI costs explode overnight",
+   "need to disable it now",
+   "deploy takes 15 minutes",
+   "third-party service misbehaves"
+  ],
+  "vaguePrompt": "I want to be able to turn the AI chat off fast."
+ },
+ "secret-rotation": {
+  "term": "Secret Rotation",
+  "subCategory": "Security",
+  "shortDef": "Replacing keys and passwords regularly, or at once after a leak, without breaking the app.",
+  "whyItMatters": "A leaked key stays dangerous until revoked; deleting it from the code is not enough.",
+  "symptoms": [
+   "API key pushed to GitHub",
+   "former contractor still has access",
+   "same key for years",
+   "strange usage on the bill"
+  ],
+  "vaguePrompt": "I committed my key by mistake, remove it."
+ },
+ "least-privilege-iam": {
+  "term": "Least Privilege IAM",
+  "subCategory": "Security",
+  "shortDef": "Each user, service and key gets only the permissions it needs, and nothing more.",
+  "whyItMatters": "It limits the damage when a key leaks or an agent runs a wrong command.",
+  "symptoms": [
+   "admin key used everywhere",
+   "agent can drop production",
+   "one token does everything",
+   "public bucket"
+  ],
+  "vaguePrompt": "Give the app access to the storage."
+ },
+ "sliding-window-rate-limit": {
+  "term": "Rate-Limit Sliding Window",
+  "subCategory": "Security",
+  "shortDef": "A request limit counted over the last N seconds at every moment, not reset on the clock minute.",
+  "whyItMatters": "A fixed window allows a double burst around the reset; a sliding one does not.",
+  "symptoms": [
+   "burst right at minute change",
+   "limit bypassed by timing",
+   "brute force still gets through",
+   "counter resets too cleanly"
+  ],
+  "vaguePrompt": "People still get around my request limit."
+ },
+ "ip-allowlist": {
+  "term": "IP Allowlist",
+  "subCategory": "Security",
+  "shortDef": "Only requests coming from approved network addresses are accepted.",
+  "whyItMatters": "It is a cheap extra lock on admin panels and databases, not a replacement for login.",
+  "symptoms": [
+   "admin page reachable by anyone",
+   "database open to the internet",
+   "webhook from unknown sources",
+   "bots probing the server"
+  ],
+  "vaguePrompt": "Only I should be able to open the admin."
+ },
+ "presigned-upload-url": {
+  "term": "Signed URL / Presigned Upload",
+  "subCategory": "Security",
+  "shortDef": "A temporary link, signed by your server, that lets someone upload or download one file directly from storage.",
+  "whyItMatters": "Large files skip your server, and private files stay private.",
+  "symptoms": [
+   "upload fails on large files",
+   "private files have public links",
+   "server bandwidth bill",
+   "request body too large"
+  ],
+  "vaguePrompt": "Let users upload big files."
+ },
+ "multipart-file-upload": {
+  "term": "Multipart File Upload",
+  "subCategory": "Performance",
+  "shortDef": "A file sent in pieces, so a failed piece can be retried without restarting everything.",
+  "whyItMatters": "It makes video and backup uploads survive weak connections and allows a progress bar.",
+  "symptoms": [
+   "upload restarts from zero",
+   "fails at 90 percent",
+   "no progress shown",
+   "large videos on mobile data"
+  ],
+  "vaguePrompt": "Video uploads keep failing."
+ },
+ "image-optimization-webp-avif": {
+  "term": "Image Optimization (WebP/AVIF)",
+  "subCategory": "Performance",
+  "shortDef": "Serving images in modern compressed formats and at the size actually displayed.",
+  "whyItMatters": "Oversized images are often the first cause of a slow page.",
+  "symptoms": [
+   "page takes ages on phone",
+   "images of several megabytes",
+   "poor Lighthouse score",
+   "layout jumps when images load"
+  ],
+  "vaguePrompt": "My site is slow, compress the images."
+ },
+ "service-worker-offline-cache": {
+  "term": "Service Worker / Offline Cache",
+  "subCategory": "Performance",
+  "shortDef": "A background script in the browser that can answer requests from a local cache, even offline.",
+  "whyItMatters": "It makes a web app installable and usable with no network, if you decide how it updates.",
+  "symptoms": [
+   "app is blank without network",
+   "users stuck on an old version",
+   "installable web app",
+   "spotty connection on site"
+  ],
+  "vaguePrompt": "Make the app work without internet."
+ },
+ "push-notification-token": {
+  "term": "Push Notification Token",
+  "subCategory": "Mobile",
+  "shortDef": "A unique address given to one app on one device, used to send it notifications.",
+  "whyItMatters": "Tokens change and expire, so naming them makes the agent store, refresh and delete them properly.",
+  "symptoms": [
+   "notifications stopped arriving",
+   "wrong user receives them",
+   "only one device gets alerts",
+   "errors for uninstalled apps"
+  ],
+  "vaguePrompt": "Add notifications to my app."
+ },
+ "deep-linking-universal-links": {
+  "term": "Deep Linking / Universal Links",
+  "subCategory": "Mobile",
+  "shortDef": "Links that open a precise screen inside the app, or the website if the app is not installed.",
+  "whyItMatters": "Emails and shares then land on the right content instead of the home screen.",
+  "symptoms": [
+   "email link opens the browser",
+   "shared link lands on home",
+   "password reset leaves the app",
+   "no link to a product screen"
+  ],
+  "vaguePrompt": "Links should open in the app."
+ },
+ "app-store-metadata": {
+  "term": "App Store Metadata & Screenshots",
+  "subCategory": "Mobile",
+  "shortDef": "The name, subtitle, description, keywords and screenshots that present your app in the stores.",
+  "whyItMatters": "They decide installs and can get a submission rejected if inaccurate.",
+  "symptoms": [
+   "app invisible in search",
+   "few installs per view",
+   "rejected for screenshots",
+   "blank store page"
+  ],
+  "vaguePrompt": "Prepare my app for the store."
+ },
+ "crash-reporting-sentry": {
+  "term": "Crash Reporting (Sentry)",
+  "subCategory": "Operations",
+  "shortDef": "A tool that records each error with its stack trace, version and context, and groups duplicates.",
+  "whyItMatters": "You learn about bugs before users write, and you can paste a real trace to the agent.",
+  "symptoms": [
+   "users say it just crashed",
+   "cannot reproduce",
+   "minified unreadable errors",
+   "bugs found days later"
+  ],
+  "vaguePrompt": "Some people say the app crashes."
+ }
+}

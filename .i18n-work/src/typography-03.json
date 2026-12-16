@@ -1,0 +1,262 @@
+{
+ "stylistic-alternates": {
+  "term": "Stylistic Alternates",
+  "subCategory": "OpenType features",
+  "shortDef": "Optional versions of certain letters included in a font, such as a single-story a.",
+  "whyItMatters": "It personalises a common font without changing it.",
+  "symptoms": [
+   "different shape of the a",
+   "Inter looks generic",
+   "ss01 setting",
+   "custom looking letters"
+  ],
+  "vaguePrompt": "Change the look of some letters."
+ },
+ "swash": {
+  "term": "Swash",
+  "subCategory": "OpenType features",
+  "shortDef": "A letter with a long decorative flourish, often a capital or a final stroke.",
+  "whyItMatters": "It adds flair to one initial or a logo, never to whole paragraphs.",
+  "symptoms": [
+   "fancy capital with a tail",
+   "wedding invitation letters",
+   "flourish on the logo",
+   "decorative initial"
+  ],
+  "vaguePrompt": "Make the first letter fancy."
+ },
+ "glyph": {
+  "term": "Glyph",
+  "subCategory": "OpenType features",
+  "shortDef": "One drawn shape inside a font: a character, a variant, a ligature or a symbol.",
+  "whyItMatters": "It explains missing characters shown as empty boxes and guides font choice.",
+  "symptoms": [
+   "squares instead of characters",
+   "accent missing",
+   "symbol falls back to another font",
+   "tofu boxes"
+  ],
+  "vaguePrompt": "Some letters show as squares."
+ },
+ "baseline-shift": {
+  "term": "Baseline Shift",
+  "subCategory": "Spacing and rhythm",
+  "shortDef": "Moving a few characters up or down from the line on which the text sits.",
+  "whyItMatters": "It fixes currency signs, icons or marks that look off beside words.",
+  "symptoms": [
+   "euro sign sits too low",
+   "icon not aligned with text",
+   "raise the small symbol",
+   "trademark placement"
+  ],
+  "vaguePrompt": "The currency symbol looks off."
+ },
+ "em-vs-rem-units": {
+  "term": "Em vs Rem Units",
+  "subCategory": "Units and sizing",
+  "shortDef": "em is relative to the current font size; rem is relative to the root font size.",
+  "whyItMatters": "It respects user zoom settings and avoids sizes that multiply when nested.",
+  "symptoms": [
+   "text gets bigger when nested",
+   "user font setting ignored",
+   "pixels everywhere",
+   "spacing should follow text"
+  ],
+  "vaguePrompt": "Make text sizes consistent."
+ },
+ "ch-unit": {
+  "term": "Ch Unit",
+  "subCategory": "Units and sizing",
+  "shortDef": "A CSS unit equal to the width of the character zero in the current font.",
+  "whyItMatters": "It limits line length by characters, whatever the font size.",
+  "symptoms": [
+   "lines too long on wide screen",
+   "limit paragraph width",
+   "65 characters",
+   "input width for a code"
+  ],
+  "vaguePrompt": "Paragraphs are too wide."
+ },
+ "viewport-clamp-formula": {
+  "term": "Viewport Clamp Formula",
+  "subCategory": "Units and sizing",
+  "shortDef": "The calculation inside clamp() mixing rem and vw so a size grows between two screen widths.",
+  "whyItMatters": "It replaces several breakpoints with one predictable, zoom-friendly line.",
+  "symptoms": [
+   "title too big on phone",
+   "many media queries for font size",
+   "vw text does not zoom",
+   "calculate fluid size"
+  ],
+  "vaguePrompt": "Make the title scale with the screen."
+ },
+ "line-height-ratio": {
+  "term": "Line-Height Ratio",
+  "subCategory": "Spacing and rhythm",
+  "shortDef": "Line spacing written as a unitless multiple of the font size.",
+  "whyItMatters": "It scales correctly in children, with loose body text and tight headlines.",
+  "symptoms": [
+   "lines overlap on big titles",
+   "line height in px",
+   "paragraph feels dense",
+   "title lines too far apart"
+  ],
+  "vaguePrompt": "The line spacing feels wrong."
+ },
+ "paragraph-spacing": {
+  "term": "Paragraph Spacing",
+  "subCategory": "Spacing and rhythm",
+  "shortDef": "The space separating two paragraphs, usually set in relation to the text size.",
+  "whyItMatters": "It groups ideas without empty lines typed by hand.",
+  "symptoms": [
+   "wall of text",
+   "double enter to add space",
+   "paragraphs stick together",
+   "uneven gaps in article"
+  ],
+  "vaguePrompt": "The article is a wall of text."
+ },
+ "indent-vs-block-gap": {
+  "term": "Indentation vs Block Gap",
+  "subCategory": "Spacing and rhythm",
+  "shortDef": "Two ways to mark a new paragraph: indent its first line or leave a space before it.",
+  "whyItMatters": "Choosing only one avoids a doubled, hesitant layout.",
+  "symptoms": [
+   "book style indent",
+   "both indent and space",
+   "first line tab",
+   "web text versus novel"
+  ],
+  "vaguePrompt": "Format the paragraphs properly."
+ },
+ "running-header": {
+  "term": "Running Header",
+  "subCategory": "Editorial layout",
+  "shortDef": "A small repeated line at the top of pages giving the book, chapter or section.",
+  "whyItMatters": "It keeps readers oriented in long documents and PDFs.",
+  "symptoms": [
+   "chapter name on every page",
+   "ebook export header",
+   "reader lost in long doc",
+   "top of page title"
+  ],
+  "vaguePrompt": "Show the chapter at the top of pages."
+ },
+ "folio-page-number": {
+  "term": "Folio / Page Number",
+  "subCategory": "Editorial layout",
+  "shortDef": "The page number and its placement in a printed or paginated document.",
+  "whyItMatters": "It specifies position, format and pages without numbers.",
+  "symptoms": [
+   "add page numbers",
+   "PDF has no numbers",
+   "number on the cover",
+   "page x of y"
+  ],
+  "vaguePrompt": "Add numbers to the pages."
+ },
+ "pull-out-box": {
+  "term": "Pull-Out Box",
+  "subCategory": "Editorial layout",
+  "shortDef": "A boxed side block holding extra information apart from the main text.",
+  "whyItMatters": "It adds depth without breaking the reading flow.",
+  "symptoms": [
+   "sidebar box in article",
+   "did you know block",
+   "too much detail in the text",
+   "boxed aside"
+  ],
+  "vaguePrompt": "Put the extra info aside."
+ },
+ "callout-hierarchy": {
+  "term": "Callout Typographic Hierarchy",
+  "subCategory": "Editorial layout",
+  "shortDef": "The order of size, weight and color that makes a note, tip or warning readable in layers.",
+  "whyItMatters": "It makes the label and the key sentence pop without shouting everything.",
+  "symptoms": [
+   "warning box all bold",
+   "tip and body look same",
+   "too many colors in notes",
+   "docs callouts"
+  ],
+  "vaguePrompt": "Make the warning box clearer."
+ },
+ "lead-in-bold": {
+  "term": "Lead-In Bold",
+  "subCategory": "Editorial layout",
+  "shortDef": "The first words of a paragraph or bullet set in bold as a mini heading.",
+  "whyItMatters": "It makes lists scannable without adding headings.",
+  "symptoms": [
+   "bullets hard to skim",
+   "bold start of each point",
+   "feature list reading",
+   "LinkedIn style list"
+  ],
+  "vaguePrompt": "Make the list easier to skim."
+ },
+ "small-caps-acronym": {
+  "term": "Small-Caps Acronym",
+  "subCategory": "Editorial layout",
+  "shortDef": "Acronyms set in small capitals so they do not shout inside a sentence.",
+  "whyItMatters": "It calms text full of abbreviations such as API or SEO.",
+  "symptoms": [
+   "acronyms too loud",
+   "NASA stands out",
+   "text full of capitals",
+   "abbr styling"
+  ],
+  "vaguePrompt": "The acronyms are shouting."
+ },
+ "initials-and-monograms": {
+  "term": "Initials & Monograms",
+  "subCategory": "Branding effects",
+  "shortDef": "One to three letters composed or interlocked into a compact mark.",
+  "whyItMatters": "It gives an avatar or favicon identity when the full name does not fit.",
+  "symptoms": [
+   "logo with my initials",
+   "favicon too detailed",
+   "letters intertwined",
+   "default avatar letters"
+  ],
+  "vaguePrompt": "Make a logo from my initials."
+ },
+ "letterpress-deboss": {
+  "term": "Letterpress / Deboss Feel",
+  "subCategory": "Branding effects",
+  "shortDef": "A subtle highlight and shadow that make text look pressed into the surface.",
+  "whyItMatters": "It asks for a discreet tactile effect rather than a heavy drop shadow.",
+  "symptoms": [
+   "text pressed into paper",
+   "engraved look",
+   "inset lettering",
+   "vintage print feel"
+  ],
+  "vaguePrompt": "Make the text look engraved."
+ },
+ "text-stroke-outline": {
+  "term": "Text Stroke / Outline",
+  "subCategory": "Branding effects",
+  "shortDef": "Letters drawn with a contour, with or without a filled inside.",
+  "whyItMatters": "It creates a poster accent while keeping a solid fallback.",
+  "symptoms": [
+   "hollow letters",
+   "outline around the text",
+   "empty title effect",
+   "sticker text"
+  ],
+  "vaguePrompt": "Make the title outlined."
+ },
+ "gradient-text-fill": {
+  "term": "Gradient Text Fill",
+  "subCategory": "Branding effects",
+  "shortDef": "A color gradient clipped to the shape of the letters.",
+  "whyItMatters": "It should stay on a few big words, with contrast checked at both ends.",
+  "symptoms": [
+   "rainbow headline",
+   "colors inside letters",
+   "AI landing page title",
+   "gradient word"
+  ],
+  "vaguePrompt": "Put colors inside the title."
+ }
+}

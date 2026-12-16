@@ -1,0 +1,277 @@
+{
+ "synergies-buildcraft": {
+  "term": "Synergies & Tag-Based Buildcraft",
+  "subCategory": "Architecture and design",
+  "shortDef": "Designing perks around shared event hooks and elemental/mechanic tags ([Projectile], [Chain], [Burn]) rather than isolated hardcoded pairs, with recursion caps against infinite loops.",
+  "whyItMatters": "Event-driven tag hooks create emergent 3-item combos automatically, while a proc-chain depth cap stops \"on-hit triggers burn which triggers on-hit\" from freezing the browser.",
+  "symptoms": [
+   "roguelike items only give boring +5% damage stats",
+   "two items trigger each other infinitely and crash the tab",
+   "Slay the Spire Balatro emergent build synergies",
+   "highlight matching tag badges when choosing upgrades",
+   "event bus onHit onKill onDash relic hooks"
+  ],
+  "vaguePrompt": "Make roguelike upgrades combine in exciting ways instead of just adding boring flat stat percentages."
+ },
+ "roguelite-meta-progression": {
+  "term": "Horizontal vs Vertical Meta-Progression",
+  "subCategory": "Balance and pacing",
+  "shortDef": "Balancing permanent unlocks between horizontal variety (new starter weapons, relics added to the pool, reroll dice) and bounded vertical power (+HP) so skill still matters.",
+  "whyItMatters": "Pure vertical stat grinding makes early runs unwinnable and late runs brainless; horizontal unlocks and rerolls expand variety without trivializing bosses.",
+  "symptoms": [
+   "run 1 feels mathematically impossible to win",
+   "late game meta upgrades make every boss trivial",
+   "polluting item pool with weak unlocks ruins builds",
+   "unlock rerolls banish and new playstyles",
+   "Hades Mirror of Night upgrade balance"
+  ],
+  "vaguePrompt": "Design permanent roguelite unlocks that keep runs exciting for hours without making the game brain-dead easy."
+ },
+ "seeded-rng-streams": {
+  "term": "Seeded PRNG Streams",
+  "subCategory": "Architecture and design",
+  "shortDef": "Replacing global Math.random() with deterministic seeded generators split into independent streams (mapRng, lootRng, vfxRng) so particle effects never alter dungeon drops.",
+  "whyItMatters": "If particles and loot share one single RNG counter, shooting a wall once shifts the sequence and changes every legendary item in a \"Daily Challenge\" seed.",
+  "symptoms": [
+   "same seed gives different loot if player shoots extra bullets",
+   "JavaScript has no built-in seeded Math.random",
+   "daily challenge run fairness",
+   "copyable 6-letter run seed code",
+   "reproduce rare bug from exact run seed"
+  ],
+  "vaguePrompt": "Add shareable seed codes so two players entering the same code get the exact same dungeon and chest items."
+ },
+ "pity-timer-bad-luck-protection": {
+  "term": "Pity Timer / Bad-Luck Protection",
+  "subCategory": "Balance and pacing",
+  "shortDef": "Ramping up the effective probability of a rare drop or critical proc after each consecutive miss—or using a shuffle bag—to eliminate soul-crushing dry streaks.",
+  "whyItMatters": "True independent 20% probability still produces 12 misses in a row regularly, making players swear your RNG is bugged.",
+  "symptoms": [
+   "25% crit chance missed 11 times in a row",
+   "zero healing potions dropped across 3 whole floors",
+   "players complain RNG feels rigged",
+   "pseudo-random distribution PRD",
+   "Tetris shuffle bag randomness"
+  ],
+  "vaguePrompt": "Keep drops and procs random, but stop horrible unlucky streaks where players get nothing 15 times in a row."
+ },
+ "ghost-replay-recording": {
+  "term": "Ghost Replay (Personal Best)",
+  "subCategory": "Tooling and QA",
+  "shortDef": "Sampling compact timestamped player poses (x, y, flip, animFrame) during a level run to render a translucent personal-best racer alongside the live player.",
+  "whyItMatters": "Interpolating pose snapshots at 15-20Hz keeps stored JSON tiny (<15KB per minute) and stays 100% immune to physics floating-point drift.",
+  "symptoms": [
+   "speedrun time trial feels lonely with just a timer",
+   "input replay desyncs halfway through the level",
+   "translucent ghost racer gets in the way when overlapping player",
+   "Trackmania Mario Kart personal best ghost",
+   "compact JSON replay storage"
+  ],
+  "vaguePrompt": "Record the player’s fastest run on each level and show a translucent ghost of it when they replay."
+ },
+ "leaderboard-anti-cheat": {
+  "term": "Leaderboard Sanity & Replay Validation",
+  "subCategory": "Architecture and design",
+  "shortDef": "Never trusting a raw client POST { score: 999999999 }—validating server-side session tokens, plausible score/second ceilings, and deterministic input/event logs.",
+  "whyItMatters": "Any public web game with an unguarded POST /api/scores gets wiped out within 10 minutes by someone opening DevTools and posting MAX_SAFE_INTEGER.",
+  "symptoms": [
+   "top 10 leaderboard filled with 999999999 fake scores",
+   "anyone can curl fake high scores to my API",
+   "speedrun table has 0.01s impossible clear times",
+   "server-side score plausibility check",
+   "validate game run before saving leaderboard"
+  ],
+  "vaguePrompt": "Stop people from cheating our online high-score leaderboard using browser DevTools."
+ },
+ "input-remapping-azerty": {
+  "term": "Input Remapping & Physical Key Codes",
+  "subCategory": "Player controls",
+  "shortDef": "Binding abstract actions (MoveLeft, Jump) to physical KeyboardEvent.code positions (\"KeyW\", \"KeyA\") and Gamepad buttons, with an interactive rebind menu.",
+  "whyItMatters": "Checking event.key === \"w\" breaks movement completely on French AZERTY keyboards, whereas physical event.code === \"KeyW\" automatically maps to Z on AZERTY.",
+  "symptoms": [
+   "WASD controls are broken on French AZERTY keyboards",
+   "hardcoded e.key checks scattered across 10 files",
+   "left-handed players cannot rebind keys",
+   "UI prompt still says Press Space after rebinding to E",
+   "rebinding two actions to the same key breaks controls"
+  ],
+  "vaguePrompt": "Make movement work properly on both QWERTY and AZERTY keyboards and let players customize controls."
+ },
+ "controller-rumble-haptics": {
+  "term": "Controller Rumble / Dual-Motor Haptics",
+  "subCategory": "Impact feel",
+  "shortDef": "Driving gamepad vibrationActuator dual motors selectively—low-frequency strong motor for heavy slams/explosions, high-frequency weak motor for crisp ticks/slides—with an off toggle.",
+  "whyItMatters": "Blasting 100% vibration for 1 second on every footstep or forgetting to stop motors on pause/death makes players yank out their USB cable.",
+  "symptoms": [
+   "controller keeps vibrating forever on the pause menu",
+   "every tiny hit triggers max obnoxious rumble",
+   "Web Gamepad API vibrationActuator playEffect",
+   "heavy thud vs crisp tick controller feedback",
+   "accessibility slider to disable controller vibration"
+  ],
+  "vaguePrompt": "Add nice controller vibration for hits, landings and explosions when playing with a gamepad."
+ },
+ "camera-deadzone-window": {
+  "term": "Camera Deadzone Window",
+  "subCategory": "Camera",
+  "shortDef": "An invisible central rectangle where small player micro-adjustments or short hops do not shift the camera at all until the character pushes against the box edge.",
+  "whyItMatters": "Without a vertical and horizontal deadzone, micro-dodging left-right or hopping up small stairs makes the entire background bob up and down nauseatingly.",
+  "symptoms": [
+   "entire screen bobs up and down on every tiny jump",
+   "micro-adjusting position on a platform jitters the camera",
+   "Super Mario World platform-snap vertical camera",
+   "visualize camera deadzone rectangle in debug mode",
+   "calm steady 2D platformer camera"
+  ],
+  "vaguePrompt": "Stop the camera from bobbing around constantly on every tiny step or small jump."
+ },
+ "camera-bounds-clamping": {
+  "term": "Camera Room Bounds & Viewport Clamping",
+  "subCategory": "Camera",
+  "shortDef": "Clamping the camera viewport rectangle strictly inside the current room’s outer tile bounds (and centering smaller rooms) so ugly void never leaks onscreen.",
+  "whyItMatters": "Remembering to apply screen-shake AFTER bounds clamping—or adding a 12px outer border margin—prevents void flashes while keeping corners clean.",
+  "symptoms": [
+   "ugly black void shows outside the edges of the level",
+   "camera glitches wildly in small rooms narrower than screen",
+   "Celeste smooth camera transition between room bounds",
+   "player walks off bottom of screen without camera clamping",
+   "secret adjacent room spoiled by unconstrained camera"
+  ],
+  "vaguePrompt": "Stop the camera from scrolling past the outer walls of the level and showing empty background."
+ },
+ "tilemap-auto-tiling": {
+  "term": "Tilemap & Bitmask Auto-Tiling",
+  "subCategory": "World building",
+  "shortDef": "Computing a 4-bit (16-tile) or 8-bit neighbor bitmask around each solid grid cell to automatically pick top-grass, inner-corner, wall or solo-island tile variants.",
+  "whyItMatters": "Without auto-tiling, generated or edited levels look like monotonous checkerboard bricks; bitmask lookup paints crisp corners automatically as tiles change.",
+  "symptoms": [
+   "procedurally generated cave walls look like ugly repeating squares",
+   "placing corner and edge tiles manually takes hours",
+   "4-bit 16-tile Wang blob autotile bitmask",
+   "seams or 1px bleeding lines between tiles on canvas",
+   "merge contiguous solid tiles into larger collision boxes"
+  ],
+  "vaguePrompt": "Automatically pick the right grass top, wall side and corner sprites for our 2D grid map."
+ },
+ "sprite-sheet-flipbook": {
+  "term": "Sprite Sheet & Flipbook Animator",
+  "subCategory": "Animation",
+  "shortDef": "Packing character animation frames into one texture grid with per-clip frame rates, loop/one-shot modes, consistent feet pivot anchors, and frame-triggered events.",
+  "whyItMatters": "Loading 40 separate PNG files causes first-play flicker, and forgetting frame events means footsteps or sword hitboxes desync from the visible swing.",
+  "symptoms": [
+   "character flickers invisible the first time an animation plays",
+   "attack animation loops twice instead of stopping on last frame",
+   "sword sound plays out of sync with visible swing frame",
+   "sprite shifts sideways when flipping left vs right",
+   "pixel art looks blurry on HTML5 canvas"
+  ],
+  "vaguePrompt": "Animate our pixel-art character cleanly from a sprite sheet for idle, run, jump and attack."
+ },
+ "frame-independent-damping": {
+  "term": "Frame-Independent Movement & Exponential Decay",
+  "subCategory": "Movement",
+  "shortDef": "Integrating velocity in units/second with clamped dt, and replacing naive velocity *= 0.9 friction with velocity *= Math.exp(-decay * dt) so 60Hz and 240Hz play identically.",
+  "whyItMatters": "Writing vx *= 0.85 every requestAnimationFrame stops the player 4x faster on a 240Hz monitor than on a 60Hz laptop, breaking jump distances completely.",
+  "symptoms": [
+   "game runs twice as fast or slippery on 144Hz and 240Hz monitors",
+   "character falls through the floor after switching browser tabs",
+   "vx *= 0.9 friction breaks at different frame rates",
+   "jump height changes between 60fps and 120fps",
+   "exponential decay lerp formula"
+  ],
+  "vaguePrompt": "Fix movement, gravity and friction so the game plays the exact same on 60Hz, 144Hz and 240Hz screens."
+ },
+ "spatial-hash-grid-quadtree": {
+  "term": "Spatial Hash Grid / Quadtree",
+  "subCategory": "Collisions",
+  "shortDef": "Bucketing entities into uniform world cells (such as 64x64px) each frame so collision and separation checks only test nearby neighbors in O(N) instead of O(N^2) all-pairs.",
+  "whyItMatters": "Nested double loops comparing 600 bullets against 300 enemies run 180,000 checks every single frame, tanking survivor and bullet-hell games to 15 FPS.",
+  "symptoms": [
+   "FPS tanks when 300 bullets and 200 enemies are on screen",
+   "nested for-loop collision check eats 14ms per frame",
+   "fast broad-phase 2D collision detection",
+   "query nearby enemies within explosion radius instantly",
+   "bullet hell survivor performance optimization"
+  ],
+  "vaguePrompt": "Speed up collision detection because the game lags badly when hundreds of bullets and enemies appear."
+ },
+ "entity-component-system": {
+  "term": "Entity Component System (ECS)",
+  "subCategory": "Architecture and design",
+  "shortDef": "Representing game objects as lightweight numeric IDs attaching pure data Components (Position, Velocity, Health, Burn) processed by focused Systems instead of deep class inheritance.",
+  "whyItMatters": "Deep OOP trees (`class ExplodingFlyingArmoredBarrel extends Enemy`) collapse as soon as a barrel needs Health and Explosion without AI; ECS composes traits freely.",
+  "symptoms": [
+   "deep class inheritance Enemy -> FlyingEnemy -> Boss is a nightmare",
+   "breakable crate needs health and knockback without being an Enemy subclass",
+   "clean architecture for thousands of bullets and units",
+   "composition over inheritance in game code",
+   "typed arrays SoA ECS performance"
+  ],
+  "vaguePrompt": "Refactor our messy class hierarchy so players, enemies, barrels and projectiles can flexibly share traits like health, velocity and status effects."
+ },
+ "coyote-ledge-mantle": {
+  "term": "Coyote Ledge Mantle",
+  "subCategory": "Player controls",
+  "shortDef": "A brief grace period that allows a climb after a falling character has passed below a ledge catch point.",
+  "whyItMatters": "It forgives near misses while keeping unreachable platforms out of range.",
+  "symptoms": [
+   "misses a ledge by a pixel",
+   "climb starts after a long fall",
+   "character snaps through ceilings",
+   "releasing toward the wall still grabs"
+  ],
+  "vaguePrompt": "Make ledges easier to grab."
+ },
+ "grapple-hook-swing": {
+  "term": "Grapple Hook Swing",
+  "subCategory": "Player controls",
+  "shortDef": "A rope constraint that lets a character swing around an anchor and carry tangential momentum after release.",
+  "whyItMatters": "Predictable arcs let players build speed and aim their release.",
+  "symptoms": [
+   "rope stretches under load",
+   "release kills all speed",
+   "swing cuts through a wall",
+   "hook latches behind cover"
+  ],
+  "vaguePrompt": "Let the hero swing from hooks."
+ },
+ "stamina-exhaustion-state": {
+  "term": "Stamina Exhaustion State",
+  "subCategory": "Combat feedback",
+  "shortDef": "A distinct state entered when stamina is depleted, with a threshold for regaining costly actions.",
+  "whyItMatters": "A recovery threshold prevents rapidly alternating between blocked and available actions near zero.",
+  "symptoms": [
+   "sprint flickers on and off",
+   "dodge fails a frame after becoming available",
+   "walking is blocked at zero",
+   "exhaustion cue repeats every frame"
+  ],
+  "vaguePrompt": "Punish the player if stamina runs out."
+ },
+ "crit-feedback-flash": {
+  "term": "Critical Hit Feedback Flash",
+  "subCategory": "Combat feedback",
+  "shortDef": "A brief, distinct visual cue that identifies a confirmed critical hit.",
+  "whyItMatters": "A localized cue highlights the result amid normal hit effects without flooding the screen.",
+  "symptoms": [
+   "critical hits look ordinary",
+   "all hits flash equally",
+   "rapid crits fill the screen",
+   "indicator relies on hue alone"
+  ],
+  "vaguePrompt": "Make critical hits feel bigger."
+ },
+ "boss-telegraph-audio": {
+  "term": "Boss Telegraph Audio",
+  "subCategory": "Combat feedback",
+  "shortDef": "A recognizable sound played during the wind-up of a boss attack.",
+  "whyItMatters": "Players can time a response even when the boss is off camera.",
+  "symptoms": [
+   "offscreen attack feels sudden",
+   "two attacks share the same cue",
+   "music masks the warning",
+   "warning plays on impact"
+  ],
+  "vaguePrompt": "Give the boss scary attack sounds."
+ }
+}

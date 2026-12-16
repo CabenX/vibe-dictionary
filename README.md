@@ -2,8 +2,70 @@
 
 # Vibe Dictionary
 
-A bilingual glossary for writing more precise prompts, organised in ten domains
-(see `src/data/domains.ts`).
+**The words that make AI do what you mean.**
+
+Vibe Dictionary is a free glossary of 1,500+ precise terms for prompting AI tools
+in ten creative and technical domains: web UI, AI agents, audio, video, game dev,
+typography, 3D and lighting, motion UI, engineering, and copy and product.
+Each entry gives the exact term, a plain definition, the symptom it fixes and a
+sample prompt, in ten languages (English, French, Spanish, German, Portuguese,
+Russian, Arabic, Chinese, Japanese, Korean).
+
+**Open the site:** https://cabenx.github.io/vibe-dictionary/
+
+## Why
+
+"Make it pop" gets you a random result. "Add a subtle drop shadow with 8px blur
+and raise the contrast of the headline" gets you what you pictured. The
+dictionary helps you go from the vibe you have in mind to the words a model
+understands.
+
+## Use it in your AI agent
+
+Click **Connect** on the site to copy any of these.
+
+### 1. Hosted MCP server (no install)
+
+Add this to your MCP client (Claude Desktop, Claude Code, Cursor and others):
+
+```json
+{
+  "mcpServers": {
+    "vibe-dictionary": { "url": "https://<site-address>/api/mcp" }
+  }
+}
+```
+
+Use the address of a deployment that runs serverless functions (Vercel or
+Cloudflare Pages). GitHub Pages serves static files only, so the hosted MCP
+endpoint is not available there. Use the local server or the skills instead.
+
+Tools: `search_vibe_terms`, `get_term_details`, `get_domain_glossary`.
+Pass `locale: "fr"` for French output. English is the default.
+
+### 2. Local MCP server
+
+Clone the repository, run `npm ci && npm run generate:agent-assets`, then point
+your client at the stdio server (Node.js 18+):
+
+```json
+{
+  "mcpServers": {
+    "vibe-dictionary": { "command": "node", "args": ["/absolute/path/to/mcp/server.mjs"] }
+  }
+}
+```
+
+### 3. Skills
+
+Download a `SKILL.md` from the Connect panel (one per domain, the full pack, or
+`vibe-translator.SKILL.md`, which rewrites vague requests into precise prompts)
+and put it in your client's skills folder.
+
+### 4. Plain files for any LLM
+
+- `llms.txt`: an index of the dictionary for language models
+- `api/terms.json`: the full catalog as JSON
 
 ## Local development
 
@@ -15,23 +77,19 @@ npm run dev
 npm run build
 ```
 
-Add entries to the files under `src/data/terms/`. Every build regenerates
-`public/llms.txt`, `public/api/terms.json` and the `public/skills/*.SKILL.md`
-files (one per domain, the full pack and `vibe-translator.SKILL.md`), then copies them to `dist/`. Set
-`SITE_URL` at build time to write the public address into the translator skill. Use an exported skill as a `SKILL.md` file
-in the skill directory supported by your client.
+Add entries to the files under `src/data/terms/` (domains are listed in
+`src/data/domains.ts`). Every build regenerates `public/llms.txt`,
+`public/api/terms.json` and the `public/skills/*.SKILL.md` files, then copies
+them to `dist/`. Set `SITE_URL` at build time to write the public address into
+the translator skill (on Vercel it defaults to the production domain).
 
-## MCP access
+## Deployment
 
-After generating the catalog with `npm run build` or `npm run generate:agent-assets`,
-configure your client to run `node` with the absolute path to `mcp/server.mjs`
-as its argument. The stdio server works with Node.js 18+.
+- **Vercel:** import the repository. `vercel.json` sets the Vite build, and
+  `api/mcp.ts` serves the MCP endpoint at `/api/mcp`.
+- **Cloudflare Pages:** build command `npm run build`, output directory `dist`,
+  Node 24. `functions/api/mcp.ts` serves the MCP endpoint.
+- **GitHub Pages:** `.github/workflows/deploy.yml` publishes the static site on
+  every push to `main`.
 
-For Cloudflare Pages, use this repository as the project root, `npm run build`
-as the build command, and `dist` as the output directory. Set the build runtime
-to a supported Node version, for example Node 24. The Pages Function serves
-the public, read-only MCP endpoint at `https://<your-site>/api/mcp`.
-
-Both transports expose `search_vibe_terms`, `get_term_details` and
-`get_domain_glossary`. Pass `locale: "fr"` for French output. English is the
-default.
+Made by [@cabenX](https://x.com/cabenX).
