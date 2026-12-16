@@ -3,6 +3,16 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   {
     id: 'dash-blink-cooldown',
+    describedAs: {
+      en: [
+        'quick burst of speed', 'zip forward like Celeste', 'short teleport', 'wait before dashing again',
+        'rush past enemies', 'instant sideways dodge', 'dash resets on landing', 'can\'t spam dashes',
+      ],
+      fr: [
+        'pointe de vitesse brève', 'foncer comme dans Celeste', 'petite téléportation', 'attendre avant de refoncer',
+        'dépasser les ennemis d’un coup', 'esquive éclair sur le côté', 'récupérer le dash au sol', 'empêcher les ruées en boucle',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'SQHA-fGSswg', start: 193,
       caption: { en: 'Compare the short dash with ordinary movement across the room.', fr: 'Compare la distance parcourue pendant la ruée et en déplacement normal.' },
@@ -41,6 +51,16 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'wall-jump-wall-slide',
+    describedAs: {
+      en: [
+        'bounce between walls', 'slide down a wall', 'kick off walls', 'climb a vertical shaft',
+        'stick to the wall briefly', 'jump away from a wall', 'climb like Super Meat Boy', 'slow fall against walls',
+      ],
+      fr: [
+        'rebondir entre les murs', 'glisser le long du mur', 'prendre appui sur la paroi', 'grimper dans un puits',
+        'coller au mur un instant', 'sauter de mur en mur', 'grimper comme Super Meat Boy', 'chute ralentie contre un mur',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'x-SUnhyBlI4', start: 0,
       caption: { en: 'Watch the slide slow the fall before the jump away from the wall.', fr: 'Observe la glissade ralentir la chute avant le saut qui éloigne du mur.' },
@@ -79,6 +99,16 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'double-jump',
+    describedAs: {
+      en: [
+        'jump again in midair', 'second hop before landing', 'one extra leap', 'tap twice to go higher',
+        'bounce off thin air', 'two jumps in a row', 'jump once more while falling', 'reset jumps on ground',
+      ],
+      fr: [
+        'ressauter en plein vol', 'deuxième saut avant le sol', 'un bond supplémentaire', 'appuyer deux fois pour monter',
+        'rebondir dans le vide', 'deux sauts de suite', 'sauter encore en tombant', 'récupérer mes sauts au sol',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'BwtA_TVqtl4', start: 11,
       caption: { en: 'Watch the character rise again without touching the ground.', fr: 'Regarde le personnage remonter sans toucher le sol.' },
@@ -1955,6 +1985,16 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'frame-independent-damping',
+    describedAs: {
+      en: [
+        'character slides after releasing stick', 'stopping distance changes with fps', 'feels like ice skating', 'slow down smoothly',
+        'speed fades too fast', 'keep rolling after letting go', 'movement has no friction', 'momentum changes on fast screens',
+      ],
+      fr: [
+        'le perso glisse quand je lâche', 'freinage différent selon les fps', 'on patine sur la glace', 'ralentir en douceur',
+        'vitesse qui tombe trop vite', 'continuer à rouler sans appuyer', 'mouvement sans frottement', 'élan différent sur écran rapide',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Freya Holmér', videoId: 'LSNQuFEDOyQ', start: 127,
       caption: { en: 'Compare how quickly the motion settles at different frame rates.', fr: 'Compare le temps que met le mouvement à se stabiliser selon la fréquence d’affichage.' },

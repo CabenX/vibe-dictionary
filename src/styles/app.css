@@ -415,6 +415,9 @@ code, kbd, pre { font-family: var(--font-mono) }
 .translate-row .btn { flex: 0 0 auto }
 .translate-hint { font-size: 13px; color: var(--text-2) }
 .translate-hint button, .translate-none button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.translate-group { margin-top: 12px; overflow-wrap: anywhere }
+.translate-group > p { margin-bottom: 8px }
+.translate-terms input { margin-inline-end: 8px }
 .translate-terms { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px }
 .translate-terms li { padding-top: 8px; border-top: 1px solid var(--hairline) }
 .translate-terms a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px }

@@ -1,5 +1,5 @@
 // @ts-check
-import { normalize, searchCatalog } from './search.mjs'
+import { normalize } from './search.mjs'
 
 /**
  * "Translate my prompt": maps an everyday description to dictionary terms, with no server and no AI.
@@ -18,16 +18,22 @@ how i if in into is isn it its just like look looks looking make makes me more m
 something that the their them then there these they thing things this to too up very want wants was we when where which
 while will with would you your feel feels feeling felt everything anything seem seems really bit little lot also after before
 manque manquent manquer lack lacks missing no sans au aux avec c ce ces cette chose comme d dans de des du elle elles en est et faire fait il ils j je l la le les leur m ma mais
-me mes mon n ne nos notre on ou par pas peu plus pour qu quand que qui quoi s sa se ses son sont sur t ta te tes ton tout
+me mes mon n ne nos notre on ou par pas peu plus pour qu quand que qui quoi s sa se ses sont sur t ta te tes ton tout
 toute tous trop tu un une vos votre vraiment y je veux voudrais impression donne air semble ressemble apres avant`.split(/\s+/))
 
-const CLAUSE_BREAK = /[.;:!?,\n。、，！？；…]+|\s(?:and|but|also|plus|then|et|mais|aussi|puis)\s/iu
+// Keep comparisons ("plus vite") and paired objects ("between A and B") together.
+const CLAUSE_BREAK = /[.;:!?\n。、！？；…]+|,\s*(?=(?:mon |ma |my |the |le |la |les |je |i ))|\s+(?:and also|et aussi|en plus|also|then|puis|(?<!en )plus(?! (?:vite|haut|fort|faible|lent|bas|tard|tôt|tot|que))|(?:mais|but)(?! (?:nothing|rien))|(?<!\b(?:between|entre)\s+(?:\S+\s+){0,4}\S+\s)(?:and|et)(?! (?:sound|son|image|video|vidéo)\b))\s+/iu
 
 // The complaints people type most, in English and French, with the terms that answer them. They are
 // tested against the accent-free clause and win over word scoring, which cannot tell that a "floaty
 // jump" is about jump height or that "sans impact" means hitstop.
 /** @type {[RegExp, string[]][]} */
 const HINTS = [
+  [/\b(physics|physique)\b.*(pas naturel|bizarre|artificiel|unnatural|weird|wrong|off)/, ['rigid-body-physics', 'ragdoll-physics', 'frame-independent-damping']],
+  [/\b(audio|son|sound|voice|voix)\b.*\b(decale|retard|delayed|late|behind|out of sync)\b/, ['waveform-audio-sync', 'hitstop-sound-sync']],
+  [/\b(jeu|game)\b.*\b(decale|laggy|delayed|out of sync)\b/, ['responsive-controls', 'frame-budget', 'simulation-desync']],
+  [/\b(son|audio|sound|volume)\b.*\b(faible|bas|quiet|low|weak|inaudible)\b/, ['lufs-integrated-loudness', 'gain-staging', 'dynamic-compression']],
+  [/(jump|saut).*(pas naturel|unnatural|lune|moon|bizarre)/, ['variable-jump', 'air-control', 'input-buffering']],
   [/(jump|saut).*(float|flott)|(float|flott).*(jump|saut)/, ['variable-jump', 'air-control']],
   [/(jump|saut).*(late\b|ledge|edge|bord\b|tard)|(ledge|rebord).*(jump|saut)/, ['coyote-time', 'input-buffering']],
   [/(\bhits?\b|punch|attacks?\b|\bcoups?\b|attaque).*(weak|soft|impact|weight|puissance|\bmous?\b|faible|poids)|impact.*(\bhits?\b|attack|\bcoups?\b)/, ['hitstop', 'screen-shake']],
@@ -35,23 +41,18 @@ const HINTS = [
   [/(voice|vocals|voix).*(buried|drown|lost|behind|noie|noye|couverte|derriere)/, ['audio-ducking-curve', 'vocal-presence']],
   [/(button|bouton).*(dead|nothing|feedback|mort|inerte|rien)/, ['active-press-scale']],
   [/(cuts?\b|coupes?\b|transition).*(abrupt|choppy|harsh|brutal|seche)/, ['j-cut', 'l-cut']],
+  [/camera.*(explosion|impact|choc)/, ['screen-shake']],
   [/camera.*(stiff|rigid|jitter|shaky|raide|saccade|tremble)/, ['camera-damping']],
   [/(animation|menu|motion).*(stiff|robotic|mechanic|raide|robotique|mecanique)/, ['ease-out-curve', 'spring-physics']],
   [/(site|page|design|interface).*(generic|generique|cramped|boring|fade\b|charge)/, ['visual-hierarchy', 'whitespace-breathing']],
 ]
-
-/** @param {Catalog} catalog @param {string} clause */
-function hinted(catalog, clause) {
-  const text = normalize(clause)
-  const ids = HINTS.filter(([pattern]) => pattern.test(text)).flatMap(([, ids]) => ids)
-  return ids.flatMap(id => catalog.terms.find(term => term.id === id) ?? [])
-}
 
 /**
  * Cuts the plural and verb endings of English and French, enough for "leaving" to meet "leave".
  * @param {string} word
  */
 function stem(word) {
+  if (/^saut(?:er|e|ent|s)?$/.test(word)) return 'saut'
   if (word.length < 4) return word
   const base = word.replace(/(?:ings?|ed|es|s)$/u, '')
   return (base.length >= 3 ? base : word).replace(/e$/u, '').replace(/(\p{L})\1$/u, '$1')
@@ -61,7 +62,8 @@ function stem(word) {
 function tokens(text) {
   /** @type {Set<string>} */
   const result = new Set()
-  for (const word of normalize(text).split(' ')) {
+  const normalized = normalize(text).replace(/\b(?:pas naturel(?:le)?|not natural|artificiel(?:le)?)\b/g, 'unnatural')
+  for (const word of normalized.split(' ')) {
     if (!word) continue
     const runs = word.match(UNSPACED)
     // Chinese, Japanese and Korean have no spaces to split on: compare pairs of characters.
@@ -73,111 +75,128 @@ function tokens(text) {
   return [...result]
 }
 
-/**
- * 1 for the same stem, 0.6 for a long shared beginning (flottant / flotte), otherwise 0.
- * @param {string} token
- * @param {Set<string>} words
- */
-function similarity(token, words) {
-  if (words.has(token)) return 1
-  if (token.length >= 5) {
-    const start = token.slice(0, 5)
-    for (const word of words) if (word.startsWith(start)) return 0.6
-  }
-  return 0
-}
-
 /** @type {WeakMap<Catalog, ReturnType<typeof buildIndex>>} */
 const indexes = new WeakMap()
 
+/** @param {string[]} words */
+const pairs = words => words.slice(1).map((word, i) => words[i] + ' ' + word)
+
 /** @param {Catalog} catalog */
 function buildIndex(catalog) {
-  const df = new Map()
-  const entries = catalog.terms.map(term => {
-    const phrases = [term.term, term.localTerm ?? '', ...term.symptoms, term.vaguePrompt ?? '']
-      .map(phrase => new Set(tokens(phrase))).filter(words => words.size)
-    const context = new Set(tokens(`${term.shortDef} ${term.whyItMatters} ${term.subCategory}`))
-    for (const word of new Set([...context, ...phrases.flatMap(words => [...words])])) df.set(word, (df.get(word) ?? 0) + 1)
-    return { term, phrases, context }
-  })
-  const weight = (/** @type {string} */ token) => Math.log((entries.length + 1) / ((df.get(token) ?? 0) + 1))
-  return { entries, weight }
+  /** @type {Map<string, Set<Term>>} */
+  const postings = new Map()
+  const entries = new Map(catalog.terms.map(term => {
+    const names = [term.term, term.id, term.localTerm ?? ''].filter(Boolean).map(normalize)
+    const descriptions = Array.isArray(term.describedAs) ? term.describedAs : []
+    const phrases = [...names, ...term.symptoms, term.vaguePrompt ?? '', ...descriptions].map(text => {
+      const words = tokens(text)
+      for (const word of words) {
+        let terms = postings.get(word)
+        if (!terms) postings.set(word, terms = new Set())
+        terms.add(term)
+      }
+      return { words, pairs: pairs(words) }
+    })
+    return [term, { names, phrases }]
+  }))
+  return { entries, postings, byId: new Map(catalog.terms.map(term => [term.id, term])) }
+}
+
+/** @param {string} text */
+function domainHint(text) {
+  if (/\b(audio|son|sound|music|musique|mic|micro|voix|voice|podcast)\b/.test(text)) return 'audio'
+  if (/\b(jeu|jeux|game|games|gaming|perso|player|jump|saut)\b/.test(text)) return 'gamedev'
+  if (/\b(video|montage|film|footage)\b/.test(text)) return 'video'
+  if (/\b(site|website|page|web|interface)\b/.test(text)) return 'web-ui'
 }
 
 /**
- * Ranked candidates for one piece of text.
- * @param {Catalog} catalog
+ * Score only phrases sharing a word. Rare stems count more and adjacent pairs
+ * beat scattered matches. Domain context breaks ties without excluding other crafts.
+ * @param {ReturnType<typeof buildIndex>} index
  * @param {string} text
+ * @param {string | undefined} domain
  */
-function rank(catalog, text) {
+function rank({ entries, postings, byId }, text, domain) {
+  const hint = HINTS.find(([pattern]) => pattern.test(text))
+  if (hint) {
+    const matches = hint[1].flatMap(id => byId.get(id) ?? [])
+    if (matches.length) return matches.slice(0, 3)
+  }
+  const words = tokens(text)
+  const bigrams = new Set(pairs(words))
+  /** @type {Map<string, number>} */
+  const weights = new Map()
+  /** @type {Set<Term>} */
+  const candidates = new Set()
+  for (const word of words) {
+    const terms = postings.get(word)
+    if (!terms) continue
+    weights.set(word, Math.log(1 + entries.size / terms.size))
+    for (const term of terms) candidates.add(term)
+  }
+
+  /** @type {{term: Term, score: number}[]} */
+  const ranked = []
+  for (const term of candidates) {
+    const entry = entries.get(term)
+    if (!entry) continue
+    let best = entry.names.includes(text) ? 100 : 0
+    const covered = new Set()
+    for (const phrase of entry.phrases) {
+      let score = 0
+      let hits = 0
+      for (const word of phrase.words) {
+        const weight = weights.get(word)
+        if (!weight) continue
+        covered.add(word)
+        score += weight
+        hits++
+      }
+      if (!hits) continue
+      if (phrase.pairs.some(pair => bigrams.has(pair))) score += 4
+      best = Math.max(best, score * (0.7 + 0.3 * hits / phrase.words.length))
+    }
+    // A single shared stem is weak evidence unless it is very rare or an exact name.
+    if (covered.size < 2 && best < (words.length > 1 ? 7 : 6)) continue
+    if (best < 3) continue
+    const score = (best + covered.size) * (term.domain === domain ? 1.25 : 1)
+    ranked.push({ term, score })
+  }
+  ranked.sort((a, b) => b.score - a.score)
+  const close = ranked.filter(item => item.score >= ranked[0].score * 0.55).map(item => item.term)
+  return close.slice(0, 3)
+}
+
+const INTRO = /^(?:(?:je (?:travaille sur|fais|cree|developpe|monte)|i (?:am |m )?(?:work(?:ing)? on|making|building|editing)) (?:un |une |mon |ma |a |an |my )?(?:jeu(?: video)?|(?:platform |video )?game|video|website|site|page)|bonjour|hello|salut|euh|well|ok)$/
+
+/** @param {Catalog} catalog @param {string} text */
+export function translateSegments(catalog, text) {
   let index = indexes.get(catalog)
   if (!index) indexes.set(catalog, index = buildIndex(catalog))
-  const words = tokens(text)
-  if (!words.length) return []
-  // Short inputs can hit the site search directly ("floaty jump", "screen shake").
-  const exact = new Map(searchCatalog(catalog, text, catalog.locale).slice(0, 5).map((term, i) => [term.id, 6 - i]))
-
-  return index.entries.map(({ term, phrases, context }) => {
-    let best = 0
-    const covered = new Map()
-    for (const phrase of phrases) {
-      let score = 0
-      for (const word of words) {
-        const match = similarity(word, phrase) * index.weight(word)
-        score += match
-        if (match > (covered.get(word) ?? 0)) covered.set(word, match)
-      }
-      best = Math.max(best, score)
-    }
-    let spread = 0
-    for (const word of words) {
-      spread += Math.max(covered.get(word) ?? 0, similarity(word, context) * index.weight(word) * 0.7)
-    }
-    // One phrase saying the same thing counts most; words found elsewhere in the entry break ties.
-    return { term, score: best * 1.5 + spread + (exact.get(term.id) ?? 0), phrase: best }
-  }).filter(result => result.phrase > 2 || exact.has(result.term.id))
-    .sort((a, b) => b.score - a.score)
+  const context = text.split(/[.,;!?\n]/).map(part => domainHint(normalize(part))).find(Boolean)
+  const groups = []
+  for (const part of text.split(CLAUSE_BREAK)) {
+    // A spoken introduction may end with a comma before an arbitrary subject.
+    const comma = part.indexOf(',')
+    const issue = comma >= 0 && INTRO.test(normalize(part.slice(0, comma))) ? part.slice(comma + 1) : part
+    const fragment = issue.trim().replace(/^(?:et aussi|en plus|also|mais|and|but|et|plus)\s+/iu, '')
+    const clause = normalize(fragment)
+    if (!clause || INTRO.test(clause)) continue
+    const domain = domainHint(clause) ?? context
+    const matches = rank(index, clause, domain)
+    groups.push({ fragment, matches, domain: matches[0]?.domain ?? domain })
+  }
+  return groups
 }
 
-/**
- * The craft the whole description is about, so that "hits feel weak" in a sentence about a game does not
- * drift towards fonts or forms.
- * @param {ReturnType<typeof rank>} ranked
- */
-function mainDomain(ranked) {
-  const totals = new Map()
-  for (const { term, score } of ranked.slice(0, 8)) totals.set(term.domain, (totals.get(term.domain) ?? 0) + score)
-  return [...totals].sort((a, b) => b[1] - a[1])[0]?.[0]
-}
-
-/**
- * Top distinct terms for a description: each clause gets its best term first, so every complaint is
- * answered, then the remaining places go to close runners-up.
- * @param {Catalog} catalog
- * @param {string} text
- * @returns {Term[]}
+/** Preserve the compact flat result for callers outside the grouped UI.
+ * @param {Catalog} catalog @param {string} text
  */
 export function translateMatches(catalog, text) {
-  const clauses = text.split(CLAUSE_BREAK).map(part => part.trim()).filter(Boolean)
-  const whole = rank(catalog, text)
-  const domain = mainDomain(whole)
-  const byWords = (/** @type {ReturnType<typeof rank>} */ ranked) => {
-    const boosted = ranked.map(result => ({ ...result, score: result.score * (result.term.domain === domain ? 1.3 : 1) }))
-      .sort((a, b) => b.score - a.score)
-    return boosted.filter(result => result.score >= boosted[0].score * 0.7).slice(0, 3).map(result => result.term)
-  }
-  const hints = clauses.map(part => hinted(catalog, part))
-  const lists = clauses.map((part, i) => hints[i].length ? hints[i] : byWords(rank(catalog, part)))
-  // The text as a whole helps when a complaint was split across clauses, and only adds noise once one is recognised.
-  if (clauses.length > 1 && !hints.some(list => list.length)) lists.push(byWords(whole))
-  const picked = new Map()
-  for (let depth = 0; depth < 3; depth++) {
-    for (const list of lists) {
-      const term = list[depth]
-      if (term && picked.size < MAX_MATCHES) picked.set(term.id, term)
-    }
-  }
-  return [...picked.values()]
+  const groups = translateSegments(catalog, text)
+  const terms = [0, 1, 2].flatMap(i => groups.flatMap(group => group.matches[i] ?? []))
+  return [...new Set(terms)].slice(0, MAX_MATCHES)
 }
 
 /**

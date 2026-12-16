@@ -3,6 +3,16 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const AUDIO_EXTRA_1_TERMS: TermEntry[] = [
   {
     id: 'audio-ducking-curve',
+    describedAs: {
+      en: [
+        'music covers narration', 'lower music when speaking', 'voice buried under soundtrack', 'fade background under speech',
+        'music comes back too fast', 'can\'t hear talking over music', 'dip music gently', 'beat swallows my voice',
+      ],
+      fr: [
+        'musique qui couvre la narration', 'baisser la musique quand je parle', 'voix noyée sous la musique', 'atténuer le fond pendant la parole',
+        'musique qui remonte trop vite', 'musique plus forte que la voix', 'baisse douce de la musique', 'rythme qui mange ma voix',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Mixing', fr: 'Mixage' },
     term: 'Audio Ducking Curve',
@@ -328,6 +338,16 @@ export const AUDIO_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'de-reverb',
+    describedAs: {
+      en: [
+        'voice sounds like a bathroom', 'remove room echo', 'hollow recording', 'dry up dialogue',
+        'sounds recorded in a cave', 'too much room in my mic', 'reduce reflections after recording', 'speech echoes in empty room',
+      ],
+      fr: [
+        'voix de salle de bain', 'enlever l’écho de la pièce', 'prise qui sonne creux', 'assécher le dialogue',
+        'on dirait une grotte', 'micro qui capte trop la pièce', 'réduire les résonances après enregistrement', 'voix qui résonne dans une pièce vide',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Voice cleanup', fr: 'Nettoyage de la voix' },
     term: 'De-Reverb',
@@ -430,6 +450,16 @@ export const AUDIO_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'peak-vs-loudness-normalization',
+    describedAs: {
+      en: [
+        'same peaks different volumes', 'balance several clips', 'match perceived volume', 'sound still weak after normalizing',
+        'even levels across files', 'one clip louder than another', 'volume changes between videos', 'match sound by ear',
+      ],
+      fr: [
+        'mêmes pics volumes différents', 'équilibrer plusieurs extraits', 'égaliser le volume perçu', 'son encore faible après normalisation',
+        'même niveau entre fichiers', 'un extrait plus fort que l’autre', 'volume différent entre vidéos', 'caler le son à l’oreille',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Mastering', fr: 'Finalisation (mastering)' },
     term: 'Normalization (Peak vs LUFS)',

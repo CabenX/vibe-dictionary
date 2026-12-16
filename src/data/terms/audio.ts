@@ -153,6 +153,16 @@ export const AUDIO_TERMS: TermEntry[] = [
   },
   {
     id: 'dynamic-compression',
+    describedAs: {
+      en: [
+        'whispers quiet screams loud', 'constantly adjusting volume', 'voice jumps in level', 'even out soft and loud parts',
+        'can\'t hear quiet words', 'tame the big peaks', 'dialogue gets too loud', 'voice volume all over the place',
+      ],
+      fr: [
+        'chuchotements faibles cris forts', 'je règle le volume sans arrêt', 'voix qui change de niveau', 'équilibrer passages faibles et forts',
+        'mots doux inaudibles', 'calmer les pics', 'dialogue soudain trop fort', 'volume de voix irrégulier',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Dynamics', fr: 'Dynamique sonore' },
     term: 'Dynamic Range Compression',
@@ -303,6 +313,16 @@ export const AUDIO_TERMS: TermEntry[] = [
   },
   {
     id: 'noise-gate',
+    describedAs: {
+      en: [
+        'fan between sentences', 'mute pauses automatically', 'background hiss when silent', 'keyboard between words',
+        'room noise when I stop talking', 'mic cuts off word endings', 'close mic during silence', 'quiet buzz in gaps',
+      ],
+      fr: [
+        'ventilo entre les phrases', 'couper les pauses automatiquement', 'souffle dans les silences', 'clavier entre les mots',
+        'bruit de fond quand je me tais', 'micro qui coupe la fin des mots', 'couper le micro pendant les silences', 'bourdonnement entre les phrases',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Voice cleanup', fr: 'Nettoyage de la voix' },
     term: 'Noise Gate',
@@ -388,6 +408,16 @@ export const AUDIO_TERMS: TermEntry[] = [
   },
   {
     id: 'limiter-loudness',
+    describedAs: {
+      en: [
+        'make it louder without distortion', 'stop peaks going red', 'quiet final mix', 'cap maximum volume',
+        'push volume safely', 'master sounds too soft', 'catch sudden spikes', 'loud but clean',
+      ],
+      fr: [
+        'monter le son sans saturation', 'éviter les pics rouges', 'mix final trop faible', 'plafonner le volume',
+        'pousser le son sans casse', 'rendu pas assez fort', 'bloquer les pointes soudaines', 'son fort et propre',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Mastering', fr: 'Finalisation (mastering)' },
     term: 'Limiter and Loudness',
@@ -586,6 +616,16 @@ export const AUDIO_TERMS: TermEntry[] = [
   },
   {
     id: 'lufs-integrated-loudness',
+    describedAs: {
+      en: [
+        'video sounds quiet', 'podcast quieter than other shows', 'volume low after upload', 'match loudness across episodes',
+        'too soft compared to YouTube', 'have to crank up the sound', 'audio barely audible', 'consistent volume across videos',
+      ],
+      fr: [
+        'son faible dans la vidéo', 'podcast moins fort que les autres', 'volume bas après publication', 'même niveau entre épisodes',
+        'trop faible par rapport aux autres vidéos', 'je dois monter le son à fond', 'audio à peine audible', 'volume constant entre vidéos',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Mastering', fr: 'Finalisation (mastering)' },
     term: 'LUFS (Integrated Loudness)',
@@ -1199,6 +1239,16 @@ export const AUDIO_TERMS: TermEntry[] = [
   },
   {
     id: 'clipping-headroom',
+    describedAs: {
+      en: [
+        'mic distorts when shouting', 'loud parts crackle', 'recording hits red', 'crunchy peaks',
+        'sound breaks up when loud', 'leave room for peaks', 'waveform chopped flat', 'voice sounds blown out',
+      ],
+      fr: [
+        'micro qui sature quand je crie', 'passages forts qui craquent', 'enregistrement dans le rouge', 'pics qui grésillent',
+        'son cassé quand ça monte', 'garder de la marge', 'ondes coupées à plat', 'voix saturée',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Dynamics', fr: 'Dynamique sonore' },
     term: 'Clipping / Headroom',

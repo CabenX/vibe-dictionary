@@ -482,6 +482,16 @@ export const AUDIO_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'gain-staging',
+    describedAs: {
+      en: [
+        'mic level too low', 'recording barely audible', 'weak sound at source', 'turn up the input',
+        'signal gets louder at every step', 'recording too hot', 'my mic is quiet even at max', 'sound distorts before export',
+      ],
+      fr: [
+        'micro trop bas', 'enregistrement à peine audible', 'son faible à la source', 'monter le niveau d’entrée',
+        'signal plus fort à chaque étape', 'prise beaucoup trop forte', 'micro faible même à fond', 'son déformé avant export',
+      ],
+    },
     domain: 'audio',
     subCategory: { en: 'Dynamics', fr: 'Dynamique' },
     term: 'Gain Staging',

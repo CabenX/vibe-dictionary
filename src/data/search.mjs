@@ -14,16 +14,23 @@ export function normalize(text) {
     .trim()
 }
 
+/** @param {string[]} values */
+function prepare(values) {
+  const fields = values.map(normalize)
+  return { fields, words: fields.join(' ').split(' ') }
+}
+
+/** @type {WeakMap<object, Map<string, ReturnType<typeof prepare>[]>>} */
+const cache = new WeakMap()
+
 /**
- * @param {string[]} values
+ * @param {ReturnType<typeof prepare>} field
  * @param {string} query
  * @param {string[]} tokens
  */
-function fieldScore(values, query, tokens) {
-  const fields = values.map(normalize)
+function fieldScore({ fields, words }, query, tokens) {
   if (fields.includes(query)) return 3
   if (fields.some(value => ` ${value} `.includes(` ${query} `))) return 2
-  const words = fields.join(' ').split(' ')
   return tokens.every(token => words.some(word =>
     UNSPACED.test(token) ? word.includes(token) : word.startsWith(token))) ? 1 : 0
 }
@@ -60,20 +67,28 @@ export function searchCatalog({ terms, domains }, query, locale, domainFilter) {
   ]]))
 
   return candidates.map(term => {
-    const fields = [
-      [term.term, term.id, ...(typeof term.localTerm === 'string' ? [term.localTerm] : Object.values(term.localTerm ?? {}))],
-      [...pick(term.symptoms, locale), pick(term.vaguePrompt, locale) ?? ''],
-      [pick(term.subCategory, locale)],
-      [pick(term.shortDef, locale)],
-      domainAliases.get(term.domain) ?? [],
-    ]
+    let byLocale = cache.get(term)
+    if (!byLocale) cache.set(term, byLocale = new Map())
+    let fields = byLocale.get(locale)
+    if (!fields) {
+      const values = [
+        [term.term, term.id, ...(typeof term.localTerm === 'string' ? [term.localTerm] : Object.values(term.localTerm ?? {}))],
+        [...pick(term.symptoms, locale), pick(term.vaguePrompt, locale) ?? ''],
+        [pick(term.subCategory, locale)],
+        [pick(term.shortDef, locale)],
+        domainAliases.get(term.domain) ?? [],
+      ]
+      fields = values.map(prepare)
+      // Let a query such as "youtube son avant image" match across fields.
+      fields.push({ fields: [], words: fields.flatMap(field => field.words) })
+      byLocale.set(locale, fields)
+    }
     for (const [index, values] of fields.entries()) {
       const score = fieldScore(values, normalizedQuery, tokens)
-      if (score) return { term, score: (fields.length - index) * 4 + score }
+      if (score) return { term, score: index === fields.length - 1 ? 1 : (fields.length - 1 - index) * 4 + score }
     }
 
-    // Let a query such as "youtube son avant image" match across fields.
-    return { term, score: fieldScore(fields.flat(), normalizedQuery, tokens) ? 1 : 0 }
+    return { term, score: 0 }
   }).filter(result => result.score > 0)
     .sort((a, b) => b.score - a.score)
     .map(result => result.term)

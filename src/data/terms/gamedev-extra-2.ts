@@ -445,6 +445,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'client-side-prediction',
+    describedAs: {
+      en: [
+        'online movement feels late', 'wait for server to move', 'lag when running online', 'move immediately despite ping',
+        'multiplayer controls feel heavy', 'local character delayed', 'hide network delay', 'my own player stutters online',
+      ],
+      fr: [
+        'mouvement en retard en ligne', 'attendre le serveur pour bouger', 'ça lag en courant en ligne', 'bouger aussitôt malgré le ping',
+        'commandes lourdes en multi', 'mon joueur local décalé', 'masquer le délai réseau', 'mon perso saccade en ligne',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'adrian m.n.', videoId: 'M_ceZa719kA', start: 2173,
       caption: { en: 'Watch how the character responds to movement commands on a slow connection.', fr: 'Observe la réaction du personnage aux commandes de déplacement sur une connexion lente.' },
@@ -575,6 +585,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'simulation-desync',
+    describedAs: {
+      en: [
+        'different game on each screen', 'players disagree on positions', 'same match different outcomes', 'multiplayer worlds drift apart',
+        'replay diverges', 'friends see different scores', 'online game out of sync', 'objects move differently for everyone',
+      ],
+      fr: [
+        'jeu différent sur chaque écran', 'positions différentes selon les joueurs', 'même partie résultats différents', 'mondes décalés en multi',
+        'replay qui diverge', 'amis qui voient des scores différents', 'partie en ligne désynchronisée', 'objets différents chez chacun',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'EckoGaming', videoId: 'qajRstAkBtQ', start: 0,
       caption: { en: 'Compare the two views of the same encounter for mismatched positions.', fr: 'Compare les deux points de vue du même affrontement pour repérer les écarts de position.' },
@@ -1065,6 +1085,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'hitstop-sound-sync',
+    describedAs: {
+      en: [
+        'hit sound plays late', 'hear the punch after contact', 'sound behind the action', 'audio lag during combat',
+        'impact sound delayed by freeze', 'noise before the blow', 'sound timed to contact', 'game audio feels delayed',
+      ],
+      fr: [
+        'bruit du coup en retard', 'entendre la frappe après le contact', 'son décalé de l’action', 'retard audio en combat',
+        'bruit retardé par la pause', 'son avant le coup', 'caler le bruit sur le choc', 'audio du jeu décalé',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Weekly Arcade', videoId: 'Lu-IBARQAac', start: 0,
       caption: { en: 'Listen for the impact sound as the animation freezes and sparks appear.', fr: 'Écoute le bruit du choc au moment où l’animation se fige et où les étincelles apparaissent.' },
@@ -1117,6 +1147,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'physics-substepping',
+    describedAs: {
+      en: [
+        'stack of boxes explodes', 'rope goes crazy', 'unstable joints', 'objects vibrate on contact',
+        'more precise collisions', 'physics breaks on slow frames', 'fast wheels jitter', 'smaller simulation steps',
+      ],
+      fr: [
+        'pile de caisses qui explose', 'corde qui part en vrille', 'articulations instables', 'objets qui vibrent au contact',
+        'collisions plus précises', 'physique cassée quand ça rame', 'roues rapides qui tremblent', 'calculer plus souvent la physique',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'elocnat', videoId: 'EBNmwfd_3Z4', start: 0,
       caption: { en: 'Compare the cube’s motion at low frame rates with and without extra physics steps.', fr: 'Compare le mouvement du cube à faible fréquence d’images avec et sans étapes de calcul supplémentaires.' },
@@ -1143,6 +1183,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'swept-aabb-collision',
+    describedAs: {
+      en: [
+        'fast objects pass through walls', 'thin platforms missed', 'fly through solid blocks', 'collision skipped at speed',
+        'fast boxes tunnel through', 'dash through barriers', 'fall through floors at speed', 'check the entire path',
+      ],
+      fr: [
+        'objets rapides traversent les murs', 'plateformes fines ratées', 'passer à travers les blocs', 'collision oubliée à grande vitesse',
+        'caisses rapides qui se traversent', 'foncer à travers les obstacles', 'chute rapide à travers le sol', 'tester tout le trajet',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Dylan Falconer', videoId: 'nh37K1UMe_s', start: 0,
       caption: { en: 'Watch how a fast box can cross a wall between two collision checks.', fr: 'Observe comment une boîte rapide peut traverser un mur entre deux tests de collision.' },
@@ -1169,6 +1219,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'raycast-ground-check',
+    describedAs: {
+      en: [
+        'jump won\'t reset on landing', 'detect feet touching ground', 'stuck in falling pose', 'can\'t jump on slopes',
+        'grounded while airborne', 'check floor below player', 'feet barely touch the ledge', 'landing never registers',
+      ],
+      fr: [
+        'saut bloqué après réception', 'détecter les pieds au sol', 'pose de chute bloquée', 'impossible de sauter en pente',
+        'considéré au sol en vol', 'vérifier le sol sous le joueur', 'pieds à peine sur le bord', 'atterrissage ignoré',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'MoreBBlakeyyy', videoId: 'P_6W-36QfLA', start: 313,
       caption: { en: 'Follow the ray cast below the player to detect the ground.', fr: 'Suis le rayon projeté sous le personnage pour détecter le sol.' },
@@ -1195,6 +1255,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'slope-limit-step-offset',
+    describedAs: {
+      en: [
+        'stuck on tiny steps', 'walk up stairs smoothly', 'climbs vertical cliffs', 'block steep slopes',
+        'curbs stop my character', 'can\'t walk uphill', 'step over small obstacles', 'bumpy stairs',
+      ],
+      fr: [
+        'bloqué sur une petite marche', 'monter les escaliers sans sauter', 'grimper les falaises verticales', 'bloquer les pentes raides',
+        'trottoir qui arrête le perso', 'impossible de monter la pente', 'enjamber les petits obstacles', 'escaliers qui secouent',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Build a Game Universe', videoId: 'B2Y1-Kbvesc', start: 0,
       caption: { en: 'Watch which slopes and steps stop the character.', fr: 'Repère les pentes et les marches qui bloquent le personnage.' },
@@ -1221,6 +1291,16 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'moving-platform-parenting',
+    describedAs: {
+      en: [
+        'platform leaves me behind', 'slide off moving lift', 'ride a moving floor', 'elevator moves without player',
+        'stick to moving platforms', 'deck slides under feet', 'carry player with platform', 'standing still on train',
+      ],
+      fr: [
+        'plateforme qui me laisse derrière', 'glisser de l’ascenseur', 'suivre le sol mobile', 'ascenseur qui part sans moi',
+        'coller aux plateformes mobiles', 'pont qui glisse sous les pieds', 'transporter le joueur sur la plateforme', 'rester debout dans le train',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Smart Penguins', videoId: '2MkNoaWJWf4', start: 0,
       caption: { en: 'Watch whether the character stays in place relative to the moving platform.', fr: 'Observe si le personnage garde sa place sur la plateforme en mouvement.' },

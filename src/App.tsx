@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ConnectPanel } from './components/ConnectPanel'
 import { DomainBar } from './components/DomainBar'
 import { Header } from './components/Header'
@@ -32,7 +32,11 @@ export default function App() {
   // Interface and entries switch together, once the new catalog has arrived.
   const locale: Locale = catalog?.locale ?? target ?? (preferred === 'fr' ? 'fr' : 'en')
   const t = STRINGS[locale] ?? STRINGS.en
-  const deferredQuery = useDeferredValue(query)
+  const [deferredQuery, setDeferredQuery] = useState(query)
+  useEffect(() => {
+    const timer = setTimeout(() => setDeferredQuery(query), 250)
+    return () => clearTimeout(timer)
+  }, [query])
   const localizedTerms = catalog?.localizedTerms ?? manifest?.localeCoverage?.[locale]
   const coverage = catalog && localizedTerms !== undefined
     ? partialCoverage(locale, localizedTerms, catalog.totalTerms)
@@ -120,7 +124,11 @@ export default function App() {
 
   const left = visible.length - limit
 
-  const onQuery = useCallback((value: string) => { setQuery(value); setLimit(PAGE_SIZE) }, [])
+  const onQuery = useCallback((value: string) => {
+    setQuery(value)
+    if (!value) setDeferredQuery(value)
+    setLimit(PAGE_SIZE)
+  }, [])
   const onDomain = useCallback((value: DomainId | null) => { setDomain(value); setLimit(PAGE_SIZE) }, [])
   const onSymptom = useCallback((symptom: string) => {
     onQuery(symptom)

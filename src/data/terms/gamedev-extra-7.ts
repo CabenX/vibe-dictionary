@@ -1163,6 +1163,16 @@ export const gamedevExtra7: TermEntry[] = [
   },
   {
     id: 'rigid-body-physics',
+    describedAs: {
+      en: [
+        'unnatural game physics', 'boxes should tumble', 'objects go flying too easily', 'nothing has weight',
+        'weird bouncing objects', 'balls roll through each other', 'stack crates realistically', 'make collisions believable',
+      ],
+      fr: [
+        'physique artificielle dans le jeu', 'caisses qui basculent', 'objets qui s’envolent pour rien', 'rien ne pèse',
+        'rebonds bizarres des objets', 'boules qui se traversent', 'empiler des caisses de façon réaliste', 'collisions crédibles',
+      ],
+    },
     media: {
       kind: 'youtube', creator: '5 Minutes Blender', videoId: 'iXCnD0Pi5g8', start: 296,
       caption: { en: 'Follow the red dominoes as they tip.', fr: 'Suis la chute des dominos rouges.' },

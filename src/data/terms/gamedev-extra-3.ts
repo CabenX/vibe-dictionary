@@ -3,6 +3,16 @@ import type { TermEntry } from '../../types/dictionary'
 export const gamedevExtra3: TermEntry[] = [
   {
     id: 'responsive-controls',
+    describedAs: {
+      en: [
+        'game feels delayed', 'input lag', 'button response is late', 'delay between key press and movement',
+        'controls feel sluggish', 'character reacts a beat later', 'instant feedback on tap', 'movement feels disconnected',
+      ],
+      fr: [
+        'jeu en décalage', 'retard des commandes', 'boutons qui répondent tard', 'délai entre touche et mouvement',
+        'contrôles mous', 'le perso réagit après coup', 'réponse immédiate à l’appui', 'déplacement décalé',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'humaldo zockt!', videoId: 'CxUv9n6Ncv4', start: 12,
       caption: {
@@ -30,6 +40,16 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'character-follow-through',
+    describedAs: {
+      en: [
+        'hair keeps moving after stopping', 'coat swings too stiffly', 'tail should trail behind', 'body stops all at once',
+        'arms keep swinging', 'loose straps sway', 'overshoot on a stop', 'backpack bobs when running',
+      ],
+      fr: [
+        'cheveux encore en mouvement à l’arrêt', 'manteau trop raide', 'queue qui suit en retard', 'tout le corps s’arrête net',
+        'bras qui continuent à bouger', 'sangles qui balancent', 'dépasser un peu à l’arrêt', 'sac qui remue en courant',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Alan Becker', videoId: 'uDqjIdI4bF4', start: 554,
       caption: {
@@ -165,6 +185,16 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'root-motion',
+    describedAs: {
+      en: [
+        'feet sliding when walking', 'run cycle goes nowhere', 'steps don\'t match speed', 'walk looks like skating',
+        'animation should move character', 'foot drifts on ground', 'stride too short for speed', 'walking on a treadmill',
+      ],
+      fr: [
+        'pieds qui glissent en marchant', 'course sur place', 'pas décalés de la vitesse', 'on patine pendant la marche',
+        'animation qui déplace le perso', 'pied qui dérive au sol', 'foulée trop courte pour la vitesse', 'marche sur tapis roulant',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'unreal magic', videoId: 'arQOkwFQpzY', start: 280,
       caption: { en: 'Watch what happens to the character’s position when root motion is enabled.', fr: 'Observe la position du personnage quand on active le déplacement par l’animation.' },

@@ -97,6 +97,7 @@ function flatTerm(term, locale, overlay) {
     shortDef: field('shortDef'),
     whyItMatters: field('whyItMatters'),
     symptoms: field('symptoms', isList),
+    describedAs: text(term.describedAs),
     vaguePrompt: field('vaguePrompt'),
     promptTemplate: CORE_LOCALES.includes(locale) ? text(term.promptTemplate) : term.promptTemplate.en,
     demoSpec: term.demoSpec && Object.fromEntries(Object.entries(term.demoSpec).map(([key, value]) =>

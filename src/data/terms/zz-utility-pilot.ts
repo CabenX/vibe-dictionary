@@ -149,6 +149,16 @@ export const UTILITY_PILOT = [
   },
   {
     "id": "waveform-audio-sync",
+    "describedAs": {
+      "en": [
+        "audio slightly delayed", "lips ahead of sound", "mouth moves before words", "line up separate mic recording",
+        "sound out of sync with picture", "voice comes too early", "clap does not match the image", "video and sound drift apart",
+      ],
+      "fr": [
+        "audio légèrement décalé", "lèvres en avance sur le son", "bouche qui bouge avant les mots", "caler le micro externe",
+        "son décalé de l’image", "voix qui arrive trop tôt", "claquement décalé de l’image", "vidéo et son se décalent",
+      ],
+    },
     "domain": "video",
     "subCategory": {
       "en": "Import and synchronization",

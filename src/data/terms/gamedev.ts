@@ -3,6 +3,16 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const GAMEDEV_TERMS: TermEntry[] = [
   {
     id: 'coyote-time',
+    describedAs: {
+      en: [
+        'jump off the edge too late', 'missed by a pixel', 'let me jump after running off', 'feet barely left the platform',
+        'ledge jump ignored', 'give me a split second of grace', 'forgiving edges like Celeste', 'fall instead of jumping',
+      ],
+      fr: [
+        'saut trop tard au bord', 'raté à un pixel près', 'sauter après avoir quitté le sol', 'pieds à peine hors de la plateforme',
+        'le saut au rebord passe pas', 'laisser une fraction de seconde', 'bord indulgent comme dans Celeste', 'je tombe au lieu de sauter',
+      ],
+    },
     media: {
       kind: 'x', creator: 'Maddy Thorson (@MaddyThorson)', url: 'https://x.com/MaddyThorson/status/1238338574220546049',
       caption: {
@@ -34,6 +44,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'hitstop',
+    describedAs: {
+      en: [
+        'freeze briefly on contact', 'hits feel weightless', 'pause when I punch', 'stop time for one frame',
+        'attacks have no punch', 'make the blow feel heavy', 'a tiny hitch on impact', 'hits like in Street Fighter',
+      ],
+      fr: [
+        'petit arrêt quand je tape', 'coups sans impact', 'pause quand je frappe', 'figer une image au contact',
+        'les attaques manquent de pêche', 'donner du poids aux frappes', 'bloquer un instant au choc', 'coups comme dans Street Fighter',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'GamedevPL', videoId: 'H84ZL7a3A_0', start: 10,
       caption: {
@@ -66,6 +86,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'screen-shake',
+    describedAs: {
+      en: [
+        'shake the view on impact', 'camera jolts with explosions', 'world trembles when I land', 'make the screen rumble',
+        'too much shaking in combat', 'brief camera kick', 'earthquake effect', 'boss stomps rock the view',
+      ],
+      fr: [
+        'secouer la vue au choc', 'caméra qui tremble lors des explosions', 'le monde vibre à l’atterrissage', 'faire bouger tout l’écran',
+        'ça secoue trop en combat', 'petit sursaut de caméra', 'effet tremblement de terre', 'le boss fait vibrer la vue',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'GamedevPL', videoId: 'H84ZL7a3A_0', start: 36,
       caption: {
@@ -98,6 +128,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'input-buffering',
+    describedAs: {
+      en: [
+        'press jump before touching down', 'early button presses vanish', 'save my next move', 'chain jumps without mashing',
+        'queue the next attack', 'pressed too soon again', 'remember my tap in midair', 'jump as soon as I land',
+      ],
+      fr: [
+        'appuyer avant de toucher le sol', 'les touches en avance passent pas', 'garder ma prochaine action', 'enchaîner les sauts sans marteler',
+        'préparer la prochaine attaque', 'encore appuyé trop tôt', 'retenir mon appui en vol', 'sauter dès que j’atterris',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'GamedevPL', videoId: 'H84ZL7a3A_0', start: 95,
       caption: {
@@ -135,6 +175,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'variable-jump',
+    describedAs: {
+      en: [
+        'floaty jumps', 'short tap for a hop', 'hold longer to go higher', 'jump looks unnatural',
+        'jumping on the moon', 'can\'t control how high I go', 'let go to fall sooner', 'hop like Mario',
+      ],
+      fr: [
+        'ça flotte quand je saute', 'petit saut si je touche à peine', 'maintenir pour aller plus haut', 'le saut semble artificiel',
+        'on dirait la lune', 'impossible de doser la hauteur', 'relâcher pour retomber vite', 'sauter comme Mario',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'g5LxUDVW-u4', start: 0,
       caption: { en: 'Compare the height of a tap and a held jump.', fr: 'Compare la hauteur du saut selon la durée de la pression.' },
@@ -164,6 +214,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'squash-and-stretch',
+    describedAs: {
+      en: [
+        'flatten on landing', 'stretch during takeoff', 'bounce like jelly', 'rubbery character',
+        'ball changes shape', 'cartoon jump', 'squish before jumping', 'make the blob elastic',
+      ],
+      fr: [
+        's’aplatir à la réception', 's’étirer au décollage', 'rebondir comme de la gelée', 'personnage en caoutchouc',
+        'balle qui se déforme', 'saut de dessin animé', 'se tasser avant le saut', 'rendre la boule élastique',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Alan Becker', videoId: 'uDqjIdI4bF4', start: 10,
       caption: {
@@ -196,6 +256,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'camera-damping',
+    describedAs: {
+      en: [
+        'camera shakes while following', 'view snaps to player', 'camera too stiff', 'smooth out tracking',
+        'jerky camera on turns', 'gentle follow like a spring', 'camera catches up slowly', 'jittery scrolling',
+      ],
+      fr: [
+        'caméra qui tremble en suivant', 'vue collée au perso', 'caméra trop raide', 'adoucir le suivi',
+        'caméra saccadée dans les virages', 'suivi souple comme un ressort', 'caméra qui rattrape doucement', 'défilement nerveux',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'iHeartGameDev', videoId: 'XT6mUlpO4fA', start: 645,
       caption: {
@@ -262,6 +332,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'knockback',
+    describedAs: {
+      en: [
+        'push enemies away on hit', 'send them flying', 'punch throws me backwards', 'enemy stays put when struck',
+        'bounce off the monster', 'reel back from damage', 'shove the target away', 'launch like Smash Bros',
+      ],
+      fr: [
+        'repousser les ennemis au contact', 'les envoyer valser', 'le coup me projette en arrière', 'ennemi planté sur place quand je frappe',
+        'rebondir sur le monstre', 'reculer quand je prends des dégâts', 'éjecter la cible', 'envol comme dans Smash Bros',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'ksLKc9oACQA', start: 0,
       caption: { en: 'Watch how far the target slides after contact.', fr: 'Observe jusqu’où la cible glisse après le choc.' },
@@ -456,6 +536,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'air-control',
+    describedAs: {
+      en: [
+        'steer while jumping', 'change direction midair', 'can\'t correct a jump', 'drift sideways in the air',
+        'locked into my leap', 'move left while falling', 'turn around before landing', 'floaty movement',
+      ],
+      fr: [
+        'diriger le saut en vol', 'changer de direction en plein air', 'impossible de corriger mon saut', 'dérive sur le côté en l’air',
+        'trajectoire du saut bloquée', 'aller à gauche en tombant', 'faire demi-tour avant de retomber', 'déplacements flottants',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Chris\' Tutorials', videoId: 'qcRRYeGMZ68', start: 1870,
       caption: { en: 'Compare sideways speed in the air and on the ground.', fr: 'Compare la vitesse latérale en plein saut et au sol.' },
@@ -610,6 +700,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'game-juice',
+    describedAs: {
+      en: [
+        'my game feels lifeless', 'make collecting coins satisfying', 'actions need more oomph', 'no feedback when playing',
+        'add more punch to gameplay', 'gameplay feels bland', 'make every tap rewarding', 'more sparkle on pickups',
+      ],
+      fr: [
+        'jeu sans vie', 'ramasser les pièces doit faire plaisir', 'actions sans pêche', 'aucun retour quand je joue',
+        'donner du punch au jeu', 'jeu fade', 'chaque appui doit être satisfaisant', 'étincelles quand je ramasse',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'grapefrukt', videoId: 'Fy0aCDmgnxg', start: 795,
       caption: { en: 'Count the effects that fire when the ball hits a block.', fr: 'Compte les effets qui se déclenchent quand la balle touche une brique.' },
@@ -930,6 +1030,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'ragdoll-physics',
+    describedAs: {
+      en: [
+        'bodies fall like planks', 'same death pose every time', 'limbs go limp', 'tumble down stairs',
+        'flop like a doll', 'dead enemies look stiff', 'body bounces off walls', 'unnatural character physics',
+      ],
+      fr: [
+        'corps qui tombent comme des planches', 'toujours la même pose de mort', 'membres tout mous', 'dégringoler les escaliers',
+        'tomber comme une poupée', 'ennemis morts trop raides', 'corps qui rebondit contre les murs', 'physique du personnage artificielle',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'DiigitalApex', videoId: 'zqhwHgXErbk', start: 10,
       caption: { en: 'Watch the skater’s limbs react separately to the fall.', fr: 'Observe comment chaque membre du skateur réagit à la chute.' },
@@ -1016,6 +1126,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'delta-time',
+    describedAs: {
+      en: [
+        'game runs faster at high fps', 'movement tied to refresh rate', 'twice as fast at 120 fps', 'slow motion on old phones',
+        'speed depends on computer', 'same speed on every screen', 'movement per second', 'timer runs fast',
+      ],
+      fr: [
+        'jeu accéléré quand les fps montent', 'mouvement lié à la fréquence', 'deux fois plus vite à 120 fps', 'ralenti sur vieux téléphone',
+        'vitesse selon le pc', 'même vitesse sur tous les écrans', 'déplacement par seconde', 'chrono trop rapide',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Dilaura Dev', videoId: 'utbb1a2FmWA', start: 98,
       caption: { en: 'Compare motion at different frame rates over the same elapsed time.', fr: 'Compare le mouvement sur une même durée à différentes fréquences d’affichage.' },
@@ -1063,6 +1183,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'fixed-timestep',
+    describedAs: {
+      en: [
+        'physics changes with fps', 'jumpy collisions', 'simulation runs unevenly', 'objects shake at rest',
+        'constant physics updates', 'same fall on every machine', 'physics gets weird when game slows', 'unstable landings',
+      ],
+      fr: [
+        'physique différente selon les fps', 'collisions saccadées', 'simulation irrégulière', 'objets qui tremblent au repos',
+        'calcul physique régulier', 'même chute sur chaque machine', 'physique bizarre quand le jeu ralentit', 'atterrissages instables',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'Iggy Zuk', videoId: 'V8Lv4onSbIQ', start: 1,
       caption: { en: 'Follow the red dot as rendering fills the gaps between physics updates.', fr: 'Suis le point rouge entre deux mises à jour de la simulation physique.' },
@@ -1149,6 +1279,16 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'frame-budget',
+    describedAs: {
+      en: [
+        'game stutters in crowds', 'frames arrive unevenly', 'game lags with many objects', 'choppy despite high fps',
+        'keep a steady frame rate', 'occasional frame drops', 'gameplay skips frames', 'smooth even in busy scenes',
+      ],
+      fr: [
+        'jeu saccadé dans la foule', 'images irrégulières', 'ça rame avec plein de trucs', 'pas fluide malgré les fps',
+        'garder une cadence stable', 'chutes de fps par moments', 'jeu qui saute des images', 'fluide même quand la scène est chargée',
+      ],
+    },
     media: {
       kind: 'youtube', creator: 'DevForge Unity', videoId: 'RraxKOV7wTw', start: 3,
       caption: { en: 'Compare the time spent on a frame with the target on the graph.', fr: 'Compare le temps de calcul d’une image à la cible du graphique.' },

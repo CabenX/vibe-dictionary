@@ -59,6 +59,7 @@ export type TermEntry = {
   shortDef: LocalizedText
   whyItMatters: LocalizedText
   symptoms: LocalizedList
+  describedAs?: LocalizedList
   promptTemplate: LocalizedText
   /** Only for terms with a hand-written demo listed in src/demos/dedicated.ts. */
   demoId?: string
@@ -92,13 +93,14 @@ export type FlatReferenceLink = Flat<ReferenceLink>
 export type FlatTermMedia = FlatEach<TermMedia>
 
 export type FlatTermEntry = Omit<TermEntry,
-  'subCategory' | 'localTerm' | 'shortDef' | 'whyItMatters' | 'symptoms' | 'promptTemplate' | 'demoSpec' | 'vaguePrompt' | 'references' | 'media'
+  'subCategory' | 'localTerm' | 'shortDef' | 'whyItMatters' | 'symptoms' | 'describedAs' | 'promptTemplate' | 'demoSpec' | 'vaguePrompt' | 'references' | 'media'
 > & {
   subCategory: string
   localTerm?: string
   shortDef: string
   whyItMatters: string
   symptoms: string[]
+  describedAs?: string[]
   promptTemplate: string
   demoSpec?: FlatDemoSpec
   vaguePrompt?: string
