@@ -325,26 +325,18 @@ code, kbd, pre { font-family: var(--font-mono) }
   font-size: clamp(22px, 3.4vw, 30px); letter-spacing: var(--title-track); line-height: 1.1;
 }
 .connect-lead { margin-top: 10px; color: var(--text-2) }
-.tabs { display: flex; gap: 4px; margin-top: 24px; border-bottom: 1px solid var(--hairline); overflow-x: auto; overflow-y: hidden }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px }
 .tabs button {
-  position: relative; flex: none; height: 44px; padding: 0 14px; border: 0; background: transparent;
+  min-height: 36px; padding: 0 12px; border: 1px solid var(--hairline); border-radius: 999px; background: transparent;
   font-weight: 600; font-size: 14px; color: var(--text-2); cursor: pointer;
 }
-.tabs button:first-child { padding-inline-start: 0 }
-.tabs button[aria-selected='true'] { color: var(--foreground) }
-.tabs button[aria-selected='true']::after {
-  content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--highlight);
-}
-.tabs button:first-child[aria-selected='true']::after { inset-inline-start: 0 }
+.tabs button[aria-selected='true'] { color: var(--foreground); border-color: var(--highlight); background: var(--wash) }
 .tab-panel { display: grid; gap: 12px; padding-top: 20px; font-size: 15px; color: var(--text-2) }
 .tab-panel h3 { margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--foreground) }
 .tab-panel h3:first-child { margin-top: 0 }
 .snippet { position: relative; border-radius: 12px; background: var(--wash) }
 .snippet pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; padding-right: 92px; overflow-x: auto; font-size: 13px; line-height: 1.55; color: var(--foreground) }
 .snippet-copy { position: absolute; top: 10px; right: 10px }
-.tool-list { display: grid; gap: 8px }
-.tool-list li { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 12px; align-items: baseline }
-.tool-list code { font-size: 13px; color: var(--foreground) }
 .hint { font-size: 13px }
 .file-list { display: grid; border-top: 1px solid var(--hairline) }
 .file-list li {
@@ -358,10 +350,11 @@ code, kbd, pre { font-family: var(--font-mono) }
 .connect-section, .connect-advanced { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline); color: var(--text-2); font-size: 15px }
 .connect-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
 .connect-section h3 { font-size: 18px; font-weight: 700; color: var(--foreground) }
-.connect-section .tabs { margin-top: 6px }
 .connect-section .tab-panel { padding-top: 4px }
 .connect-advanced summary, .connect-shell summary { cursor: pointer; font-weight: 600; color: var(--foreground) }
 .connect-shell .snippet { margin-top: 10px }
+.connect-section > .btn { justify-self: start }
+.connect-message { white-space: pre-line; overflow-wrap: anywhere; border-radius: 12px; background: var(--wash); padding: 16px; font-size: 14px; color: var(--foreground) }
 .tab-panel { grid-template-columns: minmax(0, 1fr) }
 
 /* Loading */
@@ -392,10 +385,6 @@ code, kbd, pre { font-family: var(--font-mono) }
   .brand { gap: 8px }
   .search input { height: 58px; padding-inline-start: 50px; border-radius: 14px }
   .search-icon { inset-inline-start: 18px }
-  .tool-list li { grid-template-columns: minmax(0, 1fr); gap: 2px }
-  .connect-section .tabs { gap: 0 }
-  .connect-section .tabs button { padding: 0 9px; font-size: 13px }
-  .connect-section .tabs button:first-child { padding-inline-start: 0 }
   .snippet pre { padding: 52px 14px 14px }
 }
 @media (max-width: 420px) {
