@@ -3,6 +3,7 @@ import type { Strings } from '../i18n'
 import type { FlatTermEntry, Locale, LocalizedDomainMeta } from '../types/dictionary'
 import { CopyButton } from './CopyButton'
 import { LazyDemo } from './LazyDemo'
+import { termUrl } from '../data/termLink'
 
 type Props = {
   term: FlatTermEntry
@@ -55,7 +56,10 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
       <div className="prompt">
         <div className="prompt-bar">
           <p className="card-label">{t.prompt}</p>
-          <CopyButton text={prompt} label={t.copy} done={t.copied} className="btn btn-small" />
+          <div className="prompt-actions">
+            <CopyButton text={termUrl(term.id)} label={t.copyLink} done={t.copied} className="btn btn-small btn-ghost" />
+            <CopyButton text={prompt} label={t.copy} done={t.copied} className="btn btn-small" />
+          </div>
         </div>
         <p className="prompt-text" lang={locale === 'fr' ? 'fr' : 'en'} dir="auto">{prompt}</p>
       </div>

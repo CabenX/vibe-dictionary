@@ -97,6 +97,7 @@ const en = {
   copy: 'Copy prompt',
   copied: 'Copied',
   copyShort: 'Copy',
+  copyLink: 'Copy link',
   why: 'Why it matters',
   demoLoading: 'Loading demo',
   sources: 'Sources',
@@ -130,7 +131,7 @@ const en = {
 export type Strings = typeof en
 
 // Strings not yet translated beyond en/fr fall back to English.
-type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'advanced'
+type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'advanced' | 'copyLink'
 export type ExtraStrings = Omit<Strings, FallbackKey>
 
 const fr: Strings = {
@@ -177,6 +178,7 @@ const fr: Strings = {
   copy: 'Copier le prompt',
   copied: 'Copié !',
   copyShort: 'Copier',
+  copyLink: 'Copier le lien',
   why: 'Pourquoi ça compte',
   demoLoading: 'Chargement de la démo',
   sources: 'Sources',

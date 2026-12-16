@@ -258,7 +258,8 @@ code, kbd, pre { font-family: var(--font-mono) }
 .card-symptoms .chip { min-height: 30px; font-size: 13px }
 
 .prompt { border-radius: 12px; background: var(--wash); padding: 14px 16px 16px }
-.prompt-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px }
+.prompt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto }
 .prompt-text { font-family: var(--font-mono); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere }
 
 .card-refs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--text-2) }

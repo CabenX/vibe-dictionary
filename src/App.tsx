@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { ConnectPanel } from './components/ConnectPanel'
 import { DomainBar } from './components/DomainBar'
 import { Header } from './components/Header'
@@ -6,6 +6,7 @@ import { Hero } from './components/Hero'
 import { Signature } from './components/Signature'
 import { TermCard } from './components/TermCard'
 import { loadCatalog, loadManifest, searchTerms } from './data/client'
+import { linkedTermId } from './data/termLink'
 import { initialLocale, initialTheme, languageTag, loadStrings, partialCoverage, LOCALE_NAMES, save, STRINGS, type Theme } from './i18n'
 import type { DomainId, Locale, LocaleCatalog, Manifest } from './types/dictionary'
 
@@ -22,6 +23,8 @@ export default function App() {
   const [domain, setDomain] = useState<DomainId | null>(null)
   const [limit, setLimit] = useState(PAGE_SIZE)
   const [connectOpen, setConnectOpen] = useState(false)
+  const pendingTerm = useRef(linkedTermId())
+  const [scrollTo, setScrollTo] = useState<string>()
   // A preferred language without data yet falls back to English, without overwriting the saved choice.
   const target: Locale | undefined = manifest && (manifest.availableLocales.includes(preferred) ? preferred : 'en')
   // Interface and entries switch together, once the new catalog has arrived.
@@ -59,6 +62,37 @@ export default function App() {
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
     document.title = `Vibe Dictionary · ${t.subtitle}`
   }, [locale, t])
+
+  // `?term=<id>`: once the catalog is there, open the term's domain, page far enough to render its card, scroll to it.
+  useEffect(() => {
+    const id = pendingTerm.current
+    if (!catalog || !id) return
+    pendingTerm.current = null
+    const term = catalog.terms.find(entry => entry.id === id)
+    if (!term) return
+    const position = catalog.terms.filter(entry => entry.domain === term.domain).indexOf(term)
+    setDomain(term.domain)
+    setLimit(Math.ceil((position + 1) / PAGE_SIZE) * PAGE_SIZE)
+    setScrollTo(term.id)
+  }, [catalog])
+
+  useEffect(() => {
+    if (!scrollTo) return
+    const scroll = () => {
+      const card = document.getElementById(scrollTo)
+      const bar = document.querySelector<HTMLElement>('.domains')
+      if (!card || !bar) return
+      // The sticky domain bar is taller with a domain open: clear the header and the whole bar.
+      window.scrollBy(0, card.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top) - bar.offsetHeight - 12)
+    }
+    scroll()
+    // Cards use estimated heights until rendered, and fonts can still shift them: settle once more.
+    const timers = [100, 500].map(delay => setTimeout(scroll, delay))
+    const stop = () => timers.forEach(clearTimeout)
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+    events.forEach(name => window.addEventListener(name, stop, { once: true, passive: true }))
+    return () => { stop(); events.forEach(name => window.removeEventListener(name, stop)) }
+  }, [scrollTo])
 
   const onLocale = useCallback((value: Locale) => { setPreferred(value); save('locale', value) }, [])
 
