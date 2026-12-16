@@ -20,78 +20,43 @@ and raise the contrast of the headline" gets you what you pictured. The
 dictionary helps you go from the vibe you have in mind to the words a model
 understands.
 
-## Use it in your AI agent
+## Use it with your AI
 
-Open **Connect** on the site to copy the install command for your shell.
+Open **Connect** on the site: it has copy-ready setup for each tool.
 
-### 1. Install Vibe Translator
+**Let your AI look words up by itself.** Nothing to install. Add this MCP server
+address (MCP is a standard way to plug a tool into an AI assistant) to Claude Code,
+Claude Desktop, Cursor, Codex, VS Code, Windsurf, Gemini CLI or Antigravity:
 
-Vibe Translator automatically looks up precise terms when you describe a look,
-feel, sound, or behavior in everyday words. It turns what you mean into a
-specific prompt and asks a quick question when the answer would change the build.
+```
+https://vibedictionary.vercel.app/api/mcp
+```
 
-For Claude Code, run one command to install the personal skill at
-`~/.claude/skills/vibe-translator/SKILL.md`.
-
-Bash / Zsh:
+For example, in Claude Code:
 
 ```sh
-mkdir -p "$HOME/.claude/skills/vibe-translator" && curl -fsSL "https://vibedictionary.vercel.app/skills/vibe-translator.SKILL.md" -o "$HOME/.claude/skills/vibe-translator/SKILL.md"
+claude mcp add --transport http --scope user vibe-dictionary https://vibedictionary.vercel.app/api/mcp
 ```
 
-Windows PowerShell:
+**Translate vague requests automatically.** Vibe Translator is a skill (a small
+instruction file) that turns everyday words into a precise prompt. **Connect** has
+the install command for Claude Code and Codex. For other assistants, paste
+[the file](https://vibedictionary.vercel.app/skills/vibe-translator.SKILL.md)
+into their instructions.
 
-```powershell
-$skillDir = Join-Path $HOME '.claude/skills/vibe-translator'; New-Item -ItemType Directory -Force -Path $skillDir -ErrorAction Stop | Out-Null; Invoke-WebRequest -Uri 'https://vibedictionary.vercel.app/skills/vibe-translator.SKILL.md' -OutFile (Join-Path $skillDir 'SKILL.md')
-```
+**No setup.** Send this to any chatbot that can open links:
+"Use the glossary at https://vibedictionary.vercel.app/llms.txt to rewrite my
+request with precise terms."
 
-In another client that supports skills, download **SKILL.md** from **Connect**
-and save it in a `vibe-translator` folder in your client’s skills directory.
-The full glossary and per-domain skills are available under **Advanced**.
+### More options
 
-### 2. Optional hosted MCP server
-
-Vibe Translator uses the MCP tools when connected and reads the public catalog
-otherwise.
-
-Endpoint: `https://vibedictionary.vercel.app/api/mcp`
-
-- Claude Code: `claude mcp add --transport http --scope user vibe-dictionary https://vibedictionary.vercel.app/api/mcp`
-- Claude Desktop: Settings, Connectors, Add custom connector, paste the endpoint.
-- Cursor: add this to `~/.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "vibe-dictionary": { "url": "https://vibedictionary.vercel.app/api/mcp" }
-  }
-}
-```
-
-The hosted endpoint runs on Vercel. To self-host it, use a deployment with
-serverless functions (Vercel or Cloudflare Pages). GitHub Pages serves static
-files only, so the endpoint does not work on the GitHub Pages mirror.
-
-Tools: `search_vibe_terms`, `get_term_details`, `get_domain_glossary`.
-Pass `locale: "fr"` for French output. English is the default.
-
-### 3. Local MCP server
-
-Clone the repository, run `npm ci && npm run generate:agent-assets`, then point
-your client at the stdio server (Node.js 18+):
-
-```json
-{
-  "mcpServers": {
-    "vibe-dictionary": { "command": "node", "args": ["/absolute/path/to/mcp/server.mjs"] }
-  }
-}
-```
-
-### 4. Plain files for any LLM
-
-- `llms.txt`: an index of the dictionary for language models
-- `api/terms.json`: the full catalog as JSON
+- One topic only: smaller skill files per domain, under **Connect**.
+- Your own computer: clone the repository, run
+  `npm ci && npm run generate:agent-assets`, then point your tool at
+  `node /absolute/path/to/mcp/server.mjs` (Node.js 22.18+).
+- Raw data for developers: `llms.txt` and `api/terms.json`.
+- Self-hosting: the MCP address needs serverless functions (Vercel or Cloudflare
+  Pages). It does not work on the GitHub Pages mirror.
 
 ## Local development
 
