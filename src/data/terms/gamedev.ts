@@ -135,6 +135,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'variable-jump',
+    media: {
+      kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'g5LxUDVW-u4', start: 0,
+      caption: { en: 'Compare the height of a tap and a held jump.', fr: 'Compare la hauteur du saut selon la durée de la pression.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Variable Jump Height',
@@ -229,6 +233,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'telegraphing',
+    media: {
+      kind: 'youtube', creator: 'Devsland Soft', videoId: '26XV4NNlQKk', start: 1,
+      caption: { en: 'Watch the warning on the ground before the attack lands.', fr: 'Repère le signal au sol avant l’impact.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Telegraphing',
@@ -254,6 +262,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'knockback',
+    media: {
+      kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'ksLKc9oACQA', start: 0,
+      caption: { en: 'Watch how far the target slides after contact.', fr: 'Observe jusqu’où la cible glisse après le choc.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
     term: 'Knockback',
@@ -279,6 +291,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'invincibility-frames',
+    media: {
+      kind: 'youtube', creator: 'Ephant', videoId: '_5mZM4eBmM0', start: 0,
+      caption: { en: 'Follow the roll as the attack passes through the character.', fr: 'Suis la roulade au moment où le coup traverse le personnage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Invincibility Frames (i-frames)',
@@ -304,6 +320,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'hitbox-hurtbox',
+    media: {
+      kind: 'youtube', creator: 'Inside Gaming', videoId: 'Nv5KrS3cN9c', start: 8,
+      caption: { en: 'Compare the reach of a move with the area that can take a hit.', fr: 'Compare la portée du coup à la zone qui peut être touchée.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Collisions', fr: 'Collisions' },
     term: 'Hitbox and Hurtbox',
@@ -334,6 +354,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'parallax-scrolling',
+    media: {
+      kind: 'youtube', creator: 'MakerTech', videoId: 'jhz7nV7emPM', start: 0,
+      caption: { en: 'Follow the distant scenery as the foreground scrolls past.', fr: 'Suis le décor lointain pendant que le premier plan défile.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Visual depth', fr: 'Profondeur visuelle' },
     term: 'Parallax Scrolling',
@@ -364,6 +388,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'particle-burst',
+    media: {
+      kind: 'youtube', creator: 'Gabriel Aguiar Prod.', videoId: 'adgeiUNlajY', start: 6,
+      caption: { en: 'Watch the sparks spread from a single point and fade.', fr: 'Regarde les étincelles jaillir d’un même point puis disparaître.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Visual effects', fr: 'Effets visuels' },
     term: 'Particle Burst',
@@ -394,6 +422,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'lerp-smoothing',
+    media: {
+      kind: 'youtube', creator: 'AlexDev', videoId: 'kAKPOVBAFtI', start: 25,
+      caption: { en: 'Watch the gap between the moving point and its target shrink.', fr: 'Observe la distance qui se réduit entre le point mobile et sa cible.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Movement', fr: 'Déplacements' },
     term: 'Lerp Smoothing',
@@ -424,6 +456,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'air-control',
+    media: {
+      kind: 'youtube', creator: 'Chris\' Tutorials', videoId: 'qcRRYeGMZ68', start: 1870,
+      caption: { en: 'Compare sideways speed in the air and on the ground.', fr: 'Compare la vitesse latérale en plein saut et au sol.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Air Control',
@@ -449,6 +485,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'game-bible',
+    media: {
+      kind: 'youtube', creator: 'Game Dev Beginner', videoId: 'bro4rwYVo0I', start: 222,
+      caption: { en: 'Look at how the document groups the rules of the game.', fr: 'Regarde comment le document regroupe les règles du jeu.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Game Bible',
@@ -492,6 +532,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'debug-menu',
+    media: {
+      kind: 'youtube', creator: 'Unfiltered Junk', videoId: 'h2VFSS2tamo', start: 18,
+      caption: { en: 'See which game settings the developer can change mid-session.', fr: 'Repère les réglages accessibles en pleine partie.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Tooling and QA', fr: 'Outils et test' },
     term: 'Debug Menu (F5)',
@@ -527,6 +571,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'nine-patch',
+    media: {
+      kind: 'youtube', creator: 'Max O\'Didily', videoId: 'iPv5bK1fmU8', start: 66,
+      caption: { en: 'Watch the corners as the panel stretches.', fr: 'Observe les coins quand le panneau s’étire.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Nine-Patch (9-Slice)',
@@ -562,6 +610,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'game-juice',
+    media: {
+      kind: 'youtube', creator: 'grapefrukt', videoId: 'Fy0aCDmgnxg', start: 795,
+      caption: { en: 'Count the effects that fire when the ball hits a block.', fr: 'Compte les effets qui se déclenchent quand la balle touche une brique.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
     term: 'Juice (Game Feel)',
@@ -596,6 +648,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'core-loop',
+    media: {
+      kind: 'youtube', creator: 'Apox Fox', videoId: 'wTbSrOexWZU', start: 95,
+      caption: { en: 'Identify the action that brings the player back to the start of the loop.', fr: 'Repère l’action qui relance le cycle de jeu.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Core Loop',
@@ -639,6 +695,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'meta-loop',
+    media: {
+      kind: 'youtube', creator: 'Game Design Library', videoId: 'pSadzRjjQmI', start: 193,
+      caption: { en: 'Look for the upgrades that carry over to the next run.', fr: 'Repère les améliorations conservées pour la partie suivante.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Meta Loop',
@@ -682,6 +742,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'finite-state-machine',
+    media: {
+      kind: 'youtube', creator: 'Bitlytic', videoId: 'ow_Lum-Agbs', start: 358,
+      caption: { en: 'Watch what triggers the switch from one enemy state to another.', fr: 'Repère ce qui fait passer l’ennemi d’un état à l’autre.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Finite State Machine (FSM)',
@@ -725,6 +789,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'procedural-generation',
+    media: {
+      kind: 'youtube', creator: 'Programming Chaos', videoId: 'Pj4owFPH1Hw', start: 128,
+      caption: { en: 'Follow the subdivision of the map into rooms.', fr: 'Suis le découpage de la carte en salles.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Procedural Generation',
@@ -768,6 +836,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'pathfinding-astar',
+    media: {
+      kind: 'youtube', creator: 'ones and zeros', videoId: 'CgW0HPHqFE8', start: 2,
+      caption: { en: 'Watch the search spread around obstacles before the route appears.', fr: 'Observe la recherche contourner les obstacles avant que le trajet apparaisse.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Pathfinding (A*)',
@@ -811,6 +883,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'spatial-audio',
+    media: {
+      kind: 'youtube', creator: 'SwishSwoosh', videoId: 'Ua0caV61t8Y', start: 3,
+      caption: { en: 'Use headphones and listen for changes as the sound source moves relative to the camera.', fr: 'Au casque, écoute les variations quand la distance entre la caméra et la source change.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
     term: 'Spatial Audio',
@@ -854,6 +930,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'ragdoll-physics',
+    media: {
+      kind: 'youtube', creator: 'DiigitalApex', videoId: 'zqhwHgXErbk', start: 10,
+      caption: { en: 'Watch the skater’s limbs react separately to the fall.', fr: 'Observe comment chaque membre du skateur réagit à la chute.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Physics', fr: 'Physique' },
     term: 'Ragdoll Physics',
@@ -897,6 +977,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'object-pooling',
+    media: {
+      kind: 'youtube', creator: 'Unity', videoId: 'U08ScgT3RVM', start: 49,
+      caption: { en: 'Track which objects return to the pool for reuse.', fr: 'Repère les objets qui retournent dans la réserve pour resservir.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Performance', fr: 'Performance' },
     term: 'Object Pooling',
@@ -932,6 +1016,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'delta-time',
+    media: {
+      kind: 'youtube', creator: 'Dilaura Dev', videoId: 'utbb1a2FmWA', start: 98,
+      caption: { en: 'Compare motion at different frame rates over the same elapsed time.', fr: 'Compare le mouvement sur une même durée à différentes fréquences d’affichage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Engine loop', fr: 'Boucle moteur' },
     term: 'Delta Time',
@@ -975,6 +1063,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'fixed-timestep',
+    media: {
+      kind: 'youtube', creator: 'Iggy Zuk', videoId: 'V8Lv4onSbIQ', start: 1,
+      caption: { en: 'Follow the red dot as rendering fills the gaps between physics updates.', fr: 'Suis le point rouge entre deux mises à jour de la simulation physique.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Engine loop', fr: 'Boucle moteur' },
     term: 'Fixed Timestep',
@@ -1018,6 +1110,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'fog-of-war',
+    media: {
+      kind: 'youtube', creator: 'Game Dev Guide', videoId: 'wxVgIH0j8Wg', start: 1174,
+      caption: { en: 'Watch which hexagons become visible as the map is explored.', fr: 'Regarde quelles cases hexagonales se dévoilent pendant l’exploration.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Fog of War',
@@ -1053,6 +1149,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'frame-budget',
+    media: {
+      kind: 'youtube', creator: 'DevForge Unity', videoId: 'RraxKOV7wTw', start: 3,
+      caption: { en: 'Compare the time spent on a frame with the target on the graph.', fr: 'Compare le temps de calcul d’une image à la cible du graphique.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Performance', fr: 'Performance' },
     term: 'Frame Budget (16.6ms)',
@@ -1096,6 +1196,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'collision-layers-masks',
+    media: {
+      kind: 'youtube', creator: 'Branno', videoId: '9k8cMzv0ZNo', start: 12,
+      caption: { en: 'Check which layer each object belongs to and which ones it detects.', fr: 'Repère la couche de chaque objet et celles qu’il détecte.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Collisions', fr: 'Collisions' },
     term: 'Collision Layers / Masks',
@@ -1131,6 +1235,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'navmesh',
+    media: {
+      kind: 'youtube', creator: 'Code Monkey', videoId: 'atCOd4o7tG4', start: 8,
+      caption: { en: 'Look for the blue surface that marks where the agent can walk.', fr: 'Repère la surface bleue où le personnage peut marcher.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'NavMesh',
@@ -1174,6 +1282,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'difficulty-curve',
+    media: {
+      kind: 'youtube', creator: 'Madbook', videoId: 'GCQiktmq9T0', start: 39,
+      caption: { en: 'Trace the peaks and dips in the challenge curve.', fr: 'Suis les pics et les creux de la courbe de difficulté.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Difficulty Curve / Flow Channel',
@@ -1208,6 +1320,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'rubber-banding',
+    media: {
+      kind: 'youtube', creator: 'solar15', videoId: '05F-8Q5N1ck', start: 8,
+      caption: { en: 'Watch the gap between the leader and the chasing karts.', fr: 'Surveille l’écart entre le premier et les karts qui le suivent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Rubber Banding',
@@ -1242,6 +1358,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'risk-reward-loop',
+    media: {
+      kind: 'youtube', creator: 'Rodgers LeFlore', videoId: 'OdkLyVl1T2I', start: 21,
+      caption: { en: 'Watch the health bar when the player strikes back after taking damage.', fr: 'Observe la vie récupérée quand le joueur riposte juste après un coup.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Risk-Reward Loop',
@@ -1285,6 +1405,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'cooldown-telegraph',
+    media: {
+      kind: 'youtube', creator: 'Hosein GameLab', videoId: 'Y0noXnh78q4', start: 379,
+      caption: { en: 'Follow the circular fill on the ability icon.', fr: 'Suis le remplissage circulaire de l’icône de compétence.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Cooldown Telegraph',
@@ -1328,6 +1452,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'hit-confirm',
+    media: {
+      kind: 'youtube', creator: 'Chris_F', videoId: 'HIlFiomABSs', start: 8,
+      caption: { en: 'Compare the impact cues on a hit and a block.', fr: 'Compare les signaux d’impact selon que le coup passe ou est bloqué.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Hit Confirm',
@@ -1371,6 +1499,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'animation-canceling',
+    media: {
+      kind: 'youtube', creator: 'Jazzy\'s Games', videoId: '7ulA0W4lbJE', start: 21,
+      caption: { en: 'Watch where the next action cuts the previous animation short.', fr: 'Repère le moment où l’action suivante interrompt l’animation en cours.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Animation Canceling',
@@ -1405,6 +1537,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'camera-lead',
+    media: {
+      kind: 'youtube', creator: 'Game Maker\'s Toolkit', videoId: 'TdWFzpgnljs', start: 26,
+      caption: { en: 'Notice how much space opens up ahead of the moving character.', fr: 'Observe l’espace qui se dégage devant le personnage en mouvement.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Camera', fr: 'Caméra' },
     term: 'Camera Lead (Look-Ahead)',
@@ -1439,6 +1575,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'ledge-grab',
+    media: {
+      kind: 'youtube', creator: 'Swinkly', videoId: '1v514Q_QInc', start: 3,
+      caption: { en: 'Watch the character catch the lip of the platform.', fr: 'Regarde le personnage se suspendre au rebord de la plateforme.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Ledge Grab / Mantle',
@@ -1473,6 +1613,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'boss-phase-transition',
+    media: {
+      kind: 'youtube', creator: 'pgp', videoId: 'yOKG4uJ3RHg', start: 53,
+      caption: { en: 'Watch Malenia’s silhouette change as the second phase begins.', fr: 'Observe le changement de silhouette de Malenia au début de la deuxième phase.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Boss Phase Transition',
@@ -1507,6 +1651,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'loot-table',
+    media: {
+      kind: 'youtube', creator: 'Sasquatch B Studios', videoId: 'UeTlJyBz7h8', start: 4,
+      caption: { en: 'Compare the chances assigned to the possible rewards.', fr: 'Compare les probabilités attribuées aux différentes récompenses.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Loot Table / Drop Rate',
@@ -1550,6 +1698,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'save-state-checkpoint',
+    media: {
+      kind: 'youtube', creator: 'swydev', videoId: 'DfXPWmoHiLs', start: 0,
+      caption: { en: 'Check where the character reappears after a fall.', fr: 'Repère l’endroit où le personnage réapparaît après une chute.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Save State / Checkpoint',
@@ -1593,6 +1745,10 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'playtest-telemetry',
+    media: {
+      kind: 'youtube', creator: 'Gamecan', videoId: 'hgD_EPfmRuM', start: 3,
+      caption: { en: 'Look for clusters of recorded events on the level map.', fr: 'Repère les concentrations d’événements enregistrés sur le plan du niveau.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Tooling and QA', fr: 'Outils et test' },
     term: 'Playtest Telemetry',

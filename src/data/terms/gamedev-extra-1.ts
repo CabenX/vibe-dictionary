@@ -3,6 +3,10 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   {
     id: 'dash-blink-cooldown',
+    media: {
+      kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'SQHA-fGSswg', start: 193,
+      caption: { en: 'Compare the short dash with ordinary movement across the room.', fr: 'Compare la distance parcourue pendant la ruée et en déplacement normal.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Dash / Blink Cooldown',
@@ -37,6 +41,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'wall-jump-wall-slide',
+    media: {
+      kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'x-SUnhyBlI4', start: 0,
+      caption: { en: 'Watch the slide slow the fall before the jump away from the wall.', fr: 'Observe la glissade ralentir la chute avant le saut qui éloigne du mur.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Wall Jump & Wall Slide',
@@ -71,6 +79,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'double-jump',
+    media: {
+      kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'BwtA_TVqtl4', start: 11,
+      caption: { en: 'Watch the character rise again without touching the ground.', fr: 'Regarde le personnage remonter sans toucher le sol.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Double Jump',
@@ -105,6 +117,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'ground-pound-slam',
+    media: {
+      kind: 'youtube', creator: '1980sGamer', videoId: 'UzUtppQVMtw', start: 0,
+      caption: { en: 'Notice the pause before Mario plunges straight down.', fr: 'Repère la pause avant que Mario plonge à la verticale.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Ground Pound / Dive Slam',
@@ -139,6 +155,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'parry-window',
+    media: {
+      kind: 'youtube', creator: 'Alexander Shushakov', videoId: 'bejKX5vw2-Y', start: 3,
+      caption: { en: 'Compare the timing indicator with the moment the blades meet.', fr: 'Compare le repère de synchronisation au moment où les lames se croisent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Parry Window',
@@ -182,6 +202,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'perfect-dodge-bullet-time',
+    media: {
+      kind: 'youtube', creator: 'Dragon Smash', videoId: '9OkQxEND5pk', start: 2,
+      caption: { en: 'Watch the opponent slow down as Bayonetta evades the hit.', fr: 'Observe le ralentissement de l’adversaire quand Bayonetta esquive le coup.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Perfect Dodge / Bullet Time',
@@ -216,6 +240,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'aim-assist-magnetism',
+    media: {
+      kind: 'youtube', creator: 'Makin Games', videoId: 'WAdBfbJ7Toc', start: 2,
+      caption: { en: 'Watch how fast the reticle moves as it crosses the target.', fr: 'Observe la vitesse du viseur quand il passe sur la cible.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Aim Assist / Bullet Magnetism',
@@ -259,6 +287,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'recoil-pattern',
+    media: {
+      kind: 'youtube', creator: 'KINEMATION', videoId: 'ezHmCR63EhU', start: 14,
+      caption: { en: 'Follow the repeated movement of the on-screen model during a burst.', fr: 'Suis les mouvements répétés du modèle à l’écran pendant une rafale.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Recoil & Spread Pattern',
@@ -293,6 +325,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'hit-marker-hit-sound',
+    media: {
+      kind: 'youtube', creator: 'mr.mister', videoId: 'o5p80IIyn-I', start: 0,
+      caption: { en: 'Match the brief cross on screen to the sound of the hit.', fr: 'Associe la croix qui apparaît brièvement au son de l’impact.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
     term: 'Hit Marker & Hit Sound',
@@ -327,6 +363,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'damage-numbers-popup',
+    media: {
+      kind: 'youtube', creator: 'ReForge Mode - Unity Tutorials', videoId: 'KOt85IoD__4', start: 0,
+      caption: { en: 'Follow the numbers as they float away from the target.', fr: 'Suis les nombres qui s’élèvent au-dessus de la cible.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Damage Numbers Pop-Up',
@@ -364,6 +404,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'health-bar-ghost-drain',
+    media: {
+      kind: 'youtube', creator: 'Natty GameDev', videoId: 'CFASjEuhyf4', start: 208,
+      caption: { en: 'Compare the leading edge of the blue bar with the red strip behind it.', fr: 'Compare le bord de la jauge bleue à la bande rouge qui reste derrière.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Health Bar Ghost Drain (Chip Bar)',
@@ -398,6 +442,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'stamina-bar-recovery',
+    media: {
+      kind: 'youtube', creator: 'Gatsby', videoId: 'ju1dfCpDoF8', start: 3,
+      caption: { en: 'Watch the stamina bar when the character stops sprinting.', fr: 'Observe la jauge d’endurance quand le personnage arrête de courir.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Stamina Bar & Exhaustion Delay',
@@ -435,6 +483,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'poise-stagger-meter',
+    media: {
+      kind: 'youtube', creator: 'Winter Valis', videoId: 'LmL3Zd5_VJo', start: 10,
+      caption: { en: 'Follow the posture gauge as the blows add up.', fr: 'Suis la jauge de posture au fil des coups.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Poise / Stagger Meter',
@@ -478,6 +530,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'aggro-radius-leash',
+    media: {
+      kind: 'youtube', creator: 'PitiIT', videoId: 'l8ADGZTwhmk', start: 454,
+      caption: { en: 'Look for the distance check that switches the enemy from patrol to pursuit.', fr: 'Repère la distance qui fait passer l’ennemi de la patrouille à la poursuite.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Aggro Radius & Leash Distance',
@@ -513,6 +569,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'line-of-sight-raycast',
+    media: {
+      kind: 'youtube', creator: 'Game Dev By Kaupenjoe', videoId: 'xDg2pxqJHq4', start: 8,
+      caption: { en: 'Watch what happens to the detection line behind an obstacle.', fr: 'Observe la ligne de détection quand un obstacle s’interpose.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Line of Sight (LoS Raycast)',
@@ -556,6 +616,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'stealth-vision-cone',
+    media: {
+      kind: 'youtube', creator: 'Code Monkey', videoId: 'CSeUMTaNFYk', start: 13,
+      caption: { en: 'Trace the edge of the visible area around each corner.', fr: 'Suis le contour du champ de vision à chaque angle de mur.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Stealth Vision Cone & Suspicion Meter',
@@ -593,6 +657,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'patrol-waypoints',
+    media: {
+      kind: 'youtube', creator: 'Pix and Dev', videoId: 'xhHRsylahFc', start: 5,
+      caption: { en: 'Follow the guard from one patrol point to the next.', fr: 'Suis le garde d’un point de patrouille à l’autre.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Patrol Waypoints (Loop vs Ping-Pong)',
@@ -628,6 +696,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'flocking-boids',
+    media: {
+      kind: 'youtube', creator: 'Elton Sampaio', videoId: 'a_EMWOSo_8c', start: 8,
+      caption: { en: 'Pick one agent and watch it turn with its neighbors.', fr: 'Choisis un individu et regarde-le tourner avec ses voisins.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Flocking / Boids (Separation, Alignment, Cohesion)',
@@ -663,6 +735,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'behavior-tree',
+    media: {
+      kind: 'youtube', creator: 'Ali Elzoheiry', videoId: '-t3PbGRazKg', start: 54,
+      caption: { en: 'Follow the branches that lead to an enemy action.', fr: 'Suis les branches qui mènent à une action de l’ennemi.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Behavior Tree',
@@ -706,6 +782,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'utility-ai',
+    media: {
+      kind: 'youtube', creator: 'AI and Games', videoId: 'p3Jbp2cZg3Q', start: 189,
+      caption: { en: 'Compare the scores of the available actions as conditions change.', fr: 'Compare les scores des actions possibles quand la situation évolue.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'AI and logic', fr: 'IA et logique' },
     term: 'Utility AI (Action Scoring)',
@@ -749,6 +829,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'wave-spawner-budget',
+    media: {
+      kind: 'youtube', creator: 'ThatOneUnityDev', videoId: '7T-MTo8Uaio', start: 3,
+      caption: { en: 'Watch how the mix of enemies changes from wave to wave.', fr: 'Observe comment la composition des groupes change à chaque vague.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Wave Spawner & Threat Budget',
@@ -784,6 +868,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'spawn-protection',
+    media: {
+      kind: 'youtube', creator: 'Siyenide', videoId: '2N07uV1EFOs', start: 75,
+      caption: { en: 'Look for the protective bubble around the newly spawned avatar.', fr: 'Repère la bulle protectrice autour de l’avatar qui vient d’apparaître.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat design', fr: 'Conception des combats' },
     term: 'Spawn Protection',
@@ -821,6 +909,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'safe-room-hub',
+    media: {
+      kind: 'youtube', creator: 'Cry Café', videoId: 'h8JtF4VfUQY', start: 0,
+      caption: { en: 'Listen to the music that signals a break from danger in Resident Evil 7.', fr: 'Écoute la musique qui annonce un moment de répit dans Resident Evil 7.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Safe Room / Breather Hub',
@@ -858,6 +950,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'shortcut-loop-metroidvania',
+    media: {
+      kind: 'youtube', creator: 'Giaki TheWeaponMaster', videoId: 'tFFJDzK4vYw', start: 255,
+      caption: { en: 'Follow the elevator route back toward Firelink Shrine.', fr: 'Suis le trajet de l’ascenseur qui ramène au sanctuaire de Lige-feu.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'One-Way Shortcut Loop',
@@ -901,6 +997,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'landmark-sightline',
+    media: {
+      kind: 'youtube', creator: 'timdoesleveldesign (TimDoesLevelDesign)', videoId: 'oHI5TyUGodw', start: 4,
+      caption: { en: 'Pick a distant feature you could use to find your way.', fr: 'Choisis un élément du paysage qui pourrait te servir de repère.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Landmark & Sightline Framing',
@@ -936,6 +1036,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'breadcrumb-trail-guidance',
+    media: {
+      kind: 'youtube', creator: 'Ersin Özlem', videoId: 'tbbLlGcrM2c', start: 5,
+      caption: { en: 'Notice which pools of light draw your eye down the corridor.', fr: 'Repère les zones éclairées qui attirent ton regard dans le couloir.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Level Breadcrumb Trail (Pickups & Light)',
@@ -973,6 +1077,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'environmental-storytelling',
+    media: {
+      kind: 'youtube', creator: 'Indie Game Clinic', videoId: 'sSFs61IF2Rs', start: 41,
+      caption: { en: 'Look for clues in the scenery that suggest what happened here.', fr: 'Cherche dans le décor les indices de ce qui s’est passé ici.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Environmental Storytelling',
@@ -1016,6 +1124,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'tutorialization-without-text',
+    media: {
+      kind: 'youtube', creator: 'Extra History', videoId: 'ZH2wGpEZVgE', start: 68,
+      caption: { en: 'Watch how the first obstacles invite Mario to jump.', fr: 'Observe comment les premiers obstacles incitent Mario à sauter.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Tutorialization Without Text (Safe Gate)',
@@ -1059,6 +1171,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'onboarding-sandbox',
+    media: {
+      kind: 'youtube', creator: 'Project Longplay', videoId: 'KjdLjMdm5T0', start: 48,
+      caption: { en: 'Look at the open space where Mario can practice before entering the castle.', fr: 'Repère l’espace où Mario peut s’exercer avant d’entrer dans le château.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Onboarding Toybox / Playground',
@@ -1094,6 +1210,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'diegetic-ui',
+    media: {
+      kind: 'youtube', creator: 'goukigod', videoId: '1wN3aNQ4Gdk', start: 88,
+      caption: { en: 'Find the health indicator built into Isaac’s suit.', fr: 'Repère la jauge de vie intégrée à la combinaison d’Isaac.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Diegetic UI',
@@ -1131,6 +1251,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'world-space-health-bar',
+    media: {
+      kind: 'youtube', creator: 'PitiIT', videoId: '6gAmI5fOELY', start: 4,
+      caption: { en: 'Watch how the bars stay above their characters as they move.', fr: 'Observe comment les jauges suivent les déplacements des personnages.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'World-Space Health Bar',
@@ -1166,6 +1290,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'minimap-fog-reveal',
+    media: {
+      kind: 'youtube', creator: 'Priets', videoId: 'LEfk0eLM1sk', start: 428,
+      caption: { en: 'Check the gaps between explored rooms for possible secret rooms.', fr: 'Examine les espaces entre les salles explorées pour deviner où se cachent les salles secrètes.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Minimap & Room Discovery Reveal',
@@ -1201,6 +1329,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'inventory-grid-slots',
+    media: {
+      kind: 'youtube', creator: 'helewrer3', videoId: 'hWXpL5rKy_s', start: 6,
+      caption: { en: 'Follow an item as it moves between inventory slots.', fr: 'Suis un objet qui change de case dans l’inventaire.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game UI', fr: 'Interface de jeu' },
     term: 'Inventory Grid & Stack Splitting',
@@ -1236,6 +1368,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'crafting-recipe-graph',
+    media: {
+      kind: 'youtube', creator: '16BitDev', videoId: 'F6IptzUERbM', start: 5,
+      caption: { en: 'Compare the ingredients in the grid with the item they produce.', fr: 'Compare les ingrédients de la grille à l’objet obtenu.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Crafting Recipe Graph',
@@ -1279,6 +1415,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'skill-tree-dag',
+    media: {
+      kind: 'youtube', creator: 'This is Badger', videoId: 'KKxWcvs6rE0', start: 73,
+      caption: { en: 'Trace a path through connected passive skills.', fr: 'Suis un chemin entre les compétences passives reliées.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Skill Tree (Prerequisite DAG & Respec)',
@@ -1314,6 +1454,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'synergies-buildcraft',
+    media: {
+      kind: 'youtube', creator: 'Jawless Paul', videoId: 'HzgZepOAr8w', start: 79,
+      caption: { en: 'Look for the two gods whose gifts combine in a duo boon.', fr: 'Repère les deux divinités dont les pouvoirs se combinent en un bienfait duo.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Synergies & Tag-Based Buildcraft',
@@ -1357,6 +1501,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'roguelite-meta-progression',
+    media: {
+      kind: 'youtube', creator: 'Legacy Gaming', videoId: 'xrk9Csra4Lw', start: 21,
+      caption: { en: 'See which upgrades Zagreus can buy at the Mirror of Night between runs.', fr: 'Repère les améliorations que Zagreus peut acheter au Miroir de la nuit entre deux tentatives.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Horizontal vs Vertical Meta-Progression',
@@ -1400,6 +1548,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'seeded-rng-streams',
+    media: {
+      kind: 'youtube', creator: 'Ketra Games', videoId: 'ifedjvt0frg', start: 10,
+      caption: { en: 'Compare the patterns generated from the same starting value.', fr: 'Compare les motifs obtenus à partir de la même valeur de départ.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Seeded PRNG Streams',
@@ -1443,6 +1595,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'pity-timer-bad-luck-protection',
+    media: {
+      kind: 'youtube', creator: 'Earlbedo Plays', videoId: 'hdeC24S7rgI', start: 44,
+      caption: { en: 'Follow the wish count as it approaches a guaranteed reward.', fr: 'Suis le nombre de vœux à l’approche d’une récompense garantie.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Balance and pacing', fr: 'Équilibrage et rythme' },
     term: 'Pity Timer / Bad-Luck Protection',
@@ -1477,6 +1633,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'ghost-replay-recording',
+    media: {
+      kind: 'youtube', creator: 'NRZDX', videoId: 'cRM86kXIBC4', start: 4,
+      caption: { en: 'Compare the ghost cars’ lines through the same turn.', fr: 'Compare les trajectoires des voitures fantômes dans un même virage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Tooling and QA', fr: 'Outils et test' },
     term: 'Ghost Replay (Personal Best)',
@@ -1554,6 +1714,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'input-remapping-azerty',
+    media: {
+      kind: 'youtube', creator: 'Mostly Mad Productions', videoId: 'of9O44xr0Go', start: 2,
+      caption: { en: 'Watch which key changes beside the selected action.', fr: 'Regarde quelle touche change à côté de l’action sélectionnée.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Input Remapping & Physical Key Codes',
@@ -1597,6 +1761,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'controller-rumble-haptics',
+    media: {
+      kind: 'youtube', creator: 'iPanko', videoId: 'Qnoosq3USL8', start: 55,
+      caption: { en: 'Watch the controller animation that accompanies the vibration demo.', fr: 'Observe l’animation de la manette pendant la démonstration des vibrations.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
     term: 'Controller Rumble / Dual-Motor Haptics',
@@ -1631,6 +1799,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'camera-deadzone-window',
+    media: {
+      kind: 'youtube', creator: 'Coding Quests', videoId: 'wryaAMRHGtg', start: 73,
+      caption: { en: 'Watch how far the character can move before the camera follows.', fr: 'Observe jusqu’où le personnage se déplace avant que la caméra le suive.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Camera', fr: 'Caméra' },
     term: 'Camera Deadzone Window',
@@ -1666,6 +1838,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'camera-bounds-clamping',
+    media: {
+      kind: 'youtube', creator: 'Soma Animus', videoId: 'Ly-QiCvez6c', start: 0,
+      caption: { en: 'Watch the camera stop at the room boundary.', fr: 'Regarde la caméra s’arrêter à la limite de la salle.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Camera', fr: 'Caméra' },
     term: 'Camera Room Bounds & Viewport Clamping',
@@ -1701,6 +1877,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'tilemap-auto-tiling',
+    media: {
+      kind: 'youtube', creator: 'MakerTech', videoId: 'N6aVQ2ylMrU', start: 3,
+      caption: { en: 'Watch adjacent tiles change shape as the terrain is painted.', fr: 'Observe les tuiles voisines changer de forme quand le terrain est peint.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Génération de monde' },
     term: 'Tilemap & Bitmask Auto-Tiling',
@@ -1736,6 +1916,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'sprite-sheet-flipbook',
+    media: {
+      kind: 'youtube', creator: 'IcyEngine', videoId: '-f1bHR0iiEY', start: 16,
+      caption: { en: 'Compare the poses laid out on the sprite sheet.', fr: 'Compare les poses regroupées sur la planche d’animation.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Animation', fr: 'Animation' },
     term: 'Sprite Sheet & Flipbook Animator',
@@ -1771,6 +1955,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'frame-independent-damping',
+    media: {
+      kind: 'youtube', creator: 'Freya Holmér', videoId: 'LSNQuFEDOyQ', start: 127,
+      caption: { en: 'Compare how quickly the motion settles at different frame rates.', fr: 'Compare le temps que met le mouvement à se stabiliser selon la fréquence d’affichage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Movement', fr: 'Déplacements' },
     term: 'Frame-Independent Movement & Exponential Decay',
@@ -1814,6 +2002,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'spatial-hash-grid-quadtree',
+    media: {
+      kind: 'youtube', creator: 'Rust without rust', videoId: 'vfs6qRP2bSU', start: 14,
+      caption: { en: 'Watch the grid subdivide where objects cluster together.', fr: 'Observe la grille se subdiviser là où les objets se regroupent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Collisions', fr: 'Collisions' },
     term: 'Spatial Hash Grid / Quadtree',
@@ -1849,6 +2041,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'entity-component-system',
+    media: {
+      kind: 'youtube', creator: 'Board To Bits Games', videoId: '2rW7ALyHaas', start: 65,
+      caption: { en: 'Follow the diagram from an entity to its components.', fr: 'Suis le schéma qui relie une entité à ses composants.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Architecture and design', fr: 'Architecture et conception' },
     term: 'Entity Component System (ECS)',
@@ -1914,6 +2110,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'grapple-hook-swing',
+    media: {
+      kind: 'youtube', creator: 'Dave / GameDevelopment', videoId: 'TYzZsBl3OI0', start: 4,
+      caption: { en: 'Follow the arc of the swing around the anchor point.', fr: 'Suis la courbe du balancement autour du point d’ancrage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Grapple Hook Swing',
@@ -1958,6 +2158,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'crit-feedback-flash',
+    media: {
+      kind: 'youtube', creator: 'migiTF2', videoId: 'O3Hrdo5PW2w', start: 33,
+      caption: { en: 'Look for the bright critical-hit text above the target.', fr: 'Repère le texte lumineux qui signale un coup critique au-dessus de la cible.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat feedback', fr: 'Retour de combat' },
     term: 'Critical Hit Feedback Flash',
@@ -1980,6 +2184,10 @@ export const GAMEDEV_EXTRA_1_TERMS: TermEntry[] = [
   },
   {
     id: 'boss-telegraph-audio',
+    media: {
+      kind: 'youtube', creator: 'FeelTheDango', videoId: 'bEATStLWF1Q', start: 39,
+      caption: { en: 'Listen for Hornet’s cry just before she lunges.', fr: 'Écoute le cri de Hornet juste avant qu’elle bondisse.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat feedback', fr: 'Retour de combat' },
     term: 'Boss Telegraph Audio',
