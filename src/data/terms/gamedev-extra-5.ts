@@ -4,8 +4,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'control-rig',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine',
-      caption: { en: 'Find the handles around the skeleton.', fr: 'Repère les poignées autour du squelette.' },
+      kind: 'youtube', creator: 'POKATILO', videoId: 'mePUhVaenxU', start: 247,
+      caption: { en: 'Watch how moving a control changes the character’s pose.', fr: 'Observe comment le déplacement d’une commande modifie la pose du personnage.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -24,8 +24,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'eye-shading',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/shading-models-in-unreal-engine#eye',
-      caption: { en: 'Look at the highlight over the iris.', fr: 'Observe le reflet sur l’iris.' },
+      kind: 'youtube', creator: 'Aditya Anand', videoId: 'yz0x0LuiHQc', start: 0,
+      caption: { en: 'Look at the apparent depth of the iris beneath the shiny surface.', fr: 'Observe la profondeur apparente de l’iris sous la surface brillante.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -44,8 +44,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'facial-animation',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/facial-animation-sharing-in-unreal-engine',
-      caption: { en: 'Compare expressions across characters.', fr: 'Compare les expressions des personnages.' },
+      kind: 'youtube', creator: 'virtucci', videoId: 'fvH9uK7aEGU', start: 0,
+      caption: { en: 'Compare the mouth and eyebrow movements in the two facial animations.', fr: 'Compare les mouvements de la bouche et des sourcils dans les deux animations faciales.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -64,8 +64,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'full-body-ik',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine',
-      caption: { en: 'Follow the hand target and watch the hips.', fr: 'Suis la cible de la main et observe le bassin.' },
+      kind: 'youtube', creator: 'Unreal Engine', videoId: 'Z8eqaFG7lZQ', start: 0,
+      caption: { en: 'Watch how the dragon’s legs and spine adjust together as it moves.', fr: 'Observe comment les pattes et la colonne du dragon s’ajustent ensemble quand il bouge.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -84,8 +84,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'hair-groom',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/hair-rendering-and-simulation-in-unreal-engine',
-      caption: { en: 'Check the hairline and grouped locks.', fr: 'Observe l’implantation et les mèches.' },
+      kind: 'youtube', creator: 'Unreal Engine', videoId: '__BScFPJy3E', start: 1010,
+      caption: { en: 'Watch the hair follow the character’s movements with a slight delay.', fr: 'Observe les cheveux suivre les mouvements du personnage avec un léger retard.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -104,8 +104,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'physical-animation',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/applying-a-physical-animation-profile-in-unreal-engine',
-      caption: { en: 'Inspect the bones selected for simulation.', fr: 'Repère les os choisis pour la simulation.' },
+      kind: 'youtube', creator: 'Kibako Dev', videoId: 'NSgkdySv8Pw', start: 0,
+      caption: { en: 'Watch the mannequin recoil while its feet stay planted.', fr: 'Observe le recul du mannequin qui garde les pieds au sol.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -124,8 +124,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'skin-shading',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/shading-models-in-unreal-engine#preintegrated-skin',
-      caption: { en: 'Inspect the soft transitions on skin.', fr: 'Observe les dégradés sur la peau.' },
+      kind: 'youtube', creator: 'Jobutsu', videoId: '4Ah4EBZPG8A', start: 0,
+      caption: { en: 'Look at the reddish light around the thin edges of the ears.', fr: 'Repère la lumière rougeâtre sur les bords fins des oreilles.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -144,8 +144,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'strand-hair',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/groom-scalability-and-performance-with-unreal-engine#strandsassets',
-      caption: { en: 'Compare hair detail at different strand counts.', fr: 'Compare le détail selon le nombre de brins.' },
+      kind: 'youtube', creator: 'AVASCOT', videoId: 'IXumITJ3KOA', start: 0,
+      caption: { en: 'Look at the individual strands along the animal’s outline.', fr: 'Repère les poils individuels sur le contour de l’animal.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
@@ -204,8 +204,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'fsr',
     media: {
-      kind: 'link', creator: 'AMD', url: 'https://gpuopen.com/fidelityfx-super-resolution-3/',
-      caption: { en: 'Inspect AMD’s upscaling and frame generation examples.', fr: 'Examine les exemples de mise à l’échelle et de génération d’images d’AMD.' },
+      kind: 'youtube', creator: 'Digital Foundry', videoId: 'nzomNQaPFSk', start: 78,
+      caption: { en: 'Compare fine details in motion between FSR 3 and FSR 4.', fr: 'Compare les détails fins en mouvement entre FSR 3 et FSR 4.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Anti-aliasing and upscaling', fr: 'Anticrénelage et mise à l’échelle' },
@@ -224,8 +224,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'camera-jitter',
     media: {
-      kind: 'link', creator: 'AMD', url: 'https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/#camera-jitter',
-      caption: { en: 'Trace the sampling offsets across frames.', fr: 'Suis les décalages d’échantillonnage au fil des images.' },
+      kind: 'youtube', creator: 'The OmniGuide', videoId: 'ldsJGLw7L9M', start: 0,
+      caption: { en: 'Follow the diagram of how sampling positions shift between frames.', fr: 'Suis sur le schéma le décalage des points d’échantillonnage entre les images.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Anti-aliasing and upscaling', fr: 'Anticrénelage et mise à l’échelle' },
@@ -244,8 +244,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'motion-vectors',
     media: {
-      kind: 'link', creator: 'AMD', url: 'https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/#providing-motion-vectors',
-      caption: { en: 'Compare the scene with its motion map.', fr: 'Compare la scène à sa carte de mouvement.' },
+      kind: 'youtube', creator: 'Creative COW', videoId: 'leiHe-Ich_E', start: 0,
+      caption: { en: 'Compare the spider’s moving legs with the colors in the motion vector pass.', fr: 'Compare le mouvement des pattes de l’araignée aux couleurs de l’image des vecteurs de mouvement.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Anti-aliasing and upscaling', fr: 'Anticrénelage et mise à l’échelle' },
@@ -264,8 +264,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'tsr-temporal-super-resolution',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine#understandingthecaveatsoftemporalaccumulationofdetails',
-      caption: { en: 'Watch fine detail build up across frames.', fr: 'Observe les détails qui se précisent au fil des images.' },
+      kind: 'youtube', creator: 'Fxver', videoId: 'JoEeCCcTGns', start: 25,
+      caption: { en: 'Compare thin edges in the TSR and DLSS views of the same scene.', fr: 'Compare les contours fins dans les vues TSR et DLSS de la même scène.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Anti-aliasing and upscaling', fr: 'Anticrénelage et mise à l’échelle' },
@@ -284,8 +284,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'xess',
     media: {
-      kind: 'link', creator: 'Intel', url: 'https://github.com/GameTechDev/XeSSUnrealPlugin',
-      caption: { en: 'Find the XeSS options in the Unreal project settings.', fr: 'Repère les options XeSS dans les réglages du projet Unreal.' },
+      kind: 'youtube', creator: 'Fxver', videoId: 'JoEeCCcTGns', start: 93,
+      caption: { en: 'Compare the detail reconstructed by XeSS and DLSS in quality mode.', fr: 'Compare les détails reconstruits par XeSS et DLSS en mode qualité.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Anti-aliasing and upscaling', fr: 'Anticrénelage et mise à l’échelle' },
@@ -304,8 +304,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'dust-haze',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine#mie-scattering',
-      caption: { en: 'Compare the haze around the sun at different particle densities.', fr: 'Compare le voile autour du soleil selon la densité de particules.' },
+      kind: 'youtube', creator: 'Gono', videoId: '-_0s0vaNrL8', start: 0,
+      caption: { en: 'Look for the dusty veil in the light around the objects.', fr: 'Repère le voile de poussière dans la lumière autour des objets.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -324,8 +324,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'exponential-height-fog',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/exponential-height-fog-in-unreal-engine',
-      caption: { en: 'Look at the change in density above the ground.', fr: 'Observe la variation de densité au-dessus du sol.' },
+      kind: 'youtube', creator: 'bpcrews', videoId: 'mMLqyWXHgoQ', start: 0,
+      caption: { en: 'Compare the density of the fog near the ground and higher up.', fr: 'Compare la densité du brouillard près du sol et en hauteur.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -344,8 +344,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'moonlight',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine#adjusting-atmospheric-directional-lights',
-      caption: { en: 'Find the second directional light used for the moon.', fr: 'Repère la seconde lumière directionnelle utilisée pour la Lune.' },
+      kind: 'youtube', creator: 'William Faucher', videoId: '1LfiYtKDsac', start: 498,
+      caption: { en: 'Look at the direction of shadows as moonlight is added to the exterior.', fr: 'Repère la direction des ombres quand la lumière de la lune éclaire la scène extérieure.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -364,8 +364,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'rain-and-snow-particles',
     media: {
-      kind: 'link', creator: 'three.js contributors', url: 'https://threejs.org/examples/webgl_points_sprites.html',
-      caption: { en: 'Move through layered snowflake sprites.', fr: 'Déplace-toi entre les couches de flocons.' },
+      kind: 'youtube', creator: 'Rafał Ściblak', videoId: 'VyYImSr7LiE', start: 78,
+      caption: { en: 'Follow the paths of the rain particles around the shapes.', fr: 'Suis la trajectoire des gouttes de pluie autour des formes.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -384,8 +384,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'sky-dome',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine#rendering-the-sky-using-a-skydome-mesh',
-      caption: { en: 'Inspect how the sky material covers the dome.', fr: 'Examine comment le matériau du ciel recouvre le dôme.' },
+      kind: 'youtube', creator: 'Dustin Tinkler', videoId: 'BEHT1u_FY8k', start: 170,
+      caption: { en: 'Watch the sky texture wrap around the inside of a sphere.', fr: 'Observe la texture du ciel recouvrir l’intérieur d’une sphère.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -404,8 +404,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'star-field',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/fortnite/using-day-sequence-devices-in-unreal-editor-for-fortnite',
-      caption: { en: 'Locate the night sky brightness controls for stars.', fr: 'Repère les réglages de luminosité des étoiles.' },
+      kind: 'youtube', creator: 'CosterGraphics', videoId: 'aCtVswP6DJk', start: 0,
+      caption: { en: 'Look past the lit booth to the points of light in the sky.', fr: 'Regarde les points lumineux dans le ciel derrière la cabine éclairée.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -424,8 +424,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'weather-system',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/fortnite/using-day-sequence-devices-in-unreal-editor-for-fortnite',
-      caption: { en: 'Compare cloud, fog and sunlight settings for an environment.', fr: 'Compare les réglages des nuages, du brouillard et du soleil.' },
+      kind: 'youtube', creator: 'Ghislain Girardot', videoId: 'U-rVIeJCx_E', start: 0,
+      caption: { en: 'Watch the same terrain change as the weather shifts.', fr: 'Observe le même terrain sous différentes conditions météo.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
@@ -443,6 +443,10 @@ export const gamedevExtra5: TermEntry[] = [
   },
   {
     id: 'wind-system',
+    media: {
+      kind: 'youtube', creator: 'Greenleaf Vision', videoId: 'PNwdAPTvYVo', start: 0,
+      caption: { en: 'Compare the movement of tree branches as the wind settings change.', fr: 'Compare le mouvement des branches quand les réglages du vent changent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere and sky', fr: 'Atmosphère et ciel' },
     term: 'Wind System',
@@ -460,8 +464,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'ambisonics',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/native-soundfield-ambisonics-rendering-in-unreal-engine',
-      caption: { en: 'Follow the sound field from import to output.', fr: 'Suis le champ sonore de l’import à la sortie.' },
+      kind: 'youtube', creator: 'Martin Rieger - 3D Audio Experience', videoId: 'ZmrAwDyZWms', start: 0,
+      caption: { en: 'Use headphones and follow the direction of the sound around the listener.', fr: 'Mets un casque et suis la direction du son autour de l’auditeur.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio du jeu' },
@@ -480,8 +484,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'dynamic-mixing',
     media: {
-      kind: 'link', creator: 'Unity Technologies', url: 'https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html',
-      caption: { en: 'Identify the separate group faders in the mixer.', fr: 'Repère les curseurs des groupes dans la console.' },
+      kind: 'youtube', creator: 'Unity', videoId: '2nYyws0qJOM', start: 0,
+      caption: { en: 'Listen for changes in the balance between audio groups as snapshots switch.', fr: 'Écoute comment l’équilibre entre les groupes de sons change à chaque préréglage.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio du jeu' },
@@ -500,8 +504,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'hrtf',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine#binauralaudiospatialization',
-      caption: { en: 'Trace the paths from a source to both ears.', fr: 'Suis les trajets de la source aux deux oreilles.' },
+      kind: 'youtube', creator: 'Al Hayat Games', videoId: 'EtjgB7EYRio', start: 0,
+      caption: { en: 'Use headphones to compare how easily you can locate sounds in Valorant.', fr: 'Au casque, compare la facilité avec laquelle tu localises les sons dans Valorant.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio du jeu' },
@@ -520,8 +524,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'procedural-audio',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine',
-      caption: { en: 'Follow the connections in a MetaSounds graph.', fr: 'Suis les connexions du graphe MetaSounds.' },
+      kind: 'youtube', creator: 'AngeTheGreat', videoId: 'RKT-sKtR970', start: 0,
+      caption: { en: 'Listen to the sound generated by the simulated engine as its speed changes.', fr: 'Écoute le son produit par le moteur simulé quand son régime change.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio du jeu' },
@@ -540,8 +544,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'alpha-to-coverage',
     media: {
-      kind: 'link', creator: 'Godot Engine contributors', url: 'https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#alpha-antialiasing',
-      caption: { en: 'Compare cutout edges with alpha antialiasing enabled.', fr: 'Compare les contours découpés avec le lissage alpha activé.' },
+      kind: 'youtube', creator: 'Unity Japan', videoId: 'htzYbOZ-an0', start: 321,
+      caption: { en: 'Watch how partially transparent edges are represented by coverage samples.', fr: 'Observe comment les échantillons de couverture représentent les bords semi-transparents.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -560,8 +564,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'biome-rules',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-quick-start-guide-in-unreal-engine',
-      caption: { en: 'Compare the regions and their vegetation rules.', fr: 'Compare les régions et leurs règles de végétation.' },
+      kind: 'youtube', creator: 'Procedural Minds', videoId: '66oPPY8FBw8', start: 1058,
+      caption: { en: 'Look at the settings that determine which plants can appear in each biome.', fr: 'Repère les réglages qui déterminent les plantes possibles dans chaque biome.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -580,8 +584,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'grass-instancing',
     media: {
-      kind: 'link', creator: 'Unity Technologies', url: 'https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-Grass.html',
-      caption: { en: 'Find the instanced mesh option for terrain details.', fr: 'Repère l’option de maillage instancié pour les détails du terrain.' },
+      kind: 'youtube', creator: 'Lenba Sun', videoId: 'spNZGZa69s8', start: 0,
+      caption: { en: 'Watch the same grass shapes repeat across a large field.', fr: 'Repère les mêmes formes de brins d’herbe sur toute l’étendue du champ.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -600,8 +604,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'landscape-layers',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-materials-in-unreal-engine#landscape-layer-blend-node',
-      caption: { en: 'Inspect the inputs for each ground layer.', fr: 'Observe les entrées de chaque couche de sol.' },
+      kind: 'youtube', creator: 'UnrealityBites', videoId: 'SGs26giw0l0', start: 308,
+      caption: { en: 'Watch the terrain change as a material layer is painted onto it.', fr: 'Observe le terrain changer quand on y peint une couche de matériau.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -620,8 +624,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'leaf-backlighting',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/shading-models-in-unreal-engine#two-sided-foliage',
-      caption: { en: 'Compare the light passing through both foliage samples.', fr: 'Compare la lumière qui traverse les deux exemples de feuillage.' },
+      kind: 'youtube', creator: 'Jonas Noell', videoId: 'e2KqOfraUyw', start: 225,
+      caption: { en: 'Look for light passing through the thin surface of the leaf.', fr: 'Repère la lumière qui traverse la fine surface de la feuille.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -640,8 +644,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'pivot-painter',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/pivot-painter-content-examples?application_version=4.27',
-      caption: { en: 'Inspect the separate rotating parts in the sample scene.', fr: 'Observe les éléments qui pivotent séparément dans la scène.' },
+      kind: 'youtube', creator: 'Karl Detroit', videoId: '3K67GLHWW2Y', start: 0,
+      caption: { en: 'Follow the stalks as they bend from their bases in the wind.', fr: 'Suis les tiges qui plient à partir de leur base sous le vent.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -660,8 +664,8 @@ export const gamedevExtra5: TermEntry[] = [
   {
     id: 'terrain-blending',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine',
-      caption: { en: 'Look for the transition between meshes and landscape.', fr: 'Repère la transition entre les objets et le terrain.' },
+      kind: 'youtube', creator: 'GDi4K', videoId: 'dQM1Jcp0wiM', start: 0,
+      caption: { en: 'Compare the base of each rock with the surrounding ground.', fr: 'Compare la base de chaque rocher au sol qui l’entoure.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
@@ -679,6 +683,10 @@ export const gamedevExtra5: TermEntry[] = [
   },
   {
     id: 'gpu-driven-rendering',
+    media: {
+      kind: 'youtube', creator: 'Andrew Depke', videoId: 'WQRD-Eds0CU', start: 0,
+      caption: { en: 'Watch how the visible set of objects changes as the camera moves.', fr: 'Observe comment l’ensemble des objets visibles change quand la caméra se déplace.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Geometry and detail', fr: 'Géométrie et détails' },
     term: 'GPU-Driven Rendering',
@@ -695,6 +703,10 @@ export const gamedevExtra5: TermEntry[] = [
   },
   {
     id: 'hi-z-occlusion',
+    media: {
+      kind: 'youtube', creator: 'Nick Darnell', videoId: 'R9IFcPtxonc', start: 0,
+      caption: { en: 'Watch which boxes remain visible behind the larger blocks.', fr: 'Repère les boîtes qui restent visibles derrière les grands blocs.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Geometry and detail', fr: 'Géométrie et détails' },
     term: 'Hi-Z Occlusion',

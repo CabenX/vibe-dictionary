@@ -59,6 +59,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'impact-frame',
+    media: {
+      kind: 'youtube', creator: 'Chino\'s Animated', videoId: 'n1ubce4YAt8', start: 0,
+      caption: { en: 'Look for the flash of contrast on the exact frame of contact.', fr: 'Repère le bref contraste sur l’image précise du contact.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Impact Frame',
@@ -78,6 +82,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'vehicle-weight-transfer',
+    media: {
+      kind: 'youtube', creator: 'Rinzler Race', videoId: 'ywlZ3mIeLkk', start: 268,
+      caption: { en: 'Watch the load shift toward the front wheels under braking.', fr: 'Observe le transfert de charge vers les roues avant au freinage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Vehicle Weight Transfer',
@@ -94,6 +102,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'drift-forgiveness',
+    media: {
+      kind: 'youtube', creator: 'TwoGene', videoId: 'MB6jekABzFg', start: 42,
+      caption: { en: 'Watch how the car holds a slide with the Comfort assist setting.', fr: 'Observe comment la voiture maintient sa glissade avec l’assistance en mode Confort.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Drift Forgiveness',
@@ -110,6 +122,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'active-ragdoll',
+    media: {
+      kind: 'youtube', creator: 'Nermin Bačić', videoId: 'Ma-YCR6HmI0', start: 0,
+      caption: { en: 'Watch the figure try to maintain its pose as its limbs react to forces.', fr: 'Observe le personnage tenter de garder sa pose quand une force agit sur ses membres.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Active Ragdoll',
@@ -129,6 +145,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'silhouette-readability',
+    media: {
+      kind: 'youtube', creator: 'Why Games', videoId: 'Vi2jLY0c76E', start: 0,
+      caption: { en: 'Try to identify each Team Fortress 2 class from its outline alone.', fr: 'Essaie de reconnaître chaque classe de Team Fortress 2 à son seul contour.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Silhouette Readability',
@@ -145,6 +165,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'root-motion',
+    media: {
+      kind: 'youtube', creator: 'unreal magic', videoId: 'arQOkwFQpzY', start: 280,
+      caption: { en: 'Watch what happens to the character’s position when root motion is enabled.', fr: 'Observe la position du personnage quand on active le déplacement par l’animation.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Root Motion',
@@ -164,6 +188,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'animation-blend-space',
+    media: {
+      kind: 'youtube', creator: 'Unreal Gems', videoId: 'fnX5p_C3M1w', start: 189,
+      caption: { en: 'Follow the preview point across the grid as the running direction changes.', fr: 'Suis le point de prévisualisation sur la grille quand la direction de course change.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Animation Blend Space',
@@ -183,6 +211,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'additive-animation',
+    media: {
+      kind: 'youtube', creator: 'Unreal DevOP', videoId: 'hGalXYF5Hko', start: 80,
+      caption: { en: 'Watch how an extra pose changes the base animation.', fr: 'Observe comment une pose supplémentaire modifie l’animation de base.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Additive Animation',
@@ -199,6 +231,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'motion-warping',
+    media: {
+      kind: 'youtube', creator: 'Artofficial Entertainment', videoId: '2mPymkxKTQQ', start: 15,
+      caption: { en: 'Watch how the character’s movement adapts to the target obstacle.', fr: 'Observe comment le mouvement du personnage s’adapte à l’obstacle visé.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Motion Warping',
@@ -218,6 +254,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'procedural-animation',
+    media: {
+      kind: 'youtube', creator: 'Cymaera', videoId: 'Hc9x1e85L0w', start: 0,
+      caption: { en: 'Follow the spider’s feet as they find the ground in Minecraft.', fr: 'Suis les pattes de l’araignée quand elles cherchent un appui dans Minecraft.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Procedural Animation',
@@ -234,6 +274,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'animation-retargeting',
+    media: {
+      kind: 'youtube', creator: 'Matt Aspland', videoId: 'iv5mG_cxycs', start: 0,
+      caption: { en: 'Compare the movement of the two characters with different skeletons.', fr: 'Compare les mouvements des deux personnages aux squelettes différents.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Animation Retargeting',
@@ -279,6 +323,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'decals',
+    media: {
+      kind: 'youtube', creator: 'Peyton Varney', videoId: 'QKH838iNL1s', start: 209,
+      caption: { en: 'Watch the decal appear on the surface as it is placed in the scene.', fr: 'Observe le motif se projeter sur la surface quand on le place dans la scène.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
     term: 'Decals',
@@ -298,6 +346,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'wetness-puddles',
+    media: {
+      kind: 'youtube', creator: 'Paula-Charlotte', videoId: 'Cmq1pKQRX_c', start: 0,
+      caption: { en: 'Watch how reflections pool in the gaps between paving stones.', fr: 'Observe les reflets dans les creux entre les pavés.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
     term: 'Wetness and Puddles',
@@ -314,6 +366,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'foliage-wind-animation',
+    media: {
+      kind: 'youtube', creator: 'Unreal - X - Tutorials', videoId: 'lcunIcCHRLw', start: 0,
+      caption: { en: 'Look for waves of movement passing through the field.', fr: 'Repère les vagues de mouvement qui parcourent le champ.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
     term: 'Foliage Wind Animation',
@@ -330,6 +386,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'foliage-translucency',
+    media: {
+      kind: 'youtube', creator: 'Ben Cloward', videoId: 'Tap2N0_ZBRw', start: 0,
+      caption: { en: 'Look at the leaves against the sky to see how light passes through them.', fr: 'Observe les feuilles sur fond de ciel pour voir comment la lumière les traverse.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
     term: 'Foliage Translucency',
@@ -346,6 +406,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'cloud-shadows',
+    media: {
+      kind: 'youtube', creator: 'Karim Yasser', videoId: '64JnVJBgoos', start: 2085,
+      caption: { en: 'Watch patches of shade break up the sunlight across the scene.', fr: 'Repère les zones d’ombre qui interrompent la lumière du soleil dans le décor.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
     term: 'Cloud Shadows',
@@ -366,11 +430,8 @@ export const gamedevExtra3: TermEntry[] = [
   {
     id: 'auto-exposure',
     media: {
-      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-exposure-in-unreal-engine',
-      caption: {
-        en: 'Compare how a bright window scene is rendered with and without an exposure metering mask.',
-        fr: 'Compare le rendu d’une scène avec une fenêtre lumineuse, avec puis sans masque de mesure de l’exposition.',
-      },
+      kind: 'youtube', creator: 'EZ Unreal', videoId: 'o1s1y6Cj5hg', start: 0,
+      caption: { en: 'Compare the brightness of the dark room as the view approaches the light.', fr: 'Compare la luminosité de la pièce sombre quand la caméra approche de la lumière.' },
     },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
@@ -391,6 +452,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'water-foam',
+    media: {
+      kind: 'youtube', creator: 'Unicorn Way', videoId: 'wLmhMtvLOJc', start: 0,
+      caption: { en: 'Follow the bright foam where water meets the rocks.', fr: 'Suis l’écume claire au contact des rochers.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Water and effects', fr: 'Eau et effets' },
     term: 'Water Foam',
@@ -407,6 +472,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'depth-based-water-color',
+    media: {
+      kind: 'youtube', creator: 'Oğuz Kağan Şahin', videoId: 'AgKjCJIBEpQ', start: 0,
+      caption: { en: 'Compare the color over submerged rocks with the deeper water between them.', fr: 'Compare la couleur au-dessus des rochers immergés à celle des eaux plus profondes entre eux.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Water and effects', fr: 'Eau et effets' },
     term: 'Depth-Based Water Color',
@@ -423,6 +492,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'water-flow-map',
+    media: {
+      kind: 'youtube', creator: 'Pirates, Vikings, and Knights II', videoId: 'RBJeHgG4m80', start: 0,
+      caption: { en: 'Follow the current as it bends around the obstacles.', fr: 'Suis le courant qui contourne les obstacles.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Water and effects', fr: 'Eau et effets' },
     term: 'Water Flow Map',
@@ -439,6 +512,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'soft-particles',
+    media: {
+      kind: 'youtube', creator: 'Ben Cloward', videoId: '3WPsrdCjhuQ', start: 0,
+      caption: { en: 'Look at the edge of the particle cloud where it meets the ground.', fr: 'Observe le bord du nuage de particules au contact du sol.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Water and effects', fr: 'Eau et effets' },
     term: 'Soft Particles',
@@ -455,6 +532,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'reverb-zones',
+    media: {
+      kind: 'youtube', creator: '【Unity】Tossyの小部屋 | Global Infinitely', videoId: 'bQTfvAVpL4g', start: 80,
+      caption: { en: 'Listen for the change in echo as the listener enters and leaves the zone.', fr: 'Écoute l’écho changer à l’entrée et à la sortie de la zone.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Sound and performance', fr: 'Son et performance' },
     term: 'Reverb Zones',
@@ -471,6 +552,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'doppler-effect',
+    media: {
+      kind: 'youtube', creator: 'JEMdevelopers', videoId: 'xxDeWKPRE44', start: 42,
+      caption: { en: 'Listen for the drop in pitch as the race car passes the camera.', fr: 'Écoute le son devenir plus grave quand la voiture de course dépasse la caméra.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Sound and performance', fr: 'Son et performance' },
     term: 'Doppler Effect',
@@ -487,6 +572,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'dynamic-resolution',
+    media: {
+      kind: 'youtube', creator: 'Digital Foundry', videoId: '180nuQJccTA', start: 0,
+      caption: { en: 'Compare fine edges as the game adjusts the number of pixels it renders.', fr: 'Compare les contours fins quand le jeu ajuste le nombre de pixels calculés.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Sound and performance', fr: 'Son et performance' },
     term: 'Dynamic Resolution',
@@ -503,6 +592,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'modular-environment-kit',
+    media: {
+      kind: 'youtube', creator: 'Beyond Extent', videoId: '77xPHfzciiY', start: 645,
+      caption: { en: 'Look for the building pieces that can be reused in different combinations.', fr: 'Repère les éléments du bâtiment qui se combinent de plusieurs façons.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Création d’univers' },
     term: 'Modular Environment Kit',
@@ -519,6 +612,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'scale-reference',
+    media: {
+      kind: 'youtube', creator: 'Buvesa Game Development', videoId: 'lOnfteRUagY', start: 0,
+      caption: { en: 'Use the mannequin to judge the size of the surrounding shapes.', fr: 'Utilise le mannequin pour estimer la taille des formes qui l’entourent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Création d’univers' },
     term: 'Scale Reference',
@@ -535,6 +632,10 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'environment-set-dressing',
+    media: {
+      kind: 'youtube', creator: 'Daniel Langhjelm', videoId: 'TqJLKr1hyvc', start: 259,
+      caption: { en: 'Watch separate props come together to fill out the scene.', fr: 'Observe comment les accessoires s’assemblent pour habiller la scène.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Création d’univers' },
     term: 'Environmental Set Dressing',
