@@ -18,7 +18,7 @@ export default function App() {
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [theme, setTheme] = useState<Theme>(initialTheme)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '')
   const [domain, setDomain] = useState<DomainId | null>(null)
   const [limit, setLimit] = useState(PAGE_SIZE)
   const [connectOpen, setConnectOpen] = useState(false)

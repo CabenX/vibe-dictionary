@@ -7,6 +7,8 @@ type Client = 'code' | 'desktop' | 'cursor'
 
 const CLIENTS: [Client, string][] = [['code', 'Claude Code'], ['desktop', 'Claude Desktop'], ['cursor', 'Cursor']]
 const PRODUCTION = 'https://vibedictionary.vercel.app'
+const SKILL_FILE = 'skills/vibe-translator.SKILL.md'
+const SKILL_DIR = '.claude/skills/vibe-translator'
 type Props = { open: boolean; onClose: () => void; t: Strings; totalTerms: number; domains: LocalizedDomainMeta[] }
 
 const TOOLS = ['search_vibe_terms', 'get_term_details', 'get_domain_glossary']
@@ -32,7 +34,10 @@ export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
   }, [open])
 
   const base = import.meta.env.BASE_URL
-  const siteUrl = typeof location === 'undefined' ? 'https://your-site/' : new URL(base, location.href).href
+  const siteUrl = typeof location === 'undefined' ? `${PRODUCTION}/` : new URL(base, location.href).href
+  const skillUrl = `${siteUrl}${SKILL_FILE}`
+  const installSkill = `mkdir -p "$HOME/${SKILL_DIR}" && curl -fsSL "${skillUrl}" -o "$HOME/${SKILL_DIR}/SKILL.md"`
+  const installSkillPowerShell = `$skillDir = Join-Path $HOME '${SKILL_DIR}'; New-Item -ItemType Directory -Force -Path $skillDir -ErrorAction Stop | Out-Null; Invoke-WebRequest -Uri '${skillUrl}' -OutFile (Join-Path $skillDir 'SKILL.md')`
   // The GitHub Pages mirror is static only, so it points to the production endpoint.
   const origin = typeof location === 'undefined' || location.hostname.endsWith('github.io') ? PRODUCTION : location.origin
   const endpoint = `${origin}/api/mcp`
@@ -54,6 +59,20 @@ export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
         </header>
         <p className="connect-lead">{t.modalLead(totalTerms)}</p>
 
+        <section className="connect-section" aria-labelledby="connect-skill">
+          <h3 id="connect-skill">{t.skillTitle}</h3>
+          <p>{t.translatorText}</p>
+          <p>{t.skillInstallIntro} <code dir="ltr">~/{SKILL_DIR}/SKILL.md</code></p>
+          <p className="hint">Bash / Zsh</p>
+          <Snippet code={installSkill} t={t} />
+          <details className="connect-shell">
+            <summary>Windows PowerShell</summary>
+            <Snippet code={installSkillPowerShell} t={t} />
+          </details>
+          <p>{t.skillOtherClients}</p>
+          <a className="btn btn-small" href={`${base}${SKILL_FILE}`} download="SKILL.md">{t.downloadSkill}</a>
+        </section>
+
         <section className="connect-section" aria-labelledby="connect-title">
           <p>{t.quickText}</p>
           <div className="tabs" role="tablist" aria-labelledby="connect-title">
@@ -73,17 +92,6 @@ export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
           <div className="tab-panel" role="tabpanel" id="panel-client" aria-labelledby={`tab-${client}`}>
             <p>{snippets[client][0]}</p>
             <Snippet key={client} code={snippets[client][1]} t={t} />
-          </div>
-        </section>
-
-        <section className="connect-section" aria-labelledby="connect-skill">
-          <h3 id="connect-skill">{t.skillTitle}</h3>
-          <div className="featured">
-            <div>
-              <p>{t.translatorText}</p>
-              <code>vibe-translator.SKILL.md</code>
-            </div>
-            <a className="btn btn-small" href={`${base}skills/vibe-translator.SKILL.md`} download>{t.downloadSkill}</a>
           </div>
         </section>
 

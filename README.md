@@ -22,9 +22,37 @@ understands.
 
 ## Use it in your AI agent
 
-Click **Connect** on the site to copy any of these.
+Open **Connect** on the site to copy the install command for your shell.
 
-### 1. Hosted MCP server (no install)
+### 1. Install Vibe Translator
+
+Vibe Translator automatically looks up precise terms when you describe a look,
+feel, sound, or behavior in everyday words. It turns what you mean into a
+specific prompt and asks a quick question when the answer would change the build.
+
+For Claude Code, run one command to install the personal skill at
+`~/.claude/skills/vibe-translator/SKILL.md`.
+
+Bash / Zsh:
+
+```sh
+mkdir -p "$HOME/.claude/skills/vibe-translator" && curl -fsSL "https://vibedictionary.vercel.app/skills/vibe-translator.SKILL.md" -o "$HOME/.claude/skills/vibe-translator/SKILL.md"
+```
+
+Windows PowerShell:
+
+```powershell
+$skillDir = Join-Path $HOME '.claude/skills/vibe-translator'; New-Item -ItemType Directory -Force -Path $skillDir -ErrorAction Stop | Out-Null; Invoke-WebRequest -Uri 'https://vibedictionary.vercel.app/skills/vibe-translator.SKILL.md' -OutFile (Join-Path $skillDir 'SKILL.md')
+```
+
+In another client that supports skills, download **SKILL.md** from **Connect**
+and save it in a `vibe-translator` folder in your client’s skills directory.
+The full glossary and per-domain skills are available under **Advanced**.
+
+### 2. Optional hosted MCP server
+
+Vibe Translator uses the MCP tools when connected and reads the public catalog
+otherwise.
 
 Endpoint: `https://vibedictionary.vercel.app/api/mcp`
 
@@ -47,7 +75,7 @@ files only, so the endpoint does not work on the GitHub Pages mirror.
 Tools: `search_vibe_terms`, `get_term_details`, `get_domain_glossary`.
 Pass `locale: "fr"` for French output. English is the default.
 
-### 2. Local MCP server
+### 3. Local MCP server
 
 Clone the repository, run `npm ci && npm run generate:agent-assets`, then point
 your client at the stdio server (Node.js 18+):
@@ -59,12 +87,6 @@ your client at the stdio server (Node.js 18+):
   }
 }
 ```
-
-### 3. Skills
-
-Download a `SKILL.md` from the Connect panel (one per domain, the full pack, or
-`vibe-translator.SKILL.md`, which rewrites vague requests into precise prompts)
-and put it in your client's skills folder.
 
 ### 4. Plain files for any LLM
 
@@ -84,8 +106,9 @@ npm run build
 Add entries to the files under `src/data/terms/` (domains are listed in
 `src/data/domains.ts`). Every build regenerates `public/llms.txt`,
 `public/api/terms.json` and the `public/skills/*.SKILL.md` files, then copies
-them to `dist/`. Set `SITE_URL` at build time to write the public address into
-the translator skill (on Vercel it defaults to the production domain).
+them to `dist/`. Set `SITE_URL` at build time to write your public address into
+the translator skill. It defaults to the Vercel project’s production URL or
+`https://vibedictionary.vercel.app`.
 
 ## Deployment
 

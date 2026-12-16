@@ -333,18 +333,13 @@ code, kbd, pre { font-family: var(--font-mono) }
 .file-list strong { color: var(--foreground); font-weight: 600 }
 .file-list code { font-size: 12px; overflow-wrap: anywhere }
 .file-actions { display: flex; gap: 8px }
-.featured {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding: 16px; border: 1px solid var(--highlight); border-radius: 12px; background: var(--surface);
-}
-.featured > div { display: grid; gap: 4px; min-width: 0; flex: 1 1 260px }
-.featured code { font-size: 12px; overflow-wrap: anywhere }
 .connect-section, .connect-advanced { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline); color: var(--text-2); font-size: 15px }
 .connect-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
 .connect-section h3 { font-size: 18px; font-weight: 700; color: var(--foreground) }
 .connect-section .tabs { margin-top: 6px }
 .connect-section .tab-panel { padding-top: 4px }
-.connect-advanced summary { cursor: pointer; font-weight: 600; color: var(--foreground) }
+.connect-advanced summary, .connect-shell summary { cursor: pointer; font-weight: 600; color: var(--foreground) }
+.connect-shell .snippet { margin-top: 10px }
 .tab-panel { grid-template-columns: minmax(0, 1fr) }
 
 /* Loading */
