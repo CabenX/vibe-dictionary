@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import type { Strings } from '../i18n'
-import type { FlatTermMedia } from '../types/dictionary'
+import { languageTag, type Strings } from '../i18n'
+import type { FlatTermMedia, Locale } from '../types/dictionary'
 
-export function MediaExample({ media, labels }: { media: FlatTermMedia; labels: Strings['media'] }) {
+type Props = { media: FlatTermMedia; labels: Strings['media']; locale: Locale }
+
+export function MediaExample({ media, labels, locale }: Props) {
   const [playing, setPlaying] = useState(false)
   const original = media.kind === 'youtube'
     ? `https://www.youtube.com/watch?v=${media.videoId}&t=${media.start}s`
@@ -31,8 +33,31 @@ export function MediaExample({ media, labels }: { media: FlatTermMedia; labels: 
       {media.kind === 'image' && (
         <img className="media-image" src={media.src} alt={media.caption} loading="lazy" decoding="async" />
       )}
+      {media.kind === 'x' && media.post && (
+        <a className="x-card" href={original} target="_blank" rel="noopener noreferrer">
+          <span className="x-head">
+            {media.post.avatar && <img src={media.post.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" />}
+            <span>
+              <strong><bdi>{media.post.name}</bdi></strong>
+              <span><bdi dir="ltr">@{media.post.handle}</bdi> · <time dateTime={media.post.date}>
+                {new Intl.DateTimeFormat(languageTag(locale), { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(media.post.date))}
+              </time></span>
+            </span>
+          </span>
+          <span className="x-text" dir="auto">{media.post.text}</span>
+          {media.post.image && (
+            <span className="x-image">
+              <img src={media.post.image} alt="" loading="lazy" decoding="async" />
+              {media.post.video && <span className="x-play" aria-hidden="true">▶</span>}
+            </span>
+          )}
+          <span className="x-open">{labels.post} ↗</span>
+        </a>
+      )}
       <figcaption className="media-credit">
-        {media.kind === 'x' ? (
+        {media.kind === 'x' && media.post ? (
+          <p><bdi>{media.caption}</bdi></p>
+        ) : media.kind === 'x' ? (
           <a className="media-post" href={original} target="_blank" rel="noopener noreferrer">
             <strong><bdi>{media.creator}</bdi></strong>
             <bdi>{media.caption}</bdi>

@@ -3,6 +3,7 @@ import { DOMAINS } from '../src/data/domains.ts'
 import { DOMAIN_TRANSLATIONS } from '../src/data/domainTranslations.ts'
 import { DEDICATED_DEMOS } from '../src/demos/dedicated.ts'
 import { vibeTranslatorSkill } from './vibe-translator.mjs'
+import { statusId, xPosts } from './x-posts.mjs'
 
 const publicDir = new URL('../public/', import.meta.url)
 const termsDir = new URL('../src/data/terms/', import.meta.url)
@@ -37,6 +38,8 @@ for (const term of ALL_TERMS) {
   }
   termIds.add(term.id)
 }
+
+const posts = await xPosts(ALL_TERMS)
 
 /** Reads src/data/overlays/<locale>/*.json into one { termId: fields } object, or null if there is none. */
 async function readOverlays(locale) {
@@ -99,7 +102,11 @@ function flatTerm(term, locale, overlay) {
     demoSpec: term.demoSpec && Object.fromEntries(Object.entries(term.demoSpec).map(([key, value]) =>
       [key, value !== null && typeof value === 'object' && 'en' in value ? text(value) : value])),
     references: term.references?.map(reference => ({ ...reference, label: text(reference.label) })),
-    media: term.media && { ...term.media, caption: text(term.media.caption) },
+    media: term.media && {
+      ...term.media,
+      caption: text(term.media.caption),
+      ...(term.media.kind === 'x' && { post: posts[statusId(term.media.url)] }),
+    },
   }
 }
 

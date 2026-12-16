@@ -13,12 +13,24 @@ export type ReferenceLink = {
   source: string
 }
 
+export type XPost = {
+  name: string
+  handle: string
+  avatar?: string
+  text: string
+  date: string
+  image?: string
+  video: boolean
+}
+
 export type TermMedia = {
   creator: string
   caption: LocalizedText
 } & (
   | { kind: 'youtube'; videoId: string; start: number }
-  | { kind: 'x' | 'link'; url: string }
+  /** `post` is added to the catalogs from src/data/x-posts.json, never written by hand. */
+  | { kind: 'x'; url: string; post?: XPost }
+  | { kind: 'link'; url: string }
   | { kind: 'image'; src: string; url: string; license: string; licenseUrl: string }
 )
 

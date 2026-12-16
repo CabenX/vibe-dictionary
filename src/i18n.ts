@@ -93,7 +93,19 @@ const en = {
   copyLink: 'Copy link',
   why: 'Why it matters',
   demoLoading: 'Loading demo',
-  media: { heading: 'See it', play: 'Play video', post: 'View post on X', example: 'See an example', credit: 'Source' },
+  media: { heading: 'See it', play: 'Play video', post: 'View on X', example: 'See an example', credit: 'Source' },
+  translator: {
+    label: 'Describe what feels wrong or what you want',
+    placeholder: 'my jump feels floaty and hits feel weak',
+    submit: 'Translate my prompt',
+    matches: 'Matching terms',
+    promptLabel: 'Rewritten prompt',
+    instructions: 'Apply these precise instructions:',
+    none: 'No term matches this yet. Say what you see or hear, or browse the domains below.',
+    browse: 'Browse domains',
+    skillHint: 'The Vibe Translator skill does this inside your coding agent.',
+    skillLink: 'Set it up',
+  },
   sources: 'Sources',
   close: 'Close',
   footerInspired: 'Inspired by Poteto’s idea that knowing a field’s words lets you describe your vision, and by You Are Probably Not Dumb.',
@@ -149,7 +161,7 @@ const en = {
 export type Strings = typeof en
 
 // Strings not yet translated beyond en/fr fall back to English.
-type FallbackKey = 'stepsLabel' | 'steps' | 'copyLink' | 'media' | 'panel'
+type FallbackKey = 'stepsLabel' | 'steps' | 'copyLink' | 'media' | 'panel' | 'translator'
 export type ExtraStrings = Omit<Strings, FallbackKey>
 
 const fr: Strings = {
@@ -192,7 +204,19 @@ const fr: Strings = {
   copyLink: 'Copier le lien',
   why: 'Pourquoi ça compte',
   demoLoading: 'Chargement de la démo',
-  media: { heading: 'À voir', play: 'Lire la vidéo', post: 'Voir la publication sur X', example: 'Voir un exemple', credit: 'Source' },
+  media: { heading: 'À voir', play: 'Lire la vidéo', post: 'Voir sur X', example: 'Voir un exemple', credit: 'Source' },
+  translator: {
+    label: 'Décris ce qui cloche ou ce que tu veux',
+    placeholder: 'mon saut flotte et les coups manquent d’impact',
+    submit: 'Traduire mon prompt',
+    matches: 'Termes trouvés',
+    promptLabel: 'Prompt réécrit',
+    instructions: 'Applique ces instructions précises :',
+    none: 'Aucun terme ne correspond pour l’instant. Dis ce que tu vois ou entends, ou parcours les domaines ci-dessous.',
+    browse: 'Parcourir les domaines',
+    skillHint: 'La skill Vibe Translator fait ça directement dans ton agent de code.',
+    skillLink: 'L’installer',
+  },
   sources: 'Sources',
   close: 'Fermer',
   footerInspired: 'Inspiré par l’idée de Poteto (connaître les mots d’un métier permet de décrire sa vision) et par You Are Probably Not Dumb.',

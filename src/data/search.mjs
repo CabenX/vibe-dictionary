@@ -1,7 +1,7 @@
 // @ts-check
 
 /** @param {string} text */
-function normalize(text) {
+export function normalize(text) {
   // Width variants should match (e.g. ｶﾞ and ガ). Fold accents for Latin and
   // Arabic input, but recompose other scripts so marks that distinguish letters
   // survive (e.g. Japanese バ vs パ and Russian И vs Й).
