@@ -41,7 +41,7 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
 
       <LazyDemo term={term} locale={locale} loadingLabel={t.demoLoading} />
 
-      {term.media && <MediaExample key={term.id} media={term.media} labels={t.media} />}
+      {term.media && <MediaExample key={term.id} media={term.media} labels={t.media} locale={locale} />}
 
       {term.symptoms.length > 0 && (
         <div className="card-symptoms">

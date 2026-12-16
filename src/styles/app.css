@@ -403,3 +403,33 @@ code, kbd, pre { font-family: var(--font-mono) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important }
 }
+
+/* "Translate my prompt" */
+.translate { margin-bottom: clamp(20px, 2.5vw, 28px) }
+.translate-box { display: grid; gap: 12px; max-width: 880px; padding: 16px; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--surface) }
+.translate-box label { font-weight: 600 }
+.translate-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end }
+.translate textarea { flex: 1 1 320px; min-width: 0; padding: 10px 14px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--background); color: var(--foreground); font: inherit; resize: vertical }
+.translate textarea::placeholder { color: var(--text-3) }
+.translate textarea:focus { outline: none; border-color: var(--foreground) }
+.translate-row .btn { flex: 0 0 auto }
+.translate-hint { font-size: 13px; color: var(--text-2) }
+.translate-hint button, .translate-none button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.translate-terms { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px }
+.translate-terms li { padding-top: 8px; border-top: 1px solid var(--hairline) }
+.translate-terms a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.translate-terms p { color: var(--text-2) }
+.translate .prompt-text { white-space: pre-wrap; overflow-wrap: anywhere }
+
+/* X post preview */
+.x-card { display: grid; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--wash); color: inherit; text-decoration: none }
+.x-card:hover { border-color: var(--foreground) }
+.x-head { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; line-height: 1.35 }
+.x-head img { flex: none; border-radius: 50%; background: var(--hairline) }
+.x-head > span { display: grid; min-width: 0; overflow-wrap: anywhere }
+.x-head > span > span { color: var(--text-2) }
+.x-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; font-size: 14px }
+.x-image { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px }
+.x-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.x-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--night); color: var(--line) }
+.x-open { font-size: 13px; text-decoration: underline; text-underline-offset: 3px }

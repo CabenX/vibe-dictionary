@@ -5,8 +5,9 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Signature } from './components/Signature'
 import { TermCard } from './components/TermCard'
+import { Translator } from './components/Translator'
 import { loadCatalog, loadManifest, searchTerms } from './data/client'
-import { linkedTermId } from './data/termLink'
+import { linkedTermId, termUrl } from './data/termLink'
 import { initialLocale, initialTheme, languageTag, loadStrings, partialCoverage, LOCALE_NAMES, save, STRINGS, type Theme } from './i18n'
 import type { DomainId, Locale, LocaleCatalog, Manifest } from './types/dictionary'
 
@@ -24,7 +25,8 @@ export default function App() {
   const [limit, setLimit] = useState(PAGE_SIZE)
   const [connectOpen, setConnectOpen] = useState(false)
   const pendingTerm = useRef(linkedTermId())
-  const [scrollTo, setScrollTo] = useState<string>()
+  // An object, so that opening the same term twice scrolls again.
+  const [scrollTo, setScrollTo] = useState<{ id: string }>()
   // A preferred language without data yet falls back to English, without overwriting the saved choice.
   const target: Locale | undefined = manifest && (manifest.availableLocales.includes(preferred) ? preferred : 'en')
   // Interface and entries switch together, once the new catalog has arrived.
@@ -63,23 +65,28 @@ export default function App() {
     document.title = `Vibe Dictionary · ${t.subtitle}`
   }, [locale, t])
 
-  // `?term=<id>`: once the catalog is there, open the term's domain, page far enough to render its card, scroll to it.
+  // Opens a term's domain, pages far enough to render its card, then scrolls to it.
+  const openTerm = useCallback((id: string) => {
+    const term = catalog?.terms.find(entry => entry.id === id)
+    if (!catalog || !term) return
+    const position = catalog.terms.filter(entry => entry.domain === term.domain).indexOf(term)
+    setDomain(term.domain)
+    setLimit(Math.ceil((position + 1) / PAGE_SIZE) * PAGE_SIZE)
+    setScrollTo({ id })
+  }, [catalog])
+
+  // `?term=<id>`: open it once the catalog is there.
   useEffect(() => {
     const id = pendingTerm.current
     if (!catalog || !id) return
     pendingTerm.current = null
-    const term = catalog.terms.find(entry => entry.id === id)
-    if (!term) return
-    const position = catalog.terms.filter(entry => entry.domain === term.domain).indexOf(term)
-    setDomain(term.domain)
-    setLimit(Math.ceil((position + 1) / PAGE_SIZE) * PAGE_SIZE)
-    setScrollTo(term.id)
-  }, [catalog])
+    openTerm(id)
+  }, [catalog, openTerm])
 
   useEffect(() => {
     if (!scrollTo) return
     const scroll = () => {
-      const card = document.getElementById(scrollTo)
+      const card = document.getElementById(scrollTo.id)
       const bar = document.querySelector<HTMLElement>('.domains')
       if (!card || !bar) return
       // The sticky domain bar is taller with a domain open: clear the header and the whole bar.
@@ -121,6 +128,11 @@ export default function App() {
     document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [onQuery, onDomain])
   const reset = () => { onQuery(''); onDomain(null) }
+  const onTerm = useCallback((id: string) => {
+    window.history.replaceState(null, '', termUrl(id))
+    onQuery('')
+    openTerm(id)
+  }, [onQuery, openTerm])
 
   return (
     <>
@@ -131,6 +143,7 @@ export default function App() {
       <main id="top">
         <Hero t={t} query={query} onQuery={onQuery} onConnect={() => setConnectOpen(true)}
           totals={catalog && { terms: catalog.totalTerms, domains: catalog.domains.length }} />
+        <Translator t={t} catalog={catalog} onTerm={onTerm} onConnect={() => setConnectOpen(true)} />
         {coverage && <div className="shell">
           <p className="locale-coverage" role="status">{coverage}</p>
         </div>}
