@@ -3,6 +3,10 @@ import type { TermEntry } from '../../types/dictionary'
 export const gamedevExtra4: TermEntry[] = [
   {
     id: 'distance-matching',
+    media: {
+      kind: 'youtube', creator: 'Unreal Shinobi', videoId: 'AmwiPpD5aSw', start: 908,
+      caption: { en: 'Follow the curve from the distance traveled to the corresponding animation frame.', fr: 'Suis la courbe qui relie la distance parcourue à l’image correspondante de l’animation.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
     term: 'Distance Matching',
@@ -19,6 +23,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'turn-in-place-animation',
+    media: {
+      kind: 'youtube', creator: 'Matt Aspland', videoId: '3zVh1-4zmy4', start: 812,
+      caption: { en: 'Watch the feet pivot as the character changes direction on the spot.', fr: 'Observe les pieds pivoter quand le personnage change de direction sur place.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
     term: 'Turn-in-Place Animation',
@@ -35,6 +43,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'look-at-ik',
+    media: {
+      kind: 'youtube', creator: 'about game making', videoId: 'SLAYPZ7lukY', start: 0,
+      caption: { en: 'Watch the head turn to follow a moving target.', fr: 'Regarde la tête pivoter pour suivre une cible mobile.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
     term: 'Look-at IK',
@@ -54,6 +66,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'animation-sync-markers',
+    media: {
+      kind: 'youtube', creator: 'Unreal Shinobi', videoId: 'AmwiPpD5aSw', start: 1715,
+      caption: { en: 'Look for the markers that align footfalls between two animations.', fr: 'Repère les marqueurs qui font coïncider les appuis entre deux animations.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
     term: 'Animation Sync Markers',
@@ -70,6 +86,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'vehicle-suspension',
+    media: {
+      kind: 'youtube', creator: 'AESTROM', videoId: 'pY9A61_4MH4', start: 229,
+      caption: { en: 'Watch the chassis settle as the springs compress and rebound.', fr: 'Regarde la caisse se stabiliser quand les ressorts se compriment puis se détendent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Vehicle physics', fr: 'Physique des véhicules' },
     term: 'Vehicle Suspension',
@@ -89,6 +109,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'bevel',
+    media: {
+      kind: 'youtube', creator: 'SFE-Viz', videoId: 'U8uWF1IZzFU', start: 32,
+      caption: { en: 'Follow the highlight along the beveled edge as the width changes.', fr: 'Suis le reflet le long du chanfrein quand sa largeur change.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Geometry and detail', fr: 'Géométrie et détail' },
     term: 'Bevel / Chamfer Edges',
@@ -108,6 +132,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'weighted-normals',
+    media: {
+      kind: 'youtube', creator: 'Aryan', videoId: 'B1bco_ONbTU', start: 0,
+      caption: { en: 'Compare the shading on the broad faces next to the beveled edges.', fr: 'Compare les ombres sur les grandes faces près des bords biseautés.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Geometry and detail', fr: 'Géométrie et détail' },
     term: 'Weighted Normals',
@@ -127,6 +155,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'trim-sheets',
+    media: {
+      kind: 'youtube', creator: 'GameTextures.com', videoId: 'qODD-79i5_4', start: 2,
+      caption: { en: 'Look for the texture strips shared by different parts of the building.', fr: 'Repère les bandes de texture communes à plusieurs parties du bâtiment.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and surfaces', fr: 'Matériaux et surfaces' },
     term: 'Trim Sheets',
@@ -143,6 +175,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'texture-bombing',
+    media: {
+      kind: 'youtube', creator: 'Hoj Dee', videoId: 'SfJY3e-3wwY', start: 0,
+      caption: { en: 'Compare the repeating patches on either side of the split screen.', fr: 'Compare les motifs répétés des deux côtés de l’écran.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and surfaces', fr: 'Matériaux et surfaces' },
     term: 'Texture Bombing / Anti-Tiling',
@@ -162,6 +198,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'height-based-blending',
+    media: {
+      kind: 'youtube', creator: 'Procedural Minds', videoId: 'O85QCU_huk4', start: 0,
+      caption: { en: 'Look at which raised details remain visible as the materials blend.', fr: 'Repère les reliefs qui restent visibles quand les matériaux se mélangent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and surfaces', fr: 'Matériaux et surfaces' },
     term: 'Height-Based Blending',
@@ -178,6 +218,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'grime',
+    media: {
+      kind: 'youtube', creator: 'Zima Env', videoId: 'TrF4akIYJe8', start: 9,
+      caption: { en: 'Look for the patches where the mask reveals dirt or rust.', fr: 'Repère les zones où le masque laisse apparaître la saleté ou la rouille.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and surfaces', fr: 'Matériaux et surfaces' },
     term: 'Grime / Dirt Masks',
@@ -194,6 +238,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'snow-accumulation',
+    media: {
+      kind: 'youtube', creator: 'VFX4Game', videoId: 'VkPNUWNi9OA', start: 0,
+      caption: { en: 'Look for snow collecting on the upper surfaces of the scenery.', fr: 'Repère la neige qui s’accumule sur le dessus des éléments du décor.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and surfaces', fr: 'Matériaux et surfaces' },
     term: 'Snow Accumulation',
@@ -210,6 +258,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'light-leaking-prevention',
+    media: {
+      kind: 'youtube', creator: 'killshot2596', videoId: 'Dbn0kiafsUg', start: 0,
+      caption: { en: 'Look along the room’s seams for light entering through solid surfaces.', fr: 'Cherche aux jonctions de la pièce la lumière qui traverse les surfaces opaques.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Lighting', fr: 'Éclairage' },
     term: 'Light Leaking Prevention',
@@ -226,6 +278,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'physically-based-light-units',
+    media: {
+      kind: 'youtube', creator: 'Karim Yasser', videoId: '64JnVJBgoos', start: 44,
+      caption: { en: 'Compare the light a surface receives with the light it sends toward the camera.', fr: 'Compare la lumière reçue par une surface à celle qu’elle renvoie vers la caméra.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Lighting', fr: 'Éclairage' },
     term: 'Physically Based Light Units',
@@ -242,6 +298,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'local-exposure',
+    media: {
+      kind: 'youtube', creator: 'Karim Yasser', videoId: '64JnVJBgoos', start: 1336,
+      caption: { en: 'Compare the details in bright and dark areas of the same view.', fr: 'Compare les détails dans les zones claires et sombres d’une même vue.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Lighting', fr: 'Éclairage' },
     term: 'Local Exposure',
@@ -258,6 +318,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'volumetric-fog-froxels',
+    media: {
+      kind: 'youtube', creator: 'Unreal ArchWizard', videoId: 'tRprHtsoZ0M', start: 51,
+      caption: { en: 'Watch the blocky edges of the fog change with the grid resolution.', fr: 'Observe les contours en blocs du brouillard quand la résolution de la grille change.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere', fr: 'Atmosphère' },
     term: 'Volumetric Fog Froxels',
@@ -277,6 +341,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'heat-shimmer',
+    media: {
+      kind: 'youtube', creator: 'Knyte\'s Rest', videoId: 'bIyFDPtaUE0', start: 0,
+      caption: { en: 'Look at the wavering outlines in the distance above the hot ground.', fr: 'Observe les contours qui ondulent au loin au-dessus du sol chaud.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Atmosphere', fr: 'Atmosphère' },
     term: 'Heat Shimmer',
@@ -293,6 +361,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'underwater-fog',
+    media: {
+      kind: 'youtube', creator: 'Tom Weiland', videoId: 'cYLnVp1ngwA', start: 0,
+      caption: { en: 'Compare visibility above and below the waterline as the camera crosses it.', fr: 'Compare la visibilité de part et d’autre de la surface quand la caméra la traverse.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Water', fr: 'Eau' },
     term: 'Underwater Fog',
@@ -309,6 +381,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'gerstner-waves',
+    media: {
+      kind: 'youtube', creator: 'SnapFocus', videoId: 'xZetcC7PGXE', start: 0,
+      caption: { en: 'Follow the wire grid as the wave crests roll forward.', fr: 'Suis le maillage qui se déplace avec les crêtes des vagues.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Water', fr: 'Eau' },
     term: 'Gerstner Waves',
@@ -328,6 +404,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'ground-cover',
+    media: {
+      kind: 'youtube', creator: 'Derek Kirk (Effectatron)', videoId: '262ssYNPkzs', start: 0,
+      caption: { en: 'Look at the small plants and debris filling gaps on the forest floor.', fr: 'Repère les petites plantes et les débris qui comblent les vides sur le sol forestier.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
     term: 'Ground Cover',
@@ -344,6 +424,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'procedural-scattering',
+    media: {
+      kind: 'youtube', creator: 'TUF', videoId: '9FHkjcowP-g', start: 740,
+      caption: { en: 'Watch grass appear across the points generated on the terrain.', fr: 'Regarde l’herbe apparaître aux points générés sur le terrain.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
     term: 'Procedural Scattering',
@@ -360,6 +444,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'grass-interaction',
+    media: {
+      kind: 'youtube', creator: 'ithappy', videoId: 'VcOQy1Sk-GU', start: 84,
+      caption: { en: 'Watch the grass bend away from the contact point.', fr: 'Regarde les brins d’herbe s’écarter du point de contact.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
     term: 'Grass Interaction',
@@ -376,6 +464,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'tree-impostors',
+    media: {
+      kind: 'youtube', creator: 'Luciano Jacomeli', videoId: '3ccdUf1pOmE', start: 600,
+      caption: { en: 'Look for changes in the tree outlines as the camera moves away.', fr: 'Repère les changements de silhouette des arbres quand la caméra recule.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
     term: 'Tree Impostors',
@@ -392,6 +484,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'dithered-lod-transition',
+    media: {
+      kind: 'youtube', creator: 'Ruhee Indie', videoId: 'jOwuwnFI1xo', start: 0,
+      caption: { en: 'Watch the edges of objects as the camera moves between detail levels.', fr: 'Observe les contours des objets quand la caméra passe d’un niveau de détail à l’autre.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Foliage and nature', fr: 'Végétation et nature' },
     term: 'Dithered LOD Transition',
@@ -411,6 +507,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'overdraw-reduction',
+    media: {
+      kind: 'youtube', creator: 'Dallas Drapeau', videoId: 'zVNViTNHHdA', start: 1100,
+      caption: { en: 'Find the areas where overlapping surfaces make the renderer shade pixels repeatedly.', fr: 'Repère les surfaces superposées qui obligent le moteur à recalculer les mêmes pixels.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Performance', fr: 'Performances' },
     term: 'Overdraw Reduction',
@@ -427,6 +527,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'pso-precaching',
+    media: {
+      kind: 'youtube', creator: 'Spacemarine658', videoId: 'ibIFKEYyBYo', start: 840,
+      caption: { en: 'Watch the baseline run before the pipeline states are collected for the cache.', fr: 'Observe le premier essai avant la collecte des états du pipeline pour le cache.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Performance', fr: 'Performances' },
     term: 'PSO Precaching',
@@ -446,6 +550,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'world-partition',
+    media: {
+      kind: 'youtube', creator: 'Unreal DevOP', videoId: 'zMnNeBa91Ow', start: 564,
+      caption: { en: 'Watch parts of the world appear as grid cells are loaded.', fr: 'Observe les portions du monde apparaître à mesure que les cases de la grille se chargent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'World building', fr: 'Création de mondes' },
     term: 'World Partition / Open World Streaming',
@@ -462,6 +570,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'foot-ik',
+    media: {
+      kind: 'youtube', creator: 'Unreal DevOP', videoId: 'rsYdkRKFrSo', start: 4300,
+      caption: { en: 'Look at how each foot rests on a different part of the slope.', fr: 'Observe comment chaque pied prend appui à un endroit différent de la pente.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation des personnages' },
     term: 'Foot IK / Foot Placement',
@@ -481,6 +593,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'distance-culling',
+    media: {
+      kind: 'youtube', creator: 'ARGameDev, Unreal Engine 4 ( 5 ), Game Designer', videoId: 'XS1ore2PlE4', start: 0,
+      caption: { en: 'Watch which objects disappear as the camera moves beyond their distance limit.', fr: 'Repère les objets qui disparaissent quand la caméra dépasse leur distance limite.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Geometry and detail', fr: 'Géométrie et détail' },
     term: 'Distance Culling',
@@ -500,6 +616,10 @@ export const gamedevExtra4: TermEntry[] = [
   },
   {
     id: 'texture-streaming',
+    media: {
+      kind: 'youtube', creator: 'Unreal Engine', videoId: 'uk3W8Zhahdg', start: 93,
+      caption: { en: 'Watch the texture memory figures in the streaming statistics.', fr: 'Suis la mémoire occupée par les textures dans les statistiques de chargement.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Performance', fr: 'Performances' },
     term: 'Texture Streaming',

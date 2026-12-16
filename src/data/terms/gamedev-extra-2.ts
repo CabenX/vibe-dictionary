@@ -3,6 +3,10 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   {
     id: 'rival-racing-line-ai',
+    media: {
+      kind: 'youtube', creator: 'skillonly games', videoId: 'H7J4hI0qkMo', start: 3,
+      caption: { en: 'Watch the cars take different lines through the bend.', fr: 'Observe les voitures qui prennent des trajectoires différentes dans le virage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Enemy AI', fr: 'IA ennemie' },
     term: 'Rival Racing Line AI',
@@ -25,6 +29,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'dynamic-difficulty-adjustment',
+    media: {
+      kind: 'youtube', creator: 'Game Maker\'s Toolkit', videoId: 'zFv6KAdQ5SE', start: 20,
+      caption: { en: 'Watch Leon fight the villagers as the narrator explains how the game adjusts the challenge.', fr: 'Regarde Leon affronter les villageois pendant que le narrateur explique comment le jeu adapte la difficulté.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Enemy AI', fr: 'IA ennemie' },
     term: 'Dynamic Difficulty Adjustment (DDA)',
@@ -47,6 +55,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'pacing-curve-tension-release',
+    media: {
+      kind: 'youtube', creator: 'Fezezen', videoId: '0th5ecqe_4A', start: 341,
+      caption: { en: 'Follow the shifts between quiet exploration and attacks.', fr: 'Repère les passages entre exploration calme et attaques.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'Pacing Curve (Tension & Release)',
@@ -69,6 +81,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'choke-point',
+    media: {
+      kind: 'youtube', creator: 'Blame The Controller', videoId: 'dphwim6-RJ8', start: 15,
+      caption: { en: 'Watch how the narrow entrance concentrates enemy fire.', fr: 'Observe comment les tirs se concentrent sur l’entrée étroite.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'Choke Point',
@@ -91,6 +107,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'flanking-route',
+    media: {
+      kind: 'youtube', creator: 'Ants', videoId: 'wtT8v2nL9ko', start: 25,
+      caption: { en: 'Follow the side route and watch where the opposing team is looking.', fr: 'Suis le chemin de côté et regarde où les adversaires portent leur attention.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'Flanking Route',
@@ -113,6 +133,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'high-ground-advantage',
+    media: {
+      kind: 'youtube', creator: 'Baileys OW', videoId: 'e_tfnD-YDok', start: 60,
+      caption: { en: 'Look down from the ledge to see which routes it covers.', fr: 'Depuis le rebord, repère les chemins visibles en contrebas.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'High Ground Advantage',
@@ -135,6 +159,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'risk-reward-shortcut',
+    media: {
+      kind: 'youtube', creator: 'ColinMK', videoId: '6pVFrjRs68o', start: 1,
+      caption: { en: 'Watch where the kart leaves the track to cut the turn.', fr: 'Repère où le kart quitte la piste pour couper le virage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'Risk-Reward Shortcut',
@@ -157,6 +185,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'illusory-wall',
+    media: {
+      kind: 'youtube', creator: 'Mcsteveberry', videoId: 'M7boShZeGiA', start: 10,
+      caption: { en: 'Watch the stone wall give way to a passage.', fr: 'Regarde le mur de pierre disparaître et révéler un passage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'Secret Wall / Illusory Wall',
@@ -179,6 +211,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'collectathon-loop',
+    media: {
+      kind: 'youtube', creator: 'DarkYuda', videoId: 'Raee1lnaNyI', start: 1154,
+      caption: { en: 'Watch Banjo collect a golden puzzle piece and check the counter.', fr: 'Regarde Banjo ramasser une pièce de puzzle dorée et surveille le compteur.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Level design', fr: 'Conception de niveaux' },
     term: 'Collectathon Loop',
@@ -201,6 +237,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'daily-quest-retention-loop',
+    media: {
+      kind: 'youtube', creator: 'RICHARD YAMATO', videoId: 'RBd98j0GSCk', start: 3,
+      caption: { en: 'Follow a daily commission through to the reward claim.', fr: 'Suis une mission quotidienne jusqu’à la remise de la récompense.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Progression & economy', fr: 'Progression et économie' },
     term: 'Daily Quest / Retention Loop',
@@ -223,6 +263,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'soft-cap-hard-cap',
+    media: {
+      kind: 'youtube', creator: 'KamiGG', videoId: 'uhIe39u_Ymk', start: 42,
+      caption: { en: 'Compare how many stat points a level buys before and after a cap.', fr: 'Compare les gains par niveau avant et après un seuil.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Progression & economy', fr: 'Progression et économie' },
     term: 'Soft Cap vs Hard Cap',
@@ -245,6 +289,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'power-creep',
+    media: {
+      kind: 'youtube', creator: 'Extra Credits', videoId: 'M3b3hDvRjJA', start: 0,
+      caption: { en: 'Compare the cards as the narrator explains how new releases change the power of older decks.', fr: 'Compare les cartes pour comprendre comment les nouveautés changent la puissance des anciens decks.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Progression & economy', fr: 'Progression et économie' },
     term: 'Power Creep',
@@ -267,6 +315,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'diminishing-returns',
+    media: {
+      kind: 'youtube', creator: 'Wolfeur', videoId: 'K3RjQK9iFDE', start: 300,
+      caption: { en: 'Follow the curve to see why equal amounts of haste shave off less and less time.', fr: 'Suis la courbe pour voir pourquoi chaque ajout de hâte fait gagner de moins en moins de temps.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Progression & economy', fr: 'Progression et économie' },
     term: 'Diminishing Returns',
@@ -289,6 +341,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'cooldown-reduction',
+    media: {
+      kind: 'youtube', creator: 'Wolfeur', videoId: 'K3RjQK9iFDE', start: 383,
+      caption: { en: 'Compare how often a spell can be cast at different haste values.', fr: 'Compare la fréquence de lancement d’un sort selon la valeur de hâte.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat feedback', fr: 'Retour de combat' },
     term: 'Cooldown Reduction (CDR)',
@@ -311,6 +367,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'status-effects',
+    media: {
+      kind: 'youtube', creator: 'Sevolund', videoId: 'dNK0y45LJKI', start: 190,
+      caption: { en: 'Follow the buildup of blood loss and the sudden drop in health.', fr: 'Suis la progression de l’hémorragie puis la chute brutale de santé.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat feedback', fr: 'Retour de combat' },
     term: 'Status Effects (DoT / Buff / Debuff)',
@@ -333,6 +393,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'crowd-control',
+    media: {
+      kind: 'youtube', creator: '3 Minute League of Legends', videoId: '6TPZy2MH1xs', start: 12,
+      caption: { en: 'Compare the actions each effect prevents a champion from taking.', fr: 'Compare les actions que chaque effet interdit au champion.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Combat feedback', fr: 'Retour de combat' },
     term: 'Crowd Control (CC / Stun / Slow)',
@@ -355,6 +419,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'threat-aggro-table',
+    media: {
+      kind: 'youtube', creator: 'DJ Treu', videoId: 'D0a3Dv0rRjo', start: 6,
+      caption: { en: 'Watch the threat meter as the fight begins.', fr: 'Observe la jauge de menace au début du combat.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Enemy AI', fr: 'IA ennemie' },
     term: 'Threat / Aggro Table',
@@ -377,6 +445,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'client-side-prediction',
+    media: {
+      kind: 'youtube', creator: 'adrian m.n.', videoId: 'M_ceZa719kA', start: 2173,
+      caption: { en: 'Watch how the character responds to movement commands on a slow connection.', fr: 'Observe la réaction du personnage aux commandes de déplacement sur une connexion lente.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Client-Side Prediction',
@@ -399,6 +471,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'server-reconciliation',
+    media: {
+      kind: 'youtube', creator: 'Ajackster', videoId: 'TFLD9HWOc2k', start: 34,
+      caption: { en: 'Follow how the client replays moves the server has yet to confirm.', fr: 'Suis la façon dont le client rejoue les déplacements que le serveur doit encore confirmer.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Server Reconciliation',
@@ -421,6 +497,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'lag-compensation-rollback',
+    media: {
+      kind: 'youtube', creator: 'Niko. exe', videoId: 'dYLzEeSxQ8k', start: 0,
+      caption: { en: 'Compare where each player sees the other when a shot lands.', fr: 'Compare la position de chaque joueur sur les deux écrans au moment de l’impact.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Lag Compensation / Rollback Netcode',
@@ -443,6 +523,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'server-tick-rate',
+    media: {
+      kind: 'youtube', creator: '3kliksphilip', videoId: 'a9kw5gOEUjQ', start: 0,
+      caption: { en: 'Compare the results of matches played at 64 and 128 updates per second.', fr: 'Compare les résultats des parties à 64 et 128 mises à jour par seconde.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Server Tick Rate',
@@ -465,6 +549,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'interpolation-buffer',
+    media: {
+      kind: 'youtube', creator: 'Dave Carrigg', videoId: '8r7eN1HA5Wo', start: 0,
+      caption: { en: 'Follow the drawing as received positions turn into a smooth path.', fr: 'Suis sur le schéma comment les positions reçues forment une trajectoire fluide.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Interpolation Buffer',
@@ -487,6 +575,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'simulation-desync',
+    media: {
+      kind: 'youtube', creator: 'EckoGaming', videoId: 'qajRstAkBtQ', start: 0,
+      caption: { en: 'Compare the two views of the same encounter for mismatched positions.', fr: 'Compare les deux points de vue du même affrontement pour repérer les écarts de position.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Simulation Desync',
@@ -509,6 +601,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'matchmaking-mmr-elo',
+    media: {
+      kind: 'youtube', creator: 'j3m', videoId: 'inXUp5j107I', start: 78,
+      caption: { en: 'Follow how the gap between two ratings changes the expected outcome.', fr: 'Observe comment l’écart entre deux classements change les chances de victoire.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Matchmaking Rating (MMR / Elo)',
@@ -531,6 +627,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'lobby-ready-check',
+    media: {
+      kind: 'youtube', creator: 'Minute Manual', videoId: 'ExlFmuurfMU', start: 0,
+      caption: { en: 'Watch the raid leader trigger a readiness prompt for the group.', fr: 'Regarde le chef de raid demander au groupe de confirmer que chacun est prêt.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Multiplayer networking', fr: 'Réseau multijoueur' },
     term: 'Lobby Ready Check',
@@ -553,6 +653,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'spectator-camera',
+    media: {
+      kind: 'youtube', creator: 'Games & Apps Tutorials', videoId: 'bPRSmBK9vRg', start: 4,
+      caption: { en: 'Follow the camera as it switches to a player’s viewpoint.', fr: 'Suis la caméra quand elle passe au point de vue d’un joueur.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Spectator Camera',
@@ -575,6 +679,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'photo-mode',
+    media: {
+      kind: 'youtube', creator: 'Shadria', videoId: 'R1rOLx650Ok', start: 10,
+      caption: { en: 'Compare the framing as the camera moves around the character.', fr: 'Compare les cadrages quand la caméra tourne autour du personnage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Photo Mode',
@@ -597,6 +705,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'accessibility-assist-mode',
+    media: {
+      kind: 'youtube', creator: 'JackitK', videoId: 'ayHPdLE5GAw', start: 90,
+      caption: { en: 'Watch the player open Assist Mode and adjust the rules.', fr: 'Regarde le joueur ouvrir le mode assisté et modifier les règles.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Accessibility Assist Mode',
@@ -619,6 +731,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'colorblind-outline-mode',
+    media: {
+      kind: 'youtube', creator: 'When in Manila Plays (WIMPLAYS)', videoId: 'XdNU_ghgmxc', start: 4,
+      caption: { en: 'Look for the colored edge that separates an enemy from the scenery.', fr: 'Repère le contour coloré qui détache un ennemi du décor.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Colorblind Outline Mode',
@@ -641,6 +757,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'subtitle-speaker-tag',
+    media: {
+      kind: 'youtube', creator: 'WebPro Education', videoId: 'f1tMyc7kqvM', start: 0,
+      caption: { en: 'Find the subtitle setting that identifies who is speaking.', fr: 'Repère le réglage des sous-titres qui indique qui parle.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Subtitle Speaker Tag',
@@ -663,6 +783,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'dynamic-music-intensity',
+    media: {
+      kind: 'youtube', creator: 'Dithered Output', videoId: '5rL8EunBijg', start: 0,
+      caption: { en: 'Listen for the extra layer of music as enemies approach in Doom.', fr: 'Écoute la couche musicale qui s’ajoute à l’approche des ennemis dans Doom.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
     term: 'Dynamic Music Intensity',
@@ -685,6 +809,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'audio-occlusion',
+    media: {
+      kind: 'youtube', creator: 'Rhys Anthony', videoId: 'SRapLtIjGhg', start: 0,
+      caption: { en: 'Listen for the change as a wall blocks the direct path to the sound.', fr: 'Écoute le changement quand un mur coupe le trajet direct du son.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
     term: 'Audio Occlusion',
@@ -707,6 +835,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'footstep-surface-material',
+    media: {
+      kind: 'youtube', creator: 'Matt Aspland', videoId: '1TTey8wUUvU', start: 0,
+      caption: { en: 'Listen for the change in footsteps when the character crosses onto another surface.', fr: 'Écoute les pas quand le personnage passe d’un sol à l’autre.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
     term: 'Footstep Surface Material',
@@ -729,6 +861,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'damage-vignette',
+    media: {
+      kind: 'youtube', creator: 'LearnWithYas', videoId: 'cQ2nMhz25D4', start: 0,
+      caption: { en: 'Look at the red border that appears around the screen when the player takes damage.', fr: 'Observe la bordure rouge qui apparaît autour de l’écran quand le joueur subit des dégâts.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game rendering', fr: 'Rendu de jeu' },
     term: 'Screen-Space Damage Vignette',
@@ -751,6 +887,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'low-health-heartbeat',
+    media: {
+      kind: 'youtube', creator: 'mr.enclave.member', videoId: 'h95aRlCdb4I', start: 0,
+      caption: { en: 'Listen to the heartbeat that signals low health in Fallout New Vegas.', fr: 'Écoute les battements de cœur qui signalent une santé critique dans Fallout New Vegas.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
     term: 'Low-Health Heartbeat',
@@ -773,6 +913,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'pause-menu-blur',
+    media: {
+      kind: 'youtube', creator: 'spaderdabomb', videoId: 'rmlJUaWfmzQ', start: 4,
+      caption: { en: 'Watch the scenery lose focus behind the menu.', fr: 'Regarde le décor devenir flou derrière le menu.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game rendering', fr: 'Rendu de jeu' },
     term: 'Pause Menu Blur',
@@ -795,6 +939,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'save-slot-thumbnail',
+    media: {
+      kind: 'youtube', creator: 'Queen', videoId: 'O1NO9SAEVmc', start: 0,
+      caption: { en: 'Use the small screenshot in each manual save slot to recognize the scene.', fr: 'Repère la scène grâce à la petite capture associée à chaque sauvegarde manuelle.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Save Slot Thumbnail',
@@ -839,6 +987,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'permadeath',
+    media: {
+      kind: 'youtube', creator: 'Gamers React', videoId: 'KNJoAWMhxJ4', start: 0,
+      caption: { en: 'Watch what happens to a Minecraft Hardcore run when the player dies.', fr: 'Observe ce qui arrive à une partie de Minecraft en mode Hardcore quand le joueur meurt.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Progression & economy', fr: 'Progression et économie' },
     term: 'Permadeath',
@@ -861,6 +1013,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'new-game-plus',
+    media: {
+      kind: 'youtube', creator: 'Caspahz', videoId: 'qfWONV2uiOk', start: 0,
+      caption: { en: 'Follow the choice to begin Journey 2 and look at the gear the character keeps.', fr: 'Suis le lancement du deuxième voyage et repère l’équipement conservé.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Progression & economy', fr: 'Progression et économie' },
     term: 'New Game Plus (NG+)',
@@ -883,6 +1039,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'speedrun-timer-igt-rta',
+    media: {
+      kind: 'youtube', creator: 'Julgane', videoId: 'QWuBijoRn9U', start: 594,
+      caption: { en: 'Compare the real-time and in-game clocks in LiveSplit.', fr: 'Compare le temps réel et le temps de jeu dans LiveSplit.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player experience', fr: 'Expérience de jeu' },
     term: 'Speedrun Timer (IGT vs RTA)',
@@ -905,6 +1065,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'hitstop-sound-sync',
+    media: {
+      kind: 'youtube', creator: 'Weekly Arcade', videoId: 'Lu-IBARQAac', start: 0,
+      caption: { en: 'Listen for the impact sound as the animation freezes and sparks appear.', fr: 'Écoute le bruit du choc au moment où l’animation se fige et où les étincelles apparaissent.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game audio', fr: 'Audio de jeu' },
     term: 'Hit-Stop Sound Sync',
@@ -927,6 +1091,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'particle-pool-limit',
+    media: {
+      kind: 'youtube', creator: 'Chiimera', videoId: 'yW8ZqD5Omog', start: 506,
+      caption: { en: 'Watch how the particle limit controls the number of effects visible at once.', fr: 'Observe comment le plafond de particules limite les effets visibles en même temps.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game rendering', fr: 'Rendu de jeu' },
     term: 'Particle Pool Limit',
@@ -949,6 +1117,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'physics-substepping',
+    media: {
+      kind: 'youtube', creator: 'elocnat', videoId: 'EBNmwfd_3Z4', start: 0,
+      caption: { en: 'Compare the cube’s motion at low frame rates with and without extra physics steps.', fr: 'Compare le mouvement du cube à faible fréquence d’images avec et sans étapes de calcul supplémentaires.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game physics', fr: 'Physique de jeu' },
     term: 'Physics Sub-Stepping',
@@ -971,6 +1143,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'swept-aabb-collision',
+    media: {
+      kind: 'youtube', creator: 'Dylan Falconer', videoId: 'nh37K1UMe_s', start: 0,
+      caption: { en: 'Watch how a fast box can cross a wall between two collision checks.', fr: 'Observe comment une boîte rapide peut traverser un mur entre deux tests de collision.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game physics', fr: 'Physique de jeu' },
     term: 'Swept AABB Collision',
@@ -993,6 +1169,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'raycast-ground-check',
+    media: {
+      kind: 'youtube', creator: 'MoreBBlakeyyy', videoId: 'P_6W-36QfLA', start: 313,
+      caption: { en: 'Follow the ray cast below the player to detect the ground.', fr: 'Suis le rayon projeté sous le personnage pour détecter le sol.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game physics', fr: 'Physique de jeu' },
     term: 'Raycast Ground Check',
@@ -1015,6 +1195,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'slope-limit-step-offset',
+    media: {
+      kind: 'youtube', creator: 'Build a Game Universe', videoId: 'B2Y1-Kbvesc', start: 0,
+      caption: { en: 'Watch which slopes and steps stop the character.', fr: 'Repère les pentes et les marches qui bloquent le personnage.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game physics', fr: 'Physique de jeu' },
     term: 'Slope Limit & Step Offset',
@@ -1037,6 +1221,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'moving-platform-parenting',
+    media: {
+      kind: 'youtube', creator: 'Smart Penguins', videoId: '2MkNoaWJWf4', start: 0,
+      caption: { en: 'Watch whether the character stays in place relative to the moving platform.', fr: 'Observe si le personnage garde sa place sur la plateforme en mouvement.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game physics', fr: 'Physique de jeu' },
     term: 'Moving Platform Parenting',
@@ -1059,6 +1247,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'ragdoll-blend-out',
+    media: {
+      kind: 'youtube', creator: 'LZ', videoId: 'AfwEY5JOWBA', start: 0,
+      caption: { en: 'Watch how the zombie gets back on its feet after a fall.', fr: 'Observe comment le zombie se relève après une chute.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game physics', fr: 'Physique de jeu' },
     term: 'Ragdoll Blend-Out',
@@ -1081,6 +1273,10 @@ export const GAMEDEV_EXTRA_2_TERMS: TermEntry[] = [
   },
   {
     id: 'debug-overlay-fps-draw-calls',
+    media: {
+      kind: 'youtube', creator: 'Nested Mango', videoId: 'Lyz4YJMatd4', start: 0,
+      caption: { en: 'Find the frame rate and batch count in Unity’s statistics panel.', fr: 'Repère la fréquence d’images et le nombre de lots dans le panneau de statistiques de Unity.' },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game rendering', fr: 'Rendu de jeu' },
     term: 'Debug Overlay: FPS & Draw Calls',
