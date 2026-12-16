@@ -12,6 +12,10 @@ export function createGame(canvas:HTMLCanvasElement,id:string,on:boolean,fr:bool
   const coyote=id==='coyote-time'
   const buffering=id==='input-buffering'
   const air=id==='air-control'
+  const responsive=id==='responsive-controls'
+  const inputDelay=on?0:100
+  const dashDuration=280
+  let pressedAt=-Infinity, responseMs=0, dashFrom=80, dashTo=320
   if(buffering){x=200;y=15}
   if(air||id==='variable-jump')x=air?90:200
   if(id==='camera-damping'||id==='lerp-smoothing'){x=90;y=72}
@@ -75,6 +79,16 @@ export function createGame(canvas:HTMLCanvasElement,id:string,on:boolean,fr:bool
       if(y>=ground&&!dir){jump();vx=air?(x>210?-125:125):0}
       else if(air&&on&&dir)vx=dir*145
       else if(air&&on&&px!==undefined)vx=px<x?-165:165
+    } else if(responsive) {
+      const now=performance.now()
+      if(now-pressedAt<inputDelay+dashDuration)return
+      if(Number.isFinite(pressedAt)) {
+        const previousStart=dashFrom
+        dashFrom=dashTo
+        dashTo=previousStart
+      }
+      pressedAt=now
+      responseMs=0
     } else if(id==='parallax-scrolling')reverse*=-1
     else if(id==='lerp-smoothing'||id==='camera-damping'){
       target=px??(target>200?70:330)
@@ -163,6 +177,21 @@ export function createGame(canvas:HTMLCanvasElement,id:string,on:boolean,fr:bool
       case 'hitstop':case 'knockback':case 'hitbox-hurtbox':
         impact(age)
         break
+      case 'responsive-controls': {
+        const pressed=Number.isFinite(pressedAt)
+        const elapsed=Math.max(0,now-pressedAt)
+        const progress=pressed?clamp((elapsed-inputDelay)/dashDuration,0,1):0
+        world()
+        actor(dashFrom+(dashTo-dashFrom)*progress,ground,fg,dashTo>dashFrom?1:-1)
+        if(!pressed)label(t('Press Dash to test the controls','Appuie sur Bondir pour tester'))
+        else if(progress===0)label(t('Input received · waiting','Commande reçue · en attente'),12,19,red)
+        else {
+          if(!responseMs)responseMs=Math.max(1,Math.round(elapsed))
+          label(t('Input to motion: ','Appui → mouvement : ')+responseMs+' ms')
+          label(t('Added delay: ','Délai ajouté : ')+inputDelay+' ms',12,37)
+        }
+        break
+      }
       case 'screen-shake': {
         const strength=on?18*Math.max(0,1-age*1.7)**2:0
         c.translate(strength*Math.sin(age*153),strength*Math.cos(age*111))

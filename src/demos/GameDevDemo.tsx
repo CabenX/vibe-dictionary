@@ -28,6 +28,7 @@ function Game({demoId:id,locale}:DemoProps) {
     'invincibility-frames':fr?'Piège':'Trap',
     'particle-burst':fr?'Explosion':'Burst',
     'lerp-smoothing':fr?'Déplacer':'Move',
+    'responsive-controls':fr?'Bondir':'Dash',
     'camera-damping':fr?'Déplacer':'Move',
     'parallax-scrolling':fr?'Inverser':'Reverse',
     'squash-and-stretch':fr?'Rebond':'Bounce',

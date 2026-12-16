@@ -64,4 +64,5 @@ export const DEDICATED_DEMOS: ReadonlySet<string> = new Set([
   'particle-burst',
   'lerp-smoothing',
   'air-control',
+  'responsive-controls',
 ])
