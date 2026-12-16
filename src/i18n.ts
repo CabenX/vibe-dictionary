@@ -74,7 +74,9 @@ const en = {
   codeHint: 'Run this in your terminal.',
   desktopHint: 'Open Settings, then Connectors, click “Add custom connector” and paste this URL.',
   cursorHint: 'Add this to ~/.cursor/mcp.json.',
-  skillTitle: 'Or install the Vibe Translator skill',
+  skillTitle: 'Install Vibe Translator',
+  skillInstallIntro: 'In Claude Code, run the command for your shell to install it at',
+  skillOtherClients: 'For other clients that support skills, download SKILL.md and put it in a vibe-translator folder in the client’s skills directory.',
   advanced: 'Advanced: skills per domain, local server',
   searchLabel: 'Search the dictionary',
   searchPlaceholder: 'Describe it your way: floaty jump, buried voice…',
@@ -114,7 +116,7 @@ const en = {
   mcpLocaleHint: 'Pass locale: "fr" for French answers. English is the default.',
   skillText: 'Drop a file into your agent’s skills folder. It loads the vocabulary when the task needs it.',
   skillAll: 'Full dictionary',
-  translatorText: 'Turns your vague prompts into precise terms using the dictionary.',
+  translatorText: 'Turns vague requests into precise prompts automatically. Works with or without the MCP connection below.',
   llmsText: 'Plain files any model or script can read.',
   llmsDesc: 'Plain-text index for LLMs',
   jsonDesc: 'Structured catalog, every field',
@@ -131,7 +133,7 @@ const en = {
 export type Strings = typeof en
 
 // Strings not yet translated beyond en/fr fall back to English.
-type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'advanced' | 'copyLink'
+type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'skillInstallIntro' | 'skillOtherClients' | 'advanced' | 'copyLink'
 export type ExtraStrings = Omit<Strings, FallbackKey>
 
 const fr: Strings = {
@@ -155,7 +157,9 @@ const fr: Strings = {
   codeHint: 'Lance ceci dans ton terminal.',
   desktopHint: 'Ouvre les réglages, puis Connecteurs, clique sur « Ajouter un connecteur personnalisé » et colle cette URL.',
   cursorHint: 'Ajoute ceci dans ~/.cursor/mcp.json.',
-  skillTitle: 'Ou installe le skill Vibe Translator',
+  skillTitle: 'Installe Vibe Translator',
+  skillInstallIntro: 'Pour Claude Code, lance la commande de ton terminal. Le fichier sera installé ici :',
+  skillOtherClients: 'Si ton agent prend en charge les skills, télécharge SKILL.md et place-le dans un dossier vibe-translator dans son répertoire de skills.',
   advanced: 'Avancé : skills par domaine, serveur local',
   searchLabel: 'Chercher dans le dictionnaire',
   searchPlaceholder: 'Décris-le à ta façon : saut flottant, voix noyée…',
@@ -195,7 +199,7 @@ const fr: Strings = {
   mcpLocaleHint: 'Passe locale: "fr" pour des réponses en français. L’anglais est la langue par défaut.',
   skillText: 'Dépose un fichier dans le dossier de skills de ton agent. Il charge le vocabulaire quand la tâche en a besoin.',
   skillAll: 'Dictionnaire complet',
-  translatorText: 'Traduit tes prompts flous en termes précis via le dictionnaire.',
+  translatorText: 'Transforme automatiquement tes demandes floues en prompts précis. La connexion MCP ci-dessous est facultative.',
   llmsText: 'Des fichiers simples, lisibles par n’importe quel modèle ou script.',
   llmsDesc: 'Index texte pour les LLM',
   jsonDesc: 'Catalogue structuré, tous les champs',
