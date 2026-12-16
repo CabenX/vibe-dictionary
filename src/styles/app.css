@@ -266,6 +266,27 @@ code, kbd, pre { font-family: var(--font-mono) }
 .card-refs a { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px }
 .card-refs a:hover { color: var(--foreground); text-decoration-color: var(--highlight) }
 
+.card-media { display: grid; gap: 8px; margin: 0 }
+.media-video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px;
+  background: #111; border: 0; border-radius: 12px;
+}
+.media-play { position: relative; overflow: hidden; padding: 0; cursor: pointer }
+.media-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.media-play > span {
+  position: absolute; inset-inline-start: 12px; bottom: 12px;
+  padding: 8px 12px; border-radius: 8px; background: #111; color: #fff;
+}
+.media-image { display: block; width: 100%; height: auto; border-radius: 12px }
+.media-credit { display: grid; gap: 4px; font-size: 13px; color: var(--text-2); overflow-wrap: anywhere }
+.media-credit a { text-decoration: underline; text-underline-offset: 3px }
+.media-credit a:hover { color: var(--foreground) }
+.media-credit .media-post {
+  display: grid; gap: 4px; padding: 12px; border: 1px solid var(--hairline);
+  border-radius: 12px; text-decoration: none;
+}
+.media-post span { text-decoration: underline; text-underline-offset: 3px }
+
 .empty {
   display: grid; justify-items: start; gap: 12px; padding: 48px clamp(20px, 4vw, 40px);
   border: 1px dashed var(--hairline); border-radius: var(--radius); color: var(--text-2);

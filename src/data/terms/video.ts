@@ -316,6 +316,13 @@ export const VIDEO_TERMS: TermEntry[] = [
   },
   {
     id: 'motion-blur',
+    media: {
+      kind: 'link', creator: 'Unity', url: 'https://docs.unity3d.com/2021.1/Documentation/Manual/BestPracticeMakingBelievableVisuals8.html',
+      caption: {
+        en: 'See the streak left by a running character in Unity’s 180° shutter example.',
+        fr: 'Observe la traînée d’un personnage en pleine course dans l’exemple Unity à 180° d’obturation.',
+      },
+    },
     domain: 'video',
     subCategory: { en: 'Motion design', fr: 'Animation graphique' },
     term: 'Motion Blur',

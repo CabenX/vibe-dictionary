@@ -13,6 +13,15 @@ export type ReferenceLink = {
   source: string
 }
 
+export type TermMedia = {
+  creator: string
+  caption: LocalizedText
+} & (
+  | { kind: 'youtube'; videoId: string; start: number }
+  | { kind: 'x' | 'link'; url: string }
+  | { kind: 'image'; src: string; url: string; license: string; licenseUrl: string }
+)
+
 export type CssProps = Record<string, string>
 export type Bezier = [number, number, number, number]
 
@@ -46,6 +55,7 @@ export type TermEntry = {
   /** What a beginner types when they lack the word. Shown as a prompt comparison if nothing else applies. */
   vaguePrompt?: LocalizedText
   references?: ReferenceLink[]
+  media?: TermMedia
 }
 
 export type DomainMeta = {
@@ -67,9 +77,10 @@ type FlatEach<T> = T extends unknown ? Flat<T> : never
 
 export type FlatDemoSpec = FlatEach<DemoSpec>
 export type FlatReferenceLink = Flat<ReferenceLink>
+export type FlatTermMedia = FlatEach<TermMedia>
 
 export type FlatTermEntry = Omit<TermEntry,
-  'subCategory' | 'localTerm' | 'shortDef' | 'whyItMatters' | 'symptoms' | 'promptTemplate' | 'demoSpec' | 'vaguePrompt' | 'references'
+  'subCategory' | 'localTerm' | 'shortDef' | 'whyItMatters' | 'symptoms' | 'promptTemplate' | 'demoSpec' | 'vaguePrompt' | 'references' | 'media'
 > & {
   subCategory: string
   localTerm?: string
@@ -80,6 +91,7 @@ export type FlatTermEntry = Omit<TermEntry,
   demoSpec?: FlatDemoSpec
   vaguePrompt?: string
   references?: FlatReferenceLink[]
+  media?: FlatTermMedia
 }
 
 export type LocalizedDomainMeta = {

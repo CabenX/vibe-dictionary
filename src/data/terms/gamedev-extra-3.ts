@@ -3,6 +3,13 @@ import type { TermEntry } from '../../types/dictionary'
 export const gamedevExtra3: TermEntry[] = [
   {
     id: 'responsive-controls',
+    media: {
+      kind: 'youtube', creator: 'humaldo zockt!', videoId: 'CxUv9n6Ncv4', start: 12,
+      caption: {
+        en: 'Slow-motion tests show the gap between a button press and the on-screen response.',
+        fr: 'Des tests au ralenti montrent le délai entre l’appui et la réponse à l’écran.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Responsive Controls',
@@ -23,6 +30,13 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'character-follow-through',
+    media: {
+      kind: 'youtube', creator: 'Alan Becker', videoId: 'uDqjIdI4bF4', start: 554,
+      caption: {
+        en: 'Watch loose parts keep moving after the body stops.',
+        fr: 'Observe les parties souples qui continuent de bouger après l’arrêt du corps.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Game feel', fr: 'Sensations de jeu' },
     term: 'Character Follow-Through',
@@ -239,6 +253,13 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'motion-matching',
+    media: {
+      kind: 'youtube', creator: 'Unreal Engine', videoId: '4ag7fSlEeKA', start: 8,
+      caption: {
+        en: 'Watch the sample character switch smoothly between movement directions and speeds.',
+        fr: 'Observe les transitions du personnage quand il change de direction ou de vitesse.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Character animation', fr: 'Animation de personnages' },
     term: 'Motion Matching',
@@ -344,6 +365,13 @@ export const gamedevExtra3: TermEntry[] = [
   },
   {
     id: 'auto-exposure',
+    media: {
+      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-exposure-in-unreal-engine',
+      caption: {
+        en: 'Compare how a bright window scene is rendered with and without an exposure metering mask.',
+        fr: 'Compare le rendu d’une scène avec une fenêtre lumineuse, avec puis sans masque de mesure de l’exposition.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Materials and lighting', fr: 'Matériaux et éclairage' },
     term: 'Auto Exposure (Eye Adaptation)',

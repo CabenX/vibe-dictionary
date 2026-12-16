@@ -3,6 +3,7 @@ import type { Strings } from '../i18n'
 import type { FlatTermEntry, Locale, LocalizedDomainMeta } from '../types/dictionary'
 import { CopyButton } from './CopyButton'
 import { LazyDemo } from './LazyDemo'
+import { MediaExample } from './MediaExample'
 import { termUrl } from '../data/termLink'
 
 type Props = {
@@ -39,6 +40,8 @@ export const TermCard = memo(function TermCard({ term, index, domain, locale, t,
       <p className="card-why"><span className="sr-only">{t.why}. </span><bdi>{term.whyItMatters}</bdi></p>
 
       <LazyDemo term={term} locale={locale} loadingLabel={t.demoLoading} />
+
+      {term.media && <MediaExample key={term.id} media={term.media} labels={t.media} />}
 
       {term.symptoms.length > 0 && (
         <div className="card-symptoms">
