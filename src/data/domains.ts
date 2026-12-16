@@ -2,6 +2,16 @@ import type { DomainMeta } from '../types/dictionary.ts'
 
 export const DOMAINS: DomainMeta[] = [
   {
+    id: 'gamedev',
+    name: { en: 'Video games', fr: 'Jeux vidéo' },
+    tagline: { en: 'Describe how a game should play.', fr: 'Décris les sensations et les mécaniques d’un jeu.' },
+    searchAliases: {
+      en: ['game', 'video game', 'game dev', 'game development', 'gameplay', 'platformer', 'game feel', 'level design', 'controls', 'physics'],
+      fr: ['jeu', 'jeu vidéo', 'game dev', 'gameplay', 'jeu de plateforme', 'sensations de jeu', 'level design', 'contrôles', 'physique'],
+    },
+    icon: 'gamepad-2',
+  },
+  {
     id: 'web-ui',
     name: { en: 'Web / UI-UX', fr: 'Web / UI-UX' },
     tagline: { en: 'Describe a web interface.', fr: 'Décris une interface web.' },
@@ -40,16 +50,6 @@ export const DOMAINS: DomainMeta[] = [
       fr: ['montage vidéo', 'youtube', 'film', 'clip', 'rushes', 'cadrage', 'caméra', 'plan', 'étalonnage', 'short'],
     },
     icon: 'film',
-  },
-  {
-    id: 'gamedev',
-    name: { en: 'Game Dev', fr: 'Développement de jeux' },
-    tagline: { en: 'Describe how a game should play.', fr: 'Décris les sensations et les mécaniques d’un jeu.' },
-    searchAliases: {
-      en: ['game', 'video game', 'game development', 'gameplay', 'platformer', 'game feel', 'level design', 'controls', 'physics'],
-      fr: ['jeu', 'jeu vidéo', 'game dev', 'gameplay', 'jeu de plateforme', 'sensations de jeu', 'level design', 'contrôles', 'physique'],
-    },
-    icon: 'gamepad-2',
   },
   {
     id: 'typography',
