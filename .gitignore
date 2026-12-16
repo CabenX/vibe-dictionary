@@ -7,3 +7,7 @@
 .i18n-work/
 
 .vercel
+
+# Private strategy, briefs and research: never public
+private/
+docs/briefs/
