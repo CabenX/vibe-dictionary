@@ -99,6 +99,7 @@ function flatTerm(term, locale, overlay) {
     demoSpec: term.demoSpec && Object.fromEntries(Object.entries(term.demoSpec).map(([key, value]) =>
       [key, value !== null && typeof value === 'object' && 'en' in value ? text(value) : value])),
     references: term.references?.map(reference => ({ ...reference, label: text(reference.label) })),
+    media: term.media && { ...term.media, caption: text(term.media.caption) },
   }
 }
 

@@ -102,6 +102,7 @@ const en = {
   copyLink: 'Copy link',
   why: 'Why it matters',
   demoLoading: 'Loading demo',
+  media: { heading: 'See it', play: 'Play video', post: 'View post on X', example: 'See an example', credit: 'Source' },
   sources: 'Sources',
   close: 'Close',
   modalLead: (terms: number) => `Read-only access to the same ${terms} terms. No account, no hidden script: copy a config or download a file.`,
@@ -133,7 +134,7 @@ const en = {
 export type Strings = typeof en
 
 // Strings not yet translated beyond en/fr fall back to English.
-type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'skillInstallIntro' | 'skillOtherClients' | 'advanced' | 'copyLink'
+type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'skillInstallIntro' | 'skillOtherClients' | 'advanced' | 'copyLink' | 'media'
 export type ExtraStrings = Omit<Strings, FallbackKey>
 
 const fr: Strings = {
@@ -185,6 +186,7 @@ const fr: Strings = {
   copyLink: 'Copier le lien',
   why: 'Pourquoi ça compte',
   demoLoading: 'Chargement de la démo',
+  media: { heading: 'À voir', play: 'Lire la vidéo', post: 'Voir la publication sur X', example: 'Voir un exemple', credit: 'Source' },
   sources: 'Sources',
   close: 'Fermer',
   modalLead: terms => `Accès en lecture seule aux mêmes ${terms} termes. Pas de compte, aucun script caché : tu copies une config ou tu télécharges un fichier.`,

@@ -3,6 +3,13 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const lighting3dTerms: TermEntry[] = [
   {
     id: 'global-illumination',
+    media: {
+      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine#lumen-global-illumination',
+      caption: {
+        en: 'Look for color from one surface bouncing onto the surfaces around it.',
+        fr: 'Repère la couleur d’une surface qui se reflète sur les surfaces voisines.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Lighting fundamentals', fr: 'Fondamentaux d’éclairage' },
     term: 'Global Illumination (GI)',
@@ -83,6 +90,13 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'volumetric-fog-god-rays',
+    media: {
+      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine#lights',
+      caption: {
+        en: 'Toggle the spotlight’s scattering to see its beam appear and disappear in the fog.',
+        fr: 'Active puis désactive la diffusion du projecteur pour voir son faisceau apparaître et disparaître dans la brume.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Atmosphere and effects', fr: 'Atmosphère et effets' },
     term: 'Volumetric Fog / God Rays',
@@ -123,6 +137,14 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'ambient-occlusion-ssao',
+    media: {
+      kind: 'image', creator: 'Philip Rideout', url: 'https://commons.wikimedia.org/wiki/File:Ambient_Occlusion.PNG',
+      src: '/media/ambient-occlusion.png', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+      caption: {
+        en: 'Soft shadows collect where surfaces meet and where the gaps get tighter.',
+        fr: 'Les ombres douces se concentrent aux points de contact et dans les interstices.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Lighting fundamentals', fr: 'Fondamentaux d’éclairage' },
     term: 'Ambient Occlusion (AO / SSAO)',
@@ -249,6 +271,13 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'pbr-rendering',
+    media: {
+      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/physically-based-materials-in-unreal-engine#roughness',
+      caption: {
+        en: 'Compare how rough and smooth materials reflect the same light.',
+        fr: 'Compare la façon dont les surfaces rugueuses et lisses réfléchissent la même lumière.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Materials and textures', fr: 'Matériaux et textures' },
     term: 'PBR (Physically Based Rendering)',
@@ -335,6 +364,13 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'bloom-glow-3d',
+    media: {
+      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/bloom-in-unreal-engine#intensity',
+      caption: {
+        en: 'Compare bloom at three strengths and watch the halo spread around the bright areas.',
+        fr: 'Compare trois intensités et observe le halo qui s’étend autour des zones lumineuses.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Post-processing', fr: 'Post-traitement' },
     term: 'Bloom / Glow',
@@ -375,6 +411,13 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'ray-tracing',
+    media: {
+      kind: 'link', creator: 'NVIDIA', url: 'https://images.nvidia.com/geforce-com/international/comparisons/minecraft-with-rtx/minecraft-with-rtx-crystal-palace-interactive-comparison-001-on-vs-off-logos.html',
+      caption: {
+        en: 'Drag the divider across the Minecraft scene to compare lighting with RTX on and off.',
+        fr: 'Déplace le curseur dans la scène Minecraft pour comparer l’éclairage avec et sans RTX.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Rendering pipelines', fr: 'Moteurs de rendu' },
     term: 'Ray Tracing',
@@ -950,6 +993,13 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'depth-of-field-3d',
+    media: {
+      kind: 'link', creator: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-depth-of-field-in-unreal-engine#focallength',
+      caption: {
+        en: 'Compare focal lengths and see how much of the foreground and background stays sharp.',
+        fr: 'Compare les focales et regarde quelle partie du premier plan et de l’arrière-plan reste nette.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Camera and optics', fr: 'Caméra et optique' },
     term: 'Depth of Field (DoF)',
@@ -1162,6 +1212,13 @@ export const lighting3dTerms: TermEntry[] = [
   },
   {
     id: 'level-of-detail-lod',
+    media: {
+      kind: 'link', creator: 'three.js contributors', url: 'https://threejs.org/examples/webgl_lod.html',
+      caption: {
+        en: 'Move through the scene and watch the meshes simplify as they get farther away.',
+        fr: 'Déplace-toi dans la scène et vois les maillages se simplifier à mesure qu’ils s’éloignent.',
+      },
+    },
     domain: '3d-lighting',
     subCategory: { en: 'Real-time optimization', fr: 'Optimisation temps réel' },
     term: 'LOD (Level of Detail)',

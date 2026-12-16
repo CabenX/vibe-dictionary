@@ -3,6 +3,13 @@ import type { TermEntry } from '../../types/dictionary.ts'
 export const GAMEDEV_TERMS: TermEntry[] = [
   {
     id: 'coyote-time',
+    media: {
+      kind: 'x', creator: 'Maddy Thorson (@MaddyThorson)', url: 'https://x.com/MaddyThorson/status/1238338574220546049',
+      caption: {
+        en: 'In Celeste, Madeline still jumps after stepping off the ledge.',
+        fr: 'Dans Celeste, Madeline saute alors qu’elle a déjà quitté le rebord.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Coyote Time',
@@ -27,6 +34,13 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'hitstop',
+    media: {
+      kind: 'youtube', creator: 'GamedevPL', videoId: 'H84ZL7a3A_0', start: 10,
+      caption: {
+        en: 'Compare hits with and without a short freeze at contact.',
+        fr: 'Compare les coups avec et sans micro-pause au moment de l’impact.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
     term: 'Hitstop',
@@ -52,6 +66,13 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'screen-shake',
+    media: {
+      kind: 'youtube', creator: 'GamedevPL', videoId: 'H84ZL7a3A_0', start: 36,
+      caption: {
+        en: 'Compare how a hit feels when the camera jolts on impact.',
+        fr: 'Compare la sensation d’un coup quand la caméra tressaute à l’impact.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Impact feel', fr: 'Sensation d’impact' },
     term: 'Screen Shake',
@@ -77,6 +98,13 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'input-buffering',
+    media: {
+      kind: 'youtube', creator: 'GamedevPL', videoId: 'H84ZL7a3A_0', start: 95,
+      caption: {
+        en: 'Watch the early jump press fire as soon as the character lands.',
+        fr: 'Un appui avant l’atterrissage déclenche le saut dès que le personnage touche le sol.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Player controls', fr: 'Contrôles du joueur' },
     term: 'Input Buffering',
@@ -132,6 +160,13 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'squash-and-stretch',
+    media: {
+      kind: 'youtube', creator: 'Alan Becker', videoId: 'uDqjIdI4bF4', start: 10,
+      caption: {
+        en: 'A bouncing ball stretches on the way down and squashes on contact.',
+        fr: 'Une balle s’étire en tombant et s’écrase au contact du sol.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Animation', fr: 'Animation' },
     term: 'Squash and Stretch',
@@ -157,6 +192,13 @@ export const GAMEDEV_TERMS: TermEntry[] = [
   },
   {
     id: 'camera-damping',
+    media: {
+      kind: 'youtube', creator: 'iHeartGameDev', videoId: 'XT6mUlpO4fA', start: 645,
+      caption: {
+        en: 'Watch the follow camera ease toward the character as damping changes.',
+        fr: 'Observe comment la caméra rattrape le personnage selon le réglage de l’amortissement.',
+      },
+    },
     domain: 'gamedev',
     subCategory: { en: 'Camera', fr: 'Caméra' },
     term: 'Camera Damping',

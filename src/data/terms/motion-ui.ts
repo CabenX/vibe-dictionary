@@ -433,6 +433,13 @@ export const motionUiTerms: TermEntry[] = [
   },
   {
     id: 'anticipation',
+    media: {
+      kind: 'youtube', creator: 'Alan Becker', videoId: 'uDqjIdI4bF4', start: 127,
+      caption: {
+        en: 'Watch the small preparatory move that makes the main action easier to read.',
+        fr: 'Observe le petit mouvement préparatoire qui rend l’action principale plus lisible.',
+      },
+    },
     domain: 'motion-ui',
     subCategory: { en: 'Choreography', fr: 'Chorégraphie' },
     term: 'Anticipation',
