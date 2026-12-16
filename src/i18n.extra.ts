@@ -1,7 +1,7 @@
 /** Interface strings for the languages beyond en/fr, fetched only when one of them is selected. */
-import { plural, type Strings } from './i18n'
+import { plural, type ExtraStrings } from './i18n'
 
-const es: Strings = {
+const es: ExtraStrings = {
   dir: 'ltr',
   loading: 'Cargando el diccionario',
   loadError: 'No se pudo cargar el diccionario.',
@@ -36,13 +36,7 @@ const es: Strings = {
   demoLoading: 'Cargando la demo',
   sources: 'Fuentes',
   close: 'Cerrar',
-  modalTitle: 'Conecta tu agente',
   modalLead: terms => `Acceso de solo lectura a los mismos ${terms} términos. Sin cuenta ni scripts ocultos: copia una configuración o descarga un archivo.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt y JSON',
-  mcpHosted: 'Servidor alojado',
-  mcpHostedText: 'Pega esto en la configuración de tu cliente MCP. El punto de acceso responde por HTTP.',
   mcpLocal: 'Servidor local',
   mcpLocalText: 'Clona el repositorio, ejecuta npm run build una vez y apunta tu cliente al servidor stdio.',
   mcpTools: 'Herramientas disponibles',
@@ -54,7 +48,6 @@ const es: Strings = {
   mcpLocaleHint: 'El servidor MCP responde en inglés (por defecto) o en francés con locale: "fr".',
   skillText: 'Deja un archivo en la carpeta de skills de tu agente. Cargará el vocabulario cuando la tarea lo necesite.',
   skillAll: 'Diccionario completo',
-  recommended: 'Recomendado',
   translatorText: 'Convierte tus prompts vagos en términos precisos con el diccionario.',
   llmsText: 'Archivos sencillos que cualquier modelo o script puede leer.',
   llmsDesc: 'Índice en texto plano para LLM',
@@ -69,7 +62,7 @@ const es: Strings = {
   soon: 'Próximamente',
 }
 
-const zh: Strings = {
+const zh: ExtraStrings = {
   dir: 'ltr',
   loading: '正在加载词典',
   loadError: '词典加载失败。',
@@ -104,13 +97,7 @@ const zh: Strings = {
   demoLoading: '正在加载演示',
   sources: '来源',
   close: '关闭',
-  modalTitle: '连接你的智能体',
   modalLead: terms => `以只读方式访问同样的 ${terms} 个术语。无需账号，没有隐藏脚本：复制配置或下载文件即可。`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt 与 JSON',
-  mcpHosted: '托管服务器',
-  mcpHostedText: '把这段内容粘贴到 MCP 客户端配置中。接口通过 HTTP 响应。',
   mcpLocal: '本地服务器',
   mcpLocalText: '克隆仓库，运行一次 npm run build，然后让客户端指向 stdio 服务器。',
   mcpTools: '提供的工具',
@@ -122,7 +109,6 @@ const zh: Strings = {
   mcpLocaleHint: 'MCP 服务器默认返回英语，传入 locale: "fr" 返回法语。',
   skillText: '把文件放进智能体的 skills 文件夹。任务需要时它会加载这些词汇。',
   skillAll: '完整词典',
-  recommended: '推荐',
   translatorText: '借助词典把模糊的提示词转换成准确的术语。',
   llmsText: '任何模型或脚本都能读取的纯文件。',
   llmsDesc: '面向 LLM 的纯文本索引',
@@ -137,7 +123,7 @@ const zh: Strings = {
   soon: '即将推出',
 }
 
-const ja: Strings = {
+const ja: ExtraStrings = {
   dir: 'ltr',
   loading: '辞書を読み込んでいます',
   loadError: '辞書を読み込めませんでした。',
@@ -172,13 +158,7 @@ const ja: Strings = {
   demoLoading: 'デモを読み込み中',
   sources: '出典',
   close: '閉じる',
-  modalTitle: 'エージェントを接続する',
   modalLead: terms => `同じ ${terms} 用語に読み取り専用でアクセスできます。アカウントも隠しスクリプトも不要。設定をコピーするか、ファイルをダウンロードするだけです。`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt と JSON',
-  mcpHosted: 'ホスト型サーバー',
-  mcpHostedText: 'MCP クライアントの設定に貼り付けてください。エンドポイントは HTTP で応答します。',
   mcpLocal: 'ローカルサーバー',
   mcpLocalText: 'リポジトリをクローンして npm run build を一度実行し、クライアントを stdio サーバーに向けてください。',
   mcpTools: '提供ツール',
@@ -190,7 +170,6 @@ const ja: Strings = {
   mcpLocaleHint: 'MCP サーバーの回答は既定で英語です。locale: "fr" を渡すとフランス語になります。',
   skillText: 'エージェントの skills フォルダーにファイルを置くと、必要な時に語彙を読み込みます。',
   skillAll: '辞書全体',
-  recommended: 'おすすめ',
   translatorText: '辞書を使って、あいまいなプロンプトを正確な用語に変換します。',
   llmsText: 'どのモデルやスクリプトでも読めるシンプルなファイル。',
   llmsDesc: 'LLM 向けのテキスト索引',
@@ -205,7 +184,7 @@ const ja: Strings = {
   soon: '近日公開',
 }
 
-const ko: Strings = {
+const ko: ExtraStrings = {
   dir: 'ltr',
   loading: '사전을 불러오는 중',
   loadError: '사전을 불러오지 못했습니다.',
@@ -240,13 +219,7 @@ const ko: Strings = {
   demoLoading: '데모 불러오는 중',
   sources: '출처',
   close: '닫기',
-  modalTitle: '에이전트 연결하기',
   modalLead: terms => `같은 용어 ${terms}개를 읽기 전용으로 이용합니다. 계정도 숨은 스크립트도 없습니다. 설정을 복사하거나 파일을 내려받으세요.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt와 JSON',
-  mcpHosted: '호스팅 서버',
-  mcpHostedText: 'MCP 클라이언트 설정에 붙여 넣으세요. 엔드포인트는 HTTP로 응답합니다.',
   mcpLocal: '로컬 서버',
   mcpLocalText: '저장소를 복제하고 npm run build를 한 번 실행한 뒤, 클라이언트를 stdio 서버에 연결하세요.',
   mcpTools: '제공 도구',
@@ -258,7 +231,6 @@ const ko: Strings = {
   mcpLocaleHint: 'MCP 서버는 기본적으로 영어로 답하며, locale: "fr"을 넘기면 프랑스어로 답합니다.',
   skillText: '에이전트의 skills 폴더에 파일을 넣으면, 작업에 필요할 때 어휘를 불러옵니다.',
   skillAll: '전체 사전',
-  recommended: '추천',
   translatorText: '사전을 이용해 모호한 프롬프트를 정확한 용어로 바꿔 줍니다.',
   llmsText: '어떤 모델이나 스크립트도 읽을 수 있는 단순한 파일입니다.',
   llmsDesc: 'LLM용 텍스트 색인',
@@ -273,7 +245,7 @@ const ko: Strings = {
   soon: '출시 예정',
 }
 
-const de: Strings = {
+const de: ExtraStrings = {
   dir: 'ltr',
   loading: 'Wörterbuch wird geladen',
   loadError: 'Das Wörterbuch konnte nicht geladen werden.',
@@ -308,13 +280,7 @@ const de: Strings = {
   demoLoading: 'Demo wird geladen',
   sources: 'Quellen',
   close: 'Schließen',
-  modalTitle: 'Verbinde deinen Agenten',
   modalLead: terms => `Nur-Lese-Zugriff auf dieselben ${terms} Begriffe. Kein Konto, kein verstecktes Skript: Konfiguration kopieren oder Datei herunterladen.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt & JSON',
-  mcpHosted: 'Gehosteter Server',
-  mcpHostedText: 'Füge dies in die Konfiguration deines MCP-Clients ein. Der Endpunkt antwortet über HTTP.',
   mcpLocal: 'Lokaler Server',
   mcpLocalText: 'Klone das Repository, führe einmal npm run build aus und richte deinen Client auf den stdio-Server.',
   mcpTools: 'Verfügbare Werkzeuge',
@@ -326,7 +292,6 @@ const de: Strings = {
   mcpLocaleHint: 'Der MCP-Server antwortet standardmäßig auf Englisch, mit locale: "fr" auf Französisch.',
   skillText: 'Lege eine Datei in den Skills-Ordner deines Agenten. Er lädt das Vokabular, wenn die Aufgabe es braucht.',
   skillAll: 'Komplettes Wörterbuch',
-  recommended: 'Empfohlen',
   translatorText: 'Macht aus vagen Prompts mithilfe des Wörterbuchs präzise Begriffe.',
   llmsText: 'Einfache Dateien, die jedes Modell oder Skript lesen kann.',
   llmsDesc: 'Textindex für LLMs',
@@ -341,7 +306,7 @@ const de: Strings = {
   soon: 'Demnächst',
 }
 
-const pt: Strings = {
+const pt: ExtraStrings = {
   dir: 'ltr',
   loading: 'Carregando o dicionário',
   loadError: 'Não foi possível carregar o dicionário.',
@@ -376,13 +341,7 @@ const pt: Strings = {
   demoLoading: 'Carregando a demo',
   sources: 'Fontes',
   close: 'Fechar',
-  modalTitle: 'Conecte seu agente',
   modalLead: terms => `Acesso somente leitura aos mesmos ${terms} termos. Sem conta nem script oculto: copie uma configuração ou baixe um arquivo.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt e JSON',
-  mcpHosted: 'Servidor hospedado',
-  mcpHostedText: 'Cole isto na configuração do seu cliente MCP. O endpoint responde por HTTP.',
   mcpLocal: 'Servidor local',
   mcpLocalText: 'Clone o repositório, rode npm run build uma vez e aponte seu cliente para o servidor stdio.',
   mcpTools: 'Ferramentas disponíveis',
@@ -394,7 +353,6 @@ const pt: Strings = {
   mcpLocaleHint: 'O servidor MCP responde em inglês por padrão, ou em francês com locale: "fr".',
   skillText: 'Coloque um arquivo na pasta de skills do seu agente. Ele carrega o vocabulário quando a tarefa precisar.',
   skillAll: 'Dicionário completo',
-  recommended: 'Recomendado',
   translatorText: 'Transforma prompts vagos em termos precisos usando o dicionário.',
   llmsText: 'Arquivos simples que qualquer modelo ou script consegue ler.',
   llmsDesc: 'Índice em texto puro para LLMs',
@@ -409,7 +367,7 @@ const pt: Strings = {
   soon: 'Em breve',
 }
 
-const ru: Strings = {
+const ru: ExtraStrings = {
   dir: 'ltr',
   loading: 'Загрузка словаря',
   loadError: 'Не удалось загрузить словарь.',
@@ -444,13 +402,7 @@ const ru: Strings = {
   demoLoading: 'Загрузка демо',
   sources: 'Источники',
   close: 'Закрыть',
-  modalTitle: 'Подключите своего агента',
   modalLead: terms => `Доступ только для чтения к тем же терминам (${terms}). Без аккаунта и скрытых скриптов: скопируйте конфигурацию или скачайте файл.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt и JSON',
-  mcpHosted: 'Размещённый сервер',
-  mcpHostedText: 'Вставьте это в конфигурацию MCP-клиента. Сервер отвечает по HTTP.',
   mcpLocal: 'Локальный сервер',
   mcpLocalText: 'Клонируйте репозиторий, один раз выполните npm run build и направьте клиент на stdio-сервер.',
   mcpTools: 'Доступные инструменты',
@@ -462,7 +414,6 @@ const ru: Strings = {
   mcpLocaleHint: 'MCP-сервер по умолчанию отвечает на английском, а с locale: "fr" на французском.',
   skillText: 'Положите файл в папку skills вашего агента. Он подгрузит лексику, когда она понадобится задаче.',
   skillAll: 'Весь словарь',
-  recommended: 'Рекомендуем',
   translatorText: 'Превращает расплывчатые промпты в точные термины с помощью словаря.',
   llmsText: 'Простые файлы, которые прочтёт любая модель или скрипт.',
   llmsDesc: 'Текстовый указатель для LLM',
@@ -477,7 +428,7 @@ const ru: Strings = {
   soon: 'Скоро',
 }
 
-const ar: Strings = {
+const ar: ExtraStrings = {
   dir: 'rtl',
   loading: 'جارٍ تحميل القاموس',
   loadError: 'تعذّر تحميل القاموس.',
@@ -512,13 +463,7 @@ const ar: Strings = {
   demoLoading: 'جارٍ تحميل العرض',
   sources: 'المصادر',
   close: 'إغلاق',
-  modalTitle: 'اربط وكيلك',
   modalLead: terms => `وصول للقراءة فقط إلى المصطلحات نفسها (${terms}). بلا حساب ولا سكربت خفي: انسخ الإعدادات أو نزّل ملفًا.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt و JSON',
-  mcpHosted: 'خادم مستضاف',
-  mcpHostedText: 'الصق هذا في إعدادات عميل MCP لديك. تستجيب نقطة الوصول عبر HTTP.',
   mcpLocal: 'خادم محلي',
   mcpLocalText: 'استنسخ المستودع، وشغّل npm run build مرة واحدة، ثم وجّه عميلك إلى خادم stdio.',
   mcpTools: 'الأدوات المتاحة',
@@ -530,7 +475,6 @@ const ar: Strings = {
   mcpLocaleHint: 'يجيب خادم MCP بالإنجليزية افتراضيًا، وبالفرنسية عند تمرير locale: "fr".',
   skillText: 'ضع ملفًا في مجلد skills الخاص بوكيلك. سيحمّل المفردات عندما تحتاجها المهمة.',
   skillAll: 'القاموس الكامل',
-  recommended: 'موصى به',
   translatorText: 'يحوّل موجهاتك الغامضة إلى مصطلحات دقيقة باستخدام القاموس.',
   llmsText: 'ملفات بسيطة يقرؤها أي نموذج أو سكربت.',
   llmsDesc: 'فهرس نصي للنماذج اللغوية',

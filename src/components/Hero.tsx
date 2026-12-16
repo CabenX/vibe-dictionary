@@ -7,9 +7,10 @@ type Props = {
   totals?: { terms: number; domains: number }
   query: string
   onQuery: (query: string) => void
+  onConnect: () => void
 }
 
-export function Hero({ t, totals, query, onQuery }: Props) {
+export function Hero({ t, totals, query, onQuery, onConnect }: Props) {
   const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -27,13 +28,27 @@ export function Hero({ t, totals, query, onQuery }: Props) {
 
   return (
     <section className="hero shell" aria-labelledby="hero-title">
-      <h1 id="hero-title" className="hero-title">
-        {t.heroTitle.map((line, i) => <span key={i} className={i ? 'hero-accent' : undefined}>{line}</span>)}
-      </h1>
-      {totals
-        ? <p className="hero-lead">{t.heroLead(totals.terms, totals.domains)}</p>
-        : <div className="hero-lead hero-lead-loading" aria-hidden="true" />}
-      <Signature label={t.madeBy} />
+      <div className="hero-intro">
+        <div>
+          <h1 id="hero-title" className="hero-title">
+            {t.heroTitle.map((line, i) => <span key={i} className={i ? 'hero-accent' : undefined}>{line}</span>)}
+          </h1>
+          {totals
+            ? <p className="hero-lead">{t.heroLead(totals.terms, totals.domains)}</p>
+            : <div className="hero-lead hero-lead-loading" aria-hidden="true" />}
+          <Signature label={t.madeBy} />
+        </div>
+        <ol className="hero-steps" aria-label={t.stepsLabel}>
+          {t.steps.map(([title, text], i) => (
+            <li key={i}>
+              <span className="hero-step-num" aria-hidden="true">{i + 1}</span>
+              <p dir="auto"><strong>{title}</strong> {i === 2
+                ? <button type="button" onClick={onConnect}>{text}</button>
+                : text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <form className="search" role="search" onSubmit={event => event.preventDefault()}>
         <label htmlFor="search" className="sr-only">{t.searchLabel}</label>

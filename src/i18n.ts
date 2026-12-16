@@ -41,10 +41,6 @@ export function save(key: 'locale' | 'theme', value: string) {
 export function initialLocale(): Locale {
   const saved = stored(LOCALE_KEY)
   if (saved && (LOCALES as string[]).includes(saved)) return saved as Locale
-  for (const lang of navigator.languages ?? [navigator.language]) {
-    const base = lang.slice(0, 2).toLowerCase()
-    if ((LOCALES as string[]).includes(base)) return base as Locale
-  }
   return 'en'
 }
 
@@ -64,9 +60,22 @@ const en = {
   retry: 'Try again',
   subtitle: 'The Vibecoding Dictionary',
   connect: 'Connect agent',
-  heroTitle: ['Better words.', 'Sharper prompts.'],
+  heroTitle: ['The words that make AI', 'do what you mean.'],
   heroLead: (terms: number, domains: number) =>
-    `Know the real name of what you see, and your agent builds what you meant. ${terms} terms across ${domains} crafts, each with a live demo and a prompt to copy.`,
+    `For anyone vibe coding games, sites, videos or audio. ${terms} terms across ${domains} crafts, each with a live demo and a prompt to copy.`,
+  stepsLabel: 'How to use it',
+  steps: [
+    ['Search a vibe or a symptom', 'Say it your way: “floaty jump”.'],
+    ['Try the demo', 'See or hear the example.'],
+    ['Copy the prompt', 'Or connect your agent.'],
+  ],
+  quickTitle: 'Connect your agent in 30 seconds',
+  quickText: 'Hosted MCP server, nothing to install. MCP is the standard way to plug a tool into an AI agent.',
+  codeHint: 'Run this in your terminal.',
+  desktopHint: 'Open Settings, then Connectors, click “Add custom connector” and paste this URL.',
+  cursorHint: 'Add this to ~/.cursor/mcp.json.',
+  skillTitle: 'Or install the Vibe Translator skill',
+  advanced: 'Advanced: skills per domain, local server',
   searchLabel: 'Search the dictionary',
   searchPlaceholder: 'Describe it your way: floaty jump, buried voice…',
   clear: 'Clear search',
@@ -92,13 +101,7 @@ const en = {
   demoLoading: 'Loading demo',
   sources: 'Sources',
   close: 'Close',
-  modalTitle: 'Connect your agent',
   modalLead: (terms: number) => `Read-only access to the same ${terms} terms. No account, no hidden script: copy a config or download a file.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt & JSON',
-  mcpHosted: 'Hosted server',
-  mcpHostedText: 'Paste this into your MCP client config. The endpoint answers over HTTP.',
   mcpLocal: 'Local server',
   mcpLocalText: 'Clone the repository, run npm run build once, then point your client at the stdio server.',
   mcpTools: 'Tools exposed',
@@ -110,7 +113,6 @@ const en = {
   mcpLocaleHint: 'Pass locale: "fr" for French answers. English is the default.',
   skillText: 'Drop a file into your agent’s skills folder. It loads the vocabulary when the task needs it.',
   skillAll: 'Full dictionary',
-  recommended: 'Recommended',
   translatorText: 'Turns your vague prompts into precise terms using the dictionary.',
   llmsText: 'Plain files any model or script can read.',
   llmsDesc: 'Plain-text index for LLMs',
@@ -127,6 +129,10 @@ const en = {
 
 export type Strings = typeof en
 
+// Strings not yet translated beyond en/fr fall back to English.
+type FallbackKey = 'stepsLabel' | 'steps' | 'quickTitle' | 'quickText' | 'codeHint' | 'desktopHint' | 'cursorHint' | 'skillTitle' | 'advanced'
+export type ExtraStrings = Omit<Strings, FallbackKey>
+
 const fr: Strings = {
   dir: 'ltr',
   loading: 'Chargement du dictionnaire',
@@ -134,9 +140,22 @@ const fr: Strings = {
   retry: 'Réessayer',
   subtitle: 'Le dictionnaire du vibecoding',
   connect: 'Connecter un agent',
-  heroTitle: ['Les bons mots', 'pour tes agents.'],
+  heroTitle: ['Les mots pour que\u00a0l’IA', 'fasse ce que tu veux.'],
   heroLead: (terms, domains) =>
-    `Connais le vrai nom de ce que tu vois, et ton agent construit ce que tu avais en tête. ${terms} termes dans ${domains} métiers, chacun avec une démo et un prompt à copier.`,
+    `Pour toute personne qui vibecode des jeux, des sites, des vidéos ou du son. ${terms} termes dans ${domains} métiers, chacun avec une démo et un prompt à copier.`,
+  stepsLabel: 'Comment s’en servir',
+  steps: [
+    ['Cherche une ambiance ou un problème', 'Avec tes mots : « saut flottant ».'],
+    ['Essaie la démo', 'Regarde ou écoute l’exemple.'],
+    ['Copie le prompt', 'Ou connecte ton agent.'],
+  ],
+  quickTitle: 'Connecte ton agent en 30 secondes',
+  quickText: 'Serveur MCP hébergé, rien à installer. MCP est le standard pour brancher un outil à un agent IA.',
+  codeHint: 'Lance ceci dans ton terminal.',
+  desktopHint: 'Ouvre les réglages, puis Connecteurs, clique sur « Ajouter un connecteur personnalisé » et colle cette URL.',
+  cursorHint: 'Ajoute ceci dans ~/.cursor/mcp.json.',
+  skillTitle: 'Ou installe le skill Vibe Translator',
+  advanced: 'Avancé : skills par domaine, serveur local',
   searchLabel: 'Chercher dans le dictionnaire',
   searchPlaceholder: 'Décris-le à ta façon : saut flottant, voix noyée…',
   clear: 'Effacer la recherche',
@@ -162,13 +181,7 @@ const fr: Strings = {
   demoLoading: 'Chargement de la démo',
   sources: 'Sources',
   close: 'Fermer',
-  modalTitle: 'Connecter ton agent',
   modalLead: terms => `Accès en lecture seule aux mêmes ${terms} termes. Pas de compte, aucun script caché : tu copies une config ou tu télécharges un fichier.`,
-  tabMcp: 'MCP',
-  tabSkill: 'SKILL.md',
-  tabLlms: 'llms.txt et JSON',
-  mcpHosted: 'Serveur hébergé',
-  mcpHostedText: 'Colle ceci dans la config de ton client MCP. Le point d’accès répond en HTTP.',
   mcpLocal: 'Serveur local',
   mcpLocalText: 'Clone le dépôt, lance npm run build une fois, puis fais pointer ton client vers le serveur stdio.',
   mcpTools: 'Outils disponibles',
@@ -180,7 +193,6 @@ const fr: Strings = {
   mcpLocaleHint: 'Passe locale: "fr" pour des réponses en français. L’anglais est la langue par défaut.',
   skillText: 'Dépose un fichier dans le dossier de skills de ton agent. Il charge le vocabulaire quand la tâche en a besoin.',
   skillAll: 'Dictionnaire complet',
-  recommended: 'Recommandé',
   translatorText: 'Traduit tes prompts flous en termes précis via le dictionnaire.',
   llmsText: 'Des fichiers simples, lisibles par n’importe quel modèle ou script.',
   llmsDesc: 'Index texte pour les LLM',
@@ -199,5 +211,7 @@ export const STRINGS: Partial<Record<Locale, Strings>> & Record<CoreLocale, Stri
 
 /** Resolves once STRINGS[locale] is filled. */
 export async function loadStrings(locale: Locale) {
-  if (!STRINGS[locale]) Object.assign(STRINGS, (await import('./i18n.extra.ts')).EXTRA_STRINGS)
+  if (STRINGS[locale]) return
+  const { EXTRA_STRINGS } = await import('./i18n.extra.ts')
+  for (const [id, strings] of Object.entries(EXTRA_STRINGS)) STRINGS[id as Locale] = { ...en, ...strings }
 }

@@ -26,7 +26,11 @@ Click **Connect** on the site to copy any of these.
 
 ### 1. Hosted MCP server (no install)
 
-Add this to your MCP client (Claude Desktop, Claude Code, Cursor and others):
+Endpoint: `https://vibedictionary.vercel.app/api/mcp`
+
+- Claude Code: `claude mcp add --transport http --scope user vibe-dictionary https://vibedictionary.vercel.app/api/mcp`
+- Claude Desktop: Settings, Connectors, Add custom connector, paste the endpoint.
+- Cursor: add this to `~/.cursor/mcp.json`:
 
 ```json
 {

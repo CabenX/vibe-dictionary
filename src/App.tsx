@@ -95,7 +95,7 @@ export default function App() {
         onConnect={() => setConnectOpen(true)} />
 
       <main id="top">
-        <Hero t={t} query={query} onQuery={onQuery}
+        <Hero t={t} query={query} onQuery={onQuery} onConnect={() => setConnectOpen(true)}
           totals={catalog && { terms: catalog.totalTerms, domains: catalog.domains.length }} />
         {coverage && <div className="shell">
           <p className="locale-coverage" role="status">{coverage}</p>

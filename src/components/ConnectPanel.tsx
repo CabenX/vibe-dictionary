@@ -3,7 +3,10 @@ import type { Strings } from '../i18n'
 import type { LocalizedDomainMeta } from '../types/dictionary'
 import { CopyButton } from './CopyButton'
 
-type Tab = 'mcp' | 'skill' | 'llms'
+type Client = 'code' | 'desktop' | 'cursor'
+
+const CLIENTS: [Client, string][] = [['code', 'Claude Code'], ['desktop', 'Claude Desktop'], ['cursor', 'Cursor']]
+const PRODUCTION = 'https://vibedictionary.vercel.app'
 type Props = { open: boolean; onClose: () => void; t: Strings; totalTerms: number; domains: LocalizedDomainMeta[] }
 
 const TOOLS = ['search_vibe_terms', 'get_term_details', 'get_domain_glossary']
@@ -19,7 +22,7 @@ function Snippet({ code, t }: { code: string; t: Strings }) {
 
 export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
-  const [tab, setTab] = useState<Tab>('mcp')
+  const [client, setClient] = useState<Client>('code')
 
   useEffect(() => {
     const dialog = ref.current
@@ -30,61 +33,63 @@ export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
 
   const base = import.meta.env.BASE_URL
   const siteUrl = typeof location === 'undefined' ? 'https://your-site/' : new URL(base, location.href).href
-  const hosted = JSON.stringify({ mcpServers: { 'vibe-dictionary': { url: `${siteUrl}api/mcp` } } }, null, 2)
+  // The GitHub Pages mirror is static only, so it points to the production endpoint.
+  const origin = typeof location === 'undefined' || location.hostname.endsWith('github.io') ? PRODUCTION : location.origin
+  const endpoint = `${origin}/api/mcp`
+  const snippets: Record<Client, [hint: string, code: string]> = {
+    code: [t.codeHint, `claude mcp add --transport http --scope user vibe-dictionary ${endpoint}`],
+    desktop: [t.desktopHint, endpoint],
+    cursor: [t.cursorHint, JSON.stringify({ mcpServers: { 'vibe-dictionary': { url: endpoint } } }, null, 2)],
+  }
   const local = JSON.stringify({
     mcpServers: { 'vibe-dictionary': { command: 'node', args: ['/absolute/path/to/mcp/server.mjs'] } },
   }, null, 2)
-  const tabs: [Tab, string][] = [['mcp', t.tabMcp], ['skill', t.tabSkill], ['llms', t.tabLlms]]
-
   return (
     <dialog ref={ref} className="connect" aria-labelledby="connect-title" onClose={onClose}
       onClick={event => { if (event.target === event.currentTarget) onClose() }}>
       <div className="connect-body">
         <header className="connect-head">
-          <h2 id="connect-title">{t.modalTitle}</h2>
+          <h2 id="connect-title">{t.quickTitle}</h2>
           <button type="button" className="btn btn-ghost" onClick={onClose}>{t.close}</button>
         </header>
         <p className="connect-lead">{t.modalLead(totalTerms)}</p>
 
-        <div className="tabs" role="tablist" aria-label={t.modalTitle}>
-          {tabs.map(([id, label]) => (
-            <button key={id} type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`}
-              aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
-              onClick={() => setTab(id)}
-              onKeyDown={event => {
-                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-                const i = tabs.findIndex(([key]) => key === tab)
-                const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length][0]
-                setTab(next)
-                document.getElementById(`tab-${next}`)?.focus()
-              }}>{label}</button>
-          ))}
-        </div>
+        <section className="connect-section" aria-labelledby="connect-title">
+          <p>{t.quickText}</p>
+          <div className="tabs" role="tablist" aria-labelledby="connect-title">
+            {CLIENTS.map(([id, label]) => (
+              <button key={id} type="button" role="tab" id={`tab-${id}`} aria-controls="panel-client"
+                aria-selected={client === id} tabIndex={client === id ? 0 : -1}
+                onClick={() => setClient(id)}
+                onKeyDown={event => {
+                  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+                  const i = CLIENTS.findIndex(([key]) => key === client)
+                  const next = CLIENTS[(i + (event.key === 'ArrowRight' ? 1 : CLIENTS.length - 1)) % CLIENTS.length][0]
+                  setClient(next)
+                  document.getElementById(`tab-${next}`)?.focus()
+                }}>{label}</button>
+            ))}
+          </div>
+          <div className="tab-panel" role="tabpanel" id="panel-client" aria-labelledby={`tab-${client}`}>
+            <p>{snippets[client][0]}</p>
+            <Snippet key={client} code={snippets[client][1]} t={t} />
+          </div>
+        </section>
 
-        <div className="tab-panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
-          {tab === 'mcp' && <>
-            <h3>{t.mcpHosted}</h3>
-            <p>{t.mcpHostedText}</p>
-            <Snippet code={hosted} t={t} />
-            <h3>{t.mcpLocal}</h3>
-            <p>{t.mcpLocalText}</p>
-            <Snippet code={local} t={t} />
-            <h3>{t.mcpTools}</h3>
-            <ul className="tool-list">
-              {TOOLS.map(tool => <li key={tool}><code>{tool}</code><span>{t.tools[tool]}</span></li>)}
-            </ul>
-            <p className="hint">{t.mcpLocaleHint}</p>
-          </>}
-
-          {tab === 'skill' && <>
-            <div className="featured">
-              <div>
-                <p className="featured-head"><strong>Vibe Translator Skill</strong><span className="badge">{t.recommended}</span></p>
-                <p>{t.translatorText}</p>
-                <code>vibe-translator.SKILL.md</code>
-              </div>
-              <a className="btn btn-small" href={`${base}skills/vibe-translator.SKILL.md`} download>{t.downloadSkill}</a>
+        <section className="connect-section" aria-labelledby="connect-skill">
+          <h3 id="connect-skill">{t.skillTitle}</h3>
+          <div className="featured">
+            <div>
+              <p>{t.translatorText}</p>
+              <code>vibe-translator.SKILL.md</code>
             </div>
+            <a className="btn btn-small" href={`${base}skills/vibe-translator.SKILL.md`} download>{t.downloadSkill}</a>
+          </div>
+        </section>
+
+        <details className="connect-advanced">
+          <summary>{t.advanced}</summary>
+          <div className="tab-panel">
             <p>{t.skillText}</p>
             <ul className="file-list">
               <li>
@@ -98,23 +103,31 @@ export function ConnectPanel({ open, onClose, t, totalTerms, domains }: Props) {
                 </li>
               ))}
             </ul>
-          </>}
-
-          {tab === 'llms' && <>
-            <p>{t.llmsText}</p>
-            <ul className="file-list">
-              {[['llms.txt', t.llmsDesc], ['api/terms.json', t.jsonDesc]].map(([path, desc]) => (
-                <li key={path}>
-                  <span><strong>{desc}</strong><code>{path}</code></span>
-                  <span className="file-actions">
-                    <CopyButton text={`${siteUrl}${path}`} label={t.copyShort} done={t.copied} className="btn btn-small btn-ghost" />
-                    <a className="btn btn-small" href={`${base}${path}`} target="_blank" rel="noopener">{t.open}</a>
-                  </span>
-                </li>
-              ))}
+            <h3>{t.mcpLocal}</h3>
+            <p>{t.mcpLocalText}</p>
+            <Snippet code={local} t={t} />
+            <h3>{t.mcpTools}</h3>
+            <ul className="tool-list">
+              {TOOLS.map(tool => <li key={tool}><code>{tool}</code><span>{t.tools[tool]}</span></li>)}
             </ul>
-          </>}
-        </div>
+            <p className="hint">{t.mcpLocaleHint}</p>
+          </div>
+        </details>
+
+        <section className="connect-section">
+          <p>{t.llmsText}</p>
+          <ul className="file-list">
+            {[['llms.txt', t.llmsDesc], ['api/terms.json', t.jsonDesc]].map(([path, desc]) => (
+              <li key={path}>
+                <span><strong>{desc}</strong><code>{path}</code></span>
+                <span className="file-actions">
+                  <CopyButton text={`${siteUrl}${path}`} label={t.copyShort} done={t.copied} className="btn btn-small btn-ghost" />
+                  <a className="btn btn-small" href={`${base}${path}`} target="_blank" rel="noopener">{t.open}</a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </dialog>
   )
