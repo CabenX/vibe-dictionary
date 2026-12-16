@@ -11,7 +11,7 @@ Each entry gives the exact term, a plain definition, the symptom it fixes and a
 sample prompt, in ten languages (English, French, Spanish, German, Portuguese,
 Russian, Arabic, Chinese, Japanese, Korean).
 
-**Open the site:** https://cabenx.github.io/vibe-dictionary/
+**Open the site:** https://vibedictionary.vercel.app
 
 ## Why
 
@@ -31,14 +31,14 @@ Add this to your MCP client (Claude Desktop, Claude Code, Cursor and others):
 ```json
 {
   "mcpServers": {
-    "vibe-dictionary": { "url": "https://<site-address>/api/mcp" }
+    "vibe-dictionary": { "url": "https://vibedictionary.vercel.app/api/mcp" }
   }
 }
 ```
 
-Use the address of a deployment that runs serverless functions (Vercel or
-Cloudflare Pages). GitHub Pages serves static files only, so the hosted MCP
-endpoint is not available there. Use the local server or the skills instead.
+The hosted endpoint runs on Vercel. To self-host it, use a deployment with
+serverless functions (Vercel or Cloudflare Pages). GitHub Pages serves static
+files only, so the endpoint does not work on the GitHub Pages mirror.
 
 Tools: `search_vibe_terms`, `get_term_details`, `get_domain_glossary`.
 Pass `locale: "fr"` for French output. English is the default.
