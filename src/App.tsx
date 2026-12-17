@@ -20,7 +20,7 @@ export default function App() {
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [theme, setTheme] = useState<Theme>(initialTheme)
-  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '')
+  const [query, setQuery] = useState(() => linkedTermId() ? '' : new URLSearchParams(window.location.search).get('q') ?? '')
   const [domain, setDomain] = useState<DomainId | null>(null)
   const [limit, setLimit] = useState(PAGE_SIZE)
   const [connectOpen, setConnectOpen] = useState(false)
@@ -80,6 +80,11 @@ export default function App() {
     const id = pendingTerm.current
     if (!catalog || !id) return
     pendingTerm.current = null
+    if (!catalog.terms.some(term => term.id === id)) {
+      setQuery(id)
+      document.getElementById('results')?.scrollIntoView()
+      return
+    }
     openTerm(id)
   }, [catalog, openTerm])
 
@@ -141,7 +146,7 @@ export default function App() {
         onConnect={() => setConnectOpen(true)} />
 
       <main id="top">
-        <Hero t={t} query={query} onQuery={onQuery} onConnect={() => setConnectOpen(true)}
+        <Hero t={t} query={query} onQuery={onQuery} onTry={onSymptom} onConnect={() => setConnectOpen(true)}
           totals={catalog && { terms: catalog.totalTerms, domains: catalog.domains.length }} />
         <Translator t={t} catalog={catalog} onTerm={onTerm} onConnect={() => setConnectOpen(true)} />
         {coverage && <div className="shell">

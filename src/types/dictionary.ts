@@ -27,7 +27,7 @@ export type TermMedia = {
   creator: string
   caption: LocalizedText
 } & (
-  | { kind: 'youtube'; videoId: string; start: number }
+  | { kind: 'youtube'; videoId: string; start: number; end?: number }
   /** `post` is added to the catalogs from src/data/x-posts.json, never written by hand. */
   | { kind: 'x'; url: string; post?: XPost }
   | { kind: 'link'; url: string }
