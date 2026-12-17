@@ -1,0 +1,15 @@
+{
+  "vocal-presence": {
+    "subCategory": "Ecualización",
+    "shortDef": "La banda de 3 a 5 kHz resalta las consonantes y acerca la voz.",
+    "whyItMatters": "Mejora la claridad sin subir todo el volumen de la voz.",
+    "symptoms": [
+      "voz tapada",
+      "voz detrás de la música",
+      "palabras difíciles de entender",
+      "voz distante",
+      "destacar el habla"
+    ],
+    "vaguePrompt": "Aclara la voz."
+  }
+}

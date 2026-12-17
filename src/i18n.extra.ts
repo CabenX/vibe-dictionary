@@ -1,7 +1,7 @@
 /** Interface strings for the languages beyond en/fr, fetched only when one of them is selected. */
-import { plural, type ExtraStrings } from './i18n'
+import { plural, type Strings } from './i18n.ts'
 
-const es: ExtraStrings = {
+const es: Strings = {
   dir: 'ltr',
   loading: 'Cargando el diccionario',
   loadError: 'No se pudo cargar el diccionario.',
@@ -39,13 +39,92 @@ const es: ExtraStrings = {
   footerInspired: 'Inspirado en la idea de Poteto de que conocer las palabras de un oficio permite describir tu visión, y en You Are Probably Not Dumb.',
   footerLangs: (names, more) => `Disponible en ${names}.${more ? ' Habrá más idiomas.' : ''}`,
   madeBy: 'Hecho por',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: 'Noche',
+    paper: 'Papel'
+  },
+  stepsLabel: 'Cómo usarlo',
+  steps: [
+    [
+      'Describe el problema',
+      'Por ejemplo, «salto flotante».'
+    ],
+    [
+      'Prueba la demo',
+      'Mira o escucha el ejemplo.'
+    ],
+    [
+      'Copia el prompt',
+      'O conecta tu agente.'
+    ]
+  ],
+  copyLink: 'Copiar enlace',
+  media: {
+    heading: 'Ejemplo',
+    play: 'Reproducir vídeo',
+    post: 'Ver en X',
+    example: 'Ver ejemplo',
+    credit: 'Fuente'
+  },
+  translator: {
+    label: 'Describe el problema o lo que buscas',
+    placeholder: 'el salto flota y los golpes no tienen fuerza',
+    submit: 'Mejorar mi prompt',
+    matches: 'Términos relacionados',
+    promptLabel: 'Prompt mejorado',
+    instructions: 'Sigue estas instrucciones precisas:',
+    none: 'Sin resultados. Describe lo que ves u oyes o explora las áreas.',
+    browse: 'Explorar áreas',
+    skillHint: 'Usa Vibe Translator dentro de tu agente de programación.',
+    skillLink: 'Configurar'
+  },
+  panel: {
+    title: 'Usa el diccionario con tu IA',
+    lead: terms => `Gratis y sin cuenta. Términos disponibles · ${terms}`,
+    mcpTitle: 'Consulta automática',
+    mcpText: 'MCP conecta tu asistente al diccionario para que consulte términos mientras trabajas.',
+    pick: 'Elige tu herramienta',
+    mcpCheck: 'Pide a tu IA que busque «coyote time» en Vibe Dictionary.',
+    clients: {
+      claudeCode: 'Pega el comando en la terminal.',
+      claudeDesktop: 'Añade esta dirección como conector personalizado sin iniciar sesión.',
+      cursor: 'Añade la entrada vibe-dictionary sin borrar otros servidores en ~/.cursor/mcp.json',
+      codex: 'Pega el comando en la terminal.',
+      codexAlt: 'Añade la entrada vibe-dictionary sin borrar otros servidores en ~/.codex/config.toml',
+      vscode: 'Añade un servidor MCP HTTP con esta dirección.',
+      windsurf: 'Devin Desktop · Añade la entrada vibe-dictionary sin borrar otros servidores en ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: 'Pega el comando en la terminal. Requiere clave de pago o licencia empresarial.',
+      antigravity: 'Antigravity CLI · Pega el comando en la terminal.',
+      antigravityAlt: 'Añade la entrada vibe-dictionary sin borrar otros servidores en ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: 'Aclara peticiones imprecisas',
+    skillText: 'Vibe Translator busca términos precisos y reformula tu petición.',
+    skillClaude: 'Claude Code · Pega el comando en la terminal.',
+    skillCodex: 'Codex · Pega el comando en la terminal. ($vibe-translator)',
+    skillOther: 'Pega el archivo en las instrucciones de tu asistente.',
+    copyFile: 'Copiar archivo',
+    pasteTitle: 'Usa cualquier chatbot',
+    pasteText: 'Envía este mensaje al iniciar el chat.',
+    pastePrompt: url => `Consulta el glosario ${url}. Busca los términos precisos para lo que describa, explícalos en una línea y reformula mi petición. Avísame si no puedes abrirlo.`,
+    copyMessage: 'Copiar mensaje',
+    more: 'Más opciones',
+    domainsTitle: 'Por tema',
+    domainsText: 'Añade un archivo de un solo tema a las instrucciones del asistente.',
+    allTopics: 'Todos los temas',
+    localTitle: 'Uso local',
+    localText: 'Descarga el proyecto, ejecuta npm ci y luego npm run generate:agent-assets. Ajusta la ruta.',
+    repo: 'Proyecto en GitHub',
+    dataTitle: 'Datos para desarrolladores',
+    llms: 'Lista en texto plano',
+    json: 'Fichas completas',
+    open: 'Abrir'
+  },
   themeLabel: 'Tema',
   langLabel: 'Idioma',
   soon: 'Próximamente',
 }
 
-const zh: ExtraStrings = {
+const zh: Strings = {
   dir: 'ltr',
   loading: '正在加载词典',
   loadError: '词典加载失败。',
@@ -59,7 +138,7 @@ const zh: ExtraStrings = {
   searchPlaceholder: '用你自己的话描述：跳跃发飘、人声发闷……',
   clear: '清除搜索',
   tryLabel: '试试',
-  tries: ['网站', '苹果玻璃效果', '人声发闷', '跳跃发飘', '视频转场'],
+  tries: ['网站', '新款iPhone玻璃', '声音沉闷', '按住可以跳得更高', '图像相互融合'],
   all: '全部',
   domainsLabel: '领域',
   downloadSkill: '下载 SKILL.md',
@@ -83,13 +162,92 @@ const zh: ExtraStrings = {
   footerInspired: '灵感来自 Poteto 的观点（掌握一个领域的词汇，才能描述你的构想）以及 You Are Probably Not Dumb。',
   footerLangs: (names, more) => `现有语言：${names}。${more ? '更多语言即将推出。' : ''}`,
   madeBy: '作者',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: '夜间',
+    paper: '纸张'
+  },
+  stepsLabel: '使用方法',
+  steps: [
+    [
+      '描述问题',
+      '例如“跳跃轻飘飘”。'
+    ],
+    [
+      '试试演示',
+      '观看或收听示例。'
+    ],
+    [
+      '复制提示词',
+      '或连接智能体。'
+    ]
+  ],
+  copyLink: '复制链接',
+  media: {
+    heading: '示例',
+    play: '播放视频',
+    post: '在 X 上查看',
+    example: '查看示例',
+    credit: '来源'
+  },
+  translator: {
+    label: '描述问题或想要的效果',
+    placeholder: '跳跃轻飘飘，打击没有力度',
+    submit: '优化提示词',
+    matches: '匹配的术语',
+    promptLabel: '改写后的提示词',
+    instructions: '请按以下具体要求操作：',
+    none: '没有匹配项。请描述看到或听到的现象，或浏览下方分类。',
+    browse: '浏览分类',
+    skillHint: '在编程智能体中使用 Vibe Translator 也能改写提示词。',
+    skillLink: '设置'
+  },
+  panel: {
+    title: '让 AI 使用词典',
+    lead: terms => `免费，无需注册。术语数量 · ${terms}`,
+    mcpTitle: '自动查词',
+    mcpText: '通过 MCP 将助手连接到词典，工作时即可自动查词。',
+    pick: '选择工具',
+    mcpCheck: '请 AI 在 Vibe Dictionary 中查找 coyote time。',
+    clients: {
+      claudeCode: '将命令粘贴到终端。',
+      claudeDesktop: '将此地址添加为自定义连接器，选择无需登录。',
+      cursor: '保留现有服务器，添加 vibe-dictionary 到 ~/.cursor/mcp.json',
+      codex: '将命令粘贴到终端。',
+      codexAlt: '保留现有服务器，添加 vibe-dictionary 到 ~/.codex/config.toml',
+      vscode: '使用此地址添加 HTTP 类型的 MCP 服务器。',
+      windsurf: 'Devin Desktop · 保留现有服务器，添加 vibe-dictionary 到 ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: '将命令粘贴到终端。 需要付费密钥或企业许可。',
+      antigravity: 'Antigravity CLI · 将命令粘贴到终端。',
+      antigravityAlt: '保留现有服务器，添加 vibe-dictionary 到 ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: '自动改写模糊请求',
+    skillText: 'Vibe Translator 会查找准确术语并改写请求。',
+    skillClaude: 'Claude Code · 将命令粘贴到终端。',
+    skillCodex: 'Codex · 将命令粘贴到终端。 ($vibe-translator)',
+    skillOther: '将文件内容粘贴到助手指令中。',
+    copyFile: '复制文件',
+    pasteTitle: '使用任意聊天机器人',
+    pasteText: '开始对话时发送这条消息。',
+    pastePrompt: url => `请使用词典 ${url} 查找符合我描述的专业术语，用一句话解释每个术语，再改写我的请求。若无法访问，请告诉我。`,
+    copyMessage: '复制消息',
+    more: '更多选项',
+    domainsTitle: '按主题使用',
+    domainsText: '将单个主题的文件加入助手指令。',
+    allTopics: '全部主题',
+    localTitle: '本地运行',
+    localText: '下载项目，依次运行 npm ci 和 npm run generate:agent-assets，再替换为实际路径。',
+    repo: 'GitHub 项目',
+    dataTitle: '开发者数据',
+    llms: '纯文本术语表',
+    json: '完整条目',
+    open: '打开'
+  },
   themeLabel: '主题',
   langLabel: '语言',
   soon: '即将推出',
 }
 
-const ja: ExtraStrings = {
+const ja: Strings = {
   dir: 'ltr',
   loading: '辞書を読み込んでいます',
   loadError: '辞書を読み込めませんでした。',
@@ -103,7 +261,7 @@ const ja: ExtraStrings = {
   searchPlaceholder: '自分の言葉で：ふわふわしたジャンプ、こもった声…',
   clear: '検索を消去',
   tryLabel: '例',
-  tries: ['ウェブサイト', 'Apple のガラス効果', 'こもった声', 'ふわふわしたジャンプ', '動画の切り替え'],
+  tries: ['ウェブサイト', '歪むガラス', '声が遠くに感じる', 'マリオ風ジャンプ', 'ソフトトランジション'],
   all: 'すべて',
   domainsLabel: '分野',
   downloadSkill: 'SKILL.md をダウンロード',
@@ -127,13 +285,92 @@ const ja: ExtraStrings = {
   footerInspired: '分野の言葉を知れば構想を説明できるという Poteto の考えと、You Are Probably Not Dumb に着想を得ています。',
   footerLangs: (names, more) => `対応言語：${names}。${more ? '今後も追加予定です。' : ''}`,
   madeBy: '制作',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: '夜間',
+    paper: '用紙'
+  },
+  stepsLabel: '使い方',
+  steps: [
+    [
+      '気になる点を検索',
+      '例「ジャンプがふわふわする」'
+    ],
+    [
+      'デモを試す',
+      '映像や音で確認。'
+    ],
+    [
+      'プロンプトをコピー',
+      'またはエージェントに接続。'
+    ]
+  ],
+  copyLink: 'リンクをコピー',
+  media: {
+    heading: '使用例',
+    play: '動画を再生',
+    post: 'X で見る',
+    example: '例を見る',
+    credit: '出典'
+  },
+  translator: {
+    label: '気になる点や実現したいことを入力',
+    placeholder: 'ジャンプがふわふわして攻撃が軽い',
+    submit: 'プロンプトを改善',
+    matches: '関連用語',
+    promptLabel: '書き直したプロンプト',
+    instructions: '次の具体的な指示に従ってください。',
+    none: '一致する用語がありません。見た目や音を説明するか、下の分野から探してください。',
+    browse: '分野から探す',
+    skillHint: 'Vibe Translator を使うと開発エージェントでも書き直せます。',
+    skillLink: '設定する'
+  },
+  panel: {
+    title: 'AI で辞書を使う',
+    lead: terms => `無料・登録不要。収録語数 · ${terms}`,
+    mcpTitle: '自動で用語を調べる',
+    mcpText: 'MCP で辞書につなぐと、作業中に AI が用語を調べます。',
+    pick: 'ツールを選択',
+    mcpCheck: 'Vibe Dictionary で coyote time を調べるよう AI に頼んでください。',
+    clients: {
+      claudeCode: '端末にコマンドを貼り付けます。',
+      claudeDesktop: 'このアドレスをカスタムコネクタとして追加し、ログイン不要を選びます。',
+      cursor: '既存のサーバーを残し、vibe-dictionary を次に追加します。 ~/.cursor/mcp.json',
+      codex: '端末にコマンドを貼り付けます。',
+      codexAlt: '既存のサーバーを残し、vibe-dictionary を次に追加します。 ~/.codex/config.toml',
+      vscode: 'このアドレスで HTTP の MCP サーバーを追加します。',
+      windsurf: 'Devin Desktop · 既存のサーバーを残し、vibe-dictionary を次に追加します。 ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: '端末にコマンドを貼り付けます。 有料キーまたは企業ライセンスが必要です。',
+      antigravity: 'Antigravity CLI · 端末にコマンドを貼り付けます。',
+      antigravityAlt: '既存のサーバーを残し、vibe-dictionary を次に追加します。 ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: '曖昧な依頼を書き直す',
+    skillText: 'Vibe Translator が適切な用語を探して依頼を書き直します。',
+    skillClaude: 'Claude Code · 端末にコマンドを貼り付けます。',
+    skillCodex: 'Codex · 端末にコマンドを貼り付けます。 ($vibe-translator)',
+    skillOther: 'ファイルの内容をアシスタントの指示欄に貼り付けます。',
+    copyFile: 'ファイルをコピー',
+    pasteTitle: 'チャットで使う',
+    pasteText: '会話の最初にこのメッセージを送信します。',
+    pastePrompt: url => `辞書 ${url} から私の説明に合う専門用語を探し、一語ずつ一文で説明して依頼を書き直してください。開けない場合は教えてください。`,
+    copyMessage: 'メッセージをコピー',
+    more: 'その他の設定',
+    domainsTitle: '分野別',
+    domainsText: '必要な分野のファイルをアシスタントの指示に追加します。',
+    allTopics: 'すべての分野',
+    localTitle: 'ローカルで実行',
+    localText: 'プロジェクトをダウンロードし、npm ci と npm run generate:agent-assets を順に実行して実際のパスを指定します。',
+    repo: 'GitHub プロジェクト',
+    dataTitle: '開発者向けデータ',
+    llms: '用語一覧（テキスト）',
+    json: '全項目の詳細',
+    open: '開く'
+  },
   themeLabel: 'テーマ',
   langLabel: '言語',
   soon: '近日公開',
 }
 
-const ko: ExtraStrings = {
+const ko: Strings = {
   dir: 'ltr',
   loading: '사전을 불러오는 중',
   loadError: '사전을 불러오지 못했습니다.',
@@ -171,13 +408,92 @@ const ko: ExtraStrings = {
   footerInspired: '한 분야의 단어를 알면 구상을 설명할 수 있다는 Poteto의 생각, 그리고 You Are Probably Not Dumb에서 영감을 받았습니다.',
   footerLangs: (names, more) => `지원 언어: ${names}.${more ? ' 더 많은 언어가 추가될 예정입니다.' : ''}`,
   madeBy: '만든 사람',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: '야간',
+    paper: '종이'
+  },
+  stepsLabel: '사용법',
+  steps: [
+    [
+      '문제 검색',
+      '예시 «점프가 붕 뜬다»'
+    ],
+    [
+      '데모 실행',
+      '예시를 보거나 들어 보세요.'
+    ],
+    [
+      '프롬프트 복사',
+      '또는 에이전트 연결'
+    ]
+  ],
+  copyLink: '링크 복사',
+  media: {
+    heading: '예시',
+    play: '동영상 재생',
+    post: 'X에서 보기',
+    example: '예시 보기',
+    credit: '출처'
+  },
+  translator: {
+    label: '문제나 원하는 효과를 설명하세요',
+    placeholder: '점프가 붕 뜨고 타격감이 약해요',
+    submit: '프롬프트 개선',
+    matches: '관련 용어',
+    promptLabel: '수정된 프롬프트',
+    instructions: '다음 세부 지침을 따르세요.',
+    none: '일치하는 용어가 없습니다. 보이거나 들리는 내용을 설명하거나 아래 분야를 살펴보세요.',
+    browse: '분야 탐색',
+    skillHint: '코딩 에이전트에서도 Vibe Translator로 요청을 개선할 수 있습니다.',
+    skillLink: '설정'
+  },
+  panel: {
+    title: 'AI와 함께 사전 사용하기',
+    lead: terms => `무료, 가입 불필요. 수록 용어 수 · ${terms}`,
+    mcpTitle: '자동 용어 검색',
+    mcpText: 'MCP로 사전을 연결하면 작업 중 AI가 직접 용어를 검색합니다.',
+    pick: '도구 선택',
+    mcpCheck: 'AI에게 Vibe Dictionary에서 coyote time을 찾아 달라고 하세요.',
+    clients: {
+      claudeCode: '터미널에 명령을 붙여 넣으세요.',
+      claudeDesktop: '이 주소를 사용자 지정 커넥터로 추가하고 로그인 없음을 선택하세요.',
+      cursor: '기존 서버를 유지하고 다음 파일에 vibe-dictionary를 추가하세요. ~/.cursor/mcp.json',
+      codex: '터미널에 명령을 붙여 넣으세요.',
+      codexAlt: '기존 서버를 유지하고 다음 파일에 vibe-dictionary를 추가하세요. ~/.codex/config.toml',
+      vscode: '이 주소로 HTTP MCP 서버를 추가하세요.',
+      windsurf: 'Devin Desktop · 기존 서버를 유지하고 다음 파일에 vibe-dictionary를 추가하세요. ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: '터미널에 명령을 붙여 넣으세요. 유료 키 또는 기업 라이선스가 필요합니다.',
+      antigravity: 'Antigravity CLI · 터미널에 명령을 붙여 넣으세요.',
+      antigravityAlt: '기존 서버를 유지하고 다음 파일에 vibe-dictionary를 추가하세요. ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: '모호한 요청 개선',
+    skillText: 'Vibe Translator가 정확한 용어를 찾아 요청을 다시 작성합니다.',
+    skillClaude: 'Claude Code · 터미널에 명령을 붙여 넣으세요.',
+    skillCodex: 'Codex · 터미널에 명령을 붙여 넣으세요. ($vibe-translator)',
+    skillOther: '파일 내용을 도우미 지침에 붙여 넣으세요.',
+    copyFile: '파일 복사',
+    pasteTitle: '채팅에서 사용',
+    pasteText: '대화를 시작할 때 이 메시지를 보내세요.',
+    pastePrompt: url => `사전 ${url} 에서 내 설명에 맞는 용어를 찾아 각각 한 문장으로 설명하고 요청을 다시 작성해 줘. 열 수 없다면 알려 줘.`,
+    copyMessage: '메시지 복사',
+    more: '추가 옵션',
+    domainsTitle: '주제별 사용',
+    domainsText: '한 주제의 파일을 도우미 지침에 추가하세요.',
+    allTopics: '모든 주제',
+    localTitle: '로컬 실행',
+    localText: '프로젝트를 다운로드하고 npm ci와 npm run generate:agent-assets를 차례로 실행한 뒤 실제 경로를 지정하세요.',
+    repo: 'GitHub 프로젝트',
+    dataTitle: '개발자용 데이터',
+    llms: '일반 텍스트 용어 목록',
+    json: '모든 항목과 세부 정보',
+    open: '열기'
+  },
   themeLabel: '테마',
   langLabel: '언어',
   soon: '출시 예정',
 }
 
-const de: ExtraStrings = {
+const de: Strings = {
   dir: 'ltr',
   loading: 'Wörterbuch wird geladen',
   loadError: 'Das Wörterbuch konnte nicht geladen werden.',
@@ -215,13 +531,92 @@ const de: ExtraStrings = {
   footerInspired: 'Inspiriert von Potetos Idee, dass man seine Vision beschreiben kann, wenn man die Wörter eines Fachs kennt, und von You Are Probably Not Dumb.',
   footerLangs: (names, more) => `Verfügbar in ${names}.${more ? ' Weitere Sprachen folgen.' : ''}`,
   madeBy: 'Gemacht von',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: 'Nacht',
+    paper: 'Papier'
+  },
+  stepsLabel: 'So geht’s',
+  steps: [
+    [
+      'Beschreibe das Problem',
+      'Etwa „schwebender Sprung“.'
+    ],
+    [
+      'Teste die Demo',
+      'Sieh oder hör dir das Beispiel an.'
+    ],
+    [
+      'Kopiere den Prompt',
+      'Oder verbinde deinen Agenten.'
+    ]
+  ],
+  copyLink: 'Link kopieren',
+  media: {
+    heading: 'Beispiel',
+    play: 'Video abspielen',
+    post: 'Auf X ansehen',
+    example: 'Beispiel ansehen',
+    credit: 'Quelle'
+  },
+  translator: {
+    label: 'Was stört dich oder was möchtest du erreichen?',
+    placeholder: 'Der Sprung schwebt und Treffer wirken kraftlos',
+    submit: 'Prompt verbessern',
+    matches: 'Passende Begriffe',
+    promptLabel: 'Überarbeiteter Prompt',
+    instructions: 'Befolge diese genauen Anweisungen:',
+    none: 'Keine Treffer. Beschreibe, was du siehst oder hörst, oder durchsuche die Bereiche.',
+    browse: 'Bereiche durchsuchen',
+    skillHint: 'Mit Vibe Translator geht das auch in deinem Coding-Agenten.',
+    skillLink: 'Einrichten'
+  },
+  panel: {
+    title: 'Das Wörterbuch mit deiner KI nutzen',
+    lead: terms => `Kostenlos ohne Konto. Anzahl der Begriffe · ${terms}`,
+    mcpTitle: 'Automatisch nachschlagen',
+    mcpText: 'Über MCP verbindest du deine KI mit dem Wörterbuch. So kann sie beim Arbeiten Begriffe nachschlagen.',
+    pick: 'Tool auswählen',
+    mcpCheck: 'Bitte deine KI, „coyote time“ im Vibe Dictionary nachzuschlagen.',
+    clients: {
+      claudeCode: 'Füge den Befehl ins Terminal ein.',
+      claudeDesktop: 'Füge diese Adresse als eigenen Konnektor ohne Anmeldung hinzu.',
+      cursor: 'Behalte vorhandene Server und ergänze vibe-dictionary in ~/.cursor/mcp.json',
+      codex: 'Füge den Befehl ins Terminal ein.',
+      codexAlt: 'Behalte vorhandene Server und ergänze vibe-dictionary in ~/.codex/config.toml',
+      vscode: 'Füge mit dieser Adresse einen HTTP-MCP-Server hinzu.',
+      windsurf: 'Devin Desktop · Behalte vorhandene Server und ergänze vibe-dictionary in ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: 'Füge den Befehl ins Terminal ein. Kostenpflichtiger Schlüssel oder Firmenlizenz erforderlich.',
+      antigravity: 'Antigravity CLI · Füge den Befehl ins Terminal ein.',
+      antigravityAlt: 'Behalte vorhandene Server und ergänze vibe-dictionary in ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: 'Vage Wünsche präzisieren',
+    skillText: 'Vibe Translator findet passende Begriffe und formuliert deinen Wunsch neu.',
+    skillClaude: 'Claude Code · Füge den Befehl ins Terminal ein.',
+    skillCodex: 'Codex · Füge den Befehl ins Terminal ein. ($vibe-translator)',
+    skillOther: 'Füge den Dateiinhalt in die Anweisungen deines Assistenten ein.',
+    copyFile: 'Datei kopieren',
+    pasteTitle: 'In jedem Chatbot nutzen',
+    pasteText: 'Sende diese Nachricht zu Beginn des Chats.',
+    pastePrompt: url => `Suche in ${url} nach Fachbegriffen für meine Beschreibung. Erkläre jeden in einem Satz und formuliere meine Anfrage neu. Sag mir, falls der Link nicht funktioniert.`,
+    copyMessage: 'Nachricht kopieren',
+    more: 'Weitere Optionen',
+    domainsTitle: 'Einzelne Themen',
+    domainsText: 'Füge eine Themendatei in die Anweisungen deines Assistenten ein.',
+    allTopics: 'Alle Themen',
+    localTitle: 'Lokal ausführen',
+    localText: 'Lade das Projekt herunter, führe npm ci und dann npm run generate:agent-assets aus und passe den Pfad an.',
+    repo: 'Projekt auf GitHub',
+    dataTitle: 'Daten für Entwickler',
+    llms: 'Begriffsliste als Klartext',
+    json: 'Vollständige Einträge',
+    open: 'Öffnen'
+  },
   themeLabel: 'Design',
   langLabel: 'Sprache',
   soon: 'Demnächst',
 }
 
-const pt: ExtraStrings = {
+const pt: Strings = {
   dir: 'ltr',
   loading: 'Carregando o dicionário',
   loadError: 'Não foi possível carregar o dicionário.',
@@ -259,13 +654,92 @@ const pt: ExtraStrings = {
   footerInspired: 'Inspirado na ideia de Poteto de que conhecer as palavras de um ofício permite descrever sua visão, e em You Are Probably Not Dumb.',
   footerLangs: (names, more) => `Disponível em ${names}.${more ? ' Mais idiomas em breve.' : ''}`,
   madeBy: 'Feito por',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: 'Noite',
+    paper: 'Papel'
+  },
+  stepsLabel: 'Como usar',
+  steps: [
+    [
+      'Descreva o problema',
+      'Por exemplo, “pulo flutuante”.'
+    ],
+    [
+      'Teste a demonstração',
+      'Veja ou ouça o exemplo.'
+    ],
+    [
+      'Copie o prompt',
+      'Ou conecte seu agente.'
+    ]
+  ],
+  copyLink: 'Copiar link',
+  media: {
+    heading: 'Exemplo',
+    play: 'Reproduzir vídeo',
+    post: 'Ver no X',
+    example: 'Ver exemplo',
+    credit: 'Fonte'
+  },
+  translator: {
+    label: 'Descreva o problema ou o resultado que deseja',
+    placeholder: 'o pulo flutua e os golpes parecem fracos',
+    submit: 'Melhorar meu prompt',
+    matches: 'Termos relacionados',
+    promptLabel: 'Prompt reescrito',
+    instructions: 'Siga estas instruções específicas:',
+    none: 'Nenhum resultado. Descreva o que vê ou ouve ou explore as áreas abaixo.',
+    browse: 'Explorar áreas',
+    skillHint: 'O Vibe Translator faz isso no seu agente de programação.',
+    skillLink: 'Configurar'
+  },
+  panel: {
+    title: 'Use o dicionário com sua IA',
+    lead: terms => `Grátis, sem cadastro. Total de termos · ${terms}`,
+    mcpTitle: 'Consulta automática',
+    mcpText: 'O MCP conecta seu assistente ao dicionário para consultar termos durante o trabalho.',
+    pick: 'Escolha a ferramenta',
+    mcpCheck: 'Peça à IA para buscar “coyote time” no Vibe Dictionary.',
+    clients: {
+      claudeCode: 'Cole o comando no terminal.',
+      claudeDesktop: 'Adicione o endereço como conector personalizado sem login.',
+      cursor: 'Mantenha os servidores existentes e adicione vibe-dictionary em ~/.cursor/mcp.json',
+      codex: 'Cole o comando no terminal.',
+      codexAlt: 'Mantenha os servidores existentes e adicione vibe-dictionary em ~/.codex/config.toml',
+      vscode: 'Adicione um servidor MCP HTTP com este endereço.',
+      windsurf: 'Devin Desktop · Mantenha os servidores existentes e adicione vibe-dictionary em ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: 'Cole o comando no terminal. Exige chave paga ou licença corporativa.',
+      antigravity: 'Antigravity CLI · Cole o comando no terminal.',
+      antigravityAlt: 'Mantenha os servidores existentes e adicione vibe-dictionary em ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: 'Esclareça pedidos vagos',
+    skillText: 'O Vibe Translator encontra termos precisos e reescreve seu pedido.',
+    skillClaude: 'Claude Code · Cole o comando no terminal.',
+    skillCodex: 'Codex · Cole o comando no terminal. ($vibe-translator)',
+    skillOther: 'Cole o conteúdo do arquivo nas instruções do assistente.',
+    copyFile: 'Copiar arquivo',
+    pasteTitle: 'Use em qualquer chatbot',
+    pasteText: 'Envie esta mensagem no início da conversa.',
+    pastePrompt: url => `Consulte o glossário ${url}. Encontre termos precisos para minha descrição, explique cada um em uma frase e reescreva meu pedido. Avise se não conseguir abrir o link.`,
+    copyMessage: 'Copiar mensagem',
+    more: 'Mais opções',
+    domainsTitle: 'Por tema',
+    domainsText: 'Adicione um arquivo de um único tema às instruções do assistente.',
+    allTopics: 'Todos os temas',
+    localTitle: 'Executar localmente',
+    localText: 'Baixe o projeto, execute npm ci e depois npm run generate:agent-assets e ajuste o caminho.',
+    repo: 'Projeto no GitHub',
+    dataTitle: 'Dados para desenvolvedores',
+    llms: 'Lista em texto simples',
+    json: 'Verbetes completos',
+    open: 'Abrir'
+  },
   themeLabel: 'Tema',
   langLabel: 'Idioma',
   soon: 'Em breve',
 }
 
-const ru: ExtraStrings = {
+const ru: Strings = {
   dir: 'ltr',
   loading: 'Загрузка словаря',
   loadError: 'Не удалось загрузить словарь.',
@@ -303,13 +777,92 @@ const ru: ExtraStrings = {
   footerInspired: 'Вдохновлено идеей Poteto: знание слов своей области позволяет описать замысел, а также You Are Probably Not Dumb.',
   footerLangs: (names, more) => `Доступные языки: ${names}.${more ? ' Скоро появятся другие.' : ''}`,
   madeBy: 'Автор',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: 'Ночь',
+    paper: 'Бумага'
+  },
+  stepsLabel: 'Как пользоваться',
+  steps: [
+    [
+      'Опиши проблему',
+      'Например, «затяжной прыжок».'
+    ],
+    [
+      'Запусти демо',
+      'Посмотри или послушай пример.'
+    ],
+    [
+      'Скопируй промпт',
+      'Или подключи агента.'
+    ]
+  ],
+  copyLink: 'Копировать ссылку',
+  media: {
+    heading: 'Пример',
+    play: 'Смотреть видео',
+    post: 'Открыть в X',
+    example: 'Посмотреть пример',
+    credit: 'Источник'
+  },
+  translator: {
+    label: 'Опиши проблему или желаемый результат',
+    placeholder: 'прыжок затянут, а удары слабые',
+    submit: 'Уточнить промпт',
+    matches: 'Подходящие термины',
+    promptLabel: 'Уточнённый промпт',
+    instructions: 'Выполни следующие точные инструкции:',
+    none: 'Совпадений нет. Опиши, что видишь или слышишь, или выбери раздел ниже.',
+    browse: 'Все разделы',
+    skillHint: 'Vibe Translator умеет делать это прямо в твоём агенте для разработки.',
+    skillLink: 'Настроить'
+  },
+  panel: {
+    title: 'Словарь для твоего ИИ',
+    lead: terms => `Бесплатно, без регистрации. Всего терминов · ${terms}`,
+    mcpTitle: 'Автоматический поиск',
+    mcpText: 'Через MCP помощник подключается к словарю и ищет термины во время работы.',
+    pick: 'Выбери инструмент',
+    mcpCheck: 'Попроси ИИ найти coyote time в Vibe Dictionary.',
+    clients: {
+      claudeCode: 'Вставь команду в терминал.',
+      claudeDesktop: 'Добавь адрес как пользовательский коннектор без входа в аккаунт.',
+      cursor: 'Сохрани существующие серверы и добавь vibe-dictionary в ~/.cursor/mcp.json',
+      codex: 'Вставь команду в терминал.',
+      codexAlt: 'Сохрани существующие серверы и добавь vibe-dictionary в ~/.codex/config.toml',
+      vscode: 'Добавь сервер MCP по HTTP с этим адресом.',
+      windsurf: 'Devin Desktop · Сохрани существующие серверы и добавь vibe-dictionary в ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: 'Вставь команду в терминал. Нужен платный ключ или корпоративная лицензия.',
+      antigravity: 'Antigravity CLI · Вставь команду в терминал.',
+      antigravityAlt: 'Сохрани существующие серверы и добавь vibe-dictionary в ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: 'Уточнение запросов',
+    skillText: 'Vibe Translator подбирает точные термины и переписывает запрос.',
+    skillClaude: 'Claude Code · Вставь команду в терминал.',
+    skillCodex: 'Codex · Вставь команду в терминал. ($vibe-translator)',
+    skillOther: 'Вставь содержимое файла в инструкции помощника.',
+    copyFile: 'Копировать файл',
+    pasteTitle: 'Для любого чат-бота',
+    pasteText: 'Отправь это сообщение в начале чата.',
+    pastePrompt: url => `Найди в словаре ${url} точные термины для моего описания. Объясни каждый одной фразой и перепиши запрос. Сообщи, если ссылка недоступна.`,
+    copyMessage: 'Копировать сообщение',
+    more: 'Другие варианты',
+    domainsTitle: 'По темам',
+    domainsText: 'Добавь файл по одной теме в инструкции помощника.',
+    allTopics: 'Все темы',
+    localTitle: 'Локальный запуск',
+    localText: 'Скачай проект, выполни npm ci, затем npm run generate:agent-assets и укажи действительный путь.',
+    repo: 'Проект на GitHub',
+    dataTitle: 'Данные для разработчиков',
+    llms: 'Список в текстовом формате',
+    json: 'Полные статьи',
+    open: 'Открыть'
+  },
   themeLabel: 'Тема',
   langLabel: 'Язык',
   soon: 'Скоро',
 }
 
-const ar: ExtraStrings = {
+const ar: Strings = {
   dir: 'rtl',
   loading: 'جارٍ تحميل القاموس',
   loadError: 'تعذّر تحميل القاموس.',
@@ -347,7 +900,86 @@ const ar: ExtraStrings = {
   footerInspired: 'مستوحى من فكرة Poteto بأن معرفة مفردات المجال تمكّنك من وصف رؤيتك، ومن You Are Probably Not Dumb.',
   footerLangs: (names, more) => `متاح باللغات: ${names}.${more ? ' المزيد من اللغات قريبًا.' : ''}`,
   madeBy: 'من إعداد',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: {
+    night: 'ليلي',
+    paper: 'ورقي'
+  },
+  stepsLabel: 'طريقة الاستخدام',
+  steps: [
+    [
+      'صِف المشكلة',
+      'مثل «قفزة عائمة».'
+    ],
+    [
+      'جرّب العرض',
+      'شاهد المثال أو استمع إليه.'
+    ],
+    [
+      'انسخ الطلب',
+      'أو اربط وكيلك.'
+    ]
+  ],
+  copyLink: 'نسخ الرابط',
+  media: {
+    heading: 'مثال',
+    play: 'تشغيل الفيديو',
+    post: 'عرض على X',
+    example: 'عرض مثال',
+    credit: 'المصدر'
+  },
+  translator: {
+    label: 'صِف المشكلة أو النتيجة المطلوبة',
+    placeholder: 'القفزة عائمة والضربات ضعيفة',
+    submit: 'تحسين طلبي',
+    matches: 'المصطلحات المطابقة',
+    promptLabel: 'الطلب بعد الصياغة',
+    instructions: 'اتبع هذه التعليمات الدقيقة:',
+    none: 'لا توجد نتائج. صِف ما تراه أو تسمعه أو تصفح المجالات أدناه.',
+    browse: 'تصفح المجالات',
+    skillHint: 'تتيح لك مهارة Vibe Translator القيام بذلك داخل وكيل البرمجة.',
+    skillLink: 'إعداد'
+  },
+  panel: {
+    title: 'استخدم القاموس مع الذكاء الاصطناعي',
+    lead: terms => `مجانًا دون حساب. عدد المصطلحات · ${terms}`,
+    mcpTitle: 'البحث التلقائي',
+    mcpText: 'يربط MCP مساعدك بالقاموس ليبحث عن المصطلحات أثناء العمل.',
+    pick: 'اختر أداتك',
+    mcpCheck: 'اطلب من المساعد البحث عن coyote time في Vibe Dictionary.',
+    clients: {
+      claudeCode: 'الصق الأمر في الطرفية.',
+      claudeDesktop: 'أضف العنوان كموصل مخصص دون تسجيل الدخول.',
+      cursor: 'احتفظ بالخوادم الحالية وأضف vibe-dictionary إلى ~/.cursor/mcp.json',
+      codex: 'الصق الأمر في الطرفية.',
+      codexAlt: 'احتفظ بالخوادم الحالية وأضف vibe-dictionary إلى ~/.codex/config.toml',
+      vscode: 'أضف خادم MCP عبر HTTP بهذا العنوان.',
+      windsurf: 'Devin Desktop · احتفظ بالخوادم الحالية وأضف vibe-dictionary إلى ~/.config/devin/mcp_config.json (Windows: %APPDATA%\\devin\\mcp_config.json)',
+      gemini: 'الصق الأمر في الطرفية. يتطلب مفتاحًا مدفوعًا أو ترخيص شركة.',
+      antigravity: 'Antigravity CLI · الصق الأمر في الطرفية.',
+      antigravityAlt: 'احتفظ بالخوادم الحالية وأضف vibe-dictionary إلى ~/.gemini/config/mcp_config.json'
+    },
+    skillTitle: 'توضيح الطلبات المبهمة',
+    skillText: 'تجد مهارة Vibe Translator المصطلحات الدقيقة وتعيد صياغة طلبك.',
+    skillClaude: 'Claude Code · الصق الأمر في الطرفية.',
+    skillCodex: 'Codex · الصق الأمر في الطرفية. ($vibe-translator)',
+    skillOther: 'الصق محتوى الملف في تعليمات المساعد.',
+    copyFile: 'نسخ الملف',
+    pasteTitle: 'استخدم أي روبوت محادثة',
+    pasteText: 'أرسل هذه الرسالة في بداية المحادثة.',
+    pastePrompt: url => `ابحث في القاموس ${url} عن المصطلحات الدقيقة التي توافق وصفي واشرح كل مصطلح بجملة ثم أعد صياغة طلبي. أخبرني إن تعذر فتح الرابط.`,
+    copyMessage: 'نسخ الرسالة',
+    more: 'خيارات أخرى',
+    domainsTitle: 'حسب الموضوع',
+    domainsText: 'أضف ملف موضوع واحد إلى تعليمات المساعد.',
+    allTopics: 'كل المواضيع',
+    localTitle: 'التشغيل محليًا',
+    localText: 'نزّل المشروع وشغّل npm ci ثم npm run generate:agent-assets وعدّل المسار.',
+    repo: 'المشروع على GitHub',
+    dataTitle: 'بيانات للمطورين',
+    llms: 'قائمة نصية للمصطلحات',
+    json: 'المداخل الكاملة',
+    open: 'فتح'
+  },
   themeLabel: 'المظهر',
   langLabel: 'اللغة',
   soon: 'قريبًا',

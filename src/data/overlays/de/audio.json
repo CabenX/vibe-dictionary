@@ -1,0 +1,15 @@
+{
+  "vocal-presence": {
+    "subCategory": "Entzerrung",
+    "shortDef": "Der Bereich von 3 bis 5 kHz betont Konsonanten und lässt eine Stimme nah und verständlich klingen.",
+    "whyItMatters": "Verbessert die Verständlichkeit, ohne die ganze Stimme lauter zu machen.",
+    "symptoms": [
+      "dumpfe Stimme",
+      "Musik überdeckt Stimme",
+      "Wörter schwer verständlich",
+      "entfernte Stimme",
+      "Sprache hervorheben"
+    ],
+    "vaguePrompt": "Mach die Stimme klarer."
+  }
+}

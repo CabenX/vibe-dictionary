@@ -1,0 +1,15 @@
+{
+  "cross-dissolve": {
+    "subCategory": "Transiciones de montaje",
+    "shortDef": "Una imagen se desvanece mientras aparece la siguiente. Ambas se superponen brevemente.",
+    "whyItMatters": "Sugiere el paso del tiempo y permite ajustar la duración del cambio.",
+    "symptoms": [
+      "transición de vídeo",
+      "transición suave",
+      "imágenes que se funden",
+      "paso del tiempo",
+      "recuerdo"
+    ],
+    "vaguePrompt": "Suaviza el cambio de imagen."
+  }
+}

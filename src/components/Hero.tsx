@@ -7,10 +7,11 @@ type Props = {
   totals?: { terms: number; domains: number }
   query: string
   onQuery: (query: string) => void
+  onTry: (query: string) => void
   onConnect: () => void
 }
 
-export function Hero({ t, totals, query, onQuery, onConnect }: Props) {
+export function Hero({ t, totals, query, onQuery, onTry, onConnect }: Props) {
   const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -69,7 +70,7 @@ export function Hero({ t, totals, query, onQuery, onConnect }: Props) {
         <span className="tries-label">{t.tryLabel}</span>
         {t.tries.map(word => (
           <button key={word} type="button" className="chip" aria-pressed={query === word}
-            onClick={() => onQuery(word)}>{word}</button>
+            onClick={() => onTry(word)}>{word}</button>
         ))}
       </div>
     </section>

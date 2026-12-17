@@ -1,0 +1,14 @@
+{
+  "variable-jump": {
+    "subCategory": "Controles del jugador",
+    "shortDef": "Un toque breve produce un salto bajo. Mantener pulsado el botón permite saltar más alto.",
+    "whyItMatters": "La duración de la pulsación controla la altura del salto.",
+    "symptoms": [
+      "salto flotante",
+      "todos los saltos son iguales",
+      "mantener pulsado para saltar más",
+      "no puedo dar saltos cortos",
+      "juego de plataformas"
+    ]
+  }
+}
