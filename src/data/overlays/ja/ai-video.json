@@ -1,0 +1,652 @@
+{
+  "ai-video-image-to-video": {
+    "subCategory": "動画生成",
+    "localTerm": "画像から動画を生成",
+    "shortDef": "静止画を最初の画面に使い、その後の動きを文章で指示する。",
+    "whyItMatters": "動かす部分と固定する部分を分けて書く。",
+    "symptoms": [
+      "イラストが動かない"
+    ],
+    "vaguePrompt": "絵を動かして。"
+  },
+  "ai-video-text-to-video": {
+    "subCategory": "動画生成",
+    "localTerm": "テキストから動画を生成",
+    "shortDef": "最初の画像を使わず、文章だけで場面と動きを作る。",
+    "whyItMatters": "一つの動作とその終わり方を決める。",
+    "symptoms": [
+      "物語の案しかない"
+    ],
+    "vaguePrompt": "幻想的な動画を作って。"
+  },
+  "ai-video-start-and-end-frames": {
+    "subCategory": "動画生成",
+    "localTerm": "開始フレームと終了フレーム",
+    "shortDef": "二枚の画像でカットの最初と最後を指定する。",
+    "whyItMatters": "急に切り替わらないように途中の経路を書く。",
+    "symptoms": [
+      "最後のポーズが違う"
+    ],
+    "vaguePrompt": "二枚をつないで。"
+  },
+  "ai-video-reference-image": {
+    "subCategory": "動画生成",
+    "localTerm": "参照画像",
+    "shortDef": "人物や物、場所の見た目の手本となる画像。",
+    "whyItMatters": "ポーズを変えられるように残す特徴を指定する。",
+    "symptoms": [
+      "写真を丸ごと再現してしまう"
+    ],
+    "vaguePrompt": "写真を参考にして。"
+  },
+  "ai-video-character-consistency": {
+    "subCategory": "動画生成",
+    "localTerm": "キャラクターの一貫性",
+    "shortDef": "カットや角度が変わっても人物の特徴が保たれること。",
+    "whyItMatters": "各カットで同じ目印をいくつか繰り返す。",
+    "symptoms": [
+      "カットごとに顔が変わる"
+    ],
+    "vaguePrompt": "同じ人物にして。"
+  },
+  "ai-video-temporal-consistency": {
+    "subCategory": "動画生成",
+    "localTerm": "時間的一貫性",
+    "shortDef": "動いても細部がフレーム間で安定していること。",
+    "whyItMatters": "動いても形を保つ模様を指定する。",
+    "symptoms": [
+      "質感がちらつく"
+    ],
+    "vaguePrompt": "ちらつきを消して。"
+  },
+  "ai-video-seed": {
+    "subCategory": "動画生成",
+    "localTerm": "シード値",
+    "shortDef": "対応する生成ツールで乱数の初期状態を決める数値。",
+    "whyItMatters": "固定すると一つの変更を比較しやすいが、結果には差が出ることもある。",
+    "symptoms": [
+      "試すたびに全部変わる"
+    ],
+    "vaguePrompt": "照明を変えてみて。"
+  },
+  "ai-video-negative-prompt": {
+    "subCategory": "動画生成",
+    "localTerm": "ネガティブプロンプト",
+    "shortDef": "対応ツールで避けたい要素を列挙する専用の入力欄。",
+    "whyItMatters": "動作と除外したい要素は別々に書く。",
+    "symptoms": [
+      "余計な文字が出る"
+    ],
+    "vaguePrompt": "画面をすっきりさせて。"
+  },
+  "ai-video-motion-brush": {
+    "subCategory": "動画生成",
+    "localTerm": "モーションブラシ",
+    "shortDef": "画像の一部を塗って動かす範囲を指定する機能。",
+    "whyItMatters": "動かす部分を選んでから軌道を書く。",
+    "symptoms": [
+      "写真全体が動く"
+    ],
+    "vaguePrompt": "旗を動かして。"
+  },
+  "ai-video-multi-shot-prompt": {
+    "subCategory": "動画生成",
+    "localTerm": "マルチショットプロンプト",
+    "shortDef": "一つの指示で場面を複数のカットに分ける。",
+    "whyItMatters": "番号を振り、共通の小道具でつなぐ。",
+    "symptoms": [
+      "場面が混ざる"
+    ],
+    "vaguePrompt": "発見する場面を見せて。"
+  },
+  "ai-video-lip-sync": {
+    "subCategory": "動画生成",
+    "localTerm": "リップシンク",
+    "shortDef": "口の形を声の音や間に合わせること。",
+    "whyItMatters": "唇を見せ、せりふに間を入れる。",
+    "symptoms": [
+      "声より先に口が動く"
+    ],
+    "vaguePrompt": "しゃべらせて。"
+  },
+  "ai-video-seamless-loop": {
+    "subCategory": "動画生成",
+    "localTerm": "シームレスループ",
+    "shortDef": "最後の動きが冒頭に自然につながる繰り返し。",
+    "whyItMatters": "つなぎ目で位置と速度と方向を合わせる。",
+    "symptoms": [
+      "繰り返すと映像が飛ぶ"
+    ],
+    "vaguePrompt": "繰り返して。"
+  },
+  "ai-video-frame-interpolation": {
+    "subCategory": "動画生成",
+    "localTerm": "フレーム補間",
+    "shortDef": "既存のコマの間を推定した画像で埋めて動きを滑らかにする。",
+    "whyItMatters": "輪郭が交差する場所のゆがみに注意する。",
+    "symptoms": [
+      "スロー再生がカクつく"
+    ],
+    "vaguePrompt": "滑らかにして。"
+  },
+  "ai-video-video-upscaling": {
+    "subCategory": "動画生成",
+    "localTerm": "動画の高解像度化",
+    "shortDef": "元の動画の縦横の画素数を増やす処理。",
+    "whyItMatters": "細い線がコマごとに揺れないように指定する。",
+    "symptoms": [
+      "細い線がギザギザ"
+    ],
+    "vaguePrompt": "画質を上げて。"
+  },
+  "ai-video-dolly-zoom": {
+    "subCategory": "カメラワーク",
+    "localTerm": "ドリーズーム",
+    "shortDef": "カメラの移動と逆方向にズームし、被写体の大きさを保って遠近感を変える。",
+    "whyItMatters": "被写体の大きさと背景の変化を指定する。",
+    "symptoms": [
+      "背景を引き伸ばしたい"
+    ],
+    "vaguePrompt": "廊下でめまいを感じさせて。"
+  },
+  "ai-video-orbit-shot": {
+    "subCategory": "カメラワーク",
+    "localTerm": "回り込みショット",
+    "shortDef": "被写体にレンズを向けたまま周囲を回る。",
+    "whyItMatters": "回る角度と終点を示す。",
+    "symptoms": [
+      "カメラではなく人物が回る"
+    ],
+    "vaguePrompt": "彼の周りを回って。"
+  },
+  "ai-video-crash-zoom": {
+    "subCategory": "カメラワーク",
+    "localTerm": "急速ズーム",
+    "shortDef": "一瞬で広い画からアップに切り替える。",
+    "whyItMatters": "狙う場所と止まる瞬間を決める。",
+    "symptoms": [
+      "ズームが遅い"
+    ],
+    "vaguePrompt": "急に寄って。"
+  },
+  "ai-video-whip-pan": {
+    "subCategory": "カメラワーク",
+    "localTerm": "ウィップパン",
+    "shortDef": "カメラを素早く横に振り、景色が一瞬線状に流れる動き。",
+    "whyItMatters": "始点と終点の被写体、振る方向を書く。",
+    "symptoms": [
+      "次の被写体までが遅い"
+    ],
+    "vaguePrompt": "素早く振って。"
+  },
+  "ai-video-tracking-shot": {
+    "subCategory": "カメラワーク",
+    "localTerm": "追跡ショット",
+    "shortDef": "動く被写体に合わせてカメラも移動する。",
+    "whyItMatters": "速度を合わせて距離を指定する。",
+    "symptoms": [
+      "走者が画面から外れる"
+    ],
+    "vaguePrompt": "走者を追って。"
+  },
+  "ai-video-push-in": {
+    "subCategory": "カメラワーク",
+    "localTerm": "ドリーイン",
+    "shortDef": "カメラ自体が被写体に近づき、遠近感が変化する。",
+    "whyItMatters": "手前に通り過ぎる物を置く。",
+    "symptoms": [
+      "画面が拡大するだけ"
+    ],
+    "vaguePrompt": "もっと近づいて。"
+  },
+  "ai-video-pull-back": {
+    "subCategory": "カメラワーク",
+    "localTerm": "ドリーアウト",
+    "shortDef": "カメラが後退して周囲が見えてくる。",
+    "whyItMatters": "画面に何が入ってくるかを書く。",
+    "symptoms": [
+      "周りが見えない"
+    ],
+    "vaguePrompt": "通りを見せて。"
+  },
+  "ai-video-tilt-up": {
+    "subCategory": "カメラワーク",
+    "localTerm": "ティルトアップ",
+    "shortDef": "カメラの位置を変えずにレンズを上へ振る。",
+    "whyItMatters": "低い始点と高い終点を選ぶ。",
+    "symptoms": [
+      "カメラが地面を離れる"
+    ],
+    "vaguePrompt": "上を向いて。"
+  },
+  "ai-video-crane-shot": {
+    "subCategory": "カメラワーク",
+    "localTerm": "クレーンショット",
+    "shortDef": "カメラが空間を上下に移動して場の広さを見せる。",
+    "whyItMatters": "何を越えて上がるかを示す。",
+    "symptoms": [
+      "人混みで舞台が見えない"
+    ],
+    "vaguePrompt": "祭り全体を見せて。"
+  },
+  "ai-video-fly-through": {
+    "subCategory": "カメラワーク",
+    "localTerm": "フライスルー",
+    "shortDef": "カットを切らず開口部を抜けて別の空間に入る動き。",
+    "whyItMatters": "通り道とその先の景色を書く。",
+    "symptoms": [
+      "窓の前で止まる"
+    ],
+    "vaguePrompt": "中に入って。"
+  },
+  "ai-video-handheld-shot": {
+    "subCategory": "カメラワーク",
+    "localTerm": "手持ち撮影",
+    "shortDef": "小さな不規則な揺れで人がカメラを持つ感覚を出す。",
+    "whyItMatters": "動作が読める程度に揺れを抑える。",
+    "symptoms": [
+      "機械的なカメラ"
+    ],
+    "vaguePrompt": "現実感を出して。"
+  },
+  "ai-video-locked-off-shot": {
+    "subCategory": "カメラワーク",
+    "localTerm": "固定ショット",
+    "shortDef": "カメラは完全に静止し、画面の中だけで動きが起きる。",
+    "whyItMatters": "動く場所を具体的に決める。",
+    "symptoms": [
+      "カメラが勝手にずれる"
+    ],
+    "vaguePrompt": "動かさないで。"
+  },
+  "ai-video-low-angle": {
+    "subCategory": "構図とピント",
+    "localTerm": "ローアングル",
+    "shortDef": "低い位置から被写体を見上げる構図。",
+    "whyItMatters": "人物の大きさや威圧感を強調できる。",
+    "symptoms": [
+      "巨人が小さく見える"
+    ],
+    "vaguePrompt": "彼女を力強く見せて。"
+  },
+  "ai-video-dutch-angle": {
+    "subCategory": "構図とピント",
+    "localTerm": "ダッチアングル",
+    "shortDef": "カメラを左右に傾けて水平線を斜めにする構図。",
+    "whyItMatters": "傾きを固定すれば揺らさず不安感を出せる。",
+    "symptoms": [
+      "構図が安定しすぎる"
+    ],
+    "vaguePrompt": "不安にさせて。"
+  },
+  "ai-video-overhead-shot": {
+    "subCategory": "構図とピント",
+    "localTerm": "真俯瞰",
+    "shortDef": "真上から地面に向けて垂直に撮る。",
+    "whyItMatters": "経路や模様をはっきり示せる。",
+    "symptoms": [
+      "地図のように見たい"
+    ],
+    "vaguePrompt": "上から撮って。"
+  },
+  "ai-video-pov-shot": {
+    "subCategory": "構図とピント",
+    "localTerm": "主観ショット",
+    "shortDef": "登場人物の目に映る景色を見せる。",
+    "whyItMatters": "画面の端に手や道具を入れて視点を伝える。",
+    "symptoms": [
+      "探検家の背中が見える"
+    ],
+    "vaguePrompt": "森の中にいる気分にして。"
+  },
+  "ai-video-over-the-shoulder-shot": {
+    "subCategory": "構図とピント",
+    "localTerm": "肩越しショット",
+    "shortDef": "一人の肩越しにもう一人を映す構図。",
+    "whyItMatters": "肩を少し残して二人の関係を見せる。",
+    "symptoms": [
+      "会話がつながらない"
+    ],
+    "vaguePrompt": "会話を見せて。"
+  },
+  "ai-video-rack-focus": {
+    "subCategory": "構図とピント",
+    "localTerm": "ピント送り",
+    "shortDef": "一つのカットで異なる距離の間をピントが移る。",
+    "whyItMatters": "最初と最後に何が鮮明かを書く。",
+    "symptoms": [
+      "違う人にピントが合う"
+    ],
+    "vaguePrompt": "ピントを変えて。"
+  },
+  "ai-video-shallow-depth-of-field": {
+    "subCategory": "構図とピント",
+    "localTerm": "浅い被写界深度",
+    "shortDef": "奥行きのうち狭い範囲だけにピントが合う。",
+    "whyItMatters": "背景から際立たせる細部を選ぶ。",
+    "symptoms": [
+      "背景が気になる"
+    ],
+    "vaguePrompt": "背景をぼかして。"
+  },
+  "ai-video-fisheye-lens": {
+    "subCategory": "構図とピント",
+    "localTerm": "魚眼レンズ",
+    "shortDef": "画面の端で直線が曲がる超広角レンズ。",
+    "whyItMatters": "被写体を近づけて中央を強調する。",
+    "symptoms": [
+      "のぞき穴の映像が平坦"
+    ],
+    "vaguePrompt": "もっと広く撮って。"
+  },
+  "ai-video-slow-motion": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "スローモーション",
+    "shortDef": "実際より時間をかけて動作を見せる。",
+    "whyItMatters": "普段見逃す短い瞬間を選ぶ。",
+    "symptoms": [
+      "水しぶきが一瞬で終わる"
+    ],
+    "vaguePrompt": "遅くして。"
+  },
+  "ai-video-speed-ramp": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "スピードランプ",
+    "shortDef": "動作の途中で徐々に再生速度を変える。",
+    "whyItMatters": "どの動きをきっかけに変速するか示す。",
+    "symptoms": [
+      "全編がスローになる"
+    ],
+    "vaguePrompt": "速度を変えて。"
+  },
+  "ai-video-motion-blur": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "モーションブラー",
+    "shortDef": "速い動きが一コマの中で軌道に沿ってぼける。",
+    "whyItMatters": "ぼかす輪郭と鮮明に残す輪郭を指定する。",
+    "symptoms": [
+      "速い動きがカクつく"
+    ],
+    "vaguePrompt": "スピード感を出して。"
+  },
+  "ai-video-hyperlapse": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "ハイパーラプス",
+    "shortDef": "視点を移動させながら時間の流れを速く見せる。",
+    "whyItMatters": "移動経路と固定する目標を決める。",
+    "symptoms": [
+      "早送りなのに視点が動かない"
+    ],
+    "vaguePrompt": "旅を早送りして。"
+  },
+  "ai-video-keyframe": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "キーフレーム",
+    "shortDef": "動作の重要な姿勢や状態を定めるコマ。",
+    "whyItMatters": "必ず通るポーズを指定する。",
+    "symptoms": [
+      "大事なポーズが抜ける"
+    ],
+    "vaguePrompt": "ジャンプを動かして。"
+  },
+  "ai-video-anticipation": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "予備動作",
+    "shortDef": "次の大きな動きを予告する準備の動き。",
+    "whyItMatters": "逆向きの小さな動きで次が読みやすくなる。",
+    "symptoms": [
+      "突然パンチが出る"
+    ],
+    "vaguePrompt": "パンチに重みを出して。"
+  },
+  "ai-video-squash-and-stretch": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "つぶしと伸ばし",
+    "shortDef": "体積をほぼ保ちながら形をつぶしたり伸ばしたりする。",
+    "whyItMatters": "変形の量で柔らかさを表す。",
+    "symptoms": [
+      "跳ね方が硬い"
+    ],
+    "vaguePrompt": "弾ませて。"
+  },
+  "ai-video-follow-through": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "フォロースルー",
+    "shortDef": "本体が止まっても柔らかい部分が動き続ける。",
+    "whyItMatters": "止まる時間をずらして重さを出す。",
+    "symptoms": [
+      "全部同時に止まる"
+    ],
+    "vaguePrompt": "自然に止めて。"
+  },
+  "ai-video-secondary-action": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "副次動作",
+    "shortDef": "主な動きを支え、性格を伝える小さなしぐさ。",
+    "whyItMatters": "手の動きで気持ちを表す。",
+    "symptoms": [
+      "演技が空虚"
+    ],
+    "vaguePrompt": "緊張を見せて。"
+  },
+  "ai-video-hair-physics": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "髪の物理挙動",
+    "shortDef": "重力や風、頭の動きに髪が反応する様子。",
+    "whyItMatters": "根元より毛先が遅れる様子を書く。",
+    "symptoms": [
+      "髪が貼り付いて見える"
+    ],
+    "vaguePrompt": "髪を動かして。"
+  },
+  "ai-video-cloth-simulation": {
+    "subCategory": "動きとタイミング",
+    "localTerm": "クロスシミュレーション",
+    "shortDef": "力や接触に応じて布が曲がり、しわが寄る表現。",
+    "whyItMatters": "素材と固定位置を示す。",
+    "symptoms": [
+      "マントが板のよう"
+    ],
+    "vaguePrompt": "マントをなびかせて。"
+  },
+  "ai-video-sakuga": {
+    "subCategory": "アニメの技法",
+    "localTerm": "神作画",
+    "shortDef": "ファンが特に巧みで表現豊かなアニメの一場面を指す言葉。",
+    "whyItMatters": "見せ場の動きを詳しく書く。",
+    "symptoms": [
+      "戦闘に勢いがない"
+    ],
+    "vaguePrompt": "迫力のある戦いにして。"
+  },
+  "ai-video-smear-frame": {
+    "subCategory": "アニメの技法",
+    "localTerm": "オバケ",
+    "shortDef": "動く部分を一瞬伸ばしたり重ねたりして二つのポーズをつなぐ絵。",
+    "whyItMatters": "最も速い瞬間だけ変形させる。",
+    "symptoms": [
+      "速いポーズがつながらない"
+    ],
+    "vaguePrompt": "振りを鋭くして。"
+  },
+  "ai-video-impact-frame": {
+    "subCategory": "アニメの技法",
+    "localTerm": "インパクトフレーム",
+    "shortDef": "接触の瞬間に強い明暗差の絵を短く挟む。",
+    "whyItMatters": "すぐ元の場面に戻して衝撃を伝える。",
+    "symptoms": [
+      "衝撃が弱い"
+    ],
+    "vaguePrompt": "一撃を強調して。"
+  },
+  "ai-video-speed-lines": {
+    "subCategory": "アニメの技法",
+    "localTerm": "スピード線",
+    "shortDef": "動きの方向と勢いを示す描き線。",
+    "whyItMatters": "軌道に沿わせ、輪郭を隠さない。",
+    "symptoms": [
+      "ダッシュが遅く見える"
+    ],
+    "vaguePrompt": "速さを描いて。"
+  },
+  "ai-video-cel-shading": {
+    "subCategory": "アニメの技法",
+    "localTerm": "セルシェーディング",
+    "shortDef": "明暗を均一な色面に分け、境界をくっきりさせる。",
+    "whyItMatters": "動く顔に使う色の段階を決める。",
+    "symptoms": [
+      "光沢のある3Dに見える"
+    ],
+    "vaguePrompt": "絵のようにして。"
+  },
+  "ai-video-limited-animation": {
+    "subCategory": "アニメの技法",
+    "localTerm": "リミテッドアニメーション",
+    "shortDef": "絵の大部分を固定し、一部だけ動かす。",
+    "whyItMatters": "感情が伝わる小さな動きを選ぶ。",
+    "symptoms": [
+      "静かな場面が動きすぎる"
+    ],
+    "vaguePrompt": "考え込んでいるようにして。"
+  },
+  "ai-video-animating-on-twos": {
+    "subCategory": "アニメの技法",
+    "localTerm": "2コマ打ち",
+    "shortDef": "一枚の絵を連続する二コマに使う。",
+    "whyItMatters": "毎秒24コマなら一秒に12枚の絵になる。",
+    "symptoms": [
+      "動きが滑らかすぎる"
+    ],
+    "vaguePrompt": "アニメらしいリズムにして。"
+  },
+  "ai-video-anime-opening": {
+    "subCategory": "アニメの技法",
+    "localTerm": "アニメのオープニング",
+    "shortDef": "音楽に合わせた短いカットで登場人物や物語のモチーフを紹介する。",
+    "whyItMatters": "拍に合わせて登場させ、同じ絵柄を繰り返す。",
+    "symptoms": [
+      "冒頭のカットがばらばら"
+    ],
+    "vaguePrompt": "アニメのオープニングを作って。"
+  },
+  "ai-video-chibi": {
+    "subCategory": "アニメの技法",
+    "localTerm": "ちびキャラ",
+    "shortDef": "頭が大きく顔の特徴を簡略化した小さなキャラクター。",
+    "whyItMatters": "頭身を決めて同じ人物に見せる。",
+    "symptoms": [
+      "マスコットの背が高すぎる"
+    ],
+    "vaguePrompt": "かわいくして。"
+  },
+  "ai-video-mecha": {
+    "subCategory": "アニメの技法",
+    "localTerm": "メカ",
+    "shortDef": "機械を中心にしたアニメのデザインで、巨大な有人ロボットなどがある。",
+    "whyItMatters": "関節と重さを描写して機械らしく動かす。",
+    "symptoms": [
+      "ロボットがゴムみたい"
+    ],
+    "vaguePrompt": "巨大ロボットを見せて。"
+  },
+  "ai-video-transformation-sequence": {
+    "subCategory": "アニメの技法",
+    "localTerm": "変身シーン",
+    "shortDef": "何段階かに分けて人物の姿が変わる過程を見せる。",
+    "whyItMatters": "変わらない特徴で各段階をつなぐ。",
+    "symptoms": [
+      "衣装が一瞬で変わる"
+    ],
+    "vaguePrompt": "ヒロインを変身させて。"
+  },
+  "ai-video-painterly-background": {
+    "subCategory": "アニメの技法",
+    "localTerm": "絵画風の背景",
+    "shortDef": "筆跡や色の重なりで絵画のように見せる背景。",
+    "whyItMatters": "塗り込んだ背景と動く線画を分ける。",
+    "symptoms": [
+      "風景が写真みたい"
+    ],
+    "vaguePrompt": "夢のような町にして。"
+  },
+  "ai-video-missile-circus": {
+    "subCategory": "アニメの技法",
+    "localTerm": "板野サーカス",
+    "shortDef": "多数の飛翔体が曲線の軌跡を残しながら標的を追う演出。",
+    "whyItMatters": "混乱の中で目で追える目標を一つ置く。",
+    "symptoms": [
+      "ミサイルが直進するだけ"
+    ],
+    "vaguePrompt": "空中戦を見せて。"
+  },
+  "ai-video-particle-effects": {
+    "subCategory": "光と効果",
+    "localTerm": "パーティクル効果",
+    "shortDef": "小さな粒の動きで火花やほこり、雪を表す。",
+    "whyItMatters": "発生源と方向、消える時間を書く。",
+    "symptoms": [
+      "火花で画面が埋まる"
+    ],
+    "vaguePrompt": "火花を足して。"
+  },
+  "ai-video-volumetric-light": {
+    "subCategory": "光と効果",
+    "localTerm": "ボリュームライト",
+    "shortDef": "霧やほこりが光を散乱させ、空中に光の筋が見える。",
+    "whyItMatters": "光源と空中に漂うものを示す。",
+    "symptoms": [
+      "光の筋が見えない"
+    ],
+    "vaguePrompt": "霧を光らせて。"
+  },
+  "ai-video-god-rays": {
+    "subCategory": "光と効果",
+    "localTerm": "薄明光線",
+    "shortDef": "雲や物の隙間から差す光が何本もの筋に見える現象。",
+    "whyItMatters": "光源と霞の間に遮る物を置く。",
+    "symptoms": [
+      "日光が均一すぎる"
+    ],
+    "vaguePrompt": "光の筋を足して。"
+  },
+  "ai-video-lens-flare": {
+    "subCategory": "光と効果",
+    "localTerm": "レンズフレア",
+    "shortDef": "強い光がレンズ内で反射して筋や光の像が出る。",
+    "whyItMatters": "光源の移動に合わせて出す。",
+    "symptoms": [
+      "反射が勝手に出る"
+    ],
+    "vaguePrompt": "映画らしい太陽にして。"
+  },
+  "ai-video-bokeh": {
+    "subCategory": "光と効果",
+    "localTerm": "ボケ味",
+    "shortDef": "ピントの外れた部分、特に明るい点のぼけ方。",
+    "whyItMatters": "遠くの光の形と大きさを書く。",
+    "symptoms": [
+      "柔らかな玉ボケが欲しい"
+    ],
+    "vaguePrompt": "光を柔らかくして。"
+  },
+  "ai-video-film-grain": {
+    "subCategory": "光と効果",
+    "localTerm": "フィルム粒子",
+    "shortDef": "細かな不規則な粒で写真フィルムの質感を再現する。",
+    "whyItMatters": "粒の大きさを指定して粗いノイズを避ける。",
+    "symptoms": [
+      "映像がデジタルっぽい"
+    ],
+    "vaguePrompt": "レトロにして。"
+  },
+  "ai-video-chromatic-aberration": {
+    "subCategory": "光と効果",
+    "localTerm": "色収差",
+    "shortDef": "色のわずかなずれで明暗差の大きな輪郭に色の縁が出る。",
+    "whyItMatters": "周辺だけにかけて中央を見やすくする。",
+    "symptoms": [
+      "画面全体で色がずれる"
+    ],
+    "vaguePrompt": "レンズをゆがませて。"
+  }
+}

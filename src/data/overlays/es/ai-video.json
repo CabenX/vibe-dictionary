@@ -1,0 +1,652 @@
+{
+  "ai-video-image-to-video": {
+    "subCategory": "Generación",
+    "localTerm": "De imagen a vídeo",
+    "shortDef": "Una imagen fija da el encuadre inicial y el texto indica qué se mueve después.",
+    "whyItMatters": "Describe qué cambia y qué queda quieto.",
+    "symptoms": [
+      "mi dibujo no se mueve"
+    ],
+    "vaguePrompt": "Anima mi dibujo."
+  },
+  "ai-video-text-to-video": {
+    "subCategory": "Generación",
+    "localTerm": "De texto a vídeo",
+    "shortDef": "Una descripción crea la escena y la acción sin una imagen inicial.",
+    "whyItMatters": "Da al sujeto una acción con un final claro.",
+    "symptoms": [
+      "solo tengo una idea"
+    ],
+    "vaguePrompt": "Crea un vídeo de fantasía."
+  },
+  "ai-video-start-and-end-frames": {
+    "subCategory": "Generación",
+    "localTerm": "Fotogramas inicial y final",
+    "shortDef": "Dos imágenes fijan el inicio y el final del plano.",
+    "whyItMatters": "Describe el recorrido para evitar un salto.",
+    "symptoms": [
+      "la pose final es incorrecta"
+    ],
+    "vaguePrompt": "Une estas imágenes."
+  },
+  "ai-video-reference-image": {
+    "subCategory": "Generación",
+    "localTerm": "Imagen de referencia",
+    "shortDef": "Una imagen guía el aspecto de una persona, objeto o lugar.",
+    "whyItMatters": "Indica qué detalles conservar al cambiar de pose.",
+    "symptoms": [
+      "copia toda la foto"
+    ],
+    "vaguePrompt": "Usa mi foto."
+  },
+  "ai-video-character-consistency": {
+    "subCategory": "Generación",
+    "localTerm": "Coherencia del personaje",
+    "shortDef": "El personaje conserva sus rasgos entre planos y ángulos.",
+    "whyItMatters": "Repite los detalles distintivos en cada plano.",
+    "symptoms": [
+      "la cara cambia entre planos"
+    ],
+    "vaguePrompt": "Que siga siendo ella."
+  },
+  "ai-video-temporal-consistency": {
+    "subCategory": "Generación",
+    "localTerm": "Coherencia temporal",
+    "shortDef": "Los detalles se mantienen estables de un fotograma al siguiente.",
+    "whyItMatters": "Elige un motivo que deba conservar su forma.",
+    "symptoms": [
+      "las texturas parpadean"
+    ],
+    "vaguePrompt": "Quita el parpadeo."
+  },
+  "ai-video-seed": {
+    "subCategory": "Generación",
+    "localTerm": "Semilla",
+    "shortDef": "Un número fija el azar inicial en los modelos compatibles.",
+    "whyItMatters": "Reutilízalo para comparar un cambio sin garantizar resultados idénticos.",
+    "symptoms": [
+      "cada prueba cambia todo"
+    ],
+    "vaguePrompt": "Prueba otra luz."
+  },
+  "ai-video-negative-prompt": {
+    "subCategory": "Generación",
+    "localTerm": "Prompt negativo",
+    "shortDef": "Un campo opcional enumera lo que quieres evitar.",
+    "whyItMatters": "Separa las exclusiones de la acción principal.",
+    "symptoms": [
+      "aparece texto indeseado"
+    ],
+    "vaguePrompt": "Limpia la imagen."
+  },
+  "ai-video-motion-brush": {
+    "subCategory": "Generación",
+    "localTerm": "Pincel de movimiento",
+    "shortDef": "Pintas la zona de la imagen que quieres mover.",
+    "whyItMatters": "Selecciona la parte móvil y define su trayectoria.",
+    "symptoms": [
+      "se mueve toda la foto"
+    ],
+    "vaguePrompt": "Mueve la bandera."
+  },
+  "ai-video-multi-shot-prompt": {
+    "subCategory": "Generación",
+    "localTerm": "Prompt de varios planos",
+    "shortDef": "Una sola instrucción divide una secuencia en planos distintos.",
+    "whyItMatters": "Numera las vistas y mantén un objeto común.",
+    "symptoms": [
+      "las escenas se mezclan"
+    ],
+    "vaguePrompt": "Muestra un descubrimiento."
+  },
+  "ai-video-lip-sync": {
+    "subCategory": "Generación",
+    "localTerm": "Sincronización labial",
+    "shortDef": "La boca sigue los sonidos y las pausas de la voz.",
+    "whyItMatters": "Deja los labios visibles y marca una pausa.",
+    "symptoms": [
+      "la boca se adelanta a la voz"
+    ],
+    "vaguePrompt": "Haz que hable."
+  },
+  "ai-video-seamless-loop": {
+    "subCategory": "Generación",
+    "localTerm": "Bucle continuo",
+    "shortDef": "El movimiento final enlaza con el inicial sin saltos.",
+    "whyItMatters": "Iguala posición, velocidad y dirección en la unión.",
+    "symptoms": [
+      "salta al repetirse"
+    ],
+    "vaguePrompt": "Haz que se repita."
+  },
+  "ai-video-frame-interpolation": {
+    "subCategory": "Generación",
+    "localTerm": "Interpolación de fotogramas",
+    "shortDef": "Se calculan imágenes intermedias para suavizar el movimiento.",
+    "whyItMatters": "Vigila los bordes que se cruzan y pueden deformarse.",
+    "symptoms": [
+      "la cámara lenta va a saltos"
+    ],
+    "vaguePrompt": "Suaviza el movimiento."
+  },
+  "ai-video-video-upscaling": {
+    "subCategory": "Generación",
+    "localTerm": "Reescalado de vídeo",
+    "shortDef": "Se aumentan las dimensiones en píxeles de un vídeo existente.",
+    "whyItMatters": "Pide líneas finas estables al añadir detalle.",
+    "symptoms": [
+      "líneas pixeladas"
+    ],
+    "vaguePrompt": "Mejora la calidad."
+  },
+  "ai-video-dolly-zoom": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Travelling compensado",
+    "shortDef": "La cámara se desplaza y el zoom inverso mantiene el tamaño del sujeto mientras cambia la perspectiva.",
+    "whyItMatters": "Fija el tamaño del sujeto y describe el fondo.",
+    "symptoms": [
+      "quiero estirar el fondo"
+    ],
+    "vaguePrompt": "Haz que el pasillo dé vértigo."
+  },
+  "ai-video-orbit-shot": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Plano orbital",
+    "shortDef": "La cámara gira alrededor del sujeto sin perderlo de vista.",
+    "whyItMatters": "Indica el arco y la posición final.",
+    "symptoms": [
+      "gira el personaje en vez de la cámara"
+    ],
+    "vaguePrompt": "Rodéalo."
+  },
+  "ai-video-crash-zoom": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Zoom de golpe",
+    "shortDef": "Se pasa de un plano amplio a uno cerrado en un instante.",
+    "whyItMatters": "Marca el objetivo y el momento de parar.",
+    "symptoms": [
+      "zoom demasiado lento"
+    ],
+    "vaguePrompt": "Acércate rápido."
+  },
+  "ai-video-whip-pan": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Barrido",
+    "shortDef": "La cámara gira de lado tan rápido que la imagen se vuelve una serie de trazos.",
+    "whyItMatters": "Nombra ambos sujetos y el sentido del giro.",
+    "symptoms": [
+      "la cámara tarda en girar"
+    ],
+    "vaguePrompt": "Gira rápido."
+  },
+  "ai-video-tracking-shot": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Plano de seguimiento",
+    "shortDef": "La cámara acompaña a un sujeto en movimiento.",
+    "whyItMatters": "Iguala el ritmo y fija la distancia.",
+    "symptoms": [
+      "la corredora sale de cuadro"
+    ],
+    "vaguePrompt": "Sigue a la corredora."
+  },
+  "ai-video-push-in": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Travelling de acercamiento",
+    "shortDef": "La cámara se acerca físicamente y cambia la perspectiva.",
+    "whyItMatters": "Incluye un objeto cercano que quede atrás.",
+    "symptoms": [
+      "solo se agranda la imagen"
+    ],
+    "vaguePrompt": "Acércate."
+  },
+  "ai-video-pull-back": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Travelling de retroceso",
+    "shortDef": "La cámara retrocede y revela el entorno.",
+    "whyItMatters": "Describe qué entra en el encuadre.",
+    "symptoms": [
+      "no se ve el entorno"
+    ],
+    "vaguePrompt": "Muestra la calle."
+  },
+  "ai-video-tilt-up": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Panorámica vertical ascendente",
+    "shortDef": "La cámara gira hacia arriba desde un punto fijo.",
+    "whyItMatters": "Elige un detalle bajo y un destino alto.",
+    "symptoms": [
+      "la cámara se eleva del suelo"
+    ],
+    "vaguePrompt": "Mira hacia arriba."
+  },
+  "ai-video-crane-shot": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Plano de grúa",
+    "shortDef": "La cámara sube o baja por el espacio y muestra la escala del lugar.",
+    "whyItMatters": "Indica qué debe sobrevolar.",
+    "symptoms": [
+      "la multitud tapa el escenario"
+    ],
+    "vaguePrompt": "Muestra el festival entero."
+  },
+  "ai-video-fly-through": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Vuelo a través de una abertura",
+    "shortDef": "La cámara cruza una abertura y entra en otro espacio sin cortes.",
+    "whyItMatters": "Nombra la abertura y lo que hay detrás.",
+    "symptoms": [
+      "se detiene ante la ventana"
+    ],
+    "vaguePrompt": "Llévanos dentro."
+  },
+  "ai-video-handheld-shot": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Cámara en mano",
+    "shortDef": "Pequeñas sacudidas irregulares sugieren una cámara sostenida a mano.",
+    "whyItMatters": "Ajusta el vaivén para que se entienda la acción.",
+    "symptoms": [
+      "cámara robótica"
+    ],
+    "vaguePrompt": "Dale realismo."
+  },
+  "ai-video-locked-off-shot": {
+    "subCategory": "Movimientos de cámara",
+    "localTerm": "Plano fijo",
+    "shortDef": "La cámara permanece quieta mientras la acción ocurre en el encuadre.",
+    "whyItMatters": "Indica qué parte de la escena se mueve.",
+    "symptoms": [
+      "la cámara se desplaza sola"
+    ],
+    "vaguePrompt": "No muevas la cámara."
+  },
+  "ai-video-low-angle": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Contrapicado",
+    "shortDef": "La cámara mira al sujeto desde abajo.",
+    "whyItMatters": "Una vista baja puede hacerlo imponente.",
+    "symptoms": [
+      "el gigante parece pequeño"
+    ],
+    "vaguePrompt": "Haz que parezca poderosa."
+  },
+  "ai-video-dutch-angle": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Plano holandés",
+    "shortDef": "La cámara se inclina hacia un lado y deja el horizonte oblicuo.",
+    "whyItMatters": "Mantén el ángulo para crear inquietud sin sacudidas.",
+    "symptoms": [
+      "todo parece demasiado equilibrado"
+    ],
+    "vaguePrompt": "Crea inquietud."
+  },
+  "ai-video-overhead-shot": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Plano cenital",
+    "shortDef": "La cámara apunta verticalmente al suelo desde arriba.",
+    "whyItMatters": "Permite ver recorridos y patrones.",
+    "symptoms": [
+      "quiero una vista de mapa"
+    ],
+    "vaguePrompt": "Filma desde arriba."
+  },
+  "ai-video-pov-shot": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Plano subjetivo",
+    "shortDef": "La cámara muestra lo que ve un personaje con sus ojos.",
+    "whyItMatters": "Una mano en el borde identifica la mirada.",
+    "symptoms": [
+      "veo al explorador de espaldas"
+    ],
+    "vaguePrompt": "Métete en el bosque."
+  },
+  "ai-video-over-the-shoulder-shot": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Plano sobre el hombro",
+    "shortDef": "Se encuadra a alguien por encima del hombro de otra persona.",
+    "whyItMatters": "Deja parte del hombro visible para unir a los interlocutores.",
+    "symptoms": [
+      "el diálogo parece desconectado"
+    ],
+    "vaguePrompt": "Muestra la conversación."
+  },
+  "ai-video-rack-focus": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Cambio de foco",
+    "shortDef": "El enfoque pasa de una distancia a otra en el mismo plano.",
+    "whyItMatters": "Indica qué empieza y termina enfocado.",
+    "symptoms": [
+      "sujeto equivocado enfocado"
+    ],
+    "vaguePrompt": "Cambia el foco."
+  },
+  "ai-video-shallow-depth-of-field": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Poca profundidad de campo",
+    "shortDef": "Solo una franja estrecha de la escena queda nítida.",
+    "whyItMatters": "Elige un detalle que destaque sobre el fondo.",
+    "symptoms": [
+      "el fondo distrae"
+    ],
+    "vaguePrompt": "Desenfoca el fondo."
+  },
+  "ai-video-fisheye-lens": {
+    "subCategory": "Encuadre y enfoque",
+    "localTerm": "Objetivo ojo de pez",
+    "shortDef": "Un gran angular extremo curva las líneas rectas cerca de los bordes.",
+    "whyItMatters": "Acerca el sujeto para exagerar el centro.",
+    "symptoms": [
+      "la mirilla se ve plana"
+    ],
+    "vaguePrompt": "Amplía el campo."
+  },
+  "ai-video-slow-motion": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Cámara lenta",
+    "shortDef": "Una acción dura más en pantalla que en tiempo real.",
+    "whyItMatters": "Elige un detalle fugaz que suela pasar inadvertido.",
+    "symptoms": [
+      "la salpicadura pasa muy rápido"
+    ],
+    "vaguePrompt": "Ralentiza la acción."
+  },
+  "ai-video-speed-ramp": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Rampa de velocidad",
+    "shortDef": "La velocidad del plano aumenta o disminuye gradualmente.",
+    "whyItMatters": "Indica el gesto que activa cada cambio.",
+    "symptoms": [
+      "todo el plano va lento"
+    ],
+    "vaguePrompt": "Varía la velocidad."
+  },
+  "ai-video-motion-blur": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Desenfoque de movimiento",
+    "shortDef": "El movimiento rápido deja una estela borrosa en cada fotograma.",
+    "whyItMatters": "Indica qué bordes deben seguir nítidos.",
+    "symptoms": [
+      "el movimiento rápido va a saltos"
+    ],
+    "vaguePrompt": "Transmite velocidad."
+  },
+  "ai-video-hyperlapse": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Hyperlapse",
+    "shortDef": "El tiempo se acelera mientras la cámara se desplaza.",
+    "whyItMatters": "Fija una ruta y un objetivo estable.",
+    "symptoms": [
+      "el vídeo acelerado está inmóvil"
+    ],
+    "vaguePrompt": "Acelera el viaje."
+  },
+  "ai-video-keyframe": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Fotograma clave",
+    "shortDef": "Una imagen concreta define una pose o fase importante del movimiento.",
+    "whyItMatters": "Marca las poses por las que debe pasar.",
+    "symptoms": [
+      "falta una pose importante"
+    ],
+    "vaguePrompt": "Anima el salto."
+  },
+  "ai-video-anticipation": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Anticipación",
+    "shortDef": "Un movimiento preparatorio anuncia la acción principal.",
+    "whyItMatters": "Un gesto contrario ayuda a leer el siguiente.",
+    "symptoms": [
+      "el golpe sale de la nada"
+    ],
+    "vaguePrompt": "Dale peso al golpe."
+  },
+  "ai-video-squash-and-stretch": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Compresión y estiramiento",
+    "shortDef": "Una forma se aplasta y alarga conservando casi el mismo volumen.",
+    "whyItMatters": "La deformación sugiere la blandura del objeto.",
+    "symptoms": [
+      "el rebote es rígido"
+    ],
+    "vaguePrompt": "Haz que rebote."
+  },
+  "ai-video-follow-through": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Continuación del movimiento",
+    "shortDef": "Las partes flexibles siguen moviéndose cuando el cuerpo se detiene.",
+    "whyItMatters": "Retrasa la parada para dar peso a cada parte.",
+    "symptoms": [
+      "todo se detiene a la vez"
+    ],
+    "vaguePrompt": "Haz que pare de forma natural."
+  },
+  "ai-video-secondary-action": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Acción secundaria",
+    "shortDef": "Un gesto menor acompaña la acción principal y revela personalidad.",
+    "whyItMatters": "Usa las manos para expresar emociones.",
+    "symptoms": [
+      "la actuación se siente vacía"
+    ],
+    "vaguePrompt": "Muestra sus nervios."
+  },
+  "ai-video-hair-physics": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Física del pelo",
+    "shortDef": "El cabello responde a la gravedad, al viento y al giro de la cabeza.",
+    "whyItMatters": "Describe el retraso de las puntas respecto a la raíz.",
+    "symptoms": [
+      "el pelo parece pegado"
+    ],
+    "vaguePrompt": "Anima el pelo."
+  },
+  "ai-video-cloth-simulation": {
+    "subCategory": "Movimiento y ritmo",
+    "localTerm": "Simulación de tela",
+    "shortDef": "La tela se dobla y se pliega por las fuerzas y el contacto.",
+    "whyItMatters": "Nombra el tejido y sus puntos de sujeción.",
+    "symptoms": [
+      "la capa parece una tabla"
+    ],
+    "vaguePrompt": "Haz ondear la capa."
+  },
+  "ai-video-sakuga": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Sakuga",
+    "shortDef": "Para los aficionados, un pasaje de animación especialmente hábil o expresivo.",
+    "whyItMatters": "Detalla la coreografía que merece más atención.",
+    "symptoms": [
+      "la pelea de anime no tiene energía"
+    ],
+    "vaguePrompt": "Haz épica la pelea."
+  },
+  "ai-video-smear-frame": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Fotograma de deformación",
+    "shortDef": "Un dibujo estira o repite una parte en movimiento para unir dos poses.",
+    "whyItMatters": "Reserva la distorsión para el instante más rápido.",
+    "symptoms": [
+      "las poses rápidas se ven inconexas"
+    ],
+    "vaguePrompt": "Dale fuerza al giro."
+  },
+  "ai-video-impact-frame": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Fotograma de impacto",
+    "shortDef": "Un destello gráfico de gran contraste sustituye al dibujo en el contacto.",
+    "whyItMatters": "Vuelve enseguida al color para marcar el golpe.",
+    "symptoms": [
+      "al impacto le falta fuerza"
+    ],
+    "vaguePrompt": "Refuerza el impacto."
+  },
+  "ai-video-speed-lines": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Líneas de velocidad",
+    "shortDef": "Trazos dibujados indican el sentido y la fuerza del movimiento.",
+    "whyItMatters": "Alinéalos con la trayectoria sin tapar la silueta.",
+    "symptoms": [
+      "el arranque parece lento"
+    ],
+    "vaguePrompt": "Dibuja la velocidad."
+  },
+  "ai-video-cel-shading": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Sombreado plano",
+    "shortDef": "Bordes definidos separan zonas uniformes de luz y sombra.",
+    "whyItMatters": "Indica cuántos tonos debe conservar el rostro.",
+    "symptoms": [
+      "parece 3D brillante"
+    ],
+    "vaguePrompt": "Dale aspecto de dibujo."
+  },
+  "ai-video-limited-animation": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Animación limitada",
+    "shortDef": "Solo se mueven ciertas partes y se conserva el resto del dibujo.",
+    "whyItMatters": "Elige el gesto mínimo que exprese la emoción.",
+    "symptoms": [
+      "la escena tranquila se mueve demasiado"
+    ],
+    "vaguePrompt": "Haz que parezca pensativa."
+  },
+  "ai-video-animating-on-twos": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Animación a dos",
+    "shortDef": "Cada dibujo dura dos fotogramas seguidos.",
+    "whyItMatters": "A 24 fotogramas por segundo se ven 12 dibujos por segundo.",
+    "symptoms": [
+      "animación demasiado fluida"
+    ],
+    "vaguePrompt": "Dale ritmo de anime."
+  },
+  "ai-video-anime-opening": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Apertura de anime",
+    "shortDef": "Una breve introducción musical presenta personajes y motivos en planos rítmicos.",
+    "whyItMatters": "Sincroniza apariciones con el pulso y repite un motivo.",
+    "symptoms": [
+      "la introducción parece aleatoria"
+    ],
+    "vaguePrompt": "Crea una apertura de anime."
+  },
+  "ai-video-chibi": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Chibi",
+    "shortDef": "Una figura pequeña tiene cabeza enorme y rasgos simplificados.",
+    "whyItMatters": "Define las proporciones para mantener su identidad.",
+    "symptoms": [
+      "la mascota es demasiado alta"
+    ],
+    "vaguePrompt": "Hazlo adorable."
+  },
+  "ai-video-mecha": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Mecha",
+    "shortDef": "Diseño de anime centrado en máquinas, a menudo robots gigantes pilotados.",
+    "whyItMatters": "Describe articulaciones y peso para que las piezas parezcan mecánicas.",
+    "symptoms": [
+      "el robot parece de goma"
+    ],
+    "vaguePrompt": "Muestra un robot gigante."
+  },
+  "ai-video-transformation-sequence": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Secuencia de transformación",
+    "shortDef": "Un personaje cambia de aspecto en varias etapas visibles.",
+    "whyItMatters": "Conserva un rasgo que conecte todas las fases.",
+    "symptoms": [
+      "el traje cambia de golpe"
+    ],
+    "vaguePrompt": "Transforma a la heroína."
+  },
+  "ai-video-painterly-background": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Fondo pictórico",
+    "shortDef": "Pinceladas visibles y capas de color dan al paisaje aspecto de pintura.",
+    "whyItMatters": "Separa el fondo pintado de los personajes animados a línea.",
+    "symptoms": [
+      "el paisaje parece una foto"
+    ],
+    "vaguePrompt": "Dale al pueblo un aire de sueño."
+  },
+  "ai-video-missile-circus": {
+    "subCategory": "Técnicas de anime",
+    "localTerm": "Danza de misiles",
+    "shortDef": "Muchos proyectiles serpentean alrededor de un objetivo y dejan estelas curvas.",
+    "whyItMatters": "Da al ojo un objetivo claro entre el caos.",
+    "symptoms": [
+      "los misiles van rectos"
+    ],
+    "vaguePrompt": "Crea una persecución aérea."
+  },
+  "ai-video-particle-effects": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Efectos de partículas",
+    "shortDef": "Muchos elementos pequeños en movimiento forman chispas, polvo o nieve.",
+    "whyItMatters": "Define origen, dirección y duración.",
+    "symptoms": [
+      "las chispas cubren la pantalla"
+    ],
+    "vaguePrompt": "Añade chispas."
+  },
+  "ai-video-volumetric-light": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Luz volumétrica",
+    "shortDef": "La niebla o el polvo dispersan la luz y la hacen visible en el aire.",
+    "whyItMatters": "Nombra la fuente y lo que flota en el aire.",
+    "symptoms": [
+      "el haz no se ve"
+    ],
+    "vaguePrompt": "Ilumina la niebla."
+  },
+  "ai-video-god-rays": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Rayos crepusculares",
+    "shortDef": "Los huecos entre nubes u objetos dividen la luz en haces visibles.",
+    "whyItMatters": "Coloca un obstáculo entre la luz y la bruma.",
+    "symptoms": [
+      "luz solar uniforme"
+    ],
+    "vaguePrompt": "Añade rayos de sol."
+  },
+  "ai-video-lens-flare": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Destello de lente",
+    "shortDef": "Una luz intensa crea reflejos o rayas dentro del objetivo.",
+    "whyItMatters": "Vincula el destello al paso de la luz.",
+    "symptoms": [
+      "reflejos al azar"
+    ],
+    "vaguePrompt": "Dale al sol un aire de cine."
+  },
+  "ai-video-bokeh": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Bokeh",
+    "shortDef": "Es el aspecto de las zonas desenfocadas, en especial los puntos de luz.",
+    "whyItMatters": "Describe forma y tamaño de las luces lejanas.",
+    "symptoms": [
+      "quiero círculos de luz suaves"
+    ],
+    "vaguePrompt": "Suaviza las luces."
+  },
+  "ai-video-film-grain": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Grano de película",
+    "shortDef": "Pequeñas motas irregulares imitan la textura de la película fotográfica.",
+    "whyItMatters": "Indica el tamaño para evitar ruido grueso.",
+    "symptoms": [
+      "el vídeo parece demasiado digital"
+    ],
+    "vaguePrompt": "Dale un aire antiguo."
+  },
+  "ai-video-chromatic-aberration": {
+    "subCategory": "Luz y efectos",
+    "localTerm": "Aberración cromática",
+    "shortDef": "Un ligero desfase de color crea franjas en bordes de alto contraste.",
+    "whyItMatters": "Limita el efecto a las esquinas para preservar el centro.",
+    "symptoms": [
+      "se separan los colores en toda la imagen"
+    ],
+    "vaguePrompt": "Distorsiona la lente."
+  }
+}

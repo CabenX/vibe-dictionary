@@ -12,6 +12,16 @@ export const DOMAINS: DomainMeta[] = [
     icon: 'gamepad-2',
   },
   {
+    id: 'ai-video',
+    name: { en: 'AI video & anime', fr: 'Vidéo IA & anime' },
+    tagline: { en: 'Direct the camera, keep characters consistent and animate a scene.', fr: 'Dirige la caméra, garde les mêmes personnages et anime une scène.' },
+    searchAliases: {
+      en: ['AI video generation', 'anime', 'cinematic prompt', 'Kling', 'Veo', 'Sora', 'Runway', 'Hailuo'],
+      fr: ['génération vidéo IA', 'anime', 'dessin animé', 'prompt cinéma', 'Kling', 'Veo', 'Sora', 'Runway', 'Hailuo'],
+    },
+    icon: 'clapperboard',
+  },
+  {
     id: 'web-ui',
     name: { en: 'Web / UI-UX', fr: 'Web / UI-UX' },
     tagline: { en: 'Describe a web interface.', fr: 'Décris une interface web.' },

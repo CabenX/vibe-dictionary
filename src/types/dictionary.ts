@@ -2,7 +2,7 @@
 export type CoreLocale = 'en' | 'fr'
 export type Locale = CoreLocale | 'es' | 'zh' | 'ja' | 'ko' | 'de' | 'pt' | 'ru' | 'ar'
 export type DomainId =
-  | 'web-ui' | 'ai-agents' | 'audio' | 'video' | 'gamedev'
+  | 'web-ui' | 'ai-agents' | 'audio' | 'video' | 'gamedev' | 'ai-video'
   | 'typography' | '3d-lighting' | 'motion-ui' | 'engineering' | 'copy-product'
 export type LocalizedText = Record<CoreLocale, string> & Partial<Record<Locale, string>>
 export type LocalizedList = Record<CoreLocale, string[]> & Partial<Record<Locale, string[]>>
@@ -27,7 +27,7 @@ export type TermMedia = {
   creator: string
   caption: LocalizedText
 } & (
-  | { kind: 'youtube'; videoId: string; start: number }
+  | { kind: 'youtube'; videoId: string; start: number; end?: number }
   /** `post` is added to the catalogs from src/data/x-posts.json, never written by hand. */
   | { kind: 'x'; url: string; post?: XPost }
   | { kind: 'link'; url: string }

@@ -2,6 +2,7 @@
 import { plural, type ExtraStrings } from './i18n'
 
 const es: ExtraStrings = {
+  media: { heading: 'Ejemplo', play: 'Reproducir vídeo', watch: 'Ver', post: 'Ver en X', example: 'Ver un ejemplo', credit: 'Fuente' },
   dir: 'ltr',
   loading: 'Cargando el diccionario',
   loadError: 'No se pudo cargar el diccionario.',
@@ -46,6 +47,7 @@ const es: ExtraStrings = {
 }
 
 const zh: ExtraStrings = {
+  media: { heading: '示例', play: '播放视频', watch: '观看', post: '在 X 上查看', example: '查看示例', credit: '来源' },
   dir: 'ltr',
   loading: '正在加载词典',
   loadError: '词典加载失败。',
@@ -90,6 +92,7 @@ const zh: ExtraStrings = {
 }
 
 const ja: ExtraStrings = {
+  media: { heading: '作例', play: '動画を再生', watch: '視聴', post: 'Xで見る', example: '作例を見る', credit: '出典' },
   dir: 'ltr',
   loading: '辞書を読み込んでいます',
   loadError: '辞書を読み込めませんでした。',
@@ -134,6 +137,7 @@ const ja: ExtraStrings = {
 }
 
 const ko: ExtraStrings = {
+  media: { heading: '예시', play: '동영상 재생', watch: '보기', post: 'X에서 보기', example: '예시 보기', credit: '출처' },
   dir: 'ltr',
   loading: '사전을 불러오는 중',
   loadError: '사전을 불러오지 못했습니다.',
@@ -178,6 +182,7 @@ const ko: ExtraStrings = {
 }
 
 const de: ExtraStrings = {
+  media: { heading: 'Beispiel', play: 'Video abspielen', watch: 'Ansehen', post: 'Auf X ansehen', example: 'Beispiel ansehen', credit: 'Quelle' },
   dir: 'ltr',
   loading: 'Wörterbuch wird geladen',
   loadError: 'Das Wörterbuch konnte nicht geladen werden.',
@@ -222,6 +227,7 @@ const de: ExtraStrings = {
 }
 
 const pt: ExtraStrings = {
+  media: { heading: 'Exemplo', play: 'Reproduzir vídeo', watch: 'Assistir', post: 'Ver no X', example: 'Ver exemplo', credit: 'Fonte' },
   dir: 'ltr',
   loading: 'Carregando o dicionário',
   loadError: 'Não foi possível carregar o dicionário.',
@@ -266,6 +272,7 @@ const pt: ExtraStrings = {
 }
 
 const ru: ExtraStrings = {
+  media: { heading: 'Пример', play: 'Воспроизвести видео', watch: 'Смотреть', post: 'Открыть в X', example: 'Посмотреть пример', credit: 'Источник' },
   dir: 'ltr',
   loading: 'Загрузка словаря',
   loadError: 'Не удалось загрузить словарь.',
@@ -310,6 +317,7 @@ const ru: ExtraStrings = {
 }
 
 const ar: ExtraStrings = {
+  media: { heading: 'مثال', play: 'تشغيل الفيديو', watch: 'شاهد', post: 'عرض على X', example: 'عرض مثال', credit: 'المصدر' },
   dir: 'rtl',
   loading: 'جارٍ تحميل القاموس',
   loadError: 'تعذّر تحميل القاموس.',

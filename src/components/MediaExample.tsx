@@ -4,8 +4,13 @@ import type { FlatTermMedia, Locale } from '../types/dictionary'
 
 type Props = { media: FlatTermMedia; labels: Strings['media']; locale: Locale }
 
+function timestamp(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
 export function MediaExample({ media, labels, locale }: Props) {
   const [playing, setPlaying] = useState(false)
+  const end = media.kind === 'youtube' ? media.end : undefined
   const original = media.kind === 'youtube'
     ? `https://www.youtube.com/watch?v=${media.videoId}&t=${media.start}s`
     : media.url
@@ -17,7 +22,7 @@ export function MediaExample({ media, labels, locale }: Props) {
         playing ? (
           <iframe
             className="media-video"
-            src={`https://www.youtube-nocookie.com/embed/${media.videoId}?start=${media.start}&autoplay=1`}
+            src={`https://www.youtube-nocookie.com/embed/${media.videoId}?start=${media.start}${end ? `&end=${end}` : ''}&autoplay=1`}
             title={media.caption}
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -67,12 +72,23 @@ export function MediaExample({ media, labels, locale }: Props) {
           <>
             <p><bdi>{media.caption}</bdi></p>
             <p>
-              {media.kind !== 'link' && <>{labels.credit}{' '}</>}
-              <a href={original} target="_blank" rel="noopener noreferrer">
-                {media.kind === 'link' && <>{labels.example}{' · '}</>}
-                <bdi>{media.creator}</bdi>
-                {media.kind === 'link' && ' ↗'}
-              </a>
+              {media.kind === 'youtube' && end !== undefined ? (
+                <>
+                  <a href={original} target="_blank" rel="noopener noreferrer">
+                    {labels.watch} <bdi dir="ltr">{timestamp(media.start)}–{timestamp(end)}</bdi> ↗
+                  </a>
+                  {' · '}{labels.credit} <bdi>{media.creator}</bdi>
+                </>
+              ) : (
+                <>
+                  {media.kind !== 'link' && <>{labels.credit}{' '}</>}
+                  <a href={original} target="_blank" rel="noopener noreferrer">
+                    {media.kind === 'link' && <>{labels.example}{' · '}</>}
+                    <bdi>{media.creator}</bdi>
+                    {media.kind === 'link' && ' ↗'}
+                  </a>
+                </>
+              )}
               {media.kind === 'image' && (
                 <>{' · '}<a href={media.licenseUrl} target="_blank" rel="noopener noreferrer">{media.license}</a></>
               )}
