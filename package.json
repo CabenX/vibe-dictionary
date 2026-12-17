@@ -7,6 +7,9 @@
     "node": "^22.18.0 || >=24"
   },
   "scripts": {
+    "pretest": "npm run generate:agent-assets",
+    "test": "node --test tests/*.test.mjs",
+    "check:parity": "npm run generate:agent-assets && node scripts/check-parity.mjs",
     "predev": "npm run generate:agent-assets",
     "dev": "vite",
     "generate:agent-assets": "node scripts/generate-agent-assets.mjs",

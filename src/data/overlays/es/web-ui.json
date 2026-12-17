@@ -1,0 +1,15 @@
+{
+  "liquid-glass": {
+    "subCategory": "Efectos visuales",
+    "shortDef": "El cristal refracta el fondo y sus bordes brillan al moverse, como en la interfaz de Apple.",
+    "whyItMatters": "Pide refracción y reflejos en los bordes además del desenfoque.",
+    "symptoms": [
+      "efecto cristal Apple",
+      "cristal que distorsiona",
+      "efecto de lente en el menú",
+      "barra flotante brillante",
+      "cristal mojado"
+    ],
+    "vaguePrompt": "Quiero la barra del nuevo iPhone."
+  }
+}

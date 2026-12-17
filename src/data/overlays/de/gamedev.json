@@ -1,0 +1,14 @@
+{
+  "variable-jump": {
+    "subCategory": "Spielersteuerung",
+    "shortDef": "Kurzes Tippen löst einen kleinen Sprung aus. Längeres Drücken lässt die Figur höher springen.",
+    "whyItMatters": "Die Tastendauer steuert die Sprunghöhe.",
+    "symptoms": [
+      "schwebender Sprung",
+      "immer gleiche Sprunghöhe",
+      "gedrückt halten für höheren Sprung",
+      "kleine Sprünge unmöglich",
+      "Plattformspiel"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "liquid-glass": {
+    "subCategory": "Visuelle Effekte",
+    "shortDef": "Glas bricht das Licht des Hintergrunds. Die Kanten glänzen bei Bewegung wie in Apples Oberfläche.",
+    "whyItMatters": "Fordert Lichtbrechung und Glanzkanten zusätzlich zur Unschärfe an.",
+    "symptoms": [
+      "Apple-Glaseffekt",
+      "verzerrendes Glas",
+      "Linseneffekt im Menü",
+      "glänzende schwebende Leiste",
+      "nasses Glas"
+    ],
+    "vaguePrompt": "Die Leiste soll wie beim neuen iPhone aussehen."
+  }
+}

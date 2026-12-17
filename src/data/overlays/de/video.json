@@ -1,0 +1,15 @@
+{
+  "cross-dissolve": {
+    "subCategory": "Schnittübergänge",
+    "shortDef": "Ein Bild blendet aus, während das nächste einblendet. Beide überlagern sich kurz.",
+    "whyItMatters": "Zeigt vergehende Zeit oder verbindet Szenen sanft mit wählbarer Dauer.",
+    "symptoms": [
+      "Videoübergang",
+      "weicher Übergang",
+      "Bilder verschmelzen",
+      "Zeit vergeht",
+      "Erinnerung"
+    ],
+    "vaguePrompt": "Die Bilder sollen sanft wechseln."
+  }
+}
