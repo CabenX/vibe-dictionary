@@ -1,0 +1,15 @@
+{
+  "liquid-glass": {
+    "subCategory": "Efeitos visuais",
+    "shortDef": "O vidro refrata o fundo e tem bordas brilhantes que reagem ao movimento, como na interface da Apple.",
+    "whyItMatters": "Pede refração e brilho nas bordas além do desfoque.",
+    "symptoms": [
+      "efeito vidro da Apple",
+      "vidro que distorce",
+      "efeito de lente no menu",
+      "barra flutuante brilhante",
+      "vidro molhado"
+    ],
+    "vaguePrompt": "Quero a barra do novo iPhone."
+  }
+}

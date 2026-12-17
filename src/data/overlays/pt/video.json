@@ -1,0 +1,15 @@
+{
+  "cross-dissolve": {
+    "subCategory": "Transições de edição",
+    "shortDef": "Uma imagem desaparece enquanto a próxima surge. As duas se sobrepõem por um instante.",
+    "whyItMatters": "Sugere a passagem do tempo e permite ajustar a duração da transição.",
+    "symptoms": [
+      "transição de vídeo",
+      "transição suave",
+      "imagens se misturam",
+      "passagem do tempo",
+      "lembrança"
+    ],
+    "vaguePrompt": "Suavize a troca de imagens."
+  }
+}

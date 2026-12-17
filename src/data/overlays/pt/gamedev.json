@@ -1,0 +1,14 @@
+{
+  "variable-jump": {
+    "subCategory": "Controles do jogador",
+    "shortDef": "Um toque rápido dá um pulo baixo. Segurar o botão permite pular mais alto.",
+    "whyItMatters": "A duração do toque controla a altura do pulo.",
+    "symptoms": [
+      "pulo flutuante",
+      "pulos sempre iguais",
+      "segurar para pular mais alto",
+      "não consigo dar pulos curtos",
+      "jogo de plataforma"
+    ]
+  }
+}

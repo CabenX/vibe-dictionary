@@ -1,0 +1,15 @@
+{
+  "vocal-presence": {
+    "subCategory": "Equalização",
+    "shortDef": "A faixa de 3 a 5 kHz destaca as consoantes e deixa a voz próxima e inteligível.",
+    "whyItMatters": "Melhora a clareza sem aumentar todo o volume da voz.",
+    "symptoms": [
+      "voz abafada",
+      "música cobre a voz",
+      "palavras difíceis de entender",
+      "voz distante",
+      "destacar a fala"
+    ],
+    "vaguePrompt": "Deixe a voz mais clara."
+  }
+}

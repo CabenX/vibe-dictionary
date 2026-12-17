@@ -7,6 +7,8 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   ko: '한국어', de: 'Deutsch', pt: 'Português (Brasil)', ru: 'Русский', ar: 'العربية',
 }
 const PARTIAL_COVERAGE: Partial<Record<Locale, (done: string, total: string) => string>> = {
+  zh: (done, total) => `已翻译 ${done} / ${total} 条。未翻译内容和可复制的提示词以英文显示。`,
+  ja: (done, total) => `全${total}件中${done}件を翻訳済みです。未翻訳の内容とコピー用プロンプトは英語です。`,
   es: (done, total) => `Traducción parcial: ${done} de ${total} fichas. El contenido sin traducir y los prompts para copiar están en inglés.`,
   ko: (done, total) => `일부 번역: 전체 ${total}개 항목 중 ${done}개를 번역했습니다. 미번역 내용과 복사할 프롬프트는 영어입니다.`,
   de: (done, total) => `Teilweise übersetzt: ${done} von ${total} Einträgen. Nicht übersetzte Inhalte und kopierbare Prompts sind auf Englisch.`,
@@ -160,10 +162,6 @@ const en = {
 
 export type Strings = typeof en
 
-// Strings not yet translated beyond en/fr fall back to English.
-type FallbackKey = 'stepsLabel' | 'steps' | 'copyLink' | 'media' | 'panel' | 'translator'
-export type ExtraStrings = Omit<Strings, FallbackKey>
-
 const fr: Strings = {
   dir: 'ltr',
   loading: 'Chargement du dictionnaire',
@@ -222,7 +220,7 @@ const fr: Strings = {
   footerInspired: 'Inspiré par l’idée de Poteto (connaître les mots d’un métier permet de décrire sa vision) et par You Are Probably Not Dumb.',
   footerLangs: (names, more) => `Disponible en : ${names}.${more ? ' D’autres langues arrivent.' : ''}`,
   madeBy: 'Fait par',
-  theme: { night: 'Night', paper: 'Paper' },
+  theme: { night: 'Nuit', paper: 'Papier' },
   themeLabel: 'Thème',
   langLabel: 'Langue',
   soon: 'Bientôt',
@@ -275,5 +273,5 @@ export const STRINGS: Partial<Record<Locale, Strings>> & Record<CoreLocale, Stri
 export async function loadStrings(locale: Locale) {
   if (STRINGS[locale]) return
   const { EXTRA_STRINGS } = await import('./i18n.extra.ts')
-  for (const [id, strings] of Object.entries(EXTRA_STRINGS)) STRINGS[id as Locale] = { ...en, ...strings }
+  for (const [id, strings] of Object.entries(EXTRA_STRINGS)) STRINGS[id as Locale] = strings
 }
