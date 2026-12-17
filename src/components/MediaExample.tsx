@@ -73,8 +73,8 @@ export function MediaExample({ media, labels, locale }: Props) {
               <a href={original} target="_blank" rel="noopener noreferrer">
                 {media.kind === 'link' && <>{labels.example}{' · '}</>}
                 <bdi>{media.creator}</bdi>
-                {media.kind === 'youtube' && <bdi dir="ltr"> · {timestamp(media.start)}
-                  {media.end != null && `–${timestamp(media.end)}`}</bdi>}
+                {media.kind === 'youtube' && <> · {labels.watch} <bdi dir="ltr">{timestamp(media.start)}
+                  {media.end != null && `–${timestamp(media.end)}`}</bdi> ↗</>}
                 {media.kind === 'link' && ' ↗'}
               </a>
               {media.kind === 'image' && (

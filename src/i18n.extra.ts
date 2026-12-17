@@ -60,6 +60,7 @@ const es: Strings = {
   ],
   copyLink: 'Copiar enlace',
   media: {
+    watch: 'Ver',
     heading: 'Ejemplo',
     play: 'Reproducir vídeo',
     post: 'Ver en X',
@@ -183,6 +184,7 @@ const zh: Strings = {
   ],
   copyLink: '复制链接',
   media: {
+    watch: '观看',
     heading: '示例',
     play: '播放视频',
     post: '在 X 上查看',
@@ -306,6 +308,7 @@ const ja: Strings = {
   ],
   copyLink: 'リンクをコピー',
   media: {
+    watch: '視聴',
     heading: '使用例',
     play: '動画を再生',
     post: 'X で見る',
@@ -429,6 +432,7 @@ const ko: Strings = {
   ],
   copyLink: '링크 복사',
   media: {
+    watch: '보기',
     heading: '예시',
     play: '동영상 재생',
     post: 'X에서 보기',
@@ -552,6 +556,7 @@ const de: Strings = {
   ],
   copyLink: 'Link kopieren',
   media: {
+    watch: 'Ansehen',
     heading: 'Beispiel',
     play: 'Video abspielen',
     post: 'Auf X ansehen',
@@ -675,6 +680,7 @@ const pt: Strings = {
   ],
   copyLink: 'Copiar link',
   media: {
+    watch: 'Assistir',
     heading: 'Exemplo',
     play: 'Reproduzir vídeo',
     post: 'Ver no X',
@@ -798,6 +804,7 @@ const ru: Strings = {
   ],
   copyLink: 'Копировать ссылку',
   media: {
+    watch: 'Смотреть',
     heading: 'Пример',
     play: 'Смотреть видео',
     post: 'Открыть в X',
@@ -921,6 +928,7 @@ const ar: Strings = {
   ],
   copyLink: 'نسخ الرابط',
   media: {
+    watch: 'شاهد',
     heading: 'مثال',
     play: 'تشغيل الفيديو',
     post: 'عرض على X',

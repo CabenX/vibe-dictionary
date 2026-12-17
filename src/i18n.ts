@@ -95,7 +95,7 @@ const en = {
   copyLink: 'Copy link',
   why: 'Why it matters',
   demoLoading: 'Loading demo',
-  media: { heading: 'See it', play: 'Play video', post: 'View on X', example: 'See an example', credit: 'Source' },
+  media: { heading: 'See it', play: 'Play video', watch: 'Watch', post: 'View on X', example: 'See an example', credit: 'Source' },
   translator: {
     label: 'Describe what feels wrong or what you want',
     placeholder: 'my jump feels floaty and hits feel weak',
@@ -202,7 +202,7 @@ const fr: Strings = {
   copyLink: 'Copier le lien',
   why: 'Pourquoi ça compte',
   demoLoading: 'Chargement de la démo',
-  media: { heading: 'À voir', play: 'Lire la vidéo', post: 'Voir sur X', example: 'Voir un exemple', credit: 'Source' },
+  media: { heading: 'À voir', play: 'Lire la vidéo', watch: 'Voir', post: 'Voir sur X', example: 'Voir un exemple', credit: 'Source' },
   translator: {
     label: 'Décris ce qui cloche ou ce que tu veux',
     placeholder: 'mon saut flotte et les coups manquent d’impact',

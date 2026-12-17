@@ -1,0 +1,652 @@
+{
+  "ai-video-image-to-video": {
+    "subCategory": "영상 생성",
+    "localTerm": "이미지로 영상 생성",
+    "shortDef": "정지 이미지가 첫 화면이 되고 글로 다음 움직임을 지시한다.",
+    "whyItMatters": "움직일 부분과 고정할 부분을 구분한다.",
+    "symptoms": [
+      "그림이 움직이지 않음"
+    ],
+    "vaguePrompt": "그림을 움직여 줘."
+  },
+  "ai-video-text-to-video": {
+    "subCategory": "영상 생성",
+    "localTerm": "텍스트로 영상 생성",
+    "shortDef": "시작 이미지 없이 글만으로 장면과 동작을 만든다.",
+    "whyItMatters": "끝이 분명한 동작 하나를 정한다.",
+    "symptoms": [
+      "이야기 구상만 있음"
+    ],
+    "vaguePrompt": "판타지 영상을 만들어 줘."
+  },
+  "ai-video-start-and-end-frames": {
+    "subCategory": "영상 생성",
+    "localTerm": "시작 프레임과 끝 프레임",
+    "shortDef": "두 이미지로 한 숏의 첫 화면과 마지막 화면을 정한다.",
+    "whyItMatters": "화면이 튀지 않게 중간 경로를 설명한다.",
+    "symptoms": [
+      "마지막 자세가 다름"
+    ],
+    "vaguePrompt": "두 그림을 이어 줘."
+  },
+  "ai-video-reference-image": {
+    "subCategory": "영상 생성",
+    "localTerm": "참조 이미지",
+    "shortDef": "사람이나 물체, 장소의 생김새를 정하는 데 참고하는 그림이다.",
+    "whyItMatters": "자세를 바꿀 수 있도록 유지할 특징을 짚는다.",
+    "symptoms": [
+      "사진을 통째로 따라 함"
+    ],
+    "vaguePrompt": "내 사진을 참고해 줘."
+  },
+  "ai-video-character-consistency": {
+    "subCategory": "영상 생성",
+    "localTerm": "캐릭터 일관성",
+    "shortDef": "각도나 숏이 바뀌어도 인물의 특징이 유지되는 성질이다.",
+    "whyItMatters": "숏마다 눈에 띄는 특징을 반복한다.",
+    "symptoms": [
+      "장면마다 얼굴이 바뀜"
+    ],
+    "vaguePrompt": "같은 인물로 유지해 줘."
+  },
+  "ai-video-temporal-consistency": {
+    "subCategory": "영상 생성",
+    "localTerm": "시간적 일관성",
+    "shortDef": "장면이 움직여도 프레임 사이에서 세부 모습이 안정적으로 유지된다.",
+    "whyItMatters": "움직여도 형태가 유지될 무늬를 지정한다.",
+    "symptoms": [
+      "질감이 깜빡임"
+    ],
+    "vaguePrompt": "깜빡임을 없애 줘."
+  },
+  "ai-video-seed": {
+    "subCategory": "영상 생성",
+    "localTerm": "시드",
+    "shortDef": "지원하는 생성기에서 초기 난수 상태를 정하는 숫자다.",
+    "whyItMatters": "고정하면 한 가지 변화를 비교하기 쉽지만 결과는 달라질 수 있다.",
+    "symptoms": [
+      "시험할 때마다 다 달라짐"
+    ],
+    "vaguePrompt": "조명을 바꿔 봐."
+  },
+  "ai-video-negative-prompt": {
+    "subCategory": "영상 생성",
+    "localTerm": "네거티브 프롬프트",
+    "shortDef": "지원하는 도구에서 피할 요소를 적는 별도 입력란이다.",
+    "whyItMatters": "동작은 본문에 쓰고 제외할 요소를 분리한다.",
+    "symptoms": [
+      "원치 않는 글자가 생김"
+    ],
+    "vaguePrompt": "화면을 정리해 줘."
+  },
+  "ai-video-motion-brush": {
+    "subCategory": "영상 생성",
+    "localTerm": "모션 브러시",
+    "shortDef": "이미지에서 움직일 영역을 칠해 지정하는 기능이다.",
+    "whyItMatters": "움직일 부분을 선택한 뒤 경로를 쓴다.",
+    "symptoms": [
+      "사진 전체가 움직임"
+    ],
+    "vaguePrompt": "깃발을 움직여 줘."
+  },
+  "ai-video-multi-shot-prompt": {
+    "subCategory": "영상 생성",
+    "localTerm": "멀티숏 프롬프트",
+    "shortDef": "하나의 지시문으로 장면을 여러 숏으로 나눈다.",
+    "whyItMatters": "각 숏에 번호를 붙이고 같은 소품으로 연결한다.",
+    "symptoms": [
+      "장면이 뒤섞임"
+    ],
+    "vaguePrompt": "발견하는 장면을 보여 줘."
+  },
+  "ai-video-lip-sync": {
+    "subCategory": "영상 생성",
+    "localTerm": "립싱크",
+    "shortDef": "입 모양이 목소리의 발음과 쉼에 맞춰 바뀐다.",
+    "whyItMatters": "입술이 보이게 하고 대사 중간에 쉼을 넣는다.",
+    "symptoms": [
+      "소리보다 입이 먼저 움직임"
+    ],
+    "vaguePrompt": "말하게 해 줘."
+  },
+  "ai-video-seamless-loop": {
+    "subCategory": "영상 생성",
+    "localTerm": "끊김 없는 반복",
+    "shortDef": "마지막 동작이 첫 동작으로 자연스럽게 이어진다.",
+    "whyItMatters": "연결 지점의 위치와 속도, 방향을 맞춘다.",
+    "symptoms": [
+      "반복할 때 화면이 튐"
+    ],
+    "vaguePrompt": "반복해 줘."
+  },
+  "ai-video-frame-interpolation": {
+    "subCategory": "영상 생성",
+    "localTerm": "프레임 보간",
+    "shortDef": "기존 프레임 사이의 화면을 추정해 움직임을 부드럽게 한다.",
+    "whyItMatters": "윤곽이 교차할 때 왜곡되는지 살핀다.",
+    "symptoms": [
+      "느린 재생이 끊김"
+    ],
+    "vaguePrompt": "부드럽게 해 줘."
+  },
+  "ai-video-video-upscaling": {
+    "subCategory": "영상 생성",
+    "localTerm": "영상 업스케일링",
+    "shortDef": "기존 영상의 가로와 세로 픽셀 수를 늘리는 처리다.",
+    "whyItMatters": "세부 묘사가 늘어도 가는 선은 흔들리지 않게 한다.",
+    "symptoms": [
+      "가는 선이 깨짐"
+    ],
+    "vaguePrompt": "화질을 높여 줘."
+  },
+  "ai-video-dolly-zoom": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "돌리 줌",
+    "shortDef": "카메라 이동과 반대로 줌을 조절해 피사체 크기를 유지하면서 원근감을 바꾼다.",
+    "whyItMatters": "피사체 크기를 고정하고 배경 변화를 쓴다.",
+    "symptoms": [
+      "배경을 늘이고 싶음"
+    ],
+    "vaguePrompt": "복도가 아찔하게 보여야 해."
+  },
+  "ai-video-orbit-shot": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "오비트 숏",
+    "shortDef": "피사체를 계속 바라보며 카메라가 주위를 돈다.",
+    "whyItMatters": "회전 각도와 끝나는 위치를 정한다.",
+    "symptoms": [
+      "카메라 대신 인물이 회전함"
+    ],
+    "vaguePrompt": "인물 주위를 돌아 줘."
+  },
+  "ai-video-crash-zoom": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "크래시 줌",
+    "shortDef": "넓은 화면에서 순식간에 확대된 화면으로 들어간다.",
+    "whyItMatters": "확대할 대상과 멈출 때를 정한다.",
+    "symptoms": [
+      "줌이 너무 느림"
+    ],
+    "vaguePrompt": "빨리 확대해 줘."
+  },
+  "ai-video-whip-pan": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "휩 팬",
+    "shortDef": "카메라를 옆으로 빠르게 돌려 화면이 잠시 줄처럼 흐려진다.",
+    "whyItMatters": "두 대상과 회전 방향을 밝힌다.",
+    "symptoms": [
+      "다음 대상으로 너무 늦게 넘어감"
+    ],
+    "vaguePrompt": "빨리 돌려 줘."
+  },
+  "ai-video-tracking-shot": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "트래킹 숏",
+    "shortDef": "움직이는 피사체를 따라 카메라도 이동한다.",
+    "whyItMatters": "속도를 맞추고 거리를 지정한다.",
+    "symptoms": [
+      "주자가 화면 밖으로 나감"
+    ],
+    "vaguePrompt": "주자를 따라가 줘."
+  },
+  "ai-video-push-in": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "푸시인",
+    "shortDef": "카메라 자체가 피사체에 다가가며 원근감이 바뀐다.",
+    "whyItMatters": "지나치는 물체를 앞쪽에 배치한다.",
+    "symptoms": [
+      "화면만 커짐"
+    ],
+    "vaguePrompt": "더 다가가 줘."
+  },
+  "ai-video-pull-back": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "풀백",
+    "shortDef": "카메라가 뒤로 물러나며 주변을 드러낸다.",
+    "whyItMatters": "화면에 새로 들어올 것을 쓴다.",
+    "symptoms": [
+      "주변이 안 보임"
+    ],
+    "vaguePrompt": "거리를 보여 줘."
+  },
+  "ai-video-tilt-up": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "틸트 업",
+    "shortDef": "카메라 위치를 고정하고 위로 기울인다.",
+    "whyItMatters": "낮은 시작점과 높은 끝점을 고른다.",
+    "symptoms": [
+      "카메라가 땅에서 뜸"
+    ],
+    "vaguePrompt": "위를 봐 줘."
+  },
+  "ai-video-crane-shot": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "크레인 숏",
+    "shortDef": "카메라가 공간을 오르내리며 장면의 규모를 보여 준다.",
+    "whyItMatters": "무엇을 넘어 올라갈지 정한다.",
+    "symptoms": [
+      "인파가 무대를 가림"
+    ],
+    "vaguePrompt": "축제 전체를 보여 줘."
+  },
+  "ai-video-fly-through": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "플라이스루",
+    "shortDef": "카메라가 틈을 지나 다른 공간으로 끊김 없이 들어간다.",
+    "whyItMatters": "통과할 곳과 그 너머의 풍경을 묘사한다.",
+    "symptoms": [
+      "창문 앞에서 멈춤"
+    ],
+    "vaguePrompt": "안으로 들어가 줘."
+  },
+  "ai-video-handheld-shot": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "핸드헬드 숏",
+    "shortDef": "작고 불규칙한 흔들림으로 손에 들고 찍은 느낌을 낸다.",
+    "whyItMatters": "동작이 잘 보이도록 흔들림을 조절한다.",
+    "symptoms": [
+      "카메라가 기계적임"
+    ],
+    "vaguePrompt": "현실감을 줘."
+  },
+  "ai-video-locked-off-shot": {
+    "subCategory": "카메라 움직임",
+    "localTerm": "고정 숏",
+    "shortDef": "카메라는 완전히 멈추고 화면 안에서만 동작이 일어난다.",
+    "whyItMatters": "장면의 특정 부분에만 움직임을 준다.",
+    "symptoms": [
+      "카메라가 저절로 밀림"
+    ],
+    "vaguePrompt": "가만히 있어 줘."
+  },
+  "ai-video-low-angle": {
+    "subCategory": "구도와 초점",
+    "localTerm": "로 앵글",
+    "shortDef": "낮은 곳에서 피사체를 올려다본다.",
+    "whyItMatters": "인물을 크고 위압적으로 보이게 한다.",
+    "symptoms": [
+      "거인이 작아 보임"
+    ],
+    "vaguePrompt": "강해 보이게 해 줘."
+  },
+  "ai-video-dutch-angle": {
+    "subCategory": "구도와 초점",
+    "localTerm": "더치 앵글",
+    "shortDef": "카메라가 한쪽으로 기울어 수평선이 비스듬해진다.",
+    "whyItMatters": "기울기를 유지하면 흔들지 않고 불안감을 준다.",
+    "symptoms": [
+      "구도가 너무 안정적임"
+    ],
+    "vaguePrompt": "불안하게 해 줘."
+  },
+  "ai-video-overhead-shot": {
+    "subCategory": "구도와 초점",
+    "localTerm": "수직 부감",
+    "shortDef": "바로 위에서 지면을 향해 수직으로 찍는다.",
+    "whyItMatters": "동선과 무늬가 잘 보인다.",
+    "symptoms": [
+      "지도처럼 보고 싶음"
+    ],
+    "vaguePrompt": "위에서 찍어 줘."
+  },
+  "ai-video-pov-shot": {
+    "subCategory": "구도와 초점",
+    "localTerm": "시점 숏",
+    "shortDef": "인물이 직접 보는 광경을 화면에 담는다.",
+    "whyItMatters": "가장자리에 손이나 소품을 넣어 누구의 시점인지 알린다.",
+    "symptoms": [
+      "탐험가의 등이 보임"
+    ],
+    "vaguePrompt": "숲에 들어온 느낌을 줘."
+  },
+  "ai-video-over-the-shoulder-shot": {
+    "subCategory": "구도와 초점",
+    "localTerm": "오버 더 숄더 숏",
+    "shortDef": "한 사람의 어깨 너머로 다른 사람을 찍는다.",
+    "whyItMatters": "어깨를 조금 남겨 대화 상대를 연결한다.",
+    "symptoms": [
+      "대화가 따로 노는 느낌"
+    ],
+    "vaguePrompt": "대화를 보여 줘."
+  },
+  "ai-video-rack-focus": {
+    "subCategory": "구도와 초점",
+    "localTerm": "초점 이동",
+    "shortDef": "한 숏 안에서 거리가 다른 대상으로 초점이 옮겨 간다.",
+    "whyItMatters": "처음과 끝에 선명할 대상을 정한다.",
+    "symptoms": [
+      "엉뚱한 곳에 초점이 맞음"
+    ],
+    "vaguePrompt": "초점을 바꿔 줘."
+  },
+  "ai-video-shallow-depth-of-field": {
+    "subCategory": "구도와 초점",
+    "localTerm": "얕은 피사계 심도",
+    "shortDef": "앞뒤로 좁은 범위에만 초점이 맞는다.",
+    "whyItMatters": "복잡한 배경에서 선명하게 보일 특징을 고른다.",
+    "symptoms": [
+      "배경이 시선을 뺏음"
+    ],
+    "vaguePrompt": "배경을 흐려 줘."
+  },
+  "ai-video-fisheye-lens": {
+    "subCategory": "구도와 초점",
+    "localTerm": "어안 렌즈",
+    "shortDef": "가장자리의 직선을 휘게 만드는 초광각 렌즈다.",
+    "whyItMatters": "대상을 가까이 두어 중앙을 과장한다.",
+    "symptoms": [
+      "문구멍 화면이 평면적임"
+    ],
+    "vaguePrompt": "더 넓게 찍어 줘."
+  },
+  "ai-video-slow-motion": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "슬로 모션",
+    "shortDef": "한 동작을 실제보다 오래 보여 준다.",
+    "whyItMatters": "평소 놓치기 쉬운 짧은 순간을 고른다.",
+    "symptoms": [
+      "물보라가 너무 빨리 끝남"
+    ],
+    "vaguePrompt": "느리게 해 줘."
+  },
+  "ai-video-speed-ramp": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "스피드 램프",
+    "shortDef": "동작 도중 영상 속도가 서서히 빨라지거나 느려진다.",
+    "whyItMatters": "속도가 바뀌는 기준 동작을 정한다.",
+    "symptoms": [
+      "장면 전체가 느림"
+    ],
+    "vaguePrompt": "속도를 바꿔 줘."
+  },
+  "ai-video-motion-blur": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "모션 블러",
+    "shortDef": "빠른 동작이 한 프레임에 경로를 따라 흐릿한 잔상을 남긴다.",
+    "whyItMatters": "흐려질 윤곽과 선명할 윤곽을 구분한다.",
+    "symptoms": [
+      "빠른 움직임이 뚝뚝 끊김"
+    ],
+    "vaguePrompt": "속도감을 줘."
+  },
+  "ai-video-hyperlapse": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "하이퍼랩스",
+    "shortDef": "카메라가 이동하는 동안 시간이 빠르게 흐른다.",
+    "whyItMatters": "이동 경로와 고정된 목표를 정한다.",
+    "symptoms": [
+      "빠른 영상인데 시점이 고정됨"
+    ],
+    "vaguePrompt": "여정을 빠르게 보여 줘."
+  },
+  "ai-video-keyframe": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "키프레임",
+    "shortDef": "움직임의 주요 자세나 상태를 정하는 프레임이다.",
+    "whyItMatters": "거쳐야 할 자세를 지정한다.",
+    "symptoms": [
+      "중요한 자세가 빠짐"
+    ],
+    "vaguePrompt": "점프를 움직여 줘."
+  },
+  "ai-video-anticipation": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "준비 동작",
+    "shortDef": "주요 동작을 미리 알려 주는 움직임이다.",
+    "whyItMatters": "반대 방향의 작은 몸짓으로 다음 동작을 예고한다.",
+    "symptoms": [
+      "주먹이 갑자기 나감"
+    ],
+    "vaguePrompt": "주먹에 무게감을 줘."
+  },
+  "ai-video-squash-and-stretch": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "눌림과 늘어남",
+    "shortDef": "부피를 거의 유지하면서 모양을 압축하거나 늘린다.",
+    "whyItMatters": "변형 정도로 물체의 부드러움을 나타낸다.",
+    "symptoms": [
+      "딱딱하게 튐"
+    ],
+    "vaguePrompt": "탄력 있게 튀겨 줘."
+  },
+  "ai-video-follow-through": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "후속 동작",
+    "shortDef": "몸이 멈춰도 느슨한 부분은 계속 움직인다.",
+    "whyItMatters": "멈추는 시점을 달리해 무게를 표현한다.",
+    "symptoms": [
+      "모든 부분이 동시에 멈춤"
+    ],
+    "vaguePrompt": "자연스럽게 멈춰 줘."
+  },
+  "ai-video-secondary-action": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "보조 동작",
+    "shortDef": "작은 몸짓이 주요 동작을 돕고 성격을 드러낸다.",
+    "whyItMatters": "손동작으로 감정을 나타낸다.",
+    "symptoms": [
+      "연기가 밋밋함"
+    ],
+    "vaguePrompt": "긴장한 모습을 보여 줘."
+  },
+  "ai-video-hair-physics": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "머리카락 물리 효과",
+    "shortDef": "중력과 바람, 머리 움직임에 따라 머리카락이 반응한다.",
+    "whyItMatters": "뿌리보다 끝이 늦게 움직이도록 쓴다.",
+    "symptoms": [
+      "머리카락이 붙어 보임"
+    ],
+    "vaguePrompt": "머리카락을 움직여 줘."
+  },
+  "ai-video-cloth-simulation": {
+    "subCategory": "움직임과 타이밍",
+    "localTerm": "천 시뮬레이션",
+    "shortDef": "천이 힘과 접촉에 따라 휘고 접힌다.",
+    "whyItMatters": "소재와 고정 위치를 지정한다.",
+    "symptoms": [
+      "망토가 판자 같음"
+    ],
+    "vaguePrompt": "망토를 날려 줘."
+  },
+  "ai-video-sakuga": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "사쿠가",
+    "shortDef": "팬들이 기교나 표현력이 특히 뛰어난 작화 장면을 이르는 말이다.",
+    "whyItMatters": "공들여 보여 줄 동작을 자세히 쓴다.",
+    "symptoms": [
+      "애니 격투에 힘이 없음"
+    ],
+    "vaguePrompt": "멋진 싸움을 보여 줘."
+  },
+  "ai-video-smear-frame": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "스미어 프레임",
+    "shortDef": "움직이는 부분을 잠깐 늘이거나 겹쳐 그려 두 자세를 잇는다.",
+    "whyItMatters": "가장 빠른 순간에만 변형한다.",
+    "symptoms": [
+      "빠른 자세가 따로 보임"
+    ],
+    "vaguePrompt": "재빠르게 휘둘러 줘."
+  },
+  "ai-video-impact-frame": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "임팩트 프레임",
+    "shortDef": "접촉 순간에 대비가 강한 그림을 짧게 끼워 넣는다.",
+    "whyItMatters": "바로 원래 장면으로 돌아와 타격을 강조한다.",
+    "symptoms": [
+      "충격이 약함"
+    ],
+    "vaguePrompt": "타격감을 높여 줘."
+  },
+  "ai-video-speed-lines": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "속도선",
+    "shortDef": "그려 넣은 선으로 동작의 방향과 힘을 보여 준다.",
+    "whyItMatters": "경로에 맞춰 그리고 윤곽을 가리지 않는다.",
+    "symptoms": [
+      "돌진이 느려 보임"
+    ],
+    "vaguePrompt": "속도를 그려 줘."
+  },
+  "ai-video-cel-shading": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "셀 셰이딩",
+    "shortDef": "경계가 뚜렷한 단색 면으로 빛과 그림자를 나눈다.",
+    "whyItMatters": "움직이는 얼굴에 사용할 명암 단계를 정한다.",
+    "symptoms": [
+      "반짝이는 3D 같음"
+    ],
+    "vaguePrompt": "그림처럼 해 줘."
+  },
+  "ai-video-limited-animation": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "리미티드 애니메이션",
+    "shortDef": "그림 대부분을 유지하고 일부만 움직인다.",
+    "whyItMatters": "감정을 전달하는 작은 동작을 고른다.",
+    "symptoms": [
+      "조용한 장면에 움직임이 많음"
+    ],
+    "vaguePrompt": "생각에 잠기게 해 줘."
+  },
+  "ai-video-animating-on-twos": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "2프레임 촬영",
+    "shortDef": "한 장의 그림을 두 프레임 연속 보여 준다.",
+    "whyItMatters": "초당 24프레임이면 그림은 초당 12장이다.",
+    "symptoms": [
+      "움직임이 너무 매끄러움"
+    ],
+    "vaguePrompt": "애니 리듬을 살려 줘."
+  },
+  "ai-video-anime-opening": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "애니 오프닝",
+    "shortDef": "음악에 맞춘 짧은 장면으로 등장인물과 이야기의 소재를 소개한다.",
+    "whyItMatters": "박자에 맞춰 등장시키고 같은 소재를 반복한다.",
+    "symptoms": [
+      "도입부가 무작위로 보임"
+    ],
+    "vaguePrompt": "애니 오프닝을 만들어 줘."
+  },
+  "ai-video-chibi": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "치비",
+    "shortDef": "머리가 크고 이목구비를 단순화한 작은 캐릭터다.",
+    "whyItMatters": "머리와 몸의 비율을 정해 특징을 유지한다.",
+    "symptoms": [
+      "마스코트 키가 너무 큼"
+    ],
+    "vaguePrompt": "귀엽게 해 줘."
+  },
+  "ai-video-mecha": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "메카",
+    "shortDef": "기계 중심의 애니 디자인으로 거대한 유인 로봇이 대표적이다.",
+    "whyItMatters": "관절과 무게를 묘사해 기계처럼 움직이게 한다.",
+    "symptoms": [
+      "로봇이 고무 같음"
+    ],
+    "vaguePrompt": "거대 로봇을 보여 줘."
+  },
+  "ai-video-transformation-sequence": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "변신 장면",
+    "shortDef": "인물의 외모가 여러 단계를 거쳐 변하는 모습을 보여 준다.",
+    "whyItMatters": "변하지 않는 특징으로 각 단계를 잇는다.",
+    "symptoms": [
+      "의상이 한 번에 바뀜"
+    ],
+    "vaguePrompt": "주인공을 변신시켜 줘."
+  },
+  "ai-video-painterly-background": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "회화풍 배경",
+    "shortDef": "붓 자국과 겹친 색으로 풍경을 그림처럼 표현한다.",
+    "whyItMatters": "채색한 배경과 움직이는 선화를 구분한다.",
+    "symptoms": [
+      "풍경이 사진 같음"
+    ],
+    "vaguePrompt": "마을을 몽환적으로 해 줘."
+  },
+  "ai-video-missile-circus": {
+    "subCategory": "애니메이션 기법",
+    "localTerm": "미사일 서커스",
+    "shortDef": "수많은 발사체가 표적 주위를 휘돌며 곡선 자취를 남긴다.",
+    "whyItMatters": "복잡한 화면에서 눈으로 좇을 목표를 하나 정한다.",
+    "symptoms": [
+      "미사일이 직진만 함"
+    ],
+    "vaguePrompt": "공중 추격전을 만들어 줘."
+  },
+  "ai-video-particle-effects": {
+    "subCategory": "빛과 효과",
+    "localTerm": "입자 효과",
+    "shortDef": "작은 요소를 많이 움직여 불꽃이나 먼지, 눈을 표현한다.",
+    "whyItMatters": "발생 지점과 방향, 지속 시간을 정한다.",
+    "symptoms": [
+      "불꽃이 화면을 덮음"
+    ],
+    "vaguePrompt": "불꽃을 더해 줘."
+  },
+  "ai-video-volumetric-light": {
+    "subCategory": "빛과 효과",
+    "localTerm": "볼류메트릭 조명",
+    "shortDef": "안개나 먼지가 빛을 산란시켜 공중에 빛이 보인다.",
+    "whyItMatters": "광원과 공기 중에 떠 있는 물질을 정한다.",
+    "symptoms": [
+      "광선이 안 보임"
+    ],
+    "vaguePrompt": "안개를 빛나게 해 줘."
+  },
+  "ai-video-god-rays": {
+    "subCategory": "빛과 효과",
+    "localTerm": "빛내림",
+    "shortDef": "구름이나 물체 틈을 지난 빛이 여러 줄기로 보인다.",
+    "whyItMatters": "광원과 안개 사이에 가림막을 둔다.",
+    "symptoms": [
+      "햇빛이 균일함"
+    ],
+    "vaguePrompt": "햇살을 더해 줘."
+  },
+  "ai-video-lens-flare": {
+    "subCategory": "빛과 효과",
+    "localTerm": "렌즈 플레어",
+    "shortDef": "강한 빛이 렌즈 내부에서 반사되어 줄이나 잔상이 생긴다.",
+    "whyItMatters": "광원이 지나는 순간에 맞춘다.",
+    "symptoms": [
+      "반사가 무작위로 생김"
+    ],
+    "vaguePrompt": "영화 같은 햇빛을 줘."
+  },
+  "ai-video-bokeh": {
+    "subCategory": "빛과 효과",
+    "localTerm": "보케",
+    "shortDef": "초점이 벗어난 부분, 특히 흐려진 밝은 점의 모양을 말한다.",
+    "whyItMatters": "먼 불빛의 크기와 형태를 쓴다.",
+    "symptoms": [
+      "부드러운 빛망울이 필요함"
+    ],
+    "vaguePrompt": "불빛을 부드럽게 해 줘."
+  },
+  "ai-video-film-grain": {
+    "subCategory": "빛과 효과",
+    "localTerm": "필름 그레인",
+    "shortDef": "불규칙하고 작은 입자로 사진 필름의 질감을 흉내 낸다.",
+    "whyItMatters": "거친 잡음을 피하려면 입자 크기를 지정한다.",
+    "symptoms": [
+      "영상이 너무 디지털 느낌"
+    ],
+    "vaguePrompt": "복고풍으로 해 줘."
+  },
+  "ai-video-chromatic-aberration": {
+    "subCategory": "빛과 효과",
+    "localTerm": "색수차",
+    "shortDef": "색이 조금 어긋나 명암 차가 큰 윤곽에 가느다란 색 띠가 생긴다.",
+    "whyItMatters": "가장자리에만 적용해 중앙을 선명하게 둔다.",
+    "symptoms": [
+      "화면 전체의 색이 분리됨"
+    ],
+    "vaguePrompt": "렌즈를 왜곡해 줘."
+  }
+}

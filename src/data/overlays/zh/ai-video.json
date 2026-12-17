@@ -1,0 +1,652 @@
+{
+  "ai-video-image-to-video": {
+    "subCategory": "视频生成",
+    "localTerm": "图生视频",
+    "shortDef": "用一张静止图作为开场画面，用文字说明接下来怎么动。",
+    "whyItMatters": "分别描述运动和静止的部分。",
+    "symptoms": [
+      "插画一动不动"
+    ],
+    "vaguePrompt": "让画动起来。"
+  },
+  "ai-video-text-to-video": {
+    "subCategory": "视频生成",
+    "localTerm": "文生视频",
+    "shortDef": "仅凭文字描述生成场景和动作，无需起始图片。",
+    "whyItMatters": "给主体安排一个有明确终点的动作。",
+    "symptoms": [
+      "只有故事创意"
+    ],
+    "vaguePrompt": "做一段奇幻视频。"
+  },
+  "ai-video-start-and-end-frames": {
+    "subCategory": "视频生成",
+    "localTerm": "首尾帧",
+    "shortDef": "用两张图指定镜头的起始和结束画面。",
+    "whyItMatters": "说明中间的运动路径以免跳变。",
+    "symptoms": [
+      "最后的姿势不对"
+    ],
+    "vaguePrompt": "把两张图连起来。"
+  },
+  "ai-video-reference-image": {
+    "subCategory": "视频生成",
+    "localTerm": "参考图",
+    "shortDef": "用输入图片引导人物、物体或场景的外观。",
+    "whyItMatters": "指出要保留的细节，让姿势可以改变。",
+    "symptoms": [
+      "整张照片都被照搬了"
+    ],
+    "vaguePrompt": "参考我的照片。"
+  },
+  "ai-video-character-consistency": {
+    "subCategory": "视频生成",
+    "localTerm": "角色一致性",
+    "shortDef": "人物在不同镜头和角度下保留相同的识别特征。",
+    "whyItMatters": "每个镜头都重复几个醒目的特征。",
+    "symptoms": [
+      "切换镜头就变脸"
+    ],
+    "vaguePrompt": "让她保持原样。"
+  },
+  "ai-video-temporal-consistency": {
+    "subCategory": "视频生成",
+    "localTerm": "时间一致性",
+    "shortDef": "场景运动时，相邻帧的细节保持稳定。",
+    "whyItMatters": "选定一个运动中不能变形的图案。",
+    "symptoms": [
+      "纹理闪烁"
+    ],
+    "vaguePrompt": "消除闪烁。"
+  },
+  "ai-video-seed": {
+    "subCategory": "视频生成",
+    "localTerm": "随机种子",
+    "shortDef": "部分生成器用一个数字设定初始随机状态。",
+    "whyItMatters": "固定种子便于对比单项改动，结果仍可能不同。",
+    "symptoms": [
+      "每次测试都全变了"
+    ],
+    "vaguePrompt": "换种光线试试。"
+  },
+  "ai-video-negative-prompt": {
+    "subCategory": "视频生成",
+    "localTerm": "负面提示词",
+    "shortDef": "部分工具提供单独的输入框，列出要避免的内容。",
+    "whyItMatters": "动作写在主提示词里，排除项分开写。",
+    "symptoms": [
+      "画面莫名出现文字"
+    ],
+    "vaguePrompt": "清理画面。"
+  },
+  "ai-video-motion-brush": {
+    "subCategory": "视频生成",
+    "localTerm": "运动笔刷",
+    "shortDef": "涂抹图片的局部，指定要运动的区域。",
+    "whyItMatters": "先选中运动部分，再描述路径。",
+    "symptoms": [
+      "整张照片都在动"
+    ],
+    "vaguePrompt": "让旗子飘动。"
+  },
+  "ai-video-multi-shot-prompt": {
+    "subCategory": "视频生成",
+    "localTerm": "多镜头提示词",
+    "shortDef": "用一条指令把一段剧情分成多个镜头。",
+    "whyItMatters": "给镜头编号并保留一个共同物件。",
+    "symptoms": [
+      "多个场景混在一起"
+    ],
+    "vaguePrompt": "拍出发现宝物的过程。"
+  },
+  "ai-video-lip-sync": {
+    "subCategory": "视频生成",
+    "localTerm": "口型同步",
+    "shortDef": "嘴形跟随语音的发音和停顿变化。",
+    "whyItMatters": "让嘴唇清晰可见，给台词留一次停顿。",
+    "symptoms": [
+      "嘴比声音先动"
+    ],
+    "vaguePrompt": "让他说话。"
+  },
+  "ai-video-seamless-loop": {
+    "subCategory": "视频生成",
+    "localTerm": "无缝循环",
+    "shortDef": "结尾的动作自然衔接到开头。",
+    "whyItMatters": "接缝处的位置、速度和方向要吻合。",
+    "symptoms": [
+      "重复播放时跳一下"
+    ],
+    "vaguePrompt": "让它循环。"
+  },
+  "ai-video-frame-interpolation": {
+    "subCategory": "视频生成",
+    "localTerm": "视频插帧",
+    "shortDef": "在现有帧之间推算新画面，使动作更流畅。",
+    "whyItMatters": "留意物体边缘交叉时是否变形。",
+    "symptoms": [
+      "慢放时卡顿"
+    ],
+    "vaguePrompt": "让动作更顺畅。"
+  },
+  "ai-video-video-upscaling": {
+    "subCategory": "视频生成",
+    "localTerm": "视频超分辨率",
+    "shortDef": "通过处理提高已有视频的像素尺寸。",
+    "whyItMatters": "要求细线稳定，避免新增细节抖动。",
+    "symptoms": [
+      "细线有锯齿"
+    ],
+    "vaguePrompt": "提高画质。"
+  },
+  "ai-video-dolly-zoom": {
+    "subCategory": "镜头运动",
+    "localTerm": "滑动变焦",
+    "shortDef": "移动相机时反向变焦，让主体大小不变而透视发生变化。",
+    "whyItMatters": "固定主体大小，描述背景如何变化。",
+    "symptoms": [
+      "想让背景拉长"
+    ],
+    "vaguePrompt": "让走廊产生眩晕感。"
+  },
+  "ai-video-orbit-shot": {
+    "subCategory": "镜头运动",
+    "localTerm": "环绕镜头",
+    "shortDef": "相机绕着主体移动，镜头始终对准主体。",
+    "whyItMatters": "说明环绕角度和结束位置。",
+    "symptoms": [
+      "镜头没动人物却转了"
+    ],
+    "vaguePrompt": "绕着他拍。"
+  },
+  "ai-video-crash-zoom": {
+    "subCategory": "镜头运动",
+    "localTerm": "急速变焦",
+    "shortDef": "画面瞬间从宽景别变成特写。",
+    "whyItMatters": "指定变焦目标和停止时刻。",
+    "symptoms": [
+      "变焦太慢"
+    ],
+    "vaguePrompt": "快速拉近。"
+  },
+  "ai-video-whip-pan": {
+    "subCategory": "镜头运动",
+    "localTerm": "甩镜头",
+    "shortDef": "相机快速横向转动，让画面短暂拖成条纹。",
+    "whyItMatters": "说清起止目标和转动方向。",
+    "symptoms": [
+      "转向下个主体太慢"
+    ],
+    "vaguePrompt": "快速转过去。"
+  },
+  "ai-video-tracking-shot": {
+    "subCategory": "镜头运动",
+    "localTerm": "跟拍镜头",
+    "shortDef": "相机跟随运动中的主体移动。",
+    "whyItMatters": "匹配速度并指定跟拍距离。",
+    "symptoms": [
+      "跑步者跑出画面"
+    ],
+    "vaguePrompt": "跟着她跑。"
+  },
+  "ai-video-push-in": {
+    "subCategory": "镜头运动",
+    "localTerm": "推镜头",
+    "shortDef": "相机向主体靠近，画面透视随之变化。",
+    "whyItMatters": "安排一个近景物体从镜头旁掠过。",
+    "symptoms": [
+      "画面只是放大了"
+    ],
+    "vaguePrompt": "靠近一点。"
+  },
+  "ai-video-pull-back": {
+    "subCategory": "镜头运动",
+    "localTerm": "拉镜头",
+    "shortDef": "相机向后移动，逐渐露出周围环境。",
+    "whyItMatters": "描述后退时进入画面的内容。",
+    "symptoms": [
+      "看不到周围环境"
+    ],
+    "vaguePrompt": "露出街道。"
+  },
+  "ai-video-tilt-up": {
+    "subCategory": "镜头运动",
+    "localTerm": "上摇镜头",
+    "shortDef": "相机位置固定，镜头向上转动。",
+    "whyItMatters": "指定低处的起点和高处的终点。",
+    "symptoms": [
+      "相机离开地面了"
+    ],
+    "vaguePrompt": "向上看。"
+  },
+  "ai-video-crane-shot": {
+    "subCategory": "镜头运动",
+    "localTerm": "升降镜头",
+    "shortDef": "相机在空间中升降，展现场景规模。",
+    "whyItMatters": "说明相机要升到什么物体上方。",
+    "symptoms": [
+      "人群挡住舞台"
+    ],
+    "vaguePrompt": "展示整个庆典。"
+  },
+  "ai-video-fly-through": {
+    "subCategory": "镜头运动",
+    "localTerm": "穿越镜头",
+    "shortDef": "相机连续穿过开口进入另一个空间。",
+    "whyItMatters": "描述开口和后面的景物。",
+    "symptoms": [
+      "相机停在窗前"
+    ],
+    "vaguePrompt": "带我们进去。"
+  },
+  "ai-video-handheld-shot": {
+    "subCategory": "镜头运动",
+    "localTerm": "手持镜头",
+    "shortDef": "轻微而不规则的晃动让人感到有人拿着相机拍摄。",
+    "whyItMatters": "控制晃动幅度，保持动作清晰。",
+    "symptoms": [
+      "镜头像机器人"
+    ],
+    "vaguePrompt": "拍得真实点。"
+  },
+  "ai-video-locked-off-shot": {
+    "subCategory": "镜头运动",
+    "localTerm": "固定镜头",
+    "shortDef": "相机完全静止，动作在画面内发生。",
+    "whyItMatters": "指定场景中哪部分可以动。",
+    "symptoms": [
+      "镜头自己漂移"
+    ],
+    "vaguePrompt": "固定不动。"
+  },
+  "ai-video-low-angle": {
+    "subCategory": "构图与对焦",
+    "localTerm": "仰拍",
+    "shortDef": "相机从低处向上拍摄主体。",
+    "whyItMatters": "低视角能让人物显得高大。",
+    "symptoms": [
+      "巨人看着很小"
+    ],
+    "vaguePrompt": "让她更有气势。"
+  },
+  "ai-video-dutch-angle": {
+    "subCategory": "构图与对焦",
+    "localTerm": "荷兰角",
+    "shortDef": "相机向一侧倾斜，让地平线呈斜线。",
+    "whyItMatters": "保持倾角就能营造不安感，无需晃动。",
+    "symptoms": [
+      "构图太平稳"
+    ],
+    "vaguePrompt": "营造不安感。"
+  },
+  "ai-video-overhead-shot": {
+    "subCategory": "构图与对焦",
+    "localTerm": "垂直俯拍",
+    "shortDef": "相机从正上方垂直拍向地面。",
+    "whyItMatters": "便于看清路线和图案。",
+    "symptoms": [
+      "想要地图一样的视角"
+    ],
+    "vaguePrompt": "从上面拍。"
+  },
+  "ai-video-pov-shot": {
+    "subCategory": "构图与对焦",
+    "localTerm": "主观镜头",
+    "shortDef": "镜头呈现角色亲眼看到的景象。",
+    "whyItMatters": "在边缘露出手或道具，说明是谁的视角。",
+    "symptoms": [
+      "只能看见探险家的背影"
+    ],
+    "vaguePrompt": "让我置身森林。"
+  },
+  "ai-video-over-the-shoulder-shot": {
+    "subCategory": "构图与对焦",
+    "localTerm": "过肩镜头",
+    "shortDef": "越过一个人的肩膀拍另一个人。",
+    "whyItMatters": "保留一小块肩膀来连接对话双方。",
+    "symptoms": [
+      "对话双方缺乏联系"
+    ],
+    "vaguePrompt": "拍他们说话。"
+  },
+  "ai-video-rack-focus": {
+    "subCategory": "构图与对焦",
+    "localTerm": "焦点转移",
+    "shortDef": "在同一镜头内把焦点从一个距离移到另一个距离。",
+    "whyItMatters": "指定开始和结束时各自清晰的物体。",
+    "symptoms": [
+      "焦点对错了人"
+    ],
+    "vaguePrompt": "换个焦点。"
+  },
+  "ai-video-shallow-depth-of-field": {
+    "subCategory": "构图与对焦",
+    "localTerm": "浅景深",
+    "shortDef": "只有很窄的纵深范围是清晰的。",
+    "whyItMatters": "指定从杂乱背景中突出的细节。",
+    "symptoms": [
+      "背景抢眼"
+    ],
+    "vaguePrompt": "虚化背景。"
+  },
+  "ai-video-fisheye-lens": {
+    "subCategory": "构图与对焦",
+    "localTerm": "鱼眼镜头",
+    "shortDef": "超广角镜头让边缘的直线弯曲。",
+    "whyItMatters": "让主体靠近镜头，夸大中心部分。",
+    "symptoms": [
+      "猫眼视角太平"
+    ],
+    "vaguePrompt": "拍得更广。"
+  },
+  "ai-video-slow-motion": {
+    "subCategory": "动作与节奏",
+    "localTerm": "慢动作",
+    "shortDef": "一个动作在画面中比现实里持续更久。",
+    "whyItMatters": "挑选平常容易错过的瞬间。",
+    "symptoms": [
+      "水花消失太快"
+    ],
+    "vaguePrompt": "放慢速度。"
+  },
+  "ai-video-speed-ramp": {
+    "subCategory": "动作与节奏",
+    "localTerm": "渐变速",
+    "shortDef": "镜头中的动作逐渐加速或减速。",
+    "whyItMatters": "说明每次变速由哪个动作触发。",
+    "symptoms": [
+      "整段都变慢了"
+    ],
+    "vaguePrompt": "改变速度。"
+  },
+  "ai-video-motion-blur": {
+    "subCategory": "动作与节奏",
+    "localTerm": "运动模糊",
+    "shortDef": "快速移动的物体在单帧中沿运动方向留下模糊拖影。",
+    "whyItMatters": "指定哪些边缘可以模糊，哪些要清晰。",
+    "symptoms": [
+      "高速运动不连贯"
+    ],
+    "vaguePrompt": "表现速度感。"
+  },
+  "ai-video-hyperlapse": {
+    "subCategory": "动作与节奏",
+    "localTerm": "移动延时摄影",
+    "shortDef": "时间加速流逝，视点也在空间中移动。",
+    "whyItMatters": "给相机一条路线和稳定的目标。",
+    "symptoms": [
+      "延时镜头停在原地"
+    ],
+    "vaguePrompt": "加快旅程。"
+  },
+  "ai-video-keyframe": {
+    "subCategory": "动作与节奏",
+    "localTerm": "关键帧",
+    "shortDef": "选定的一帧规定动作中的重要姿势或状态。",
+    "whyItMatters": "列出动作必须经过的姿势。",
+    "symptoms": [
+      "缺少关键姿势"
+    ],
+    "vaguePrompt": "让他跳起来。"
+  },
+  "ai-video-anticipation": {
+    "subCategory": "动作与节奏",
+    "localTerm": "预备动作",
+    "shortDef": "主要动作发生前，先做一个提示性的动作。",
+    "whyItMatters": "反向的小动作能让下一步更易看懂。",
+    "symptoms": [
+      "出拳毫无预兆"
+    ],
+    "vaguePrompt": "让拳头更有力量。"
+  },
+  "ai-video-squash-and-stretch": {
+    "subCategory": "动作与节奏",
+    "localTerm": "挤压与拉伸",
+    "shortDef": "形体压扁或拉长时大致保持体积不变。",
+    "whyItMatters": "变形程度体现物体的软硬。",
+    "symptoms": [
+      "弹跳很生硬"
+    ],
+    "vaguePrompt": "让球弹起来。"
+  },
+  "ai-video-follow-through": {
+    "subCategory": "动作与节奏",
+    "localTerm": "跟随动作",
+    "shortDef": "主体停下后，松软部位仍继续运动。",
+    "whyItMatters": "错开停止时间来体现各部分的重量。",
+    "symptoms": [
+      "所有部分同时停下"
+    ],
+    "vaguePrompt": "让停止更自然。"
+  },
+  "ai-video-secondary-action": {
+    "subCategory": "动作与节奏",
+    "localTerm": "次要动作",
+    "shortDef": "辅助的小动作衬托主要动作并表现性格。",
+    "whyItMatters": "用手部动作表现情绪。",
+    "symptoms": [
+      "表演空洞"
+    ],
+    "vaguePrompt": "表现他的紧张。"
+  },
+  "ai-video-hair-physics": {
+    "subCategory": "动作与节奏",
+    "localTerm": "头发物理表现",
+    "shortDef": "头发随重力、风和头部运动而变化。",
+    "whyItMatters": "说明发梢相对发根的延迟。",
+    "symptoms": [
+      "头发像粘住了"
+    ],
+    "vaguePrompt": "让头发动起来。"
+  },
+  "ai-video-cloth-simulation": {
+    "subCategory": "动作与节奏",
+    "localTerm": "布料模拟",
+    "shortDef": "布料受力或碰到物体时弯曲起皱。",
+    "whyItMatters": "说明材质和固定位置。",
+    "symptoms": [
+      "披风像木板"
+    ],
+    "vaguePrompt": "让披风飘起来。"
+  },
+  "ai-video-sakuga": {
+    "subCategory": "动漫技法",
+    "localTerm": "精彩作画",
+    "shortDef": "动漫爱好者用来称赞技巧出色或表现力强的动画片段。",
+    "whyItMatters": "写清最值得精细表现的一组动作。",
+    "symptoms": [
+      "动漫打斗缺乏活力"
+    ],
+    "vaguePrompt": "让战斗更精彩。"
+  },
+  "ai-video-smear-frame": {
+    "subCategory": "动漫技法",
+    "localTerm": "拖影帧",
+    "shortDef": "用一张短暂拉长或重复运动部位的画连接两个姿势。",
+    "whyItMatters": "只在最快的一瞬使用变形。",
+    "symptoms": [
+      "快速姿势衔接不上"
+    ],
+    "vaguePrompt": "让挥拍更利落。"
+  },
+  "ai-video-impact-frame": {
+    "subCategory": "动漫技法",
+    "localTerm": "冲击帧",
+    "shortDef": "接触瞬间用高反差的闪现画面替代常规画面。",
+    "whyItMatters": "立即切回原场景来突出打击感。",
+    "symptoms": [
+      "撞击没有力度"
+    ],
+    "vaguePrompt": "加强冲击感。"
+  },
+  "ai-video-speed-lines": {
+    "subCategory": "动漫技法",
+    "localTerm": "速度线",
+    "shortDef": "绘制的线条表示动作方向和力度。",
+    "whyItMatters": "沿轨迹画线，保持轮廓清楚。",
+    "symptoms": [
+      "冲刺显得很慢"
+    ],
+    "vaguePrompt": "画出速度感。"
+  },
+  "ai-video-cel-shading": {
+    "subCategory": "动漫技法",
+    "localTerm": "赛璐璐着色",
+    "shortDef": "用清晰的边界分隔明暗色块。",
+    "whyItMatters": "指定脸部转动时保留几层色调。",
+    "symptoms": [
+      "动漫像发亮的三维模型"
+    ],
+    "vaguePrompt": "做成手绘效果。"
+  },
+  "ai-video-limited-animation": {
+    "subCategory": "动漫技法",
+    "localTerm": "有限动画",
+    "shortDef": "只让部分区域活动，保留其余画面。",
+    "whyItMatters": "选择最能传达情绪的细小动作。",
+    "symptoms": [
+      "安静场景动作太多"
+    ],
+    "vaguePrompt": "让她若有所思。"
+  },
+  "ai-video-animating-on-twos": {
+    "subCategory": "动漫技法",
+    "localTerm": "一拍二",
+    "shortDef": "每张画连续显示两帧。",
+    "whyItMatters": "每秒24帧时，每秒需12张画。",
+    "symptoms": [
+      "动画过于流畅"
+    ],
+    "vaguePrompt": "做出动漫节奏。"
+  },
+  "ai-video-anime-opening": {
+    "subCategory": "动漫技法",
+    "localTerm": "动画片头",
+    "shortDef": "用配乐和有节奏的镜头介绍人物与故事意象。",
+    "whyItMatters": "踩着节拍出场，重复一个视觉元素。",
+    "symptoms": [
+      "片头像随机拼接"
+    ],
+    "vaguePrompt": "做个动画片头。"
+  },
+  "ai-video-chibi": {
+    "subCategory": "动漫技法",
+    "localTerm": "Q版角色",
+    "shortDef": "小巧的人物有夸张的大头和简化的五官。",
+    "whyItMatters": "规定头身比例以保留辨识度。",
+    "symptoms": [
+      "吉祥物太高"
+    ],
+    "vaguePrompt": "让他可爱点。"
+  },
+  "ai-video-mecha": {
+    "subCategory": "动漫技法",
+    "localTerm": "机甲",
+    "shortDef": "以机械为核心的动漫设计，常见的是有人驾驶的巨型机器人。",
+    "whyItMatters": "描述关节和重量来体现机械运动。",
+    "symptoms": [
+      "机器人像橡胶"
+    ],
+    "vaguePrompt": "展示巨型机器人。"
+  },
+  "ai-video-transformation-sequence": {
+    "subCategory": "动漫技法",
+    "localTerm": "变身场面",
+    "shortDef": "角色经过几个看得见的阶段改变外观。",
+    "whyItMatters": "保留一个不变的特征来串联各阶段。",
+    "symptoms": [
+      "服装一下就换了"
+    ],
+    "vaguePrompt": "让女主角变身。"
+  },
+  "ai-video-painterly-background": {
+    "subCategory": "动漫技法",
+    "localTerm": "手绘感背景",
+    "shortDef": "可见的笔触和层叠的色彩让景色像绘画。",
+    "whyItMatters": "区分绘制的布景与活动的线稿角色。",
+    "symptoms": [
+      "风景像照片"
+    ],
+    "vaguePrompt": "让村庄如梦似幻。"
+  },
+  "ai-video-missile-circus": {
+    "subCategory": "动漫技法",
+    "localTerm": "导弹乱舞",
+    "shortDef": "大量飞弹环绕目标交错转弯，留下弧形尾迹。",
+    "whyItMatters": "在纷乱中保留一个明确的跟踪目标。",
+    "symptoms": [
+      "导弹都飞直线"
+    ],
+    "vaguePrompt": "来场空中追逐。"
+  },
+  "ai-video-particle-effects": {
+    "subCategory": "光线与特效",
+    "localTerm": "粒子特效",
+    "shortDef": "大量运动的小元素组成火花、尘埃或雪。",
+    "whyItMatters": "说明起点、方向和存留时间。",
+    "symptoms": [
+      "火花遮住整个屏幕"
+    ],
+    "vaguePrompt": "添加火花。"
+  },
+  "ai-video-volumetric-light": {
+    "subCategory": "光线与特效",
+    "localTerm": "体积光",
+    "shortDef": "雾气或灰尘散射光线，让光束在空气中可见。",
+    "whyItMatters": "指明光源和空气中的悬浮物。",
+    "symptoms": [
+      "看不到光束"
+    ],
+    "vaguePrompt": "让雾发亮。"
+  },
+  "ai-video-god-rays": {
+    "subCategory": "光线与特效",
+    "localTerm": "云隙光",
+    "shortDef": "云层或物体间的空隙让光分成一道道可见光束。",
+    "whyItMatters": "在光源和薄雾之间设置遮挡物。",
+    "symptoms": [
+      "阳光太均匀"
+    ],
+    "vaguePrompt": "加几道阳光。"
+  },
+  "ai-video-lens-flare": {
+    "subCategory": "光线与特效",
+    "localTerm": "镜头光晕",
+    "shortDef": "强光在镜头内部产生光带或重影。",
+    "whyItMatters": "让光晕跟随画面中的光源。",
+    "symptoms": [
+      "反光随机出现"
+    ],
+    "vaguePrompt": "让太阳有电影感。"
+  },
+  "ai-video-bokeh": {
+    "subCategory": "光线与特效",
+    "localTerm": "焦外成像",
+    "shortDef": "失焦区域的视觉效果，尤其指模糊亮点的形状。",
+    "whyItMatters": "描述远处灯光的大小和形状。",
+    "symptoms": [
+      "想要柔和的光斑"
+    ],
+    "vaguePrompt": "让灯光柔和点。"
+  },
+  "ai-video-film-grain": {
+    "subCategory": "光线与特效",
+    "localTerm": "胶片颗粒",
+    "shortDef": "细小的不规则斑点模仿胶片质感。",
+    "whyItMatters": "指定颗粒大小以避免粗糙噪点。",
+    "symptoms": [
+      "视频数码感太强"
+    ],
+    "vaguePrompt": "做成复古风。"
+  },
+  "ai-video-chromatic-aberration": {
+    "subCategory": "光线与特效",
+    "localTerm": "色差",
+    "shortDef": "颜色轻微错位，在高反差边缘形成窄彩边。",
+    "whyItMatters": "把效果限制在边角，保持中心清晰。",
+    "symptoms": [
+      "整个画面颜色分离"
+    ],
+    "vaguePrompt": "让镜头产生畸变。"
+  }
+}

@@ -5,7 +5,7 @@
 **The words that make AI do what you mean.**
 
 Vibe Dictionary is a free glossary of 1,500+ precise terms for prompting AI tools
-in ten creative and technical domains: web UI, AI agents, audio, video, game dev,
+in eleven creative and technical domains: game dev, AI video & anime, web UI, AI agents, audio, video editing,
 typography, 3D and lighting, motion UI, engineering, and copy and product.
 Each entry gives the exact term, a plain definition, the symptom it fixes and a
 sample prompt, in ten languages (English, French, Spanish, German, Portuguese,
